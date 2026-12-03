@@ -86,7 +86,8 @@ export class CombatHelper {
       targetToken,
       roundsFired,
       fireMode,
-      powerLevel
+      powerLevel,
+      attackResult
     } = options;
 
     const rollHtml = await roll.render();
@@ -141,11 +142,34 @@ export class CombatHelper {
 </div>`;
 
     const speaker = ChatMessage.getSpeaker({ actor });
+    const tokenReference = token => token?.document?.parent?.id
+      ? { sceneId: token.document.parent.id, tokenId: token.document.id ?? token.id }
+      : null;
     return await FoundryAdapter.createChatMessage({
       speaker,
       content,
       rolls: [roll],
-      rollMode: game.settings.get('core', 'rollMode')
+      rollMode: game.settings.get('core', 'rollMode'),
+      ...(attackResult && {
+        flags: {
+          deathwatch: {
+            attackResult: {
+              actorUuid: actor.uuid,
+              weaponUuid: weapon.uuid,
+              attackType,
+              roll: roll.total,
+              targetNumber: attackResult.targetNumber,
+              hits: attackResult.hits,
+              aim: attackResult.aim,
+              calledShotLocation: attackResult.calledShotLocation ?? null,
+              rangeLabel: attackResult.rangeLabel ?? null,
+              distance: attackResult.distance ?? null,
+              sourceToken: tokenReference(attackerToken),
+              targetToken: tokenReference(targetToken)
+            }
+          }
+        }
+      })
     });
   }
 
@@ -780,7 +804,7 @@ export class CombatHelper {
   /**
    * Open weapon damage dialog and roll damage for one or more hits.
    * Handles single/multi-hit damage, weapon qualities, Righteous Fury, and horde targets.
-   * Pre-loads attack roll data from lastAttackRoll/lastAttackTarget state.
+   * Uses an explicit attack result when supplied and captures dialog defaults on open.
    * @param {Actor} actor - Attacking actor
    * @param {Item} weapon - Weapon item
    * @param {Object} [options] - Optional parameters
@@ -859,11 +883,24 @@ export class CombatHelper {
       return;
     }
 
-    const defaultRoll = this.lastAttackRoll || '';
-    const defaultTarget = this.lastAttackTarget || '';
-    const defaultHits = this.lastAttackHits || 1;
-    const aimUsed = this.lastAttackAim || 0;
     const isMelee = weapon.system.class?.toLowerCase().includes('melee');
+    const {
+      roll: defaultRoll = '',
+      targetNumber: defaultTarget = '',
+      hits: defaultHits = 1,
+      aim: aimUsed = 0,
+      calledShotLocation,
+      rangeLabel,
+      distance = null
+    } = options.attackResult ?? {
+      roll: this.lastAttackRoll ?? '',
+      targetNumber: this.lastAttackTarget ?? '',
+      hits: this.lastAttackHits || 1,
+      aim: this.lastAttackAim,
+      calledShotLocation: this.lastCalledShotLocation,
+      rangeLabel: isMelee ? null : this.lastAttackRangeLabel,
+      distance: isMelee ? null : this.lastAttackDistance
+    };
     // Check if weapon uses cybernetic strength (e.g., servo-arm)
     const cyberneticStrBonus = CyberneticHelper.getWeaponStrengthBonus(actor, weapon);
     const strBonus = cyberneticStrBonus !== null ? cyberneticStrBonus : (actor.system.characteristics.str?.mod || 0);
@@ -913,11 +950,10 @@ export class CombatHelper {
               const attackRoll = parseInt(attackRollInput);
               targetNumber = parseInt(targetNumberInput);
               if (attackRoll >= 1 && attackRoll <= 100) {
-                firstHitLocation = this.lastCalledShotLocation || this.determineHitLocation(attackRoll);
+                firstHitLocation = calledShotLocation || this.determineHitLocation(attackRoll);
                 degreesOfSuccess = CombatDialogHelper.calculateDegreesOfSuccess(attackRoll, targetNumber);
               }
             }
-            this.lastCalledShotLocation = null;
 
             const hitLocations = this.determineMultipleHitLocations(firstHitLocation, numHits);
             const penetration = weapon.system.effectivePenetration ?? weapon.system.penetration ?? weapon.system.pen ?? 0;
@@ -932,13 +968,11 @@ export class CombatHelper {
             const isToxic = await WeaponQualityHelper.hasQuality(weapon, 'toxic');
             const isVolatile = await WeaponQualityHelper.hasQuality(weapon, 'volatile');
             const provenRating = await WeaponQualityHelper.getProvenRating(weapon);
-            const rangeLabel = this.lastAttackRangeLabel || "Unknown";
             const isLongOrExtremeRange = rangeLabel === "Long" || rangeLabel === "Extreme";
             const isPowerFist = await WeaponQualityHelper.hasQuality(weapon, 'power-fist');
             const isLightningClaw = await WeaponQualityHelper.isLightningClaw(weapon);
             const hasLightningClawPair = await WeaponQualityHelper.hasLightningClawPair(actor);
             const isMelta = await WeaponQualityHelper.isMelta(weapon);
-            const distance = this.lastAttackDistance;
             const weaponRange = parseInt(weapon.system.range) || 0;
             const isMeltaRange = isMelta && distance !== null && weaponRange > 0 && distance < (weaponRange * 0.5);
             const furyThreshold = this._getFuryThreshold(weapon, actor);

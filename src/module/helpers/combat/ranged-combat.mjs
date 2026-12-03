@@ -856,6 +856,14 @@ export class RangedCombatHelper {
             await CombatHelper.createAttackChatMessage(actor, weapon, hitRoll, flavor, attackType, {
               attackerToken,
               targetToken,
+              attackResult: {
+                targetNumber,
+                hits: hitsTotal,
+                aim,
+                calledShotLocation: calledShot !== 0 && hitsTotal > 0 ? el.querySelector('#calledShotLocation').value : null,
+                rangeLabel,
+                distance: attackerToken && targetToken ? CombatHelper.getTokenDistance(attackerToken, targetToken) : null
+              },
               roundsFired: result.roundsFired,
               fireMode
             });
@@ -1021,6 +1029,14 @@ export class RangedCombatHelper {
     await CombatHelper.createAttackChatMessage(actor, weapon, hitRoll, flavor, attackType, {
       attackerToken,
       targetToken,
+      attackResult: {
+        targetNumber,
+        hits: hitsTotal,
+        aim,
+        calledShotLocation: calledShot !== 0 && hitsTotal > 0 ? options.calledShotLocation : null,
+        rangeLabel,
+        distance: attackerToken && targetToken ? CombatHelper.getTokenDistance(attackerToken, targetToken) : null
+      },
       roundsFired: result.roundsFired,
       fireMode
     });
