@@ -38,6 +38,24 @@ export class CombatRouter {
     }
   }
 
+  static _findAttackResult(actor, weapon) {
+    if (!actor.uuid || !weapon.uuid) return null;
+
+    const source = CombatHelper.getTokenReference(CombatHelper.getSourceToken(actor));
+    let latest = null;
+    let latestTimestamp = -Infinity;
+    for (const message of game.messages?.contents ?? []) {
+      if (!message.isContentVisible || message.timestamp < latestTimestamp) continue;
+      const result = message.getFlag('deathwatch', 'attackResult');
+      if (!(result?.hits > 0) || result.actorUuid !== actor.uuid || result.weaponUuid !== weapon.uuid) continue;
+      if (result.sourceToken?.sceneId !== source?.sceneId || result.sourceToken?.tokenId !== source?.tokenId) continue;
+
+      latest = result;
+      latestTimestamp = message.timestamp;
+    }
+    return latest;
+  }
+
   /**
    * Execute attack roll or manifestation test.
    * Routes based on item type to appropriate helper.
@@ -121,8 +139,9 @@ export class CombatRouter {
         return;
       }
 
-      // Standard weapon damage
-      return await this._getHelper('CombatHelper').weaponDamageRoll(actor, item);
+      const combatHelper = this._getHelper('CombatHelper');
+      const attackResult = this._findAttackResult(actor, item);
+      return await combatHelper.weaponDamageRoll(actor, item, { attackResult: attackResult ?? {} });
     }
 
     // Priority 2: Psychic power routing

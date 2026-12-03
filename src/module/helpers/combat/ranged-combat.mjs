@@ -830,14 +830,6 @@ export class RangedCombatHelper {
               });
             }
 
-            // Store last attack state
-            CombatHelper.lastAttackRoll = hitValue;
-            CombatHelper.lastAttackTarget = targetNumber;
-            CombatHelper.lastAttackHits = hitsTotal;
-            CombatHelper.lastAttackAim = aim;
-            CombatHelper.lastAttackRangeLabel = rangeLabel;
-            CombatHelper.lastAttackDistance = attackerToken && targetToken ? CombatHelper.getTokenDistance(attackerToken, targetToken) : null;
-            CombatHelper.lastCalledShotLocation = (calledShot !== 0 && hitsTotal > 0) ? el.querySelector('#calledShotLocation').value : null;
 
             // Store result for caller (grenade flow needs hit/miss)
             attackResult = result;
@@ -1009,13 +1001,6 @@ export class RangedCombatHelper {
       });
     }
 
-    CombatHelper.lastAttackRoll = hitValue;
-    CombatHelper.lastAttackTarget = targetNumber;
-    CombatHelper.lastAttackHits = hitsTotal;
-    CombatHelper.lastAttackAim = aim;
-    CombatHelper.lastAttackRangeLabel = rangeLabel;
-    CombatHelper.lastAttackDistance = attackerToken && targetToken ? CombatHelper.getTokenDistance(attackerToken, targetToken) : null;
-    CombatHelper.lastCalledShotLocation = (calledShot !== 0 && hitsTotal > 0 && options.calledShotLocation) ? options.calledShotLocation : null;
 
     const label = CombatDialogHelper.buildAttackLabel(weapon.name, targetNumber, hitsTotal, isJammed || hasPrematureDetonation, isOverheated);
     const flavor = CombatDialogHelper.buildAttackFlavor(label, modifierParts, hitsParts);

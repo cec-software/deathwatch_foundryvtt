@@ -28,13 +28,6 @@ import { flameAttack } from "../../macros/flame-attack.mjs";
  * });
  */
 export class CombatHelper {
-  static lastAttackRoll = null;
-  static lastAttackTarget = null;
-  static lastAttackHits = 1;
-  static lastAttackAim = 0;
-  static lastAttackRangeLabel = null;
-  static lastAttackDistance = null;
-  static lastCalledShotLocation = null;
 
   /**
    * Get attack tokens for combat resolution.
@@ -51,11 +44,24 @@ export class CombatHelper {
    * }
    */
   static getAttackTokens(actor) {
-    const attackerToken = actor.getActiveTokens()[0] || canvas.tokens.controlled[0];
+    const attackerToken = this.getSourceToken(actor);
     const targetToken = game.user.targets.first();
     const targetActor = targetToken?.actor;
 
     return { attackerToken, targetToken, targetActor };
+  }
+
+  static getSourceToken(actor) {
+    return actor.token?.object ?? actor.token
+      ?? canvas?.tokens?.controlled?.find(token => token.actor === actor)
+      ?? actor.getActiveTokens?.()?.[0] ?? null;
+  }
+
+  static getTokenReference(token) {
+    const document = token?.document ?? token;
+    return document?.parent?.id
+      ? { sceneId: document.parent.id, tokenId: document.id ?? token.id }
+      : null;
   }
 
   /**
@@ -135,16 +141,17 @@ export class CombatHelper {
       .map(([key, value]) => `${key}="${value}"`)
       .join('\n  ');
 
+    const offerDamage = attackResult?.hits > 0
+      && weapon.system.class?.toLowerCase() !== 'thrown'
+      && (weapon.system.effectiveDamage || weapon.system.dmg);
     const content = `<div class="dw-attack-roll"
   ${dataAttrsString}>
   <div class="attack-flavor">${flavor}</div>
   ${rollHtml}
+  ${offerDamage ? '<button type="button" class="dw-roll-attack-damage">Roll Damage</button>' : ''}
 </div>`;
 
     const speaker = ChatMessage.getSpeaker({ actor });
-    const tokenReference = token => token?.document?.parent?.id
-      ? { sceneId: token.document.parent.id, tokenId: token.document.id ?? token.id }
-      : null;
     return await FoundryAdapter.createChatMessage({
       speaker,
       content,
@@ -164,8 +171,8 @@ export class CombatHelper {
               calledShotLocation: attackResult.calledShotLocation ?? null,
               rangeLabel: attackResult.rangeLabel ?? null,
               distance: attackResult.distance ?? null,
-              sourceToken: tokenReference(attackerToken),
-              targetToken: tokenReference(targetToken)
+              sourceToken: this.getTokenReference(attackerToken),
+              targetToken: this.getTokenReference(targetToken)
             }
           }
         }
@@ -892,20 +899,20 @@ export class CombatHelper {
       calledShotLocation,
       rangeLabel,
       distance = null
-    } = options.attackResult ?? {
-      roll: this.lastAttackRoll ?? '',
-      targetNumber: this.lastAttackTarget ?? '',
-      hits: this.lastAttackHits || 1,
-      aim: this.lastAttackAim,
-      calledShotLocation: this.lastCalledShotLocation,
-      rangeLabel: isMelee ? null : this.lastAttackRangeLabel,
-      distance: isMelee ? null : this.lastAttackDistance
-    };
+    } = options.attackResult ?? {};
     // Check if weapon uses cybernetic strength (e.g., servo-arm)
     const cyberneticStrBonus = CyberneticHelper.getWeaponStrengthBonus(actor, weapon);
     const strBonus = cyberneticStrBonus !== null ? cyberneticStrBonus : (actor.system.characteristics.str?.mod || 0);
-    const targetToken = game.user.targets.first();
-    const tokenInfo = targetToken?.document ? { sceneId: targetToken.document.parent.id, tokenId: targetToken.document.id } : null;
+    const recordedTarget = options.attackResult?.targetToken;
+    const targetToken = options.targetToken !== undefined
+      ? options.targetToken
+      : recordedTarget
+        ? game.scenes.get(recordedTarget.sceneId)?.tokens.get(recordedTarget.tokenId)
+        : game.user.targets.first();
+    if (recordedTarget && !targetToken?.actor) {
+      return ui.notifications.warn('The original target for this attack is unavailable.');
+    }
+    const tokenInfo = this.getTokenReference(targetToken);
 
     const content = `
       <div style="display: flex; gap: 10px;">

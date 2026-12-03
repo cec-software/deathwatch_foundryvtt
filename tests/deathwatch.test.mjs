@@ -104,18 +104,23 @@ describe('deathwatch.mjs', () => {
   });
 
   describe('renderChatMessageHTML hook', () => {
-    beforeEach(async () => {
-      await initCallback();
-      await readyCallback();
-    });
-
-    it('registers chat message handlers', () => {
+    it('binds Roll Damage on a restored chat card before ready', async () => {
+      const initialization = initCallback();
+      const button = { addEventListener: jest.fn() };
       const mockHtml = {
-        querySelectorAll: jest.fn(() => [])
+        querySelectorAll: jest.fn(selector => selector === '.dw-roll-attack-damage' ? [button] : [])
       };
-      
-      renderChatCallback({}, mockHtml);
-      expect(mockHtml.querySelectorAll).toHaveBeenCalled();
+
+      try {
+        expect(Hooks.on).toHaveBeenCalledWith('renderChatMessageHTML', expect.any(Function));
+        renderChatCallback({}, mockHtml);
+        expect(button.addEventListener).toHaveBeenCalledWith('click', expect.any(Function));
+      } finally {
+        await initialization;
+      }
+
+      await readyCallback();
+      expect(Hooks.on.mock.calls.filter(([hook]) => hook === 'renderChatMessageHTML')).toHaveLength(1);
     });
   });
 

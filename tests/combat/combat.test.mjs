@@ -34,16 +34,14 @@ describe('CombatHelper', () => {
     const locations = jest.spyOn(CombatHelper, 'determineMultipleHitLocations').mockImplementation(() => {
       throw stop;
     });
-    const previousLocation = CombatHelper.lastCalledShotLocation;
     try {
       const attackResult = { roll: 24, targetNumber: 60, hits: 1, calledShotLocation: 'Head' };
-      await CombatHelper.weaponDamageRoll(
-        { system: { characteristics: {} } },
-        { name: 'Test weapon', system: { dmg: '1d10' } },
-        { attackResult }
-      );
-      CombatHelper.lastCalledShotLocation = 'Body';
-      attackResult.calledShotLocation = 'Body';
+      const actor = { system: { characteristics: {} } };
+      const weapon = { name: 'Test weapon', system: { dmg: '1d10' } };
+      await CombatHelper.weaponDamageRoll(actor, weapon, { attackResult });
+      await CombatHelper.weaponDamageRoll(actor, weapon, {
+        attackResult: { ...attackResult, roll: 31, calledShotLocation: 'Body' }
+      });
       const { content, buttons } = dialog.mock.calls[0][0];
       const values = { '#attackRoll': '24', '#targetNumber': '60', '#numHits': '1' };
       expect(content).toContain('value="24"');
@@ -52,7 +50,6 @@ describe('CombatHelper', () => {
       })).rejects.toThrow(stop);
       expect(locations).toHaveBeenCalledWith('Head', 1);
     } finally {
-      CombatHelper.lastCalledShotLocation = previousLocation;
       locations.mockRestore();
       dialog.mockRestore();
     }
@@ -510,30 +507,6 @@ describe('CombatHelper', () => {
     it('melee takes priority over flame', async () => {
       const weapon = { system: { class: 'Melee', attachedQualities: [{ id: 'flame' }] } };
       expect(await CombatHelper.getWeaponAttackType(weapon)).toBe('melee');
-    });
-  });
-
-  describe('static properties', () => {
-    it('initializes lastAttackRoll as null', () => {
-      expect(CombatHelper.lastAttackRoll).toBeNull();
-    });
-
-    it('initializes lastAttackTarget as null', () => {
-      expect(CombatHelper.lastAttackTarget).toBeNull();
-    });
-
-    it('initializes lastAttackHits as 1', () => {
-      expect(CombatHelper.lastAttackHits).toBe(1);
-    });
-
-    it('stores attack roll data', () => {
-      CombatHelper.lastAttackRoll = 45;
-      CombatHelper.lastAttackTarget = 60;
-      CombatHelper.lastAttackHits = 3;
-      
-      expect(CombatHelper.lastAttackRoll).toBe(45);
-      expect(CombatHelper.lastAttackTarget).toBe(60);
-      expect(CombatHelper.lastAttackHits).toBe(3);
     });
   });
 
