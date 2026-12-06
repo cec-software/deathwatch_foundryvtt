@@ -1,8 +1,60 @@
 import { jest } from '@jest/globals';
 import { CombatHelper } from '../../src/module/helpers/combat/combat.mjs';
+import { FoundryAdapter } from '../../src/module/helpers/foundry-adapter.mjs';
 import { RANGE_MODIFIERS, AIM_MODIFIERS, RATE_OF_FIRE_MODIFIERS, COMBAT_PENALTIES } from "../../src/module/helpers/constants/index.mjs";
 
 describe('CombatHelper', () => {
+  it('stores a serializable attack result on the attack message', async () => {
+    const createMessage = jest.spyOn(FoundryAdapter, 'createChatMessage').mockResolvedValue({});
+    try {
+      await CombatHelper.createAttackChatMessage(
+        { id: 'a', uuid: 'Actor.a' },
+        { id: 'w', uuid: 'Actor.a.Item.w', system: {} },
+        { total: 24, render: async () => '' },
+        '', 'ranged',
+        {
+          attackResult: { targetNumber: 60, hits: 0, aim: 0, distance: 0 },
+          targetToken: { id: 't', document: { parent: { id: 's' } } }
+        }
+      );
+      expect(createMessage.mock.calls[0][0].flags.deathwatch.attackResult).toEqual({
+        actorUuid: 'Actor.a', weaponUuid: 'Actor.a.Item.w', attackType: 'ranged',
+        roll: 24, targetNumber: 60, hits: 0, aim: 0, distance: 0,
+        calledShotLocation: null, rangeLabel: null,
+        sourceToken: null, targetToken: { sceneId: 's', tokenId: 't' }
+      });
+    } finally {
+      createMessage.mockRestore();
+    }
+  });
+
+  it('keeps the selected called shot when another attack occurs with damage open', async () => {
+    const dialog = jest.spyOn(foundry.applications.api.DialogV2, 'wait').mockResolvedValue(null);
+    const stop = new Error('stop after reading hit location');
+    const locations = jest.spyOn(CombatHelper, 'determineMultipleHitLocations').mockImplementation(() => {
+      throw stop;
+    });
+    try {
+      const attackResult = { roll: 24, targetNumber: 60, hits: 1, calledShotLocation: 'Head' };
+      const actor = { system: { characteristics: {} } };
+      const weapon = { name: 'Test weapon', system: { dmg: '1d10' } };
+      await CombatHelper.weaponDamageRoll(actor, weapon, { attackResult });
+      await CombatHelper.weaponDamageRoll(actor, weapon, {
+        attackResult: { ...attackResult, roll: 31, calledShotLocation: 'Body' }
+      });
+      const { content, buttons } = dialog.mock.calls[0][0];
+      const values = { '#attackRoll': '24', '#targetNumber': '60', '#numHits': '1' };
+      expect(content).toContain('value="24"');
+      await expect(buttons[0].callback(null, null, {
+        element: { querySelector: selector => ({ value: values[selector] }) }
+      })).rejects.toThrow(stop);
+      expect(locations).toHaveBeenCalledWith('Head', 1);
+    } finally {
+      locations.mockRestore();
+      dialog.mockRestore();
+    }
+  });
+
   describe('calculateRangeModifier', () => {
     it('returns point blank for distance <= 2m', () => {
       const result = CombatHelper.calculateRangeModifier(2, 100);
@@ -455,30 +507,6 @@ describe('CombatHelper', () => {
     it('melee takes priority over flame', async () => {
       const weapon = { system: { class: 'Melee', attachedQualities: [{ id: 'flame' }] } };
       expect(await CombatHelper.getWeaponAttackType(weapon)).toBe('melee');
-    });
-  });
-
-  describe('static properties', () => {
-    it('initializes lastAttackRoll as null', () => {
-      expect(CombatHelper.lastAttackRoll).toBeNull();
-    });
-
-    it('initializes lastAttackTarget as null', () => {
-      expect(CombatHelper.lastAttackTarget).toBeNull();
-    });
-
-    it('initializes lastAttackHits as 1', () => {
-      expect(CombatHelper.lastAttackHits).toBe(1);
-    });
-
-    it('stores attack roll data', () => {
-      CombatHelper.lastAttackRoll = 45;
-      CombatHelper.lastAttackTarget = 60;
-      CombatHelper.lastAttackHits = 3;
-      
-      expect(CombatHelper.lastAttackRoll).toBe(45);
-      expect(CombatHelper.lastAttackTarget).toBe(60);
-      expect(CombatHelper.lastAttackHits).toBe(3);
     });
   });
 

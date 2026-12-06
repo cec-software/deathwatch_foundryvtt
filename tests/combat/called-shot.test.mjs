@@ -1,13 +1,7 @@
-import { jest } from '@jest/globals';
 import { CombatHelper } from '../../src/module/helpers/combat/combat.mjs';
 import { HIT_LOCATIONS } from "../../src/module/helpers/constants/index.mjs";
 
 describe('Called Shot', () => {
-  beforeEach(() => {
-    jest.clearAllMocks();
-    CombatHelper.lastCalledShotLocation = null;
-  });
-
   describe('HIT_LOCATIONS constant', () => {
     it('contains all six body locations', () => {
       expect(HIT_LOCATIONS).toEqual([
@@ -20,36 +14,7 @@ describe('Called Shot', () => {
     });
   });
 
-  describe('lastCalledShotLocation static property', () => {
-    it('initializes as null', () => {
-      expect(CombatHelper.lastCalledShotLocation).toBeNull();
-    });
-
-    it('can be set to a location', () => {
-      CombatHelper.lastCalledShotLocation = "Head";
-      expect(CombatHelper.lastCalledShotLocation).toBe("Head");
-    });
-
-    it('can be reset to null', () => {
-      CombatHelper.lastCalledShotLocation = "Body";
-      CombatHelper.lastCalledShotLocation = null;
-      expect(CombatHelper.lastCalledShotLocation).toBeNull();
-    });
-  });
-
   describe('Called Shot overrides first hit location only', () => {
-    it('uses called shot location as first hit when set', () => {
-      CombatHelper.lastCalledShotLocation = "Head";
-      const firstLocation = CombatHelper.lastCalledShotLocation || CombatHelper.determineHitLocation(55);
-      expect(firstLocation).toBe("Head");
-    });
-
-    it('falls back to determineHitLocation when not set', () => {
-      CombatHelper.lastCalledShotLocation = null;
-      const firstLocation = CombatHelper.lastCalledShotLocation || CombatHelper.determineHitLocation(55);
-      expect(firstLocation).toBe(CombatHelper.determineHitLocation(55));
-    });
-
     it('subsequent hits follow normal pattern from called shot location', () => {
       const calledLocation = "Head";
       const locations = CombatHelper.determineMultipleHitLocations(calledLocation, 3);
@@ -76,15 +41,5 @@ describe('Called Shot', () => {
       const locations = CombatHelper.determineMultipleHitLocations(calledLocation, 1);
       expect(locations).toEqual(["Body"]);
     });
-  });
-
-  describe('Called Shot for each location', () => {
-    for (const location of HIT_LOCATIONS) {
-      it(`can target ${location}`, () => {
-        CombatHelper.lastCalledShotLocation = location;
-        const firstLocation = CombatHelper.lastCalledShotLocation || CombatHelper.determineHitLocation(50);
-        expect(firstLocation).toBe(location);
-      });
-    }
   });
 });

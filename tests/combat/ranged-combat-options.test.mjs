@@ -1,5 +1,6 @@
 import { jest } from '@jest/globals';
 import { RangedCombatHelper } from '../../src/module/helpers/combat/ranged-combat.mjs';
+import { CombatHelper } from '../../src/module/helpers/combat/combat.mjs';
 import { CombatDialogHelper } from '../../src/module/helpers/combat/combat-dialog.mjs';
 import { RATE_OF_FIRE_MODIFIERS, AIM_MODIFIERS, COMBAT_PENALTIES } from "../../src/module/helpers/constants/index.mjs";
 
@@ -61,6 +62,53 @@ describe('Ranged Combat with Preset Options', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     setupQualityPack([]);
+  });
+
+  it.each([
+    ['successful attack', false, false],
+    ['jam and premature detonation', true, true]
+  ])('finalizes a %s once through either entry point', async (_label, isJammed, hasPrematureDetonation) => {
+    const actor = makeActor();
+    const ammo = { system: { capacity: { value: 8 } }, update: jest.fn() };
+    actor.items.get.mockReturnValue(ammo);
+    actor.sheet = { render: jest.fn() };
+    const weapon = makeWeapon({ loadedAmmo: 'ammo' });
+    weapon.update = jest.fn();
+    const roll = { total: 30, toMessage: jest.fn() };
+    const resolve = jest.spyOn(RangedCombatHelper, 'resolveRangedAttack').mockResolvedValue({
+      hitsTotal: isJammed ? 0 : 1, targetNumber: 40, isJammed, hasPrematureDetonation,
+      roundsFired: 1, ammoExpended: 1, modifierParts: [], hitsParts: []
+    });
+    const tokens = jest.spyOn(CombatHelper, 'getAttackTokens').mockReturnValue({});
+    const chat = jest.spyOn(CombatHelper, 'createAttackChatMessage').mockResolvedValue();
+    const damage = jest.spyOn(CombatHelper, 'applyDamage').mockResolvedValue();
+    const dialog = jest.spyOn(foundry.applications.api.DialogV2, 'wait').mockImplementation(async ({ buttons }) => {
+      await buttons[0].callback(null, null, {
+        element: { querySelector: () => ({ value: '0', checked: false }) }
+      });
+    });
+    const rollClass = global.Roll;
+    global.Roll = jest.fn(() => ({ evaluate: async () => roll }));
+
+    try {
+      await RangedCombatHelper.attackDialog(actor, weapon);
+      const dialogChat = chat.mock.calls[0];
+      expect(chat).toHaveBeenCalledTimes(1);
+      expect(ammo.update).toHaveBeenCalledTimes(1);
+      expect(ammo.update).toHaveBeenCalledWith({ 'system.capacity.value': 7 });
+      expect(weapon.update).toHaveBeenCalledTimes(isJammed ? 1 : 0);
+      expect(damage).toHaveBeenCalledTimes(hasPrematureDetonation ? 1 : 0);
+
+      jest.clearAllMocks();
+      await RangedCombatHelper.attackDialog(actor, weapon, { skipDialog: true });
+      expect(chat.mock.calls).toEqual([dialogChat]);
+      expect(ammo.update.mock.calls).toEqual([[{ 'system.capacity.value': 7 }]]);
+      expect(weapon.update).toHaveBeenCalledTimes(isJammed ? 1 : 0);
+      expect(damage).toHaveBeenCalledTimes(hasPrematureDetonation ? 1 : 0);
+    } finally {
+      global.Roll = rollClass;
+      for (const spy of [resolve, tokens, chat, damage, dialog]) spy.mockRestore();
+    }
   });
 
   describe('Option mapping to resolveRangedAttack', () => {

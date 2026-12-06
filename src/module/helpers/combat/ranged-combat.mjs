@@ -766,108 +766,11 @@ export class RangedCombatHelper {
               sizeModifier, sizeLabel, targetActor, isMoving
             });
 
-            let { hitsTotal, isJammed } = result;
-            const { targetNumber, hasPrematureDetonation, isOverheated, hasReliable,
-                    ammoExpended, modifierParts, hitsParts, isStorm, isTwinLinked } = result;
-
-            // Flame vs Horde: extra 1d5 hits (requires a roll)
-            if (targetActor?.type === 'horde' && hitsTotal > 0) {
-              const isFlame = await WeaponQualityHelper.hasQuality(weapon, 'flame');
-              if (isFlame) {
-                const flameRoll = await new Roll('1d5').evaluate();
-                const oldTotal = hitsTotal;
-                hitsTotal += flameRoll.total;
-
-                // Update hitsParts with flame bonus
-                if (hitsParts && Array.isArray(hitsParts)) {
-                  hitsParts.push(`Flame vs Horde: +${flameRoll.total} (1d5)`);
-                  // Update total line (remove old, add new)
-                  hitsParts.pop(); // Remove old total
-                  hitsParts.push(`<strong>Total: ${hitsTotal}</strong>`);
-                }
-
-                await flameRoll.toMessage({
-                  speaker: ChatMessage.getSpeaker({ actor }),
-                  flavor: `<strong>Flame vs Horde:</strong> +${flameRoll.total} additional hits (1d5)`,
-                  rollMode: game.settings.get('core', 'rollMode')
-                });
-              }
-            }
-
-            // Reliable jam reroll
-            if (isJammed && hasReliable) {
-              const reliableRoll = await new Roll('1d10').evaluate();
-              const safeWeaponName = Sanitizer.escape(weapon.name);
-              await reliableRoll.toMessage({
-                speaker: ChatMessage.getSpeaker({ actor }),
-                flavor: `<strong>Reliable Check:</strong> ${safeWeaponName} - ${reliableRoll.total === 10 ? 'Jammed!' : 'Not Jammed'}`,
-                rollMode: game.settings.get('core', 'rollMode')
-              });
-              isJammed = reliableRoll.total === 10;
-            }
-
-            // Apply jam state
-            if (isJammed) {
-              await weapon.update({ "system.jammed": true });
-            }
-
-            // Premature detonation side effects
-            if (hasPrematureDetonation) {
-              await weapon.update({ "system.jammed": true });
-              const safeWeaponName = Sanitizer.escape(weapon.name);
-              ui.notifications.error(`${safeWeaponName} detonated prematurely!`);
-              const armLocation = Math.random() < 0.5 ? "Right Arm" : "Left Arm";
-              const weaponDamage = weapon.system.effectiveDamage || weapon.system.dmg;
-              const damageRoll = await new Roll(weaponDamage).evaluate();
-              await CombatHelper.applyDamage(actor, {
-                damage: damageRoll.total, penetration: 5,
-                location: armLocation, damageType: 'Explosive'
-              });
-              const safeActorName = Sanitizer.escape(actor.name);
-              await damageRoll.toMessage({
-                speaker: ChatMessage.getSpeaker({ actor }),
-                flavor: `<h3>Premature Detonation!</h3><p><strong>${safeWeaponName}</strong> exploded in ${safeActorName}'s hands!</p><p><strong>Location:</strong> ${armLocation}</p><p><strong>Penetration:</strong> 5</p>`
-              });
-            }
-
-            // Store last attack state
-            CombatHelper.lastAttackRoll = hitValue;
-            CombatHelper.lastAttackTarget = targetNumber;
-            CombatHelper.lastAttackHits = hitsTotal;
-            CombatHelper.lastAttackAim = aim;
-            CombatHelper.lastAttackRangeLabel = rangeLabel;
-            CombatHelper.lastAttackDistance = attackerToken && targetToken ? CombatHelper.getTokenDistance(attackerToken, targetToken) : null;
-            CombatHelper.lastCalledShotLocation = (calledShot !== 0 && hitsTotal > 0) ? el.querySelector('#calledShotLocation').value : null;
-
-            // Store result for caller (grenade flow needs hit/miss)
-            attackResult = result;
-
-            // Post chat message with data attributes for Automated Animations module
-            const label = CombatDialogHelper.buildAttackLabel(weapon.name, targetNumber, hitsTotal, isJammed || hasPrematureDetonation, isOverheated);
-            const flavor = CombatDialogHelper.buildAttackFlavor(label, modifierParts, hitsParts);
-
-            // Create message with data attributes in content area (not just flavor)
-            // Determine attack type: grenades/thrown weapons get "grenade", guns get "ranged"
-            const weaponClass = weapon.system.class?.toLowerCase() || '';
-            const isGrenade = weaponClass.includes('thrown') || weaponClass.includes('grenade');
-            const attackType = isGrenade ? 'grenade' : 'ranged';
-            const fireMode = autoFire === 0 ? 'single' : autoFire === 10 ? 'semi' : 'full';
-
-            await CombatHelper.createAttackChatMessage(actor, weapon, hitRoll, flavor, attackType, {
-              attackerToken,
-              targetToken,
-              roundsFired: result.roundsFired,
-              fireMode
+            await this._finalizeAttack(actor, weapon, hitRoll, result, {
+              attackerToken, targetToken, aim, autoFire, rangeLabel, hasAmmoManagement,
+              calledShotLocation: calledShot !== 0 ? el.querySelector('#calledShotLocation').value : null
             });
-
-            // Thrown weapon scatter on miss
-            const isThrown = weapon.system.class?.toLowerCase() === 'thrown';
-            if (isThrown && hitsTotal === 0 && !isJammed && !hasPrematureDetonation) {
-              await RangedCombatHelper.rollScatter(actor, weapon);
-            }
-
-            // Deduct ammo
-            await CombatHelper.deductAmmo(actor, weapon, ammoExpended, hasAmmoManagement);
+            attackResult = result;
           }
         },
         { label: "Cancel", action: "cancel" }
@@ -943,23 +846,30 @@ export class RangedCombatHelper {
       isMoving
     });
 
+    await this._finalizeAttack(actor, weapon, hitRoll, result, {
+      attackerToken, targetToken, aim, autoFire, rangeLabel, hasAmmoManagement,
+      calledShotLocation: calledShot !== 0 ? options.calledShotLocation : null
+    });
+  }
+
+  static async _finalizeAttack(actor, weapon, hitRoll, result, {
+    attackerToken, targetToken, aim, autoFire, rangeLabel, hasAmmoManagement, calledShotLocation
+  }) {
+    const targetActor = targetToken?.actor;
     let { hitsTotal, isJammed } = result;
     const { targetNumber, hasPrematureDetonation, isOverheated, hasReliable,
-            ammoExpended, modifierParts, hitsParts, isStorm, isTwinLinked } = result;
+            ammoExpended, modifierParts, hitsParts } = result;
 
+    // Flame vs Horde: extra 1d5 hits (requires a roll)
     if (targetActor?.type === 'horde' && hitsTotal > 0) {
       const isFlame = await WeaponQualityHelper.hasQuality(weapon, 'flame');
       if (isFlame) {
         const flameRoll = await new Roll('1d5').evaluate();
-        const oldTotal = hitsTotal;
         hitsTotal += flameRoll.total;
 
         // Update hitsParts with flame bonus
         if (hitsParts && Array.isArray(hitsParts)) {
-          hitsParts.push(`Flame vs Horde: +${flameRoll.total} (1d5)`);
-          // Update total line (remove old, add new)
-          hitsParts.pop(); // Remove old total
-          hitsParts.push(`<strong>Total: ${hitsTotal}</strong>`);
+          hitsParts[hitsParts.length - 1] = `<strong>Total: ${hitsTotal}</strong>`;
         }
 
         await flameRoll.toMessage({
@@ -970,6 +880,7 @@ export class RangedCombatHelper {
       }
     }
 
+    // Reliable jam reroll
     if (isJammed && hasReliable) {
       const reliableRoll = await new Roll('1d10').evaluate();
       const safeWeaponName = Sanitizer.escape(weapon.name);
@@ -981,10 +892,13 @@ export class RangedCombatHelper {
       isJammed = reliableRoll.total === 10;
     }
 
-    if (isJammed) await weapon.update({ "system.jammed": true });
-
-    if (hasPrematureDetonation) {
+    // Apply jam state
+    if (isJammed || hasPrematureDetonation) {
       await weapon.update({ "system.jammed": true });
+    }
+
+    // Premature detonation side effects
+    if (hasPrematureDetonation) {
       const safeWeaponName = Sanitizer.escape(weapon.name);
       ui.notifications.error(`${safeWeaponName} detonated prematurely!`);
       const armLocation = Math.random() < 0.5 ? "Right Arm" : "Left Arm";
@@ -1001,18 +915,12 @@ export class RangedCombatHelper {
       });
     }
 
-    CombatHelper.lastAttackRoll = hitValue;
-    CombatHelper.lastAttackTarget = targetNumber;
-    CombatHelper.lastAttackHits = hitsTotal;
-    CombatHelper.lastAttackAim = aim;
-    CombatHelper.lastAttackRangeLabel = rangeLabel;
-    CombatHelper.lastAttackDistance = attackerToken && targetToken ? CombatHelper.getTokenDistance(attackerToken, targetToken) : null;
-    CombatHelper.lastCalledShotLocation = (calledShot !== 0 && hitsTotal > 0 && options.calledShotLocation) ? options.calledShotLocation : null;
-
+    // Post chat message with data attributes for Automated Animations module
     const label = CombatDialogHelper.buildAttackLabel(weapon.name, targetNumber, hitsTotal, isJammed || hasPrematureDetonation, isOverheated);
     const flavor = CombatDialogHelper.buildAttackFlavor(label, modifierParts, hitsParts);
 
-    // Embed animation data attributes in chat message content
+    // Create message with data attributes in content area (not just flavor)
+    // Determine attack type: grenades/thrown weapons get "grenade", guns get "ranged"
     const weaponClass = weapon.system.class?.toLowerCase() || '';
     const isGrenade = weaponClass.includes('thrown') || weaponClass.includes('grenade');
     const attackType = isGrenade ? 'grenade' : 'ranged';
@@ -1021,28 +929,25 @@ export class RangedCombatHelper {
     await CombatHelper.createAttackChatMessage(actor, weapon, hitRoll, flavor, attackType, {
       attackerToken,
       targetToken,
+      attackResult: {
+        targetNumber,
+        hits: hitsTotal,
+        aim,
+        calledShotLocation: hitsTotal > 0 ? calledShotLocation : null,
+        rangeLabel,
+        distance: attackerToken && targetToken ? CombatHelper.getTokenDistance(attackerToken, targetToken) : null
+      },
       roundsFired: result.roundsFired,
       fireMode
     });
 
     // Thrown weapon scatter on miss
-    const isThrown = weapon.system.class?.toLowerCase() === 'thrown';
+    const isThrown = weaponClass === 'thrown';
     if (isThrown && hitsTotal === 0 && !isJammed && !hasPrematureDetonation) {
       await RangedCombatHelper.rollScatter(actor, weapon);
     }
 
-    const isHorde = actor.type === 'horde';
-    if (!isHorde && hasAmmoManagement && weapon.system.loadedAmmo) {
-      const loadedAmmo = actor.items.get(weapon.system.loadedAmmo);
-      if (loadedAmmo) {
-        const newAmmoValue = Math.max(0, loadedAmmo.system.capacity.value - ammoExpended);
-        await loadedAmmo.update({ "system.capacity.value": newAmmoValue });
-        if (newAmmoValue === 0) {
-          const safeWeaponName = Sanitizer.escape(weapon.name);
-          ui.notifications.warn(`${safeWeaponName} is out of ammunition!`);
-        }
-        actor.sheet.render(false);
-      }
-    }
+    // Deduct ammo
+    await CombatHelper.deductAmmo(actor, weapon, ammoExpended, hasAmmoManagement);
   }
 }

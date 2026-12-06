@@ -15,6 +15,29 @@ import { MODIFIER_TYPES } from '../../src/module/helpers/constants/modifier-cons
  * and FoundryAdapter calls.
  */
 describe('ChatButtonHandlers', () => {
+  it('rolls damage using the clicked attack message and its original target', async () => {
+    const attackResult = {
+      actorUuid: 'Actor.a', weaponUuid: 'Actor.a.Item.w', hits: 1,
+      roll: 24, targetToken: { sceneId: 's', tokenId: 't' }
+    };
+    const weapon = { uuid: attackResult.weaponUuid, type: 'weapon' };
+    const actor = { isOwner: true, items: { find: predicate => predicate(weapon) ? weapon : null } };
+    const targetToken = { id: 't', actor: {} };
+    const oldFromUuid = global.fromUuid;
+    const oldScenes = game.scenes;
+    global.fromUuid = jest.fn().mockResolvedValue(actor);
+    game.scenes = { get: () => ({ tokens: { get: () => targetToken } }) };
+    const damage = jest.spyOn(CombatHelper, 'weaponDamageRoll').mockResolvedValue();
+    try {
+      await ChatButtonHandlers._rollAttackDamage({ getFlag: () => attackResult });
+      expect(damage).toHaveBeenCalledWith(actor, weapon, { attackResult, targetToken });
+    } finally {
+      damage.mockRestore();
+      global.fromUuid = oldFromUuid;
+      game.scenes = oldScenes;
+    }
+  });
+
   beforeEach(() => {
     jest.clearAllMocks();
 

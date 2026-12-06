@@ -377,11 +377,6 @@ export class MeleeCombatHelper {
 
             const { targetNumber, success, degreesOfSuccess, hitsTotal, modifierParts, hitsParts } = result;
 
-            CombatHelper.lastAttackRoll = hitValue;
-            CombatHelper.lastAttackTarget = targetNumber;
-            CombatHelper.lastAttackHits = hitsTotal;
-            CombatHelper.lastAttackAim = aim;
-            CombatHelper.lastCalledShotLocation = (calledShot !== 0 && hitsTotal > 0) ? el.querySelector('#calledShotLocation').value : null;
 
             let label = CombatDialogHelper.buildAttackLabel(weapon.name, targetNumber, hitsTotal, false);
             if (success) label += `<br><em>${degreesOfSuccess} Degree${degreesOfSuccess !== 1 ? 's' : ''} of Success</em>`;
@@ -390,7 +385,13 @@ export class MeleeCombatHelper {
             // Create message with data attributes for animation system
             await CombatHelper.createAttackChatMessage(actor, weapon, hitRoll, flavor, 'melee', {
               attackerToken,
-              targetToken
+              targetToken,
+              attackResult: {
+                targetNumber,
+                hits: hitsTotal,
+                aim,
+                calledShotLocation: calledShot !== 0 && hitsTotal > 0 ? el.querySelector('#calledShotLocation').value : null
+              }
             });
           }
         },
@@ -427,11 +428,6 @@ export class MeleeCombatHelper {
 
     const { targetNumber, success, degreesOfSuccess, hitsTotal, modifierParts, hitsParts } = result;
 
-    CombatHelper.lastAttackRoll = hitValue;
-    CombatHelper.lastAttackTarget = targetNumber;
-    CombatHelper.lastAttackHits = hitsTotal;
-    CombatHelper.lastAttackAim = aim;
-    CombatHelper.lastCalledShotLocation = (calledShot !== 0 && hitsTotal > 0 && options.calledShotLocation) ? options.calledShotLocation : null;
 
     let label = CombatDialogHelper.buildAttackLabel(weapon.name, targetNumber, hitsTotal, false);
     if (success) label += `<br><em>${degreesOfSuccess} Degree${degreesOfSuccess !== 1 ? 's' : ''} of Success</em>`;
@@ -440,7 +436,13 @@ export class MeleeCombatHelper {
     // Create message with data attributes for animation system
     await CombatHelper.createAttackChatMessage(actor, weapon, hitRoll, flavor, 'melee', {
       attackerToken,
-      targetToken
+      targetToken,
+      attackResult: {
+        targetNumber,
+        hits: hitsTotal,
+        aim,
+        calledShotLocation: calledShot !== 0 && hitsTotal > 0 ? options.calledShotLocation : null
+      }
     });
   }
 }

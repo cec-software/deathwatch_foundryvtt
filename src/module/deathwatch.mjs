@@ -34,6 +34,9 @@ import { CharacteristicRoller } from "./api/characteristic-roller.mjs";
 /* -------------------------------------------- */
 
 Hooks.once('init', async function () {
+  // Existing chat cards can render before the ready hook on a reload.
+  ChatButtonHandlers.register();
+
   // Initialize logger first (before settings are registered)
   Logger.init();
   Logger.category('SYSTEM.INIT').info('Initializing system');
@@ -100,9 +103,6 @@ Hooks.once('ready', async function () {
 
   // Initialize socket communication
   SocketHandler.initialize();
-
-  // Register chat button handlers
-  ChatButtonHandlers.register();
 
   // Initialize ready hook handlers (hotbar, combat tracker, system macros)
   await ReadyHook.initialize();

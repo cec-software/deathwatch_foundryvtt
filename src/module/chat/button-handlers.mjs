@@ -18,6 +18,11 @@ export class ChatButtonHandlers {
    */
   static register() {
     Hooks.on('renderChatMessageHTML', (message, html) => {
+      html.querySelectorAll('.dw-roll-attack-damage').forEach(button => {
+        button.addEventListener('click', ErrorHandler.wrap(async () => {
+          await this._rollAttackDamage(message);
+        }, 'Roll Damage'));
+      });
       this._registerApplyDamageButton(html);
       this._registerShockingTestButton(html);
       this._registerToxicTestButton(html);
@@ -29,6 +34,34 @@ export class ChatButtonHandlers {
       this._registerExtinguishButton(html);
       this._registerPsychicOpposeButton(html);
     });
+  }
+
+  static async _rollAttackDamage(message) {
+    const attackResult = message.getFlag('deathwatch', 'attackResult');
+    if (!(attackResult?.hits > 0) || !attackResult.actorUuid) return;
+
+    const actor = await fromUuid(attackResult.actorUuid);
+    if (!actor || !(actor.isOwner || game.user.isGM)) {
+      ui.notifications.warn('You need permission to roll damage for this attacker.');
+      return;
+    }
+
+    const weapon = actor.items.find(item => item.uuid === attackResult.weaponUuid && item.type === 'weapon');
+    if (!weapon) {
+      ui.notifications.warn('The weapon from this attack is no longer available.');
+      return;
+    }
+
+    const target = attackResult.targetToken;
+    const targetToken = target
+      ? game.scenes.get(target.sceneId)?.tokens.get(target.tokenId)
+      : game.user.targets.first();
+    if (target && !targetToken?.actor) {
+      ui.notifications.warn('The original target for this attack is unavailable.');
+      return;
+    }
+
+    await CombatHelper.weaponDamageRoll(actor, weapon, { attackResult, targetToken: targetToken ?? null });
   }
 
   /**

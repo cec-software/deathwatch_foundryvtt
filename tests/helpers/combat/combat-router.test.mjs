@@ -10,6 +10,35 @@ describe('CombatRouter', () => {
   let mockFlameAttack;
   let mockWeaponQualityHelper;
 
+  it('uses the newest visible successful attack for the same actor, weapon, and token', async () => {
+    const sourceToken = { sceneId: 'scene', tokenId: 'source' };
+    mockActor.uuid = 'Actor.a';
+    mockActor.token = { id: 'source', parent: { id: 'scene' } };
+    mockWeapon.uuid = 'Actor.a.Item.w';
+    const attackResult = { actorUuid: mockActor.uuid, weaponUuid: mockWeapon.uuid, sourceToken, hits: 1, roll: 24 };
+    const message = (result, timestamp, isContentVisible = true) => ({
+      timestamp, isContentVisible, getFlag: () => result
+    });
+    const messages = game.messages;
+    game.messages = { contents: [
+      message({ ...attackResult, roll: 10 }, 1),
+      message(attackResult, 2),
+      message({ ...attackResult, actorUuid: 'Actor.other' }, 3),
+      message({ ...attackResult, weaponUuid: 'Actor.a.Item.other' }, 4),
+      message({ ...attackResult, sourceToken: { ...sourceToken, tokenId: 'other' } }, 5),
+      message({ ...attackResult, hits: 0 }, 6),
+      message({ ...attackResult, roll: 17 }, 7, false)
+    ] };
+    try {
+      await CombatRouter.executeDamage(mockActor, mockWeapon);
+      expect(mockCombatHelper.weaponDamageRoll).toHaveBeenCalledWith(
+        mockActor, mockWeapon, expect.objectContaining({ attackResult })
+      );
+    } finally {
+      game.messages = messages;
+    }
+  });
+
   beforeEach(() => {
     // Mock actor
     mockActor = {
@@ -175,7 +204,7 @@ describe('CombatRouter', () => {
     it('should route standard weapon damage to CombatHelper.weaponDamageRoll', async () => {
       await CombatRouter.executeDamage(mockActor, mockWeapon);
 
-      expect(mockCombatHelper.weaponDamageRoll).toHaveBeenCalledWith(mockActor, mockWeapon);
+      expect(mockCombatHelper.weaponDamageRoll).toHaveBeenCalledWith(mockActor, mockWeapon, { attackResult: {} });
     });
 
     it('should route psychic power damage to PsychicCombatHelper.focusPowerDialog', async () => {

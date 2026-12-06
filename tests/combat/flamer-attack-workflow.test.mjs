@@ -126,7 +126,8 @@ describe('CombatRouter - Flamer Attack Workflow', () => {
       // Standard weapon should route to damage roll
       expect(mockCombatHelper.weaponDamageRoll).toHaveBeenCalledWith(
         mockActor,
-        mockStandardWeapon
+        mockStandardWeapon,
+        { attackResult: {} }
       );
 
       // Should NOT show flame notification
