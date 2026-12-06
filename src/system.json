@@ -3,6 +3,8 @@
   "title": "Warhammer 40k: Deathwatch",
   "description": "A system for Warhammer 40k Deathwatch games on Foundry VTT.",
   "version": "0.0.2",
+  "url": "https://github.com/cec-software/deathwatch_foundryvtt",
+  "manifest": "https://github.com/cec-software/deathwatch_foundryvtt/releases/latest/download/system.json",
   "compatibility": {
     "minimum": "13",
     "verified": "14",
