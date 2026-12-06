@@ -154,11 +154,11 @@ static DEFAULT_OPTIONS = {
 
 When encountering implementation challenges or stuck in a loop pattern:
 
-- **DND5e system** (`C:\Source\dnd5e`) - Official Foundry system using ApplicationV2
+- **DND5e system** (`path/to/FoundryVTT/Data/systems/dnd5e`) - Official Foundry system using ApplicationV2
   - Character biography: `templates/actors/tabs/character-biography.hbs`
   - NPC biography: `templates/actors/tabs/npc-biography.hbs` (dialog pattern)
   - Sheet implementations: `module/applications/actor/`
-- **Starfinder system** (`C:\Source\foundryvtt-starfinder`) - Uses ApplicationV1 with `{{editor}}` helper (different pattern)
+- **Starfinder system** (`path/to/FoundryVTT/Data/systems/sfrpg`) - Uses ApplicationV1 with `{{editor}}` helper (different pattern)
 
 **Use DND5e as the canonical reference for ApplicationV2 patterns, NOT Starfinder.**
 

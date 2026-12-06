@@ -37,5 +37,5 @@ Set `LOCAL_DIR` in `.env` to your Foundry systems directory. Running `npm run bu
 
 Example `.env`:
 ```
-LOCAL_DIR=\\thebrewery\Foundry\Data\systems\deathwatch
+LOCAL_DIR=path/to/FoundryVTT/Data/systems/deathwatch
 ```

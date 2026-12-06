@@ -10,7 +10,7 @@ npm test                    # Verify installation (1823 tests should pass)
 npm run build:all           # Build packs and deploy locally (requires .env setup)
 ```
 
-**First-time setup**: Copy `.env` and set `LOCAL_DIR` to your Foundry systems directory.
+**First-time setup**: Copy `env/local.env.example` to `env/local.env`, set `LOCAL_DIR` to your existing Deathwatch system directory, and run `npm run build:all:local`. The default copy command reads `env/.env`.
 
 ---
 
@@ -42,7 +42,7 @@ node builds/scripts/convertToWebp.mjs --trim <file.webp>  # Remove white backgro
 node builds/scripts/convertToWebp.mjs --trim-black <file.webp>  # Remove black background + trim
 ```
 
-**Local deployment**: Set `LOCAL_DIR` in `.env` to your Foundry systems directory (e.g., `\\thebrewery\Foundry\Data\systems\deathwatch`). Running `npm run build:copy` deploys the `src/` folder contents there.
+**Local deployment**: Set `LOCAL_DIR` in `env/.env` to your Deathwatch system directory (e.g., `path/to/FoundryVTT/Data/systems/deathwatch`). Running `npm run build:copy` deploys the `src/` folder contents there.
 
 ---
 
@@ -60,8 +60,8 @@ When creating PRs, target the `main` branch.
 ### .env File Structure
 
 ```bash
-# Path to your Foundry VTT systems directory
-LOCAL_DIR=\\thebrewery\Foundry\Data\systems\deathwatch
+# Path to your Deathwatch system directory
+LOCAL_DIR=path/to/FoundryVTT/Data/systems/deathwatch
 ```
 
 ### Build Pipeline

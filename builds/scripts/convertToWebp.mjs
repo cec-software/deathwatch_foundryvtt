@@ -44,7 +44,7 @@ if (process.argv[2] === "--trim" || process.argv[2] === "--trim-black") {
   const color = process.argv[2] === "--trim-black" ? "black" : "white";
   const MAGICK = getEnvVar("MAGICK_PATH");
   if (!MAGICK) {
-    console.error("MAGICK_PATH not set. Add to env/.env or env/local.env: MAGICK_PATH=C:\\Program Files\\ImageMagick\\magick.exe");
+    console.error("MAGICK_PATH not set. Add to env/.env or env/local.env: MAGICK_PATH=path/to/magick.exe");
     process.exit(1);
   }
 
@@ -98,7 +98,7 @@ if (process.argv[2] === "--trim" || process.argv[2] === "--trim-black") {
 
 const CWEBP = getEnvVar("CWEBP_PATH");
 if (!CWEBP) {
-  console.error("CWEBP_PATH not set. Add to env/.env or env/local.env: CWEBP_PATH=C:\\path\\to\\cwebp.exe");
+  console.error("CWEBP_PATH not set. Add to env/.env or env/local.env: CWEBP_PATH=path/to/cwebp.exe");
   process.exit(1);
 }
 

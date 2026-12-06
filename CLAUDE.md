@@ -51,7 +51,7 @@ npm run build:all           # Build packs and deploy locally (requires .env setu
 **First-time setup**: Create `.env` file with `LOCAL_DIR` pointing to your Foundry systems directory:
 
 ```
-LOCAL_DIR=C:\Users\YourName\AppData\Local\FoundryVTT\Data\systems\deathwatch
+LOCAL_DIR=path/to/FoundryVTT/Data/systems/deathwatch
 ```
 
 **See [.claude/docs/build-deploy.md](.claude/docs/build-deploy.md) for detailed build commands and deployment setup.**
