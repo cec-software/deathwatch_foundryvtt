@@ -92,7 +92,7 @@ describe('Talent Damage Bonuses', () => {
       expect(CombatHelper.getWeaponDamageBonus(actor, true)).toBe(0);
     });
 
-    it('sums multiple weapon-damage modifiers', () => {
+    it('adds Hunter of Aliens damage only to melee attacks against xenos', () => {
       const actor = {
         system: { modifiers: [] },
         effects: [],
@@ -115,12 +115,18 @@ describe('Talent Damage Bonuses', () => {
               name: 'Hunter of Aliens - Damage',
               modifier: 2,
               effectType: 'weapon-damage',
+              targetClassification: 'xenos',
               enabled: true
             }]
           }
         }]
       };
-      expect(CombatHelper.getWeaponDamageBonus(actor, true)).toBe(4);
+      const xenos = { system: { classification: 'xenos' } };
+      expect(CombatHelper.getWeaponDamageBonus(actor, true, xenos)).toBe(4);
+      expect(CombatHelper.getWeaponDamageBonus(actor, false, xenos)).toBe(2);
+      expect(CombatHelper.getWeaponDamageBonus(actor, true, { system: { classification: 'human' } })).toBe(2);
+      expect(CombatHelper.getWeaponDamageBonus(actor, true, { system: { classification: 'chaos' } })).toBe(2);
+      expect(CombatHelper.getWeaponDamageBonus(actor, true)).toBe(2);
     });
   });
 

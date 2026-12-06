@@ -1,5 +1,5 @@
-import DeathwatchItemBase from './base-item.mjs';
-import { EFFECT_TYPES } from '../../helpers/constants/modifier-constants.mjs';
+import DeathwatchItemBase from "./base-item.mjs";
+import { EFFECT_TYPES } from "../../helpers/constants/modifier-constants.mjs";
 
 const fields = foundry.data.fields;
 
@@ -17,28 +17,49 @@ export default class DeathwatchTalent extends DeathwatchItemBase {
       label: "Minimum Rank Required"
     });
     schema.stackable = new fields.BooleanField({ initial: false });
-    schema.subsequentCost = new fields.NumberField({ initial: 0, min: 0, integer: true });
+    schema.subsequentCost = new fields.NumberField({
+      initial: 0,
+      min: 0,
+      integer: true
+    });
     schema.compendiumId = new fields.StringField({ initial: "", blank: true });
     return schema;
   }
 
   static migrateData(source) {
-    if (source.compendiumId === 'tal00000000088' &&
-        !source.modifiers?.some(mod => mod.effectType === EFFECT_TYPES.MELEE_TEARING_DICE)) {
-      source.modifiers = [...(source.modifiers ?? []), {
-        _id: 'fleshrender00001',
-        name: 'Flesh Render',
-        modifier: 1,
-        type: 'talent',
-        effectType: EFFECT_TYPES.MELEE_TEARING_DICE,
-        enabled: true
-      }];
+    if (source.compendiumId === "tal00000000133") {
+      for (const modifier of source.modifiers ?? []) {
+        if (
+          modifier._id === "hunteralien00001" ||
+          modifier._id === "hunteralien00002"
+        ) {
+          modifier.targetClassification ??= "xenos";
+        }
+      }
+    }
+    if (
+      source.compendiumId === "tal00000000088" &&
+      !source.modifiers?.some(
+        (mod) => mod.effectType === EFFECT_TYPES.MELEE_TEARING_DICE
+      )
+    ) {
+      source.modifiers = [
+        ...(source.modifiers ?? []),
+        {
+          _id: "fleshrender00001",
+          name: "Flesh Render",
+          modifier: 1,
+          type: "talent",
+          effectType: EFFECT_TYPES.MELEE_TEARING_DICE,
+          enabled: true
+        }
+      ];
     }
     return super.migrateData(source);
   }
 
   prepareDerivedData() {
-    if (!this.compendiumId && this.parent?._id?.startsWith('tal')) {
+    if (!this.compendiumId && this.parent?._id?.startsWith("tal")) {
       this.compendiumId = this.parent._id;
     }
 
@@ -62,10 +83,14 @@ export default class DeathwatchTalent extends DeathwatchItemBase {
 
         // Accumulate overrides from rank 1 up to current rank
         for (let rank = 1; rank <= currentRank; rank++) {
-          const rankData = specialty.system.rankCosts[rank.toString()]?.talents?.[compendiumId];
+          const rankData =
+            specialty.system.rankCosts[rank.toString()]?.talents?.[
+              compendiumId
+            ];
           if (rankData) {
             if (rankData.cost !== undefined) cost = rankData.cost;
-            if (rankData.rankRequired !== undefined) rankRequired = rankData.rankRequired;
+            if (rankData.rankRequired !== undefined)
+              rankRequired = rankData.rankRequired;
           }
         }
       }
@@ -80,13 +105,14 @@ export default class DeathwatchTalent extends DeathwatchItemBase {
         const chapterOverride = chapter.system.talentCosts[compendiumId];
 
         if (chapterOverride) {
-          if (typeof chapterOverride === 'number') {
+          if (typeof chapterOverride === "number") {
             // Legacy format: just cost
             cost = chapterOverride;
-          } else if (typeof chapterOverride === 'object') {
+          } else if (typeof chapterOverride === "object") {
             // New format: { cost, rankRequired }
             if (chapterOverride.cost !== undefined) cost = chapterOverride.cost;
-            if (chapterOverride.rankRequired !== undefined) rankRequired = chapterOverride.rankRequired;
+            if (chapterOverride.rankRequired !== undefined)
+              rankRequired = chapterOverride.rankRequired;
           }
         }
       }

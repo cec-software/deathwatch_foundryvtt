@@ -19,6 +19,7 @@
         "type": "talent",
         "effectType": "characteristic",
         "valueAffected": "ws",
+        "targetClassification": "xenos",
         "enabled": true
       },
       {
@@ -27,6 +28,7 @@
         "modifier": 2,
         "type": "talent",
         "effectType": "weapon-damage",
+        "targetClassification": "xenos",
         "enabled": true
       }
     ],

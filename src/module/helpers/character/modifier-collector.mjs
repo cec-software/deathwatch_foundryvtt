@@ -251,7 +251,8 @@ export class ModifierCollector {
       
       // Apply standard characteristic modifiers
       for (const mod of modifiers) {
-        if (mod.enabled !== false && mod.effectType === 'characteristic' && mod.valueAffected === key) {
+        if (mod.enabled !== false && !mod.targetClassification &&
+            mod.effectType === 'characteristic' && mod.valueAffected === key) {
           const modValue = parseInt(mod.modifier) || 0;
           total += modValue;
           appliedMods.push({ name: mod.name, value: modValue, source: mod.source });

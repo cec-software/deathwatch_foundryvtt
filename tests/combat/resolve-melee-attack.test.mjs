@@ -53,6 +53,24 @@ describe('resolveMeleeAttack', () => {
     expect(result.degreesOfSuccess).toBe(2);
   });
 
+  it.each([['xenos', 60], ['human', 50], ['chaos', 50], [null, 50]])(
+    'applies Hunter of Aliens Weapon Skill against %s with a target number of %i',
+    async (classification, targetNumber) => {
+      const actor = makeActor();
+      actor.items = [{
+        name: 'Hunter of Aliens', type: 'talent',
+        system: { modifiers: [{
+          effectType: 'characteristic', valueAffected: 'ws', modifier: 10, targetClassification: 'xenos'
+        }] }
+      }];
+      const targetActor = classification ? {
+        system: { classification, calculateHitsReceived: () => 1 }
+      } : null;
+      const result = await MeleeCombatHelper.resolveMeleeAttack(actor, makeWeapon(), baseOptions({ targetActor }));
+      expect(result.targetNumber).toBe(targetNumber);
+    }
+  );
+
   it('resolves a miss', async () => {
     const result = await MeleeCombatHelper.resolveMeleeAttack(makeActor(50), makeWeapon(), baseOptions({ hitValue: 65 }));
     expect(result.success).toBe(false);

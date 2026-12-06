@@ -723,26 +723,24 @@ export class CombatHelper {
    *
    * @param {Actor} actor - Actor document
    * @param {boolean} isMelee - Whether the attack is melee
+   * @param {Actor} [targetActor] - Target for classification-dependent melee bonuses
    * @returns {number} Total weapon damage bonus
    * @example
    * const bonus = CombatHelper.getWeaponDamageBonus(actor, true);
    * // Returns: 2 if actor has Crushing Blow talent
    */
-  static getWeaponDamageBonus(actor, isMelee) {
+  static getWeaponDamageBonus(actor, isMelee, targetActor) {
     if (!actor?.items || !actor?.system) return 0;
 
     // Collect all modifiers from actor
     const modifiers = ModifierCollector.collectAllModifiers(actor, actor.items);
 
-    // Filter for weapon-damage modifiers
-    // Note: conditional modifiers (Hunter of Aliens, etc.) apply unconditionally for now
-    // Future enhancement: add enemy-type detection
+    const classification = targetActor?.system?.classification;
     const weaponDamageMods = modifiers.filter(m => {
       if (m.effectType !== 'weapon-damage' || m.enabled === false) {
         return false;
       }
-      // No attack type filtering - weapon-damage applies to all attacks from that talent
-      return true;
+      return !m.targetClassification || (isMelee && m.targetClassification === classification);
     });
 
     // Sum up the bonuses
@@ -1017,7 +1015,7 @@ export class CombatHelper {
                 isPowerFist,
                 isLightningClaw,
                 hasLightningClawPair,
-                weaponDamageBonus: this.getWeaponDamageBonus(actor, isMelee)
+                weaponDamageBonus: this.getWeaponDamageBonus(actor, isMelee, targetToken?.actor)
               });
 
               if (actor.type === 'horde') {
