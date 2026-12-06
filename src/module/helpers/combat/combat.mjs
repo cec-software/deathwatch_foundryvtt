@@ -1013,7 +1013,6 @@ export class CombatHelper {
                 hasLightningClawPair,
                 weaponDamageBonus: this.getWeaponDamageBonus(actor, isMelee)
               });
-              const combatDamageFormula = damageFormula;
 
               if (actor.type === 'horde') {
                 const currentMagnitude = (actor.system.wounds.max || 0) - (actor.system.wounds.value || 0);
@@ -1031,7 +1030,7 @@ export class CombatHelper {
               if (isHordeTarget) {
                 if (actor.system.canRighteousFury() && RighteousFuryHelper.hasNaturalTen(roll, furyThreshold) && targetNumber > 0) {
                   const { totalDamage: furyDamage } = await RighteousFuryHelper.processFuryChain(
-                    actor, weapon, combatDamageFormula, targetNumber, hitLocations[i], isVolatile, furyThreshold, targetToken?.actor
+                    actor, targetNumber, hitLocations[i], isVolatile, furyThreshold, targetToken?.actor
                   );
                   totalDamage += furyDamage;
                 }
@@ -1059,7 +1058,7 @@ export class CombatHelper {
               
                 if (actor.system.canRighteousFury() && RighteousFuryHelper.hasNaturalTen(roll, furyThreshold) && targetNumber > 0) {
                   const { totalDamage: furyDamage, furyCount } = await RighteousFuryHelper.processFuryChain(
-                    actor, weapon, combatDamageFormula, targetNumber, hitLocations[i], isVolatile, furyThreshold, targetToken?.actor
+                    actor, targetNumber, hitLocations[i], isVolatile, furyThreshold, targetToken?.actor
                   );
                 
                   totalDamage += furyDamage;
