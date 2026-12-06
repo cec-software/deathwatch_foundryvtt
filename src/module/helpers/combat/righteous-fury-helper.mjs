@@ -41,7 +41,7 @@ export class RighteousFuryHelper {
     return confirmed;
   }
 
-  static async processFuryChain(actor, weapon, damageFormula, targetNumber, hitLocation, isVolatile, furyThreshold = 10, targetActor = null) {
+  static async processFuryChain(actor, targetNumber, hitLocation, isVolatile, furyThreshold = 10, targetActor = null) {
     let totalDamage = 0;
     let furyCount = 0;
     const allRolls = [];
@@ -62,7 +62,7 @@ export class RighteousFuryHelper {
     
     while (keepChecking) {
       furyCount++;
-      const furyRoll = await new Roll(damageFormula).evaluate();
+      const furyRoll = await new Roll('1d10').evaluate();
       totalDamage += furyRoll.total;
       allRolls.push(furyRoll);
       

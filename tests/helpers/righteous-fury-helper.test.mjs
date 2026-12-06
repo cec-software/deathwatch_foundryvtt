@@ -86,36 +86,37 @@ describe('RighteousFuryHelper', () => {
   });
 
   describe('processFuryChain', () => {
-    it('processes single fury with confirmation', async () => {
-      const mockRoll = { total: 15, dice: [{ faces: 10, results: [{ result: 5 }] }], toMessage: jest.fn() };
+    it('adds only one d10 to the confirmed hit in the errata example', async () => {
+      const mockRoll = { total: 5, dice: [{ faces: 10, results: [{ result: 5 }] }], toMessage: jest.fn() };
       global.Roll = jest.fn().mockImplementation(() => ({
         evaluate: jest.fn().mockResolvedValue(mockRoll)
       }));
       jest.spyOn(RighteousFuryHelper, 'rollConfirmation').mockResolvedValue(true);
 
-      const result = await RighteousFuryHelper.processFuryChain({}, {}, '1d10+5', 50, 'Body', false);
+      const result = await RighteousFuryHelper.processFuryChain({}, 45, 'Body', false);
 
       expect(result.furyCount).toBe(1);
-      expect(result.totalDamage).toBe(15);
+      expect(global.Roll).toHaveBeenCalledWith('1d10');
+      expect(22 + result.totalDamage).toBe(27);
       expect(RighteousFuryHelper.rollConfirmation).toHaveBeenCalledTimes(1);
     });
 
     it('chains multiple furies with natural 10s', async () => {
-      const mockRoll1 = { total: 20, dice: [{ faces: 10, results: [{ result: 10 }] }], toMessage: jest.fn() };
-      const mockRoll2 = { total: 15, dice: [{ faces: 10, results: [{ result: 5 }] }], toMessage: jest.fn() };
+      const mockRoll1 = { total: 10, dice: [{ faces: 10, results: [{ result: 10 }] }], toMessage: jest.fn() };
+      const mockRoll2 = { total: 5, dice: [{ faces: 10, results: [{ result: 5 }] }], toMessage: jest.fn() };
       global.Roll = jest.fn()
         .mockImplementationOnce(() => ({ evaluate: jest.fn().mockResolvedValue(mockRoll1) }))
         .mockImplementationOnce(() => ({ evaluate: jest.fn().mockResolvedValue(mockRoll2) }));
       jest.spyOn(RighteousFuryHelper, 'rollConfirmation').mockResolvedValue(true);
 
-      const result = await RighteousFuryHelper.processFuryChain({}, {}, '1d10+10', 50, 'Body', false);
+      const result = await RighteousFuryHelper.processFuryChain({}, 50, 'Body', false);
 
       expect(result.furyCount).toBe(2);
-      expect(result.totalDamage).toBe(35);
+      expect(result.totalDamage).toBe(15);
     });
 
     it('stops chain when confirmation fails', async () => {
-      const mockRoll = { total: 20, dice: [{ faces: 10, results: [{ result: 10 }] }], toMessage: jest.fn() };
+      const mockRoll = { total: 10, dice: [{ faces: 10, results: [{ result: 10 }] }], toMessage: jest.fn() };
       global.Roll = jest.fn().mockImplementation(() => ({
         evaluate: jest.fn().mockResolvedValue(mockRoll)
       }));
@@ -123,13 +124,13 @@ describe('RighteousFuryHelper', () => {
         .mockResolvedValueOnce(true)
         .mockResolvedValueOnce(false);
 
-      const result = await RighteousFuryHelper.processFuryChain({}, {}, '1d10+10', 50, 'Body', false);
+      const result = await RighteousFuryHelper.processFuryChain({}, 50, 'Body', false);
 
       expect(result.furyCount).toBe(1);
     });
 
     it('processes volatile fury without confirmation but with chat message', async () => {
-      const mockRoll = { total: 15, dice: [{ faces: 10, results: [{ result: 5 }] }], toMessage: jest.fn() };
+      const mockRoll = { total: 5, dice: [{ faces: 10, results: [{ result: 5 }] }], toMessage: jest.fn() };
       global.Roll = jest.fn().mockImplementation(() => ({
         evaluate: jest.fn().mockResolvedValue(mockRoll)
       }));
@@ -137,7 +138,7 @@ describe('RighteousFuryHelper', () => {
       jest.spyOn(FoundryAdapter, 'getChatSpeaker').mockReturnValue({});
       jest.spyOn(FoundryAdapter, 'createChatMessage').mockResolvedValue();
 
-      const result = await RighteousFuryHelper.processFuryChain({}, {}, '1d10+5', 50, 'Body', true);
+      const result = await RighteousFuryHelper.processFuryChain({}, 50, 'Body', true);
 
       expect(result.furyCount).toBe(1);
       expect(RighteousFuryHelper.rollConfirmation).not.toHaveBeenCalled();
@@ -145,18 +146,18 @@ describe('RighteousFuryHelper', () => {
     });
 
     it('chains volatile furies automatically on natural 10', async () => {
-      const mockRoll1 = { total: 20, dice: [{ faces: 10, results: [{ result: 10 }] }], toMessage: jest.fn() };
-      const mockRoll2 = { total: 15, dice: [{ faces: 10, results: [{ result: 5 }] }], toMessage: jest.fn() };
+      const mockRoll1 = { total: 10, dice: [{ faces: 10, results: [{ result: 10 }] }], toMessage: jest.fn() };
+      const mockRoll2 = { total: 5, dice: [{ faces: 10, results: [{ result: 5 }] }], toMessage: jest.fn() };
       global.Roll = jest.fn()
         .mockImplementationOnce(() => ({ evaluate: jest.fn().mockResolvedValue(mockRoll1) }))
         .mockImplementationOnce(() => ({ evaluate: jest.fn().mockResolvedValue(mockRoll2) }));
       jest.spyOn(FoundryAdapter, 'getChatSpeaker').mockReturnValue({});
       jest.spyOn(FoundryAdapter, 'createChatMessage').mockResolvedValue();
 
-      const result = await RighteousFuryHelper.processFuryChain({}, {}, '1d10+10', 50, 'Body', true);
+      const result = await RighteousFuryHelper.processFuryChain({}, 50, 'Body', true);
 
       expect(result.furyCount).toBe(2);
-      expect(result.totalDamage).toBe(35);
+      expect(result.totalDamage).toBe(15);
       expect(FoundryAdapter.createChatMessage).toHaveBeenCalledTimes(2);
     });
   });

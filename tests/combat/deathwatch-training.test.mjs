@@ -108,7 +108,7 @@ describe('Deathwatch Training', () => {
     const humanTarget = { system: { classification: 'human' } };
 
     it('auto-confirms against xenos target without rolling', async () => {
-      const mockRoll = { total: 15, dice: [{ faces: 10, results: [{ result: 5 }] }], toMessage: jest.fn() };
+      const mockRoll = { total: 5, dice: [{ faces: 10, results: [{ result: 5 }] }], toMessage: jest.fn() };
       global.Roll = jest.fn().mockImplementation(() => ({
         evaluate: jest.fn().mockResolvedValue(mockRoll)
       }));
@@ -117,7 +117,7 @@ describe('Deathwatch Training', () => {
       jest.spyOn(FoundryAdapter, 'createChatMessage').mockResolvedValue();
 
       const result = await RighteousFuryHelper.processFuryChain(
-        actorWithTalent, {}, '1d10+5', 50, 'Body', false, 10, xenosTarget
+        actorWithTalent, 50, 'Body', false, 10, xenosTarget
       );
 
       expect(result.furyCount).toBe(1);
@@ -126,14 +126,14 @@ describe('Deathwatch Training', () => {
     });
 
     it('requires normal confirmation against human target', async () => {
-      const mockRoll = { total: 15, dice: [{ faces: 10, results: [{ result: 5 }] }], toMessage: jest.fn() };
+      const mockRoll = { total: 5, dice: [{ faces: 10, results: [{ result: 5 }] }], toMessage: jest.fn() };
       global.Roll = jest.fn().mockImplementation(() => ({
         evaluate: jest.fn().mockResolvedValue(mockRoll)
       }));
       jest.spyOn(RighteousFuryHelper, 'rollConfirmation').mockResolvedValue(true);
 
       const result = await RighteousFuryHelper.processFuryChain(
-        actorWithTalent, {}, '1d10+5', 50, 'Body', false, 10, humanTarget
+        actorWithTalent, 50, 'Body', false, 10, humanTarget
       );
 
       expect(result.furyCount).toBe(1);
@@ -141,14 +141,14 @@ describe('Deathwatch Training', () => {
     });
 
     it('requires normal confirmation when no target provided', async () => {
-      const mockRoll = { total: 15, dice: [{ faces: 10, results: [{ result: 5 }] }], toMessage: jest.fn() };
+      const mockRoll = { total: 5, dice: [{ faces: 10, results: [{ result: 5 }] }], toMessage: jest.fn() };
       global.Roll = jest.fn().mockImplementation(() => ({
         evaluate: jest.fn().mockResolvedValue(mockRoll)
       }));
       jest.spyOn(RighteousFuryHelper, 'rollConfirmation').mockResolvedValue(true);
 
       const result = await RighteousFuryHelper.processFuryChain(
-        actorWithTalent, {}, '1d10+5', 50, 'Body', false, 10, null
+        actorWithTalent, 50, 'Body', false, 10, null
       );
 
       expect(result.furyCount).toBe(1);
@@ -156,7 +156,7 @@ describe('Deathwatch Training', () => {
     });
 
     it('volatile takes priority over Deathwatch Training', async () => {
-      const mockRoll = { total: 15, dice: [{ faces: 10, results: [{ result: 5 }] }], toMessage: jest.fn() };
+      const mockRoll = { total: 5, dice: [{ faces: 10, results: [{ result: 5 }] }], toMessage: jest.fn() };
       global.Roll = jest.fn().mockImplementation(() => ({
         evaluate: jest.fn().mockResolvedValue(mockRoll)
       }));
@@ -164,7 +164,7 @@ describe('Deathwatch Training', () => {
       jest.spyOn(FoundryAdapter, 'createChatMessage').mockResolvedValue();
 
       const result = await RighteousFuryHelper.processFuryChain(
-        actorWithTalent, {}, '1d10+5', 50, 'Body', true, 10, xenosTarget
+        actorWithTalent, 50, 'Body', true, 10, xenosTarget
       );
 
       expect(result.furyCount).toBe(1);
@@ -173,8 +173,8 @@ describe('Deathwatch Training', () => {
     });
 
     it('chains auto-confirm on subsequent natural 10s against xenos', async () => {
-      const mockRoll1 = { total: 20, dice: [{ faces: 10, results: [{ result: 10 }] }], toMessage: jest.fn() };
-      const mockRoll2 = { total: 15, dice: [{ faces: 10, results: [{ result: 5 }] }], toMessage: jest.fn() };
+      const mockRoll1 = { total: 10, dice: [{ faces: 10, results: [{ result: 10 }] }], toMessage: jest.fn() };
+      const mockRoll2 = { total: 5, dice: [{ faces: 10, results: [{ result: 5 }] }], toMessage: jest.fn() };
       global.Roll = jest.fn()
         .mockImplementationOnce(() => ({ evaluate: jest.fn().mockResolvedValue(mockRoll1) }))
         .mockImplementationOnce(() => ({ evaluate: jest.fn().mockResolvedValue(mockRoll2) }));
@@ -182,11 +182,11 @@ describe('Deathwatch Training', () => {
       jest.spyOn(FoundryAdapter, 'createChatMessage').mockResolvedValue();
 
       const result = await RighteousFuryHelper.processFuryChain(
-        actorWithTalent, {}, '1d10+10', 50, 'Body', false, 10, xenosTarget
+        actorWithTalent, 50, 'Body', false, 10, xenosTarget
       );
 
       expect(result.furyCount).toBe(2);
-      expect(result.totalDamage).toBe(35);
+      expect(result.totalDamage).toBe(15);
       expect(FoundryAdapter.createChatMessage).toHaveBeenCalledTimes(2);
     });
   });
