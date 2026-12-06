@@ -20,6 +20,14 @@ export class Validation {
     return parsed;
   }
 
+  static requireNonNegativeInt(value, fieldName) {
+    const parsed = Number(value);
+    if (!Number.isSafeInteger(parsed) || parsed < 0) {
+      throw new Error(`${fieldName} must be a non-negative whole number.`);
+    }
+    return parsed;
+  }
+
   /**
    * Get an actor by ID and validate it exists.
    * @param {string} actorId - Actor ID

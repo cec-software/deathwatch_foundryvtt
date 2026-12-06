@@ -1,4 +1,4 @@
-import { EFFECT_TYPES, RANGE_MODIFIERS, HIT_LOCATION_RANGES } from "../constants/index.mjs";
+import { EFFECT_TYPES, RANGE_MODIFIERS, HIT_LOCATIONS, HIT_LOCATION_RANGES } from "../constants/index.mjs";
 import { CombatDialogHelper } from "./combat-dialog.mjs";
 import { CanvasHelper, FoundryAdapter } from "../foundry-adapter.mjs";
 import { ChatMessageBuilder } from "../ui/chat-message-builder.mjs";
@@ -9,6 +9,7 @@ import { RighteousFuryHelper } from "./righteous-fury-helper.mjs";
 import { Logger } from "../logger.mjs";
 import { HordeCombatHelper } from "./horde-combat.mjs";
 import { Sanitizer } from "../sanitizer.mjs";
+import { Validation } from "../validation.mjs";
 import { CyberneticHelper } from "../cybernetic-helper.mjs";
 import { WeaponModifierCollector } from "./weapon-modifier-collector.mjs";
 import { ModifierCollector } from "../character/modifier-collector.mjs";
@@ -912,6 +913,23 @@ export class CombatHelper {
     }
     const tokenInfo = this.getTokenReference(targetToken);
 
+    const isHordeTarget = targetToken?.actor?.type === 'horde';
+    const weaponClass = weapon.system.class?.toLowerCase() || '';
+    const canUseCover = targetToken?.actor && !isHordeTarget && !isMelee &&
+      !weaponClass.includes('thrown') && !weaponClass.includes('grenade') &&
+      !(await WeaponQualityHelper.getBlastValue(weapon)) &&
+      !(await WeaponQualityHelper.hasQuality(weapon, 'warp-weapon'));
+    const coverFields = canUseCover ? `
+      <details>
+        <summary>Cover</summary>
+        <div class="deathwatch-cover-fields">
+          ${HIT_LOCATIONS.map((location, index) => `
+            <label for="cover-ap-${index}">${location}</label>
+            <input type="number" id="cover-ap-${index}" data-cover-location="${location}" min="0" step="1">
+          `).join('')}
+        </div>
+      </details>` : '';
+
     const content = `
       <div style="display: flex; gap: 10px;">
         <div class="form-group" style="flex: 1;">
@@ -932,6 +950,7 @@ export class CombatHelper {
         <input type="text" id="miscDamageModifier" name="miscDamageModifier" value="" placeholder="e.g., 5 or 1d10" />
       </div>
       ${targetToken ? `<div class="form-group"><strong>Target:</strong> ${Sanitizer.escape(targetToken.actor.name)}</div>` : ''}
+      ${coverFields}
     `;
 
     const safeWeaponName = Sanitizer.escape(weapon.name);
@@ -947,6 +966,19 @@ export class CombatHelper {
             const targetNumberInput = el.querySelector('#targetNumber').value;
             const numHits = parseInt(el.querySelector('#numHits').value) || 1;
             const miscDamageModifier = el.querySelector('#miscDamageModifier').value?.trim() || '';
+            const coverByLocation = new Map();
+            if (canUseCover) {
+              for (const input of el.querySelectorAll('[data-cover-location]')) {
+                const location = input.dataset.coverLocation;
+                const value = input.validity.badInput ? NaN : input.value;
+                try {
+                  coverByLocation.set(location, Validation.requireNonNegativeInt(value, `${location} Cover AP`));
+                } catch (error) {
+                  ui.notifications.warn(error.message);
+                  return;
+                }
+              }
+            }
             let firstHitLocation = "Unknown";
             let degreesOfSuccess = 0;
             let targetNumber = 0;
@@ -994,7 +1026,6 @@ export class CombatHelper {
             const forceWeaponData = (isForce && psyRating > 0) ? { attackerId: actor.id, psyRating } : null;
             const criticalDamageBonus = this.getCriticalDamageBonus(actor, isMelee, weapon.name);
             
-            const isHordeTarget = targetToken?.actor?.type === 'horde';
             const hordeHitResults = [];
 
             for (let i = 0; i < numHits; i++) {
@@ -1046,14 +1077,15 @@ export class CombatHelper {
                   isScatter, isLongOrExtremeRange, isMeltaRange, magnitudeBonusDamage, ignoresNaturalArmour
                 });
               } else {
+                const coverArmorPoints = coverByLocation.get(hitLocations[i]) ?? 0;
                 const applyButton = targetToken ? ChatMessageBuilder.createDamageApplyButton({
                   damage: totalDamage, penetration, location: hitLocations[i], targetId: targetToken.actor.id,
                   damageType: weapon.system.dmgType || 'Impact', isPrimitive, isRazorSharp, degreesOfSuccess,
                   isScatter, isLongOrExtremeRange, isShocking, isToxic, isMeltaRange,
                   charDamageEffect, forceWeaponData, tokenInfo, magnitudeBonusDamage, ignoresNaturalArmour,
-                  criticalDamageBonus, weaponQualities: weapon.system.attachedQualities || []
+                  criticalDamageBonus, coverArmorPoints, weaponQualities: weapon.system.attachedQualities || []
                 }) : '';
-                const flavor = ChatMessageBuilder.createDamageFlavor(weapon.name, i + 1, numHits, hitLocations[i], degreesOfSuccess, penetration, isMelee, strBonus, applyButton);
+                const flavor = ChatMessageBuilder.createDamageFlavor(weapon.name, i + 1, numHits, hitLocations[i], degreesOfSuccess, penetration, isMelee, strBonus, applyButton, coverArmorPoints);
               
                 await roll.toMessage({
                   speaker: ChatMessage.getSpeaker({ actor }),
@@ -1072,9 +1104,9 @@ export class CombatHelper {
                     damageType: weapon.system.dmgType || 'Impact', isPrimitive, isRazorSharp, degreesOfSuccess,
                     isScatter, isLongOrExtremeRange, isShocking, isToxic, isMeltaRange,
                     charDamageEffect, forceWeaponData, tokenInfo, magnitudeBonusDamage, ignoresNaturalArmour,
-                    criticalDamageBonus, weaponQualities: weapon.system.attachedQualities || []
+                    criticalDamageBonus, coverArmorPoints, weaponQualities: weapon.system.attachedQualities || []
                   }) : '';
-                  const summaryContent = ChatMessageBuilder.createRighteousFurySummary(furyCount, hitLocations[i], totalDamage, applyFuryButton);
+                  const summaryContent = ChatMessageBuilder.createRighteousFurySummary(furyCount, hitLocations[i], totalDamage, applyFuryButton, coverArmorPoints);
                 
                   await ChatMessage.create({
                     speaker: ChatMessage.getSpeaker({ actor }),

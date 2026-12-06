@@ -262,6 +262,19 @@ describe('ChatButtonHandlers', () => {
       jest.spyOn(CohesionHelper, 'shouldTriggerCohesionDamage').mockReturnValue(false);
     });
 
+    it('passes the cover AP from the clicked damage card to damage application', async () => {
+      mockButton.dataset.coverArmorPoints = '4';
+      ChatButtonHandlers._registerApplyDamageButton(mockHtml);
+
+      const clickHandler = mockButton.addEventListener.mock.calls[0][1];
+      await clickHandler({ currentTarget: mockButton });
+
+      expect(CombatHelper.applyDamageWithPermissionCheck).toHaveBeenCalledWith(
+        expect.objectContaining({ id: 'actor-123' }),
+        expect.objectContaining({ coverArmorPoints: 4 })
+      );
+    });
+
     it('should register click event listener on apply-damage-btn', () => {
       ChatButtonHandlers._registerApplyDamageButton(mockHtml);
 
