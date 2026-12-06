@@ -1,4 +1,4 @@
-import { RANGE_MODIFIERS, HIT_LOCATION_RANGES } from "../constants/index.mjs";
+import { EFFECT_TYPES, RANGE_MODIFIERS, HIT_LOCATION_RANGES } from "../constants/index.mjs";
 import { CombatDialogHelper } from "./combat-dialog.mjs";
 import { CanvasHelper, FoundryAdapter } from "../foundry-adapter.mjs";
 import { ChatMessageBuilder } from "../ui/chat-message-builder.mjs";
@@ -972,6 +972,11 @@ export class CombatHelper {
             const isScatter = await WeaponQualityHelper.hasQuality(weapon, 'scatter');
             const isShocking = await WeaponQualityHelper.hasQuality(weapon, 'shocking');
             const isTearing = await WeaponQualityHelper.hasQuality(weapon, 'tearing');
+            const tearingBonusDice = isMelee && isTearing
+              ? ModifierCollector.collectAllModifiers(actor, actor.items ?? [])
+                .filter(mod => mod.effectType === EFFECT_TYPES.MELEE_TEARING_DICE && mod.enabled !== false)
+                .reduce((highest, mod) => Math.max(highest, parseInt(mod.modifier, 10) || 0), 0)
+              : 0;
             const isToxic = await WeaponQualityHelper.hasQuality(weapon, 'toxic');
             const isVolatile = await WeaponQualityHelper.hasQuality(weapon, 'volatile');
             const provenRating = await WeaponQualityHelper.getProvenRating(weapon);
@@ -1007,6 +1012,7 @@ export class CombatHelper {
                 isAiming,
                 isSingleShot,
                 isTearing,
+                tearingBonusDice,
                 provenRating,
                 isPowerFist,
                 isLightningClaw,

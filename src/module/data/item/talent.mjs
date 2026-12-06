@@ -1,4 +1,5 @@
 import DeathwatchItemBase from './base-item.mjs';
+import { EFFECT_TYPES } from '../../helpers/constants/modifier-constants.mjs';
 
 const fields = foundry.data.fields;
 
@@ -19,6 +20,21 @@ export default class DeathwatchTalent extends DeathwatchItemBase {
     schema.subsequentCost = new fields.NumberField({ initial: 0, min: 0, integer: true });
     schema.compendiumId = new fields.StringField({ initial: "", blank: true });
     return schema;
+  }
+
+  static migrateData(source) {
+    if (source.compendiumId === 'tal00000000088' &&
+        !source.modifiers?.some(mod => mod.effectType === EFFECT_TYPES.MELEE_TEARING_DICE)) {
+      source.modifiers = [...(source.modifiers ?? []), {
+        _id: 'fleshrender00001',
+        name: 'Flesh Render',
+        modifier: 1,
+        type: 'talent',
+        effectType: EFFECT_TYPES.MELEE_TEARING_DICE,
+        enabled: true
+      }];
+    }
+    return super.migrateData(source);
   }
 
   prepareDerivedData() {
