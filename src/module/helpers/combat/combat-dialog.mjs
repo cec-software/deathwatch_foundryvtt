@@ -224,6 +224,7 @@ export class CombatDialogHelper {
       isAiming = false,
       isSingleShot = false,
       isTearing = false,
+      tearingBonusDice = 0,
       provenRating = 0,
       isPowerFist = false,
       isLightningClaw = false,
@@ -235,10 +236,13 @@ export class CombatDialogHelper {
     const effectiveMin = Math.max(provenRating, (hitIndex === 0 ? degreesOfSuccess : 0));
 
     if (isTearing) {
+      let remainingBonusDice = isMelee ? tearingBonusDice : 0;
       formula = formula.replace(/(\d+)(d\d+)/g, (match, count, die) => {
         const diceCount = parseInt(count);
         const minClause = effectiveMin > 0 ? `min${effectiveMin}` : '';
-        return `${diceCount + 1}${die}${minClause}dl1`;
+        const extraDice = 1 + remainingBonusDice;
+        remainingBonusDice = 0;
+        return `${diceCount + extraDice}${die}${minClause}dl${extraDice}`;
       });
     } else if (effectiveMin > 0) {
       formula = formula.replace(/(\d+)(d\d+)/g, (match, count, die) => {

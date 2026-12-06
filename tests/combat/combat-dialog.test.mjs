@@ -464,6 +464,17 @@ describe('validateWeaponForAttack', () => {
 });
 
 describe('buildDamageFormula', () => {
+  it.each([
+    ['1d10+5', true, true, '3d10dl2+5'],
+    ['2d10+5', true, true, '4d10dl2+5'],
+    ['1d10+5', false, true, '2d10dl1+5'],
+    ['1d10+5', true, false, '1d10+5']
+  ])('applies Flesh Render to %s only with melee and Tearing', (baseDmg, isMelee, isTearing, expected) => {
+    expect(CombatDialogHelper.buildDamageFormula({
+      baseDmg, isMelee, isTearing, strBonus: 0, hitIndex: 0, tearingBonusDice: 1
+    })).toBe(expected);
+  });
+
   it('returns base damage for hit index > 0', () => {
     const result = CombatDialogHelper.buildDamageFormula({ baseDmg: '2d10+5', degreesOfSuccess: 3, isMelee: false, strBonus: 0, hitIndex: 1 });
     expect(result).toBe('2d10+5');
