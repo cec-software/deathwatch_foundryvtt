@@ -2,5 +2,6 @@ node_modules/
 src/packs
 coverage/
 .env
+/env/local.env
 .claude/settings.local.json
 docs/superpowers

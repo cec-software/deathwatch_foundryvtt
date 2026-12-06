@@ -26,7 +26,7 @@ Build scripts are located in `builds/scripts/`:
 **copyLocal.mjs**
 - Deploys `src/` folder to local Foundry installation
 - Uses `LOCAL_DIR` from `.env` file
-- Example: `LOCAL_DIR=\\thebrewery\Foundry\Data\systems\deathwatch`
+- Example: `LOCAL_DIR=path/to/FoundryVTT/Data/systems/deathwatch`
 
 **migrateEnemyIds.mjs**
 - Assigns sequential faction-based IDs to enemy actors

@@ -11,6 +11,12 @@ cd deathwatch_foundryvtt
 npm ci
 ```
 
+For local deployment, copy `env/local.env.example` to `env/local.env` and set
+`LOCAL_DIR` to the existing Deathwatch system directory in your Foundry data
+folder. The copy command clears that directory before copying the build. Run
+`npm run build:all:local` to compile and deploy. The default commands
+`npm run build:copy` and `npm run build:all` read `env/.env`.
+
 | Command | Description |
 |---------|-------------|
 | `npm test` | Run all tests |
@@ -20,6 +26,7 @@ npm ci
 | `npm run build:packs` | Validate and compile compendium packs |
 | `npm run build:copy` | Deploy to local Foundry installation |
 | `npm run build:all` | Validate + build packs + deploy |
+| `npm run build:all:local` | Validate, build, and deploy using `env/local.env` |
 
 ## Project Structure
 ```
