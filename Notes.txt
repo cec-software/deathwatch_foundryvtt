@@ -57,8 +57,8 @@ Powers:
 Please create a token image for foundry vtt.  This is based in the Warhammer 40k universe and has a Tyranid themed circular border.  And outside the circle is transparent. Inside the circle should be Trygon Prime.  They are 
 A Trygon Prime can be easily spotted by their elongated jaws and the containment spines running the length of their bodies. These are extended platelet stacks that enable the Trygon Prime to store up even greater charges of bio-electricity. A Trygon Prime is swathed in sheets of lightning whenever it moves, and when it opens its jaws, searing arcs of energy leap forth that leave only charred corpses in their wake.
 
-/webp-conversion "C:\Source\deathwatch_foundryvtt\src\icons\enemies\tyranid\trygon.png"
-/webp-conversion "C:\Source\deathwatch_foundryvtt\src\icons\enemies\tyranid\trygon-prime.png"
+/webp-conversion "path/to/artwork"
+/webp-conversion "path/to/artwork"
 
 
 1. Continue to setup the characters as far as I can tell.   

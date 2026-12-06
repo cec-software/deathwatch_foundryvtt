@@ -18,8 +18,8 @@ Convert images to WebP format using the project's Node.js conversion script. **T
 
 **Required .env configuration:**
 ```env
-CWEBP_PATH=C:\Source\libs\libwebp-1.6.0\bin\cwebp.exe
-MAGICK_PATH=C:\Program Files\ImageMagick\magick.exe
+CWEBP_PATH=path/to/cwebp.exe
+MAGICK_PATH=path/to/magick.exe
 ```
 
 **Required Python installation:**
@@ -131,13 +131,13 @@ node builds/scripts/convertToWebp.mjs --trim src/icons/enemies/tyranid
 
 ```bash
 # Basic conversion (no auto-delete)
-C:/Source/libs/libwebp-1.6.0/bin/cwebp.exe "src/icons/weapons/bolter.png" -o "src/icons/weapons/bolter.webp"
+path/to/cwebp.exe "src/icons/weapons/bolter.png" -o "src/icons/weapons/bolter.webp"
 
 # High quality for UI icons
-C:/Source/libs/libwebp-1.6.0/bin/cwebp.exe -q 90 "src/icons/ui/character-sheet.png" -o "src/icons/ui/character-sheet.webp"
+path/to/cwebp.exe -q 90 "src/icons/ui/character-sheet.png" -o "src/icons/ui/character-sheet.webp"
 
 # Lossless for pixel art
-C:/Source/libs/libwebp-1.6.0/bin/cwebp.exe -lossless "src/icons/tokens/marine.png" -o "src/icons/tokens/marine.webp"
+path/to/cwebp.exe -lossless "src/icons/tokens/marine.png" -o "src/icons/tokens/marine.webp"
 ```
 
 **Quality guidelines:**
@@ -190,7 +190,7 @@ node builds/scripts/convertToWebp.mjs --trim src/icons/enemies/tyranid/gargoyle.
 ```bash
 # Use manual cwebp for specific quality (no auto-delete)
 for file in src/icons/ui/*.png; do
-    C:/Source/libs/libwebp-1.6.0/bin/cwebp.exe -q 95 "$file" -o "${file%.png}.webp"
+    path/to/cwebp.exe -q 95 "$file" -o "${file%.png}.webp"
 done
 
 # Then manually delete originals after verification
@@ -205,20 +205,20 @@ rm src/icons/ui/*.png
 | Running script without .env setup | Add CWEBP_PATH to `.env` before running |
 | Using --trim on wrong file type | Trim only works on WebP files (convert first, trim second) |
 | Expecting quality flags in script | Script uses cwebp defaults (~75 quality); use manual cwebp for custom quality |
-| Using bare `cwebp` command | Always use full path: `C:/Source/libs/libwebp-1.6.0/bin/cwebp.exe` |
+| Using bare `cwebp` command | Always use full path: `path/to/cwebp.exe` |
 
 ## Error Messages
 
 **"CWEBP_PATH not set"**
 ```bash
-# Add to .env in project root
-echo "CWEBP_PATH=C:\\Source\\libs\\libwebp-1.6.0\\bin\\cwebp.exe" >> .env
+# Add to env/.env
+echo "CWEBP_PATH=path/to/cwebp.exe" >> env/.env
 ```
 
 **"MAGICK_PATH not set"** (for --trim operations)
 ```bash
-# Add ImageMagick path to .env
-echo "MAGICK_PATH=C:\\Program Files\\ImageMagick\\magick.exe" >> .env
+# Add ImageMagick path to env/.env
+echo "MAGICK_PATH=path/to/magick.exe" >> env/.env
 ```
 
 **"Unsupported file type"**
