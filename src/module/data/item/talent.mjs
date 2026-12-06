@@ -23,6 +23,13 @@ export default class DeathwatchTalent extends DeathwatchItemBase {
   }
 
   static migrateData(source) {
+    if (source.compendiumId === 'tal00000000133') {
+      for (const modifier of source.modifiers ?? []) {
+        if (modifier._id === 'hunteralien00001' || modifier._id === 'hunteralien00002') {
+          modifier.targetClassification ??= 'xenos';
+        }
+      }
+    }
     if (source.compendiumId === 'tal00000000088' &&
         !source.modifiers?.some(mod => mod.effectType === EFFECT_TYPES.MELEE_TEARING_DICE)) {
       source.modifiers = [...(source.modifiers ?? []), {

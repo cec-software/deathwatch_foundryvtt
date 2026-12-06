@@ -3,6 +3,7 @@ import { CombatHelper } from "./combat.mjs";
 import { CombatDialogHelper } from "./combat-dialog.mjs";
 import { WeaponQualityHelper } from "./weapon-quality-helper.mjs";
 import { Sanitizer } from "../sanitizer.mjs";
+import { ModifierCollector } from "../character/modifier-collector.mjs";
 
 /**
  * Melee combat helper for Weapon Skill tests and close combat attacks.
@@ -154,7 +155,14 @@ export class MeleeCombatHelper {
       sizeModifier = 0, sizeLabel = '', targetActor = null
     } = options;
 
-    const ws = actor.system.characteristics.ws.value || 0;
+    const classification = targetActor?.system?.classification;
+    const targetWeaponSkillBonus = classification
+      ? ModifierCollector.collectAllModifiers(actor, actor.items ?? [])
+        .filter(mod => mod.enabled !== false && mod.effectType === 'characteristic' &&
+          mod.valueAffected === 'ws' && mod.targetClassification === classification)
+        .reduce((total, mod) => total + (Number(mod.modifier) || 0), 0)
+      : 0;
+    const ws = (actor.system.characteristics.ws.value || 0) + targetWeaponSkillBonus;
     const isDefensive = weapon.system?.attachedQualities?.some(
       q => (typeof q === 'string' ? q : q.id) === 'defensive'
     ) || false;
