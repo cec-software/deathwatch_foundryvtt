@@ -4,6 +4,8 @@ import { ClassicLevel } from 'classic-level';
 
 const PACKS_SOURCE = './src/packs-source';
 const PACKS_DEST = './src/packs';
+const SYSTEM_VERSION = process.env.DEATHWATCH_RELEASE_VERSION ??
+    JSON.parse(fs.readFileSync('./src/system.json', 'utf8')).version;
 
 function randomID() {
     return Array.from({ length: 16 }, () => 
@@ -47,7 +49,7 @@ function getAllFolders(dir, basePath = dir, parentId = null) {
                 type: 'Item',
                 _stats: {
                     systemId: 'deathwatch',
-                    systemVersion: '0.0.2',
+                    systemVersion: SYSTEM_VERSION,
                     coreVersion: '13.351'
                 }
             });
@@ -150,7 +152,7 @@ async function compilePackFile(packName) {
                 flags: doc.flags || {},
                 _stats: {
                     systemId: 'deathwatch',
-                    systemVersion: '0.0.2',
+                    systemVersion: SYSTEM_VERSION,
                     coreVersion: '13.351',
                     createdTime: null,
                     modifiedTime: null,
@@ -182,7 +184,7 @@ async function compilePackFile(packName) {
                     flags: embItem.flags || {},
                     _stats: {
                         systemId: 'deathwatch',
-                        systemVersion: '0.0.2',
+                        systemVersion: SYSTEM_VERSION,
                         coreVersion: '13.351',
                         createdTime: null,
                         modifiedTime: null,
@@ -209,7 +211,7 @@ async function compilePackFile(packName) {
                 prototypeToken: doc.prototypeToken || {},
                 _stats: {
                     systemId: 'deathwatch',
-                    systemVersion: '0.0.2',
+                    systemVersion: SYSTEM_VERSION,
                     coreVersion: '13.351',
                     createdTime: null,
                     modifiedTime: null,
@@ -234,7 +236,7 @@ async function compilePackFile(packName) {
                 flags: doc.flags || {},
                 _stats: {
                     systemId: 'deathwatch',
-                    systemVersion: '0.0.2',
+                    systemVersion: SYSTEM_VERSION,
                     coreVersion: '13.351',
                     createdTime: null,
                     modifiedTime: null,
@@ -258,7 +260,7 @@ async function compilePackFile(packName) {
                 flags: doc.flags || {},
                 _stats: {
                     systemId: 'deathwatch',
-                    systemVersion: '0.0.2',
+                    systemVersion: SYSTEM_VERSION,
                     coreVersion: '13.351',
                     createdTime: null,
                     modifiedTime: null,
@@ -293,4 +295,7 @@ async function compileAll() {
     console.log('All packs compiled successfully!');
 }
 
-compileAll().catch(console.error);
+compileAll().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+});

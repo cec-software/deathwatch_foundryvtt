@@ -1,0 +1,15 @@
+workflow: GitHubFlow/v1
+
+calculation:
+  tag-prefix: '[vV]?'
+  commit-message-incrementing: Enabled
+  major-version-bump-message: '\+semver:\s*(major|breaking)\b'
+  minor-version-bump-message: '\+semver:\s*(minor|feature)\b'
+  patch-version-bump-message: '\+semver:\s*(patch|fix)\b'
+  branches:
+    main:
+      mode: ContinuousDeployment
+      increment: Patch
+
+output:
+  update-build-number: false

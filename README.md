@@ -3,7 +3,7 @@
 A complete game system implementation for [Foundry Virtual Tabletop](https://foundryvtt.com/) that brings the Warhammer 40,000: Deathwatch tabletop RPG to the digital table. Manage Space Marine Kill-Teams, automate complex combat mechanics, and run campaigns in the Jericho Reach and beyond.
 
 ![Foundry v13-v14](https://img.shields.io/badge/Foundry-v13--v14-informational)
-![Version](https://img.shields.io/badge/Version-0.0.2-blue)
+[![Latest release](https://img.shields.io/github/v/release/cec-software/deathwatch_foundryvtt)](https://github.com/cec-software/deathwatch_foundryvtt/releases/latest)
 ![Tests](https://img.shields.io/badge/Tests-2354%20passing-brightgreen)
 
 ---
@@ -136,11 +136,21 @@ The system includes three types of macros for streamlined gameplay:
 ## Installation
 
 ### From Foundry VTT
-> **TBD** — Manifest URL installation is not yet available. Use manual installation below.
+1. In Foundry Setup, open **Game Systems** and select **Install System**.
+2. Paste this URL into **Manifest URL** and select **Install**.
+
+   ```text
+   https://github.com/cec-software/deathwatch_foundryvtt/releases/latest/download/system.json
+   ```
+
+To update, return to **Game Systems** and select **Update** for Deathwatch when a new version is available. The manifest URL stays the same across releases. If your installation predates the release manifest, use **Install System** with the URL above to switch to the release channel. The URL becomes available after the first successful release.
 
 ### Manual Installation
+Download `deathwatch.zip` from the [latest GitHub Release](https://github.com/cec-software/deathwatch_foundryvtt/releases/latest). Extract its contents into `{FoundryData}/Data/systems/deathwatch/` so that `system.json` is directly inside that directory. The release ZIP includes the compiled compendiums.
+
+### Build and Install from Source
 1. Clone or download this repository
-2. Install dependencies: `npm install`
+2. Install dependencies: `npm ci`
 3. Build compendium packs: `npm run build:packs`
 4. Copy the `src/` folder contents to `{FoundryData}/Data/systems/deathwatch/`
 5. Restart Foundry VTT
@@ -157,10 +167,26 @@ The system includes three types of macros for streamlined gameplay:
 
 ### Setup
 ```bash
-git clone https://github.com/Aleslammer/deathwatch_foundryvtt.git
+git clone https://github.com/cec-software/deathwatch_foundryvtt.git
 cd deathwatch_foundryvtt
 npm install
 ```
+
+### Releases
+
+Pushes to `main`, including merged pull requests, trigger the [release workflow](.github/workflows/release.yml). [GitVersion.yml](GitVersion.yml) controls the release version using version tags and commit messages. The workflow runs tests, validates and compiles the compendiums, then publishes a GitHub Release and tags the commit. If a newer push arrives before publication, the older build skips publishing.
+
+| Text in the commit message | Next release from `v0.1.0` |
+|----------------------------|----------------------------|
+| No marker or `+semver: patch` | `v0.1.1` |
+| `+semver: minor` | `v0.2.0` |
+| `+semver: major` | `v1.0.0` |
+
+Use `+semver: minor` in the commit message that introduces the release workflow to `main`. With no existing release tag, this publishes `v0.1.0`, which upgrades existing Foundry installations at `0.0.2`.
+
+For a squash merge, include the marker in the final squash commit message. For a merge commit, put it in the merge commit message to make the intended bump explicit. To release `v1.0.0` from any `0.x.y` release, merge with a message such as `Release Deathwatch 1.0 +semver: major`.
+
+The GitHub Release contains `system.json` and `deathwatch.zip`. The ZIP includes the same manifest at its root and the compiled `packs/` directories. Use the release asset for manual installation. GitHub's automatic source archive only includes tracked files.
 
 ### Commands
 
