@@ -105,6 +105,7 @@ export class ChatButtonHandlers {
       // Validate and parse required fields
       const damage = Validation.requireInt(d.damage, 'Damage');
       const penetration = Validation.requireInt(d.penetration, 'Penetration');
+      const coverArmorPoints = Validation.requireNonNegativeInt(d.coverArmorPoints ?? 0, 'Cover AP');
       const location = d.location;
       const damageType = d.damageType || 'Impact';
       const isPrimitive = Validation.parseBoolean(d.isPrimitive);
@@ -137,7 +138,7 @@ export class ChatButtonHandlers {
       const targetActor = this._resolveActor(button);
       Validation.requireDocument(targetActor, 'Target Actor', 'Apply Damage');
 
-      await CombatHelper.applyDamageWithPermissionCheck(targetActor, { damage, penetration, location, damageType, felling: 0, isPrimitive, isRazorSharp, degreesOfSuccess, isScatter, isLongOrExtremeRange, isShocking, isToxic, isMeltaRange, charDamageEffect, forceWeaponData, tokenInfo, magnitudeBonusDamage, ignoresNaturalArmour, criticalDamageBonus });
+      await CombatHelper.applyDamageWithPermissionCheck(targetActor, { damage, penetration, location, damageType, felling: 0, isPrimitive, isRazorSharp, degreesOfSuccess, isScatter, isLongOrExtremeRange, isShocking, isToxic, isMeltaRange, charDamageEffect, forceWeaponData, tokenInfo, magnitudeBonusDamage, ignoresNaturalArmour, criticalDamageBonus, coverArmorPoints });
 
       const weaponQualitiesRaw = d.weaponQualities;
       const weaponQualities = weaponQualitiesRaw ? (typeof weaponQualitiesRaw === 'string' ? Validation.parseJSON(weaponQualitiesRaw, 'Weapon Qualities') : weaponQualitiesRaw) : [];

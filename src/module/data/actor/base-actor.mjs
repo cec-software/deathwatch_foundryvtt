@@ -2,6 +2,7 @@ import DeathwatchDataModel from '../base-document.mjs';
 import { CombatDialogHelper } from '../../helpers/combat/combat-dialog.mjs';
 import { FoundryAdapter } from '../../helpers/foundry-adapter.mjs';
 import { ChatMessageBuilder } from '../../helpers/ui/chat-message-builder.mjs';
+import { Validation } from '../../helpers/validation.mjs';
 import { Sanitizer } from '../../helpers/sanitizer.mjs';
 import { SkillLoader } from '../../helpers/character/skill-loader.mjs';
 import { ModifierCollector } from '../../helpers/character/modifier-collector.mjs';
@@ -225,13 +226,14 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
       isMeltaRange = false, charDamageEffect = null, forceWeaponData = null, tokenInfo = null,
       ignoresNaturalArmour = false, criticalDamageBonus = 0 } = options;
 
+    const coverArmorPoints = Validation.requireNonNegativeInt(options.coverArmorPoints ?? 0, "Cover AP");
     const defenses = this.getDefenses(location);
     const effectiveArmorValue = ignoresNaturalArmour
       ? Math.max(0, defenses.armorValue - defenses.naturalArmorValue)
       : defenses.armorValue;
     const damageResult = CombatDialogHelper.calculateDamageResult({
       damage, penetration, felling, isPrimitive, isRazorSharp, degreesOfSuccess,
-      isScatter, isLongOrExtremeRange, armorValue: effectiveArmorValue,
+      isScatter, isLongOrExtremeRange, armorValue: effectiveArmorValue, coverArmorPoints,
       toughnessBonus: defenses.toughnessBonus,
       unnaturalToughnessMultiplier: defenses.unnaturalToughnessMultiplier, isMeltaRange
     });
@@ -251,7 +253,7 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
       const message = CombatDialogHelper.buildDamageMessage(
         actor.name, damageResult.woundsTaken, location, damage, defenses.armorValue, penetration,
         damageResult.effectiveArmor, damageResult.effectiveTB, isCritical, criticalDamage, actor.id,
-        damageType, isShocking, isToxic, drainLifeMessage, charDamageEffect, forceWeaponData, tokenInfo, criticalDamageBonus
+        damageType, isShocking, isToxic, drainLifeMessage, charDamageEffect, forceWeaponData, tokenInfo, criticalDamageBonus, coverArmorPoints
       );
 
       const safeActorName = Sanitizer.escape(actor.name);
@@ -267,7 +269,7 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
       const safeActorName = Sanitizer.escape(actor.name);
       FoundryAdapter.showNotification('info', `${safeActorName}'s armor absorbs all damage!`);
       const message = CombatDialogHelper.buildArmorAbsorbMessage(
-        actor.name, location, damage, defenses.armorValue, penetration, damageResult.effectiveTB
+        actor.name, location, damage, defenses.armorValue, penetration, damageResult.effectiveTB, coverArmorPoints
       );
       await FoundryAdapter.createChatMessage({
         content: message,

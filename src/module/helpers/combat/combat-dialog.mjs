@@ -281,6 +281,7 @@ export class CombatDialogHelper {
     const {
       damage,
       armorValue,
+      coverArmorPoints = 0,
       penetration,
       toughnessBonus = 0,
       unnaturalToughnessMultiplier = 1,
@@ -301,11 +302,9 @@ export class CombatDialogHelper {
     } else if (isMeltaRange) {
       effectivePenetration = penetration * 2;
     }
-    let baseArmor = armorValue;
-    if (isScatter && isLongOrExtremeRange) {
-      baseArmor = armorValue * 2;
-    }
-    const effectiveArmor = isPrimitive ? Math.max(0, (baseArmor * 2) - effectivePenetration) : Math.max(0, baseArmor - effectivePenetration);
+    const scatterMultiplier = isScatter && isLongOrExtremeRange ? 2 : 1;
+    const wornArmor = isPrimitive ? armorValue * 2 : armorValue;
+    const effectiveArmor = Math.max(0, (wornArmor + coverArmorPoints) * scatterMultiplier - effectivePenetration);
     const woundsTaken = Math.max(0, damage - effectiveArmor - effectiveTB);
     return { effectiveArmor, woundsTaken, effectiveTB };
   }
@@ -317,12 +316,13 @@ export class CombatDialogHelper {
     return { newWounds, isCritical, criticalDamage };
   }
 
-  static buildDamageMessage(targetName, woundsTaken, location, damage, armorValue, penetration, effectiveArmor, toughnessBonus, isCritical, criticalDamage, targetId, damageType, isShocking = false, isToxic = false, drainLifeMessage = '', charDamageEffect = null, forceWeaponData = null, tokenInfo = null, criticalDamageBonus = 0) {
+  static buildDamageMessage(targetName, woundsTaken, location, damage, armorValue, penetration, effectiveArmor, toughnessBonus, isCritical, criticalDamage, targetId, damageType, isShocking = false, isToxic = false, drainLifeMessage = '', charDamageEffect = null, forceWeaponData = null, tokenInfo = null, criticalDamageBonus = 0, coverArmorPoints = 0) {
     const safeTargetName = Sanitizer.escape(targetName);
     const safeLocation = Sanitizer.escape(location);
     const safeDamageType = Sanitizer.escape(damageType);
     const tokenData = tokenInfo ? ` data-scene-id="${Sanitizer.escape(tokenInfo.sceneId)}" data-token-id="${Sanitizer.escape(tokenInfo.tokenId)}"` : '';
-    let message = `<strong>${safeTargetName}</strong> takes <strong style="color: red;">${woundsTaken} wounds</strong> to ${safeLocation}<br><em>Damage: ${damage} | Armor: ${armorValue} | Penetration: ${penetration} | Effective Armor: ${effectiveArmor} | TB: ${toughnessBonus}</em>`;
+    const coverInfo = coverArmorPoints > 0 ? ` | Cover AP: ${coverArmorPoints}` : '';
+    let message = `<strong>${safeTargetName}</strong> takes <strong style="color: red;">${woundsTaken} wounds</strong> to ${safeLocation}<br><em>Damage: ${damage} | Armor: ${armorValue}${coverInfo} | Penetration: ${penetration} | Effective Armor: ${effectiveArmor} | TB: ${toughnessBonus}</em>`;
     
     if (charDamageEffect && woundsTaken > 0) {
       const safeEffectName = Sanitizer.escape(charDamageEffect.name);
@@ -360,10 +360,11 @@ export class CombatDialogHelper {
     return message;
   }
 
-  static buildArmorAbsorbMessage(targetName, location, damage, armorValue, penetration, toughnessBonus) {
+  static buildArmorAbsorbMessage(targetName, location, damage, armorValue, penetration, toughnessBonus, coverArmorPoints = 0) {
     const safeTargetName = Sanitizer.escape(targetName);
     const safeLocation = Sanitizer.escape(location);
-    return `<strong>${safeTargetName}</strong>'s armor and toughness absorb all damage to ${safeLocation}<br><em>Damage: ${damage} | Armor: ${armorValue} | Penetration: ${penetration} | TB: ${toughnessBonus}</em>`;
+    const coverInfo = coverArmorPoints > 0 ? ` | Cover AP: ${coverArmorPoints}` : '';
+    return `<strong>${safeTargetName}</strong>'s armor and toughness absorb all damage to ${safeLocation}<br><em>Damage: ${damage} | Armor: ${armorValue}${coverInfo} | Penetration: ${penetration} | TB: ${toughnessBonus}</em>`;
   }
 
   static calculateClearJamTarget(bs, bsAdv) {
