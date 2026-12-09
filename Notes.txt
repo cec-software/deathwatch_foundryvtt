@@ -1,6 +1,4 @@
 System:
-    TODO: need to add official module installation from GitHub
-
 Mental State:
     TODO: still need to test the form out in combat.
 
@@ -31,7 +29,7 @@ Enemies:
 Armor:
     TODO: 163 - Artificer Armor acts like a MIU (CYbernetcis not implemented yet)
           164 - Terminator Armour has forcefield like effects  
-    TODO: Armor History for DeathIs joy should allow for critical damage modifer.
+    TODO: Armor History for Death Is Joy should allow for critical damage modifer.
 
 Psychic Powers:
     TODO: Add powers from Black Crusade
@@ -53,21 +51,3 @@ WOW:
 
 Powers:
     We need to add Exalted Psychic Powers.   They are located in @src/rules/powers-Exalted.md  
-
-Please create a token image for foundry vtt.  This is based in the Warhammer 40k universe and has a Tyranid themed circular border.  And outside the circle is transparent. Inside the circle should be Trygon Prime.  They are 
-A Trygon Prime can be easily spotted by their elongated jaws and the containment spines running the length of their bodies. These are extended platelet stacks that enable the Trygon Prime to store up even greater charges of bio-electricity. A Trygon Prime is swathed in sheets of lightning whenever it moves, and when it opens its jaws, searing arcs of energy leap forth that leave only charred corpses in their wake.
-
-/webp-conversion "path/to/artwork"
-/webp-conversion "path/to/artwork"
-
-
-1. Continue to setup the characters as far as I can tell.   
-2. Then we have a session of just getting to know the sheet
-3. Then a quick jaunt into the keep.
-    a. REcomend Splitting up.   
-    b. All sorts of cultist there?
-        Hordes in the courtyard
-        Genestealers in basement come up to eat Hordes
-        Swarm of tgaunts
-        horde of ripper?
-        Maybe a couple biggun outside approaching?
