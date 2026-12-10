@@ -957,7 +957,7 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
       formatRow: (entry, index, runningTotal) => ({
         category: entry.category,
         source: entry.source,
-        cost: `${entry.cost} XP`,
+        cost: entry.unavailable ? 'Unavailable' : `${entry.cost} XP`,
         costClass: 'points-cell',
         total: `${runningTotal} XP`
       }),

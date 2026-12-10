@@ -165,6 +165,17 @@
   transform: none;
 }
 
+.deathwatch .skill-tier-lock {
+  color: var(--dw-deathwatch-silver-light);
+  font-size: 9px;
+}
+
+.deathwatch .skill-trained input:has(+ .skill-tier-lock),
+.deathwatch .skill-mastered input:has(+ .skill-tier-lock),
+.deathwatch .skill-expert input:has(+ .skill-tier-lock) {
+  display: none;
+}
+
 /* Remove any pseudo-elements that might show checkmarks */
 .deathwatch .skill-trained input[type="checkbox"]::before,
 .deathwatch .skill-mastered input[type="checkbox"]::before,

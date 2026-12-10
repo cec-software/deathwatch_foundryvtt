@@ -21,9 +21,9 @@
         <div class="skill-item flexrow">
           <div class="skill-name rollable" data-action="rollSkill" data-roll-type="skill" data-skill="{{key}}" data-label="{{lookup ../config.Skills key}}{{#if skill.descriptor}} ({{skill.descriptor}}){{/if}}">
             {{lookup ../config.Skills key}}
-            {{#if (eq ../../actor.type "character")}}
+            {{#if (eq @root.actor.type "character")}}
             {{#if (or (and skill.trained (eq skill.costTrain -1)) (and skill.mastered (eq skill.costMaster -1)) (and skill.expert (eq skill.costExpert -1)))}}
-            <i class="fas fa-exclamation-triangle" style="color: #ff6b6b; margin-left: 5px; font-size: 10px;" title="This skill has a training level with -1 XP cost. Character may not be eligible for this training level."></i>
+            <i class="fas fa-exclamation-triangle" style="color: #ff6b6b; margin-left: 5px; font-size: 10px;" title="A selected tier is unavailable from the applicable advancement tables at this Rank."></i>
             {{/if}}
             {{/if}}
           </div>
@@ -33,14 +33,17 @@
           <div class="skill-characteristic">
             ({{lookup ../config.CharacteristicWords skill.characteristic}})
           </div>
-          <div class="skill-trained">
-            <input type="checkbox" name="system.skills.{{key}}.trained" {{checked skill.trained}} {{#if (eq ../../actor.type "character")}}{{#unless skill.trainedAvailable}}disabled title="Available at Rank {{skill.trainedRankRequired}}"{{/unless}}{{/if}} />
+          <div class="skill-trained"{{#if (eq @root.actor.type "character")}}{{#if skill.trainedLockReason}} title="{{skill.trainedLockReason}}"{{/if}}{{/if}}>
+            <input type="checkbox" name="system.skills.{{key}}.trained" {{checked skill.trained}} {{#if (eq @root.actor.type "character")}}{{#if skill.trainedLockReason}}disabled{{/if}}{{/if}} />
+            {{#if (eq @root.actor.type "character")}}{{#if skill.trainedLockReason}}{{#unless skill.trained}}<i class="fas fa-lock skill-tier-lock" aria-label="{{skill.trainedLockReason}}"></i>{{/unless}}{{/if}}{{/if}}
           </div>
-          <div class="skill-mastered">
-            <input type="checkbox" name="system.skills.{{key}}.mastered" {{checked skill.mastered}} {{#unless skill.trained}}disabled{{/unless}} {{#if (eq ../../actor.type "character")}}{{#unless skill.masteredAvailable}}disabled title="Available at Rank {{skill.masteredRankRequired}}"{{/unless}}{{/if}} />
+          <div class="skill-mastered"{{#if (eq @root.actor.type "character")}}{{#if skill.masteredLockReason}} title="{{skill.masteredLockReason}}"{{/if}}{{/if}}>
+            <input type="checkbox" name="system.skills.{{key}}.mastered" {{checked skill.mastered}} {{#if (eq @root.actor.type "character")}}{{#if skill.masteredLockReason}}disabled{{/if}}{{else}}{{#unless skill.trained}}disabled{{/unless}}{{/if}} />
+            {{#if (eq @root.actor.type "character")}}{{#if skill.masteredLockReason}}{{#unless skill.mastered}}<i class="fas fa-lock skill-tier-lock" aria-label="{{skill.masteredLockReason}}"></i>{{/unless}}{{/if}}{{/if}}
           </div>
-          <div class="skill-expert">
-            <input type="checkbox" name="system.skills.{{key}}.expert" {{checked skill.expert}} {{#unless skill.mastered}}disabled{{/unless}} {{#if (eq ../../actor.type "character")}}{{#unless skill.expertAvailable}}disabled title="Available at Rank {{skill.expertRankRequired}}"{{/unless}}{{/if}} />
+          <div class="skill-expert"{{#if (eq @root.actor.type "character")}}{{#if skill.expertLockReason}} title="{{skill.expertLockReason}}"{{/if}}{{/if}}>
+            <input type="checkbox" name="system.skills.{{key}}.expert" {{checked skill.expert}} {{#if (eq @root.actor.type "character")}}{{#if skill.expertLockReason}}disabled{{/if}}{{else}}{{#unless skill.mastered}}disabled{{/unless}}{{/if}} />
+            {{#if (eq @root.actor.type "character")}}{{#if skill.expertLockReason}}{{#unless skill.expert}}<i class="fas fa-lock skill-tier-lock" aria-label="{{skill.expertLockReason}}"></i>{{/unless}}{{/if}}{{/if}}
           </div>
           <div class="skill-modifier">
             <input type="number" name="system.skills.{{key}}.modifier" value="{{skill.modifier}}" data-dtype="Number" />
@@ -64,9 +67,9 @@
         <div class="skill-item flexrow">
           <div class="skill-name rollable" data-action="rollSkill" data-roll-type="skill" data-skill="{{key}}" data-label="{{lookup ../config.Skills key}}{{#if skill.descriptor}} ({{skill.descriptor}}){{/if}}">
             {{lookup ../config.Skills key}}
-            {{#if (eq ../../actor.type "character")}}
+            {{#if (eq @root.actor.type "character")}}
             {{#if (or (and skill.trained (eq skill.costTrain -1)) (and skill.mastered (eq skill.costMaster -1)) (and skill.expert (eq skill.costExpert -1)))}}
-            <i class="fas fa-exclamation-triangle" style="color: #ff6b6b; margin-left: 5px; font-size: 10px;" title="This skill has a training level with -1 XP cost. Character may not be eligible for this training level."></i>
+            <i class="fas fa-exclamation-triangle" style="color: #ff6b6b; margin-left: 5px; font-size: 10px;" title="A selected tier is unavailable from the applicable advancement tables at this Rank."></i>
             {{/if}}
             {{/if}}
           </div>
@@ -76,14 +79,17 @@
           <div class="skill-characteristic">
             ({{lookup ../config.CharacteristicWords skill.characteristic}})
           </div>
-          <div class="skill-trained">
-            <input type="checkbox" name="system.skills.{{key}}.trained" {{checked skill.trained}} {{#if (eq ../../actor.type "character")}}{{#unless skill.trainedAvailable}}disabled title="Available at Rank {{skill.trainedRankRequired}}"{{/unless}}{{/if}} />
+          <div class="skill-trained"{{#if (eq @root.actor.type "character")}}{{#if skill.trainedLockReason}} title="{{skill.trainedLockReason}}"{{/if}}{{/if}}>
+            <input type="checkbox" name="system.skills.{{key}}.trained" {{checked skill.trained}} {{#if (eq @root.actor.type "character")}}{{#if skill.trainedLockReason}}disabled{{/if}}{{/if}} />
+            {{#if (eq @root.actor.type "character")}}{{#if skill.trainedLockReason}}{{#unless skill.trained}}<i class="fas fa-lock skill-tier-lock" aria-label="{{skill.trainedLockReason}}"></i>{{/unless}}{{/if}}{{/if}}
           </div>
-          <div class="skill-mastered">
-            <input type="checkbox" name="system.skills.{{key}}.mastered" {{checked skill.mastered}} {{#unless skill.trained}}disabled{{/unless}} {{#if (eq ../../actor.type "character")}}{{#unless skill.masteredAvailable}}disabled title="Available at Rank {{skill.masteredRankRequired}}"{{/unless}}{{/if}} />
+          <div class="skill-mastered"{{#if (eq @root.actor.type "character")}}{{#if skill.masteredLockReason}} title="{{skill.masteredLockReason}}"{{/if}}{{/if}}>
+            <input type="checkbox" name="system.skills.{{key}}.mastered" {{checked skill.mastered}} {{#if (eq @root.actor.type "character")}}{{#if skill.masteredLockReason}}disabled{{/if}}{{else}}{{#unless skill.trained}}disabled{{/unless}}{{/if}} />
+            {{#if (eq @root.actor.type "character")}}{{#if skill.masteredLockReason}}{{#unless skill.mastered}}<i class="fas fa-lock skill-tier-lock" aria-label="{{skill.masteredLockReason}}"></i>{{/unless}}{{/if}}{{/if}}
           </div>
-          <div class="skill-expert">
-            <input type="checkbox" name="system.skills.{{key}}.expert" {{checked skill.expert}} {{#unless skill.mastered}}disabled{{/unless}} {{#if (eq ../../actor.type "character")}}{{#unless skill.expertAvailable}}disabled title="Available at Rank {{skill.expertRankRequired}}"{{/unless}}{{/if}} />
+          <div class="skill-expert"{{#if (eq @root.actor.type "character")}}{{#if skill.expertLockReason}} title="{{skill.expertLockReason}}"{{/if}}{{/if}}>
+            <input type="checkbox" name="system.skills.{{key}}.expert" {{checked skill.expert}} {{#if (eq @root.actor.type "character")}}{{#if skill.expertLockReason}}disabled{{/if}}{{else}}{{#unless skill.mastered}}disabled{{/unless}}{{/if}} />
+            {{#if (eq @root.actor.type "character")}}{{#if skill.expertLockReason}}{{#unless skill.expert}}<i class="fas fa-lock skill-tier-lock" aria-label="{{skill.expertLockReason}}"></i>{{/unless}}{{/if}}{{/if}}
           </div>
           <div class="skill-modifier">
             <input type="number" name="system.skills.{{key}}.modifier" value="{{skill.modifier}}" data-dtype="Number" />

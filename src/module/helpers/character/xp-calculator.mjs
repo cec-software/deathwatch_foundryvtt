@@ -33,7 +33,7 @@ export class XPCalculator {
 
     spent += this._calculateCharacteristicAdvanceCosts(actor);
     spent += this._calculateTalentCosts(actor, chapterCosts.talents, specialtyCosts.talents);
-    spent += this._calculateSkillCosts(actor, chapterCosts.skills, specialtyCosts);
+    spent += this._getSkillsBreakdown(actor).reduce((total, entry) => total + entry.cost, 0);
     spent += this._calculatePsychicPowerCosts(actor);
     spent += this._calculateInsanityReductionCosts(actor);
 
@@ -61,7 +61,7 @@ export class XPCalculator {
     breakdown.push(...this._getCharacteristicAdvancesBreakdown(actor));
 
     // Skills
-    breakdown.push(...this._getSkillsBreakdown(actor, chapterCosts.skills, specialtyCosts));
+    breakdown.push(...this._getSkillsBreakdown(actor));
 
     // Talents
     breakdown.push(...this._getTalentsBreakdown(actor, chapterCosts.talents, specialtyCosts.talents));
@@ -82,7 +82,6 @@ export class XPCalculator {
   static _getChapterCosts(actor) {
     const chapter = actor.system.chapterId ? actor.items.get(actor.system.chapterId) : null;
     return {
-      skills: chapter?.system.skillCosts || {},
       talents: chapter?.system.talentCosts || {}
     };
   }
@@ -93,25 +92,17 @@ export class XPCalculator {
    */
   static _getSpecialtyCosts(actor) {
     const specialty = actor.system.specialtyId ? actor.items.get(actor.system.specialtyId) : null;
-    if (!specialty) return { skills: {}, talents: {}, baseSkills: {} };
+    if (!specialty) return { talents: {} };
     
     const currentRank = actor.system.rank || 1;
     
     // Accumulate costs from rank 1 up to current rank
-    const accumulatedSkills = {};
     const accumulatedTalents = {}; // Maps talent ID to array of costs (for stackable) or single cost (for non-stackable)
     
     if (specialty.system.rankCosts) {
       for (let rank = 1; rank <= currentRank; rank++) {
         const rankData = specialty.system.rankCosts[rank.toString()];
         if (rankData) {
-          // Merge skills (later ranks override earlier ranks)
-          if (rankData.skills) {
-            for (const [skillKey, skillCost] of Object.entries(rankData.skills)) {
-              if (!accumulatedSkills[skillKey]) accumulatedSkills[skillKey] = {};
-              Object.assign(accumulatedSkills[skillKey], skillCost);
-            }
-          }
           // Accumulate talents - we'll determine if they're stackable later
           if (rankData.talents) {
             for (const [talentId, cost] of Object.entries(rankData.talents)) {
@@ -124,8 +115,6 @@ export class XPCalculator {
     }
     
     return {
-      baseSkills: specialty.system.skillCosts || {},
-      skills: accumulatedSkills,
       talents: accumulatedTalents
     };
   }
@@ -241,101 +230,34 @@ export class XPCalculator {
   }
 
   /**
-   * Calculate XP spent on skills
-   * @private
+   * Resolve a skill tier from independently eligible advancement table entries.
+   * Flat chapter and specialty entries are available from Rank 1.
    */
-  static _calculateSkillCosts(actor, chapterSkillCosts, specialtyCosts) {
-    let total = 0;
-    const currentRank = actor.system.rank || 1;
+  static resolveSkillAdvance(actor, skillKey, level) {
+    const costKey = { trained: 'costTrain', mastered: 'costMaster', expert: 'costExpert' }[level];
+    const { chapterId, specialtyId, rank: currentRank = 1 } = actor.system;
+    const chapter = chapterId ? actor.items.get(chapterId)?.system : null;
+    const specialty = specialtyId ? actor.items.get(specialtyId)?.system : null;
+    const baseTraining = SkillLoader.getTrainingData(skillKey, level);
+    const offers = [
+      baseTraining,
+      { cost: chapter?.skillCosts?.[skillKey]?.[costKey], rank: 1 },
+      { cost: specialty?.skillCosts?.[skillKey]?.[costKey], rank: 1 }
+    ];
 
-    for (const [key, skill] of Object.entries(actor.system.skills || {})) {
-      // Get effective costs with rank checking
-      const trainCost = this._getEffectiveSkillCost(actor, key, 'trained', chapterSkillCosts, specialtyCosts, currentRank);
-      const masterCost = this._getEffectiveSkillCost(actor, key, 'mastered', chapterSkillCosts, specialtyCosts, currentRank);
-      const expertCost = this._getEffectiveSkillCost(actor, key, 'expert', chapterSkillCosts, specialtyCosts, currentRank);
-
-      if (skill.trained) total += Math.max(0, trainCost);
-      if (skill.mastered) total += Math.max(0, masterCost);
-      if (skill.expert) total += Math.max(0, expertCost);
+    for (const [rank, entry] of Object.entries(specialty?.rankCosts ?? {})) {
+      const skill = entry?.skills?.[skillKey];
+      const cost = level === 'trained' && typeof skill === 'number' ? skill : skill?.[costKey];
+      offers.push({ cost, rank: Number(rank) });
     }
 
-    return total;
-  }
-
-  /**
-   * Get effective skill cost for a training level with rank prerequisite checking
-   * @private
-   */
-  static _getEffectiveSkillCost(actor, skillKey, trainingLevel, chapterSkillCosts, specialtyCosts, currentRank) {
-    const trainingData = this._getEffectiveTrainingData(actor, skillKey, trainingLevel, chapterSkillCosts, specialtyCosts);
-
-    if (!trainingData) return -1; // Never available
-
-    // Return -1 if rank requirement not met
-    return currentRank >= trainingData.rank ? trainingData.cost : -1;
-  }
-
-  /**
-   * Get effective training data with chapter/specialty overrides
-   * Uses LOWEST cost among base/chapter/specialty (player gets best deal)
-   * @private
-   */
-  static _getEffectiveTrainingData(actor, skillKey, trainingLevel, chapterSkillCosts, specialtyCosts) {
-    const baseTraining = SkillLoader.getTrainingData(skillKey, trainingLevel);
-    const currentRank = actor.system.rank || 1;
-
-    // Collect cost candidates (exclude -1 which means "not trainable")
-    const costCandidates = [];
-    let effectiveRank = baseTraining?.rank ?? 99;
-
-    // Base cost
-    if (baseTraining && baseTraining.cost >= 0) {
-      costCandidates.push(baseTraining.cost);
-    }
-
-    // Chapter override (uses costTrain/costMaster/costExpert structure)
-    const chapterSkillData = chapterSkillCosts[skillKey];
-    if (chapterSkillData) {
-      const costKey = {
-        'trained': 'costTrain',
-        'mastered': 'costMaster',
-        'expert': 'costExpert'
-      }[trainingLevel];
-
-      if (costKey && chapterSkillData[costKey] !== undefined && chapterSkillData[costKey] >= 0) {
-        costCandidates.push(chapterSkillData[costKey]);
-      }
-    }
-
-    // Specialty rank overrides
-    const specialty = actor.system.specialtyId ? actor.items.get(actor.system.specialtyId) : null;
-    if (specialty?.system?.rankCosts) {
-      for (let rank = 1; rank <= currentRank; rank++) {
-        const rankSkillData = specialty.system.rankCosts[rank.toString()]?.skills?.[skillKey];
-        if (rankSkillData) {
-          const costKey = {
-            'trained': 'costTrain',
-            'mastered': 'costMaster',
-            'expert': 'costExpert'
-          }[trainingLevel];
-
-          if (costKey && rankSkillData[costKey] !== undefined && rankSkillData[costKey] >= 0) {
-            costCandidates.push(rankSkillData[costKey]);
-            // If specialty offers this skill at this rank, make it available at this rank
-            effectiveRank = Math.min(effectiveRank, rank);
-          }
-        }
-      }
-    }
-
-    // Return lowest cost, or -1 if no valid candidates
-    if (costCandidates.length === 0) {
-      return null;  // Skill not trainable at this level
-    }
-
+    const validOffers = offers.filter(offer => Number.isFinite(offer?.cost) && offer.cost >= 0
+      && Number.isInteger(offer.rank) && offer.rank >= 1);
+    const eligibleCosts = validOffers.filter(offer => offer.rank <= (currentRank || 1))
+      .map(offer => offer.cost);
     return {
-      cost: Math.min(...costCandidates),
-      rank: effectiveRank
+      cost: eligibleCosts.length ? Math.min(...eligibleCosts) : -1,
+      rankRequired: validOffers.length ? Math.min(...validOffers.map(offer => offer.rank)) : -1
     };
   }
 
@@ -433,38 +355,23 @@ export class XPCalculator {
 
   /**
    * Get skills breakdown
-   * Uses the same calculation logic as _calculateSkillCosts to ensure consistency
+   * Used by both the XP history and the spent XP total.
    * @private
    */
-  static _getSkillsBreakdown(actor, chapterSkillCosts, specialtyCosts) {
+  static _getSkillsBreakdown(actor) {
     const breakdown = [];
-    const currentRank = actor.system.rank || 1;
+    const tiers = { trained: 'Trained', mastered: '+10', expert: '+20' };
 
     for (const [key, skill] of Object.entries(actor.system.skills || {})) {
-      // Use the same effective cost calculation as _calculateSkillCosts
-      const trainCost = this._getEffectiveSkillCost(actor, key, 'trained', chapterSkillCosts, specialtyCosts, currentRank);
-      const masterCost = this._getEffectiveSkillCost(actor, key, 'mastered', chapterSkillCosts, specialtyCosts, currentRank);
-      const expertCost = this._getEffectiveSkillCost(actor, key, 'expert', chapterSkillCosts, specialtyCosts, currentRank);
+      for (const [level, label] of Object.entries(tiers)) {
+        if (!skill[level]) continue;
 
-      if (skill.trained) {
+        const { cost } = this.resolveSkillAdvance(actor, key, level);
         breakdown.push({
           category: 'Skill',
-          source: `${skill.label || key} (Trained)`,
-          cost: Math.max(0, trainCost)
-        });
-      }
-      if (skill.mastered) {
-        breakdown.push({
-          category: 'Skill',
-          source: `${skill.label || key} (+10)`,
-          cost: Math.max(0, masterCost)
-        });
-      }
-      if (skill.expert) {
-        breakdown.push({
-          category: 'Skill',
-          source: `${skill.label || key} (+20)`,
-          cost: Math.max(0, expertCost)
+          source: `${skill.label || key} (${label})`,
+          cost: Math.max(0, cost),
+          ...(cost === -1 ? { unavailable: true } : {})
         });
       }
     }

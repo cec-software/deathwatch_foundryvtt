@@ -1,5 +1,6 @@
 import { getRankImage } from '../../../helpers/character/rank-helper.mjs';
 import { WoundHelper } from '../../../helpers/character/wound-helper.mjs';
+import { XPCalculator } from '../../../helpers/character/xp-calculator.mjs';
 import { SkillHelper } from '../../../helpers/character/skill-helper.mjs';
 import { InsanityHelper } from '../../../helpers/insanity/insanity-helper.mjs';
 import { WeaponQualityHelper } from '../../../helpers/combat/weapon-quality-helper.mjs';
@@ -77,10 +78,7 @@ export class CharacterDataPreparer {
   static prepareSkills(context, actor) {
     if (!context.system.skills) return;
 
-    const currentRank = context.system.rank || 1;
-
-    // Get skill cost overrides
-    const costs = this._getSkillCosts(context);
+    this._prepareTalentCosts(context);
 
     // Sort skills alphabetically
     const sortedSkills = this._sortSkills(context.system.skills);
@@ -92,133 +90,43 @@ export class CharacterDataPreparer {
       // Calculate skill total from live data (includes modifierTotal)
       v.total = this._calculateSkillTotal(v, k, context, actor);
 
-      // Apply cost overrides
-      this._applySkillCosts(v, k, costs);
-
-      // Add rank availability flags for UI
-      this._addRankAvailability(v, k, currentRank, costs.specialtyRankRequirements);
-    }
-  }
-
-  /**
-   * Add rank availability flags to skill for UI display.
-   * @param {Object} skill - Skill object
-   * @param {string} skillKey - Skill key
-   * @param {number} currentRank - Character's current rank
-   * @param {Object} specialtyRankReqs - Specialty rank requirements map
-   * @private
-   */
-  static _addRankAvailability(skill, skillKey, currentRank, specialtyRankReqs = {}) {
-    // Check each training level for rank availability
-    const trainingLevels = [
-      { level: 'trained', costKey: 'costTrain', rankKey: 'trainedRank' },
-      { level: 'mastered', costKey: 'costMaster', rankKey: 'masteredRank' },
-      { level: 'expert', costKey: 'costExpert', rankKey: 'expertRank' }
-    ];
-
-    for (const { level, costKey, rankKey } of trainingLevels) {
-      const trainingData = skill[level] || skill.training?.[level];
-      const hasCostOverride = skill[costKey] !== undefined && skill[costKey] !== null;
-      const specialtyRank = specialtyRankReqs[skillKey]?.[rankKey];
-
-      if (trainingData === null || trainingData === undefined) {
-        // Check if specialty/chapter provides cost override for forbidden skill
-        if (hasCostOverride) {
-          // Use specialty's explicit rank requirement if available
-          const rankRequired = specialtyRank !== undefined ? specialtyRank : 1;
-          skill[`${level}Available`] = currentRank >= rankRequired;
-          skill[`${level}RankRequired`] = rankRequired;
-        } else {
-          // Never available
-          skill[`${level}Available`] = false;
-          skill[`${level}RankRequired`] = -1;
+      const tiers = [
+        ['trained', 'costTrain', null, ''],
+        ['mastered', 'costMaster', 'trained', 'Requires the Trained tier.'],
+        ['expert', 'costExpert', 'mastered', 'Requires the +10 tier.']
+      ];
+      for (const [level, costKey, prerequisite, prerequisiteReason] of tiers) {
+        const { cost, rankRequired } = XPCalculator.resolveSkillAdvance(actor, k, level);
+        v[costKey] = cost;
+        v[`${level}Available`] = cost >= 0;
+        v[`${level}RankRequired`] = rankRequired;
+        let lockReason = '';
+        if (cost < 0) {
+          lockReason = rankRequired > 0
+            ? `Requires Rank ${rankRequired}.`
+            : 'No applicable advancement table offers this tier.';
+        } else if (prerequisite && !v[prerequisite]) {
+          lockReason = prerequisiteReason;
         }
-      } else if (typeof trainingData === 'object' && trainingData.rank !== undefined) {
-        // New nested format - base skill has rank requirement
-        // Specialty rank override takes precedence over base rank requirement
-        const rankRequired = specialtyRank !== undefined ? specialtyRank : trainingData.rank;
-        skill[`${level}Available`] = currentRank >= rankRequired;
-        skill[`${level}RankRequired`] = rankRequired;
-      } else {
-        // Legacy format or always available
-        skill[`${level}Available`] = true;
-        skill[`${level}RankRequired`] = 1;
+        v[`${level}LockReason`] = lockReason;
       }
     }
   }
 
-  /**
-   * Get skill cost overrides from chapter and specialty.
-   * @param {Object} context - Sheet context
-   * @returns {Object} Cost overrides
-   * @private
-   */
-  static _getSkillCosts(context) {
-    // Get chapter skill cost overrides
-    const chapterSkillCosts = {};
-    if (context.chapterItem && context.chapterItem.system.skillCosts) {
-      Object.assign(chapterSkillCosts, context.chapterItem.system.skillCosts);
-    }
+  static _prepareTalentCosts(context) {
+    const specialtyTalentCosts = {};
+    const currentRank = context.system.rank || 1;
 
-    // Get specialty base skill cost overrides
-    const specialtyBaseSkillCosts = {};
-    if (context.specialtyItem && context.specialtyItem.system.skillCosts) {
-      Object.assign(specialtyBaseSkillCosts, context.specialtyItem.system.skillCosts);
-    }
-
-    // Get specialty rank-based skill cost overrides (cumulative from rank 1 to current rank)
-    const specialtySkillCosts = {};
-    const specialtySkillRanks = {}; // Maps skillKey -> { trainedRank, masteredRank, expertRank }
-    const specialtyTalentCosts = {}; // Maps talent ID to array of costs
-
-    if (context.specialtyItem && context.specialtyItem.system.rankCosts) {
-      const currentRank = context.system.rank || 1;
-      // Accumulate costs from rank 1 up to current rank
-      for (let rank = 1; rank <= currentRank; rank++) {
-        const rankData = context.specialtyItem.system.rankCosts[rank.toString()];
-        if (rankData) {
-          // Merge skills (later ranks override earlier ranks for same skill level)
-          if (rankData.skills) {
-            for (const [skillKey, skillCost] of Object.entries(rankData.skills)) {
-              if (!specialtySkillCosts[skillKey]) specialtySkillCosts[skillKey] = {};
-              if (!specialtySkillRanks[skillKey]) specialtySkillRanks[skillKey] = {};
-
-              // Track which rank each training level becomes available
-              if (skillCost.costTrain !== undefined) {
-                specialtySkillRanks[skillKey].trainedRank = rank;
-              }
-              if (skillCost.costMaster !== undefined) {
-                specialtySkillRanks[skillKey].masteredRank = rank;
-              }
-              if (skillCost.costExpert !== undefined) {
-                specialtySkillRanks[skillKey].expertRank = rank;
-              }
-
-              Object.assign(specialtySkillCosts[skillKey], skillCost);
-            }
-          }
-          // Accumulate talents as arrays (for stackable talents)
-          if (rankData.talents) {
-            for (const [talentId, cost] of Object.entries(rankData.talents)) {
-              if (!specialtyTalentCosts[talentId]) specialtyTalentCosts[talentId] = [];
-              specialtyTalentCosts[talentId].push(cost);
-            }
-          }
-        }
+    for (let rank = 1; rank <= currentRank; rank++) {
+      const talents = context.specialtyItem?.system.rankCosts?.[rank]?.talents ?? {};
+      for (const [talentId, cost] of Object.entries(talents)) {
+        (specialtyTalentCosts[talentId] ??= []).push(cost);
       }
     }
 
-    // Store talent cost overrides for later use in _prepareItems
     context.specialtyTalentCosts = specialtyTalentCosts;
     context.chapterTalentCosts = context.chapterItem?.system.talentCosts || {};
     context.specialtyBaseTalentCosts = context.specialtyItem?.system.talentCosts || {};
-
-    return {
-      chapter: chapterSkillCosts,
-      specialtyBase: specialtyBaseSkillCosts,
-      specialtyRank: specialtySkillCosts,
-      specialtyRankRequirements: specialtySkillRanks
-    };
   }
 
   /**
@@ -250,41 +158,6 @@ export class CharacterDataPreparer {
     const baseSkillTotal = SkillHelper.calculateSkillTotal(skill, context.system.characteristics);
     const skillModTotal = liveSkill?.modifierTotal || 0;
     return baseSkillTotal + skillModTotal;
-  }
-
-  /**
-   * Apply chapter/specialty cost overrides to skill.
-   * @param {Object} skill - Skill object
-   * @param {string} skillKey - Skill key
-   * @param {Object} costs - Cost overrides
-   * @private
-   */
-  static _applySkillCosts(skill, skillKey, costs) {
-    // Apply chapter skill cost overrides
-    if (costs.chapter[skillKey]) {
-      if (costs.chapter[skillKey].costTrain !== undefined) skill.costTrain = costs.chapter[skillKey].costTrain;
-      if (costs.chapter[skillKey].costMaster !== undefined) skill.costMaster = costs.chapter[skillKey].costMaster;
-      if (costs.chapter[skillKey].costExpert !== undefined) skill.costExpert = costs.chapter[skillKey].costExpert;
-    }
-
-    // Apply specialty base skill cost overrides (takes precedence over chapter)
-    if (costs.specialtyBase[skillKey]) {
-      if (costs.specialtyBase[skillKey].costTrain !== undefined) skill.costTrain = costs.specialtyBase[skillKey].costTrain;
-      if (costs.specialtyBase[skillKey].costMaster !== undefined) skill.costMaster = costs.specialtyBase[skillKey].costMaster;
-      if (costs.specialtyBase[skillKey].costExpert !== undefined) skill.costExpert = costs.specialtyBase[skillKey].costExpert;
-    }
-
-    // Apply specialty rank-based skill cost overrides (takes precedence over base specialty)
-    if (costs.specialtyRank[skillKey] !== undefined) {
-      // Support both simple number format and full object format
-      if (typeof costs.specialtyRank[skillKey] === 'number') {
-        skill.costTrain = costs.specialtyRank[skillKey];
-      } else if (typeof costs.specialtyRank[skillKey] === 'object') {
-        if (costs.specialtyRank[skillKey].costTrain !== undefined) skill.costTrain = costs.specialtyRank[skillKey].costTrain;
-        if (costs.specialtyRank[skillKey].costMaster !== undefined) skill.costMaster = costs.specialtyRank[skillKey].costMaster;
-        if (costs.specialtyRank[skillKey].costExpert !== undefined) skill.costExpert = costs.specialtyRank[skillKey].costExpert;
-      }
-    }
   }
 
   /**
