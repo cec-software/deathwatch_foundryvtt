@@ -88,6 +88,9 @@ describe('Skill advancement across the sheet and XP views', () => {
 
   it('flags a saved rank-locked selection in history', () => {
     const actor = makeActor({ rank: 1, key: 'security', purchased: { trained: true } });
+    expect(prepareSkill(actor, 'security')).toMatchObject({
+      trainedLockReason: 'Requires Rank 3.'
+    });
     expect(XPCalculator.calculateXPBreakdown(actor)).toContainEqual({
       category: 'Skill', source: 'security (Trained)', cost: 0, unavailable: true
     });
@@ -97,7 +100,18 @@ describe('Skill advancement across the sheet and XP views', () => {
     const key = 'lore_forbidden_archeotech';
     const actor = makeActor({ rank: 8, key });
     expect(prepareSkill(actor, key)).toMatchObject({
-      costTrain: -1, trainedRankRequired: -1, trainedAvailable: false
+      costTrain: -1, trainedRankRequired: -1, trainedAvailable: false,
+      trainedLockReason: 'No applicable advancement table offers this tier.'
+    });
+  });
+
+  it('explains missing prior tiers for otherwise eligible advances', () => {
+    const key = 'tech_use';
+    const actor = makeActor({ rank: 1, key, chapter: ironHands });
+    expect(prepareSkill(actor, key)).toMatchObject({
+      trainedLockReason: '',
+      masteredLockReason: 'Requires the Trained tier.',
+      expertLockReason: 'Requires the +10 tier.'
     });
   });
 });

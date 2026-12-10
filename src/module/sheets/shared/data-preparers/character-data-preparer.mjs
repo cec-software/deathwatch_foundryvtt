@@ -90,13 +90,25 @@ export class CharacterDataPreparer {
       // Calculate skill total from live data (includes modifierTotal)
       v.total = this._calculateSkillTotal(v, k, context, actor);
 
-      for (const [level, costKey] of Object.entries({
-        trained: 'costTrain', mastered: 'costMaster', expert: 'costExpert'
-      })) {
+      const tiers = [
+        ['trained', 'costTrain', null, ''],
+        ['mastered', 'costMaster', 'trained', 'Requires the Trained tier.'],
+        ['expert', 'costExpert', 'mastered', 'Requires the +10 tier.']
+      ];
+      for (const [level, costKey, prerequisite, prerequisiteReason] of tiers) {
         const { cost, rankRequired } = XPCalculator.resolveSkillAdvance(actor, k, level);
         v[costKey] = cost;
         v[`${level}Available`] = cost >= 0;
         v[`${level}RankRequired`] = rankRequired;
+        let lockReason = '';
+        if (cost < 0) {
+          lockReason = rankRequired > 0
+            ? `Requires Rank ${rankRequired}.`
+            : 'No applicable advancement table offers this tier.';
+        } else if (prerequisite && !v[prerequisite]) {
+          lockReason = prerequisiteReason;
+        }
+        v[`${level}LockReason`] = lockReason;
       }
     }
   }
