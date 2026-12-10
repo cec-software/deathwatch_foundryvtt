@@ -11,6 +11,7 @@ Talents:
 Weapon Upgrade:
 
 Gear:
+    TODO: Fire Selector.  Is there an easy way to implement?
     TODO:Relics
     Deathwatch Relics
     Chapter Relics
