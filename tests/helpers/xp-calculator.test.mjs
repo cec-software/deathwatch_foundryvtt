@@ -316,6 +316,28 @@ describe('XPCalculator', () => {
       expect(XPCalculator.calculateSpentXP(mockActor)).toBe(12000); // 12000 + 0 (free for apothecary)
     });
 
+    it('prices all checked Tech-Use tiers from eligible Iron Hands and Techmarine entries at Rank 1', () => {
+      const chapter = { system: { skillCosts: {
+        tech_use: { costTrain: 300, costMaster: 400, costExpert: 500 }
+      } } };
+      const specialty = { system: {
+        skillCosts: { tech_use: { costTrain: 0 } },
+        rankCosts: { 5: { skills: { tech_use: { costExpert: 400 } } } }
+      } };
+      Object.assign(mockActor.system, {
+        chapterId: 'chapter', specialtyId: 'specialty', rank: 1,
+        skills: { tech_use: { trained: true, mastered: true, expert: true } }
+      });
+      mockActor.items = {
+        get: id => ({ chapter, specialty })[id],
+        [Symbol.iterator]: function* () {}
+      };
+
+      expect(XPCalculator.calculateXPBreakdown(mockActor)
+        .filter(entry => entry.category === 'Skill').map(entry => entry.cost)).toEqual([0, 400, 500]);
+      expect(XPCalculator.calculateSpentXP(mockActor)).toBe(XPCalculator.STARTING_XP + 900);
+    });
+
     it('uses chapter cost override with costTrain structure (Iron Hands Techmarine case)', () => {
       const mockChapter = {
         system: {
