@@ -4,7 +4,7 @@
   "type": "weapon",
   "img": "systems/deathwatch/icons/weapons/plasma-pistol-barrage.webp",
   "system": {
-    "book": "Ries of Battle",
+    "book": "Rites of Battle",
     "page": "135",
     "class": "Pistol",
     "dmg": "1d10+8",

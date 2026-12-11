@@ -310,7 +310,7 @@
         "clip": "",
         "reload": "",
         "equipped": false,
-        "attachedQualities": [{ "id": "sanctified" }],
+        "attachedQualities": [{ "id": "razor-sharp" }],
         "attachedUpgrades": [],
         "description": "<p>Diamond hard growths of bone capable of crushing reinforced ceramite and ripping through the thickest of armour.</p>",
         "modifiers": []
@@ -332,7 +332,6 @@
         "reload": "—",
         "equipped": true,
         "attachedQualities": [
-          { "id": "proven" },
           { "id": "storm" },
           { "id": "tearing" },
           { "id": "living-ammunition" }
@@ -358,7 +357,6 @@
         "reload": "—",
         "equipped": false,
         "attachedQualities": [
-          { "id": "proven" },
           { "id": "tearing" },
           { "id": "living-ammunition" }
         ],

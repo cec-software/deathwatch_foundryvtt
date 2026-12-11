@@ -447,7 +447,6 @@
         "reload": "—",
         "equipped": false,
         "attachedQualities": [
-          { "id": "proven" },
           { "id": "storm" },
           { "id": "tearing" },
           { "id": "living-ammunition" }
@@ -473,7 +472,6 @@
         "reload": "—",
         "equipped": false,
         "attachedQualities": [
-          { "id": "proven" },
           { "id": "tearing" },
           { "id": "living-ammunition" }
         ],

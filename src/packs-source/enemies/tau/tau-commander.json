@@ -293,7 +293,7 @@
         "clip": "—",
         "reload": "—",
         "equipped": true,
-        "attachedQualities": [{ "id": "tearing" }],
+        "attachedQualities": [{ "id": "tearing" }, { "id": "arm-weapon-mounting" }],
         "attachedUpgrades": [],
         "description": "<p>A sophisticated Tau energy weapon that fires superheated plasma bolts capable of melting through even the thickest armor.</p>",
         "modifiers": []
@@ -314,7 +314,7 @@
         "clip": "—",
         "reload": "—",
         "equipped": true,
-        "attachedQualities": [],
+        "attachedQualities": [{ "id": "arm-weapon-mounting" }],
         "attachedUpgrades": [],
         "description": "<p>A battlesuit-mounted missile launcher system that fires volleys of high-explosive warheads at enemy targets.</p>",
         "modifiers": []

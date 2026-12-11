@@ -18,7 +18,7 @@
     "wt": 0,
     "req": 0,
     "renown": "",
-    "attachedQualities": [],
+    "attachedQualities": [{ "id": "arm-weapon-mounting" }],
     "description": "<p>Tau Missile Pod</p>",
     "modifiers": []
   }

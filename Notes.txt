@@ -18,8 +18,14 @@ Talents:
     TODO: Automate Stalwart Defence as an active stance when combat supports its prerequisites, Fate Point and Full Action cost, movement and Dodge restrictions, one Parry per successful strike even beyond normal Reactions, damage reduction, and outnumbering exception. See Living Errata v1.1 PDF p. 3.
 
 Weapon Upgrade:
+    TODO: Verify the published Requisition and weight values for Motion Predictor and Silencer against the equipment table before filling their missing fields.
+    TODO: Validate upgrade compatibility before creating an embedded upgrade in both weapon drop paths. Enforce weapon class and family restrictions, firing-mode requirements, and the single-sight limit. Keep existing attachments available for GM review when introducing validation.
+    TODO: Use the selected firing mode for Red-Dot Laser Sight and Motion Predictor. Test a single shot, both burst modes, and a burst that fires only one remaining round. Only the single-shot mode should qualify for Red-Dot.
+    TODO: Apply Deathwatch Suspensor bracing and firing effects to the upgraded heavy weapon. Brain Leech Worms already overrides damage, and its additional Cohesion damage after a damaging hit remains a GM action. Track that trigger separately when implementing Cohesion automation.
 
 Weapon Qualities:
+    TODO: Read rated Toxic from the attached weapon quality and carry it through damage resolution. Both Venom Cannons specify Toxic (1d10). Verify rated and unrated Toxic and keep the published weapon profiles separate from NPC variants (Living Errata v1.1 PDF p. 12).
+    TODO: Give Strangleweb Flame targeting without ignition, then resolve Deadly Snare. Test the template, escape, and repeat damage, and verify that it never applies On Fire (Mark of the Xenos pp. 29–30).
     TODO: Apply Devastating's rated Magnitude damage per hit against a Horde, including absorbed hits. Keep other bonuses that require penetrating hits separate. Track the additional point of Cohesion damage against squads independently of Wounds (Core Rulebook p. 142).
     TODO: Complete Drain Life after the base hit inflicts damage. Resolve the opposed Willpower test and apply the wielder's extra 1d10 per degree of success as damage that bypasses Armour and Toughness Bonus. Connect the chat button and prevent the extra damage from triggering Drain Life again (Core Rulebook p. 373).
     TODO: Build Deadly Snare on the Snare escape workflow. Keep the source weapon and damage details for the entanglement, apply repeat damage on the target's turn if still trapped after the chance to escape, and stop upon escape (Core Rulebook p. 372).
@@ -91,6 +97,10 @@ Specialties and mode abilities:
     TODO: Track the lifetime of Squad Mode activations, including non-sustained abilities that last the encounter. Spend Cohesion once per activation, allow eligible squad members to use the active ability, and expire it at combat end or as the individual ability specifies. Allow repeat activation and charge Cohesion again for short-duration exceptions as specified. Verify sustained abilities through mission end or voluntary deactivation, and cover Tactical Expertise's Command Test and sharing duration. See Living Errata v1.1 PDF pp. 2 and 5.
 
         Pending | Weapon qualities | Update the Deadly Snare and Drain Life citations, Proven errata citation, and Arm Weapon Mounting and Overheats descriptions. Update Charron-pattern Battle Servitor copies so the Plasma Cannon's attached quality ID is overheats instead of overheat. Preserve the weapon's embedded ID, other qualities, upgrades, and ammunition state.
+
+        Pending | Weapon upgrades | Update Arm Weapon Mounting, both Astartes Melee Attachments, and Deathwatch Suspensor from p. 157 to p. 156. Add the Fire Selector FAQ on standard clip size, Storm Bolter compatibility, and equal clip Requisition. Match older sources by stable ID where available or an explicit mapping using system.key for entries with generated IDs. Preserve embedded upgrade IDs, attached weapons, and each loaded magazine's remaining rounds.
+
+        Pending | Weapons | Migrate the corrected Tyranid quality lists, Tau Arm Weapon Mounting links and citations, Kroot Bolt Thrower profile, Rites of Battle title fixes, and Appendix I bolt weapon profiles. Match standalone weapons by stable pack ID and identify affected NPC weapons by actor and embedded weapon identity. Preserve variant profiles, equipped state, installed upgrades, loaded magazines, and ammunition already spent. Review loaded weapons when clip capacity changes. Keep the Tyranid Warrior's specific Devourer errata profile distinct from the standalone Appendix I Devourer.
 
 Modifier-System:
 

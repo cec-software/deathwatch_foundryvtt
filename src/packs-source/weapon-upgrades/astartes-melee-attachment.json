@@ -4,7 +4,7 @@
   "img": "systems/deathwatch/icons/generic/weapon-upgrade.webp",
   "system": {
     "book": "Deathwatch Core Rulebook",
-    "page": "157",
+    "page": "156",
     "key": "astartes-melee-attachment-mono",
     "singleShotOnly": false,
     "req": 7,

@@ -4,7 +4,7 @@
   "type": "weapon",
   "img": "systems/deathwatch/icons/weapons/bolter-hesh.webp",
   "system": {
-    "book": "Rits of Battle",
+    "book": "Rites of Battle",
     "page": "134",
     "class": "Basic",
     "dmg": "1d10+9",

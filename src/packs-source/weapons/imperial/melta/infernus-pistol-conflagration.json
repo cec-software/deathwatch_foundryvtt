@@ -4,7 +4,7 @@
   "type": "weapon",
   "img": "systems/deathwatch/icons/weapons/infernus-pistol-conflagration.webp",
   "system": {
-    "book": "Rits of Battle",
+    "book": "Rites of Battle",
     "page": "135",
     "class": "Pistol",
     "dmg": "2d10+14",

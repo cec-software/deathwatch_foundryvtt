@@ -166,7 +166,6 @@
         "reload": "—",
         "equipped": true,
         "attachedQualities": [
-          { "id": "proven" },
           { "id": "tearing" },
           { "id": "living-ammunition" }
         ],

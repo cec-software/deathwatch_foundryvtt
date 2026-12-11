@@ -4,8 +4,8 @@
   "type": "weapon",
   "img": "systems/deathwatch/icons/weapons/tau-missile.webp",
   "system": {
-    "book": "Deathwatch Core Rulebook",
-    "page": "367",
+    "book": "Mark of the Xenos",
+    "page": "5",
     "class": "Heavy",
     "dmg": "3d10+10",
     "dmgType": "Explosive",
