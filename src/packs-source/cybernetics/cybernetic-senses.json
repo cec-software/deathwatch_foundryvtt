@@ -7,7 +7,7 @@
     "book": "Deathwatch Core Rulebook",
     "page": "178",
     "equipped": false,
-    "description": "<p>Sight, hearing, touch, and taste may all need to be duplicated artificially when nerves or organs are damaged. Followers of the Machine God sometimes add more esoteric senses.</p><p>Common systems, while usually very obviously artificial, duplicate the approximate range of normal senses adequately and have no further game effects beyond restoring the sense.</p>",
+    "description": "<p>Sight, hearing, touch, and taste may all need to be duplicated artificially when nerves or organs are damaged. Followers of the Machine God sometimes add more esoteric senses.</p><p>Common systems, while usually very obviously artificial, duplicate the approximate range of normal senses adequately and have no further game effects beyond restoring the sense.</p><p><strong>Optional features:</strong> Cybernetic eyes can incorporate magnifying lenses equivalent to a telescopic sight, a photo-visor, and/or Dark Sight. Cybernetic hearing can include an internal micro-bead.</p>",
     "modifiers": [],
     "req": 15,
     "renown": "",
