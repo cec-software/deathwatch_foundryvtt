@@ -209,14 +209,16 @@ export class PsychicCombatHelper {
   }
 
   /**
-   * Substitute PR placeholder in a formula with the effective Psy Rating.
-   * @param {string} formula - Formula containing "PR" (e.g., "1d10*PR", "2*PR")
+   * Resolve Psy Rating placeholders, including scaled dice counts such as 2PRd10.
+   * @param {string} formula - Formula containing "PR" (e.g., "PRd10", "2PRd10", "2*PR")
    * @param {number} effectivePR - The effective Psy Rating value
    * @returns {string} Formula with PR replaced
    */
   static substitutePR(formula, effectivePR) {
     if (!formula) return "";
-    return formula.replace(/PR/g, String(effectivePR));
+    return formula
+      .replace(/\b(\d+)PR(?=d\d)/g, (_, dicePerPR) => String(Number(dicePerPR) * effectivePR))
+      .replace(/PR/g, String(effectivePR));
   }
 
   /**

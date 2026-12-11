@@ -43,12 +43,28 @@ Cybernetics:
 Psychic Powers:
     TODO: Add powers from Black Crusade
     TODO: Add chapter specific psychic Powers from First Founding and Honor the Chapter
+    TODO (Pass 2): Resolve resistance before releasing psychic effects or damage. Preserve the caster's effective Psy Rating, Degrees of Success, and original target identities until resistance is resolved. Apply effects only to targets the caster defeats. Handle each target separately, use the resistance characteristic the power calls for, and test target failure, target victory, and mixed results across multiple targets. War Cry is a starting example.
+    TODO (Pass 3): Carry power-specific targets, hit locations, defenses, and qualities through psychic damage resolution. Tyranid Psychic Scream affects eligible creatures within 20 metres, hits the Head, ignores Armour while allowing Toughness Bonus, and uses Shocking with a -30 Toughness resistance test and 1d5 rounds of Stun on failure. Blood Lance applies along a line, allows armour and cover, and bypasses Toughness Bonus. Smite targets one creature and also affects creatures within 1 metre per effective Psy Rating of that target. Verify each target and defense independently.
+    TODO (Pass 4): Implement the Hive Tyrant's special casting rules. It can use one power on its turn and needs no Focus Test, Psychic Phenomena, or Perils of the Warp. Keep this specific to the Hive Tyrant rule. Then track sustained powers and their upkeep. Start with Wings of Sanguinius, which grants Flyer (effective Psy Rating + 5) and sustains as a Free Action. Apply and clear the active effect when the power starts or ends.
 
 Compendium updates and existing characters:
     HIGH PRIORITY TODO: Add a versioned pack migration or GM-run update tool. Foundry imports independent copies, so revised armour AP, ammunition rules, cybernetics, and other pack corrections can be missed on characters already in play. Update existing documents in place without requiring players to rebuild their sheets.
     Match items using a stable pack ID and recorded compendium source, such as _stats.compendiumSource or flags.core.sourceId. Some entries, including demeanours, currently get generated IDs at build time. Plan stable IDs and explicit mappings for older copies before relying on source IDs. Report ambiguous and unmatched items for review.
     Preview which actors, items, and fields will change. Apply only the fields covered by each correction and preserve embedded item IDs, equipped state, remaining ammunition, quantities, attached histories and upgrades, and intentional campaign edits. Report conflicts where a field has changed since the previous pack version.
     Track which migration versions are applied so rerunning an update is safe. Test on a copy of an existing world with changed and unchanged items, older imports, and linked and unlinked actors or tokens. Confirm that new imports already use the updated data.
+
+    Foundry package upgrade workflow:
+        Treat Foundry's normal package update as the delivery step for the new Deathwatch system code and compendia. On the next world launch, have the system check for pending content migrations and offer a GM preview and apply action. Keep the applied content migration version per world, independent of the installed system version, so worlds can upgrade at different times and skip releases. Check the supported Foundry versions for the appropriate startup hook and document update APIs during implementation.
+        Run the pending migration steps in order, using one GM writer per world. Record completion after each step succeeds, report skipped and conflicting items, and keep unresolved entries available for GM review. Make interrupted runs safe to retry. Cover actor-owned items, unlinked token actor overrides, and older NPC copies already imported into the world.
+
+    Running tally of pending compendium migrations:
+        For each future pack correction, record the pack and stable source ID, affected fields, old and new values or an explicit transform, and any actor-specific data to preserve. Assign the release and migration IDs when implemented. Track status from pending through implemented and verified.
+        Pending | Ammunition | Review corrected ammunition entries and missile descriptions for actor-owned copies. Preserve quantities, loaded ammunition, and remaining rounds.
+        Pending | Armor and armor histories | Carry forward corrected protection values and history modifiers where they still match old defaults. Preserve equipped state, attached histories, upgrades, and local edits.
+        Pending | Battle traumas and critical effects | Carry forward corrected descriptions and source references on identifiable world or actor copies. Preserve recorded injuries, existing conditions, and durations.
+        Pending | Cybernetics | Replace obsolete modifiers where they match old pack data. Preserve equipped state, implant locations, and custom modifiers.
+        Pending | Demeanours | Match renamed entries by stable source ID or an explicit legacy mapping. Preserve embedded IDs and player edits.
+        Pending | Psychic powers | Update the 12 corrected damage formulas, War Cry's opposed flag, Wings of Sanguinius's description, Astrotelepathy's action label, Onslaught's citation, and Tyranid Psychic Scream's description. Wings retains Sustained: Yes with Free Action upkeep in the description. Match each power by source ID, including powers embedded in older Zoanthrope and Hive Tyrant copies. Keep the Black Crusade Psychic Scream distinct.
 
 Modifier-System:
 
