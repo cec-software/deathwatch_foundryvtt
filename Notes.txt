@@ -41,6 +41,7 @@ Modifier-System:
 Orks:
 
 Gameplay:
+    TODO: Apply mechanical consequences when a critical injury is added, including Stun, Fatigue, and Blood Loss. Use the duration, dice rolls, and resistance tests specified by each critical effect.
 
 Campaign Systems
     Mission structure — primary/secondary/tertiary objectives
