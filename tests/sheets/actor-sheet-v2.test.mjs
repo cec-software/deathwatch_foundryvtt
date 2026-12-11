@@ -3,6 +3,8 @@ import { DeathwatchActorSheetV2 } from '../../src/module/sheets/actor-sheet-v2.m
 import { ItemListPreparer } from '../../src/module/sheets/shared/data-preparers/item-list-preparer.mjs';
 import { CharacterDataPreparer } from '../../src/module/sheets/shared/data-preparers/character-data-preparer.mjs';
 import { SkillHelper } from '../../src/module/helpers/character/skill-helper.mjs';
+import { DeathwatchItem } from '../../src/module/documents/item.mjs';
+import { getFireSelectorState } from '../../src/module/helpers/combat/fire-selector.mjs';
 
 global.duplicate = jest.fn((obj) => JSON.parse(JSON.stringify(obj)));
 
@@ -482,6 +484,63 @@ describe('DeathwatchActorSheetV2', () => {
     });
 
     describe('_onRemoveAmmo', () => {
+      function setupSelector() {
+        const selector = {
+          id: 'selector', type: 'weapon-upgrade', system: { key: 'fire-selector' }, actor: mockActor
+        };
+        const magazines = ['standard', 'kraken', 'hellfire'].map((id, i) => ({
+          id, type: 'ammunition', system: { capacity: { value: i + 3 } }, actor: mockActor
+        }));
+        const weapon = {
+          id: 'weapon', type: 'weapon', system: {
+            attachedUpgrades: [{ id: selector.id }],
+            fireSelectorAmmoIds: magazines.map(ammo => ammo.id),
+            loadedAmmo: 'standard'
+          },
+          async update(changes) {
+            for (const [key, value] of Object.entries(changes)) this.system[key.slice(7)] = value;
+          }
+        };
+        mockActor.items = new Map([selector, weapon, ...magazines].map(item => [item.id, item]));
+        return { selector, weapon, magazines };
+      }
+
+      it('removes a selector slot without consuming its ammunition', async () => {
+        const { weapon, magazines } = setupSelector();
+        const remove = ammoId => DeathwatchActorSheetV2._onRemoveAmmo.call(sheet, {}, {
+          dataset: { weaponId: weapon.id, ammoId }
+        });
+        await remove('kraken');
+        expect(weapon.system.loadedAmmo).toBe('standard');
+        await remove('standard');
+        expect(weapon.system.fireSelectorAmmoIds).toEqual(['hellfire']);
+        expect(weapon.system.loadedAmmo).toBeNull();
+        expect(magazines.map(ammo => mockActor.items.get(ammo.id).system.capacity.value)).toEqual([3, 4, 5]);
+      });
+
+      it('cleans up after embedded ammunition and upgrade deletion', async () => {
+        const { selector, weapon, magazines } = setupSelector();
+        const [standard] = magazines;
+        const base = Object.getPrototypeOf(DeathwatchItem);
+        base._onDeleteOperation = jest.fn();
+        try {
+          mockActor.items.delete(standard.id);
+          expect(getFireSelectorState(weapon, mockActor.items).activeAmmoId).toBeNull();
+          await DeathwatchItem._onDeleteOperation([standard], {}, game.user);
+          expect(weapon.system.fireSelectorAmmoIds).toEqual(['kraken', 'hellfire']);
+          expect(weapon.system.loadedAmmo).toBeNull();
+          weapon.system.loadedAmmo = 'kraken';
+          mockActor.items.delete(selector.id);
+          await DeathwatchItem._onDeleteOperation([selector], {}, game.user);
+          expect(weapon.system.fireSelectorAmmoIds).toEqual([]);
+          expect(weapon.system.attachedUpgrades).toEqual([]);
+          expect(weapon.system.loadedAmmo).toBe('kraken');
+          expect(mockActor.items.get('hellfire').system.capacity.value).toBe(5);
+        } finally {
+          delete base._onDeleteOperation;
+        }
+      });
+
       it('unloads ammo from weapon', async () => {
         mockItem.update = jest.fn();
         const target = { dataset: { weaponId: 'item1' } };

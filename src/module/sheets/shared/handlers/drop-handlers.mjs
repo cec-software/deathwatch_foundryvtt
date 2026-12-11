@@ -1,4 +1,5 @@
 import { Sanitizer } from '../../../helpers/sanitizer.mjs';
+import { installMagazine } from './ammunition-handlers.mjs';
 
 /**
  * Handles drag-and-drop events for actor sheets.
@@ -89,6 +90,7 @@ export class DropHandlers {
    */
   static async _onDropItemOnItem(event, actor) {
     event.preventDefault();
+    const targetId = event.currentTarget?.dataset?.itemId;
 
     const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
     if (data.type !== 'Item') return;
@@ -98,15 +100,15 @@ export class DropHandlers {
 
     // Handle armor history drops
     if (droppedItem.type === 'armor-history') {
-      await this._handleArmorHistoryDrop(event, actor, droppedItem);
+      await this._handleArmorHistoryDrop(event, actor, droppedItem, targetId);
     }
     // Handle ammunition drops on weapons
     else if (droppedItem.type === 'ammunition') {
-      await this._handleAmmunitionDrop(event, actor, droppedItem);
+      await this._handleAmmunitionDrop(event, actor, droppedItem, targetId);
     }
     // Handle weapon upgrade drops
     else if (droppedItem.type === 'weapon-upgrade') {
-      await this._handleWeaponUpgradeDrop(event, actor, droppedItem);
+      await this._handleWeaponUpgradeDrop(event, actor, droppedItem, targetId);
     }
   }
 
@@ -117,7 +119,7 @@ export class DropHandlers {
    * @param {Item} droppedItem - The dropped armor history item
    * @private
    */
-  static async _handleArmorHistoryDrop(event, actor, droppedItem) {
+  static async _handleArmorHistoryDrop(event, actor, droppedItem, targetId = event.currentTarget?.dataset?.itemId) {
     event.stopPropagation();
 
     let historyItem = droppedItem;
@@ -126,8 +128,7 @@ export class DropHandlers {
       historyItem = imported;
     }
 
-    let targetItemId = $(event.currentTarget).data('itemId');
-    let targetItem = actor.items.get(targetItemId);
+    let targetItem = actor.items.get(targetId);
 
     if (!targetItem || targetItem.type !== 'armor') {
       const armorItems = actor.items.filter(i => i.type === 'armor');
@@ -169,35 +170,20 @@ export class DropHandlers {
    * @param {Item} droppedItem - The dropped ammunition item
    * @private
    */
-  static async _handleAmmunitionDrop(event, actor, droppedItem) {
-    let targetItemId = $(event.currentTarget).data('itemId');
-    let targetItem = actor.items.get(targetItemId);
+  static async _handleAmmunitionDrop(event, actor, droppedItem, targetId = event.currentTarget?.dataset?.itemId) {
+    const targetItem = actor.items.get(targetId);
 
     if (!targetItem || targetItem.type !== 'weapon') {
       return;
     }
     event.stopPropagation();
 
-    const weaponClass = targetItem.system.class?.toLowerCase();
-    if (weaponClass?.includes('melee')) {
-      ui.notifications.warn('Ammunition cannot be loaded into melee weapons.');
-      return;
-    }
-
-    if (targetItem.system.loadedAmmo) {
-      ui.notifications.warn(`${targetItem.name} already has ammunition loaded.`);
-      return;
-    }
-
-    // Ensure the ammo is owned by this actor
-    let ammoItem = droppedItem;
     if (!droppedItem.parent || droppedItem.parent.id !== actor.id) {
       ui.notifications.warn('Ammunition must be in your inventory to load it.');
       return;
     }
 
-    await targetItem.update({ "system.loadedAmmo": ammoItem.id });
-    ui.notifications.info(`${ammoItem.name} loaded into ${targetItem.name}.`);
+    await installMagazine(actor, targetItem, droppedItem.id ?? droppedItem._id);
   }
 
   /**
@@ -207,21 +193,19 @@ export class DropHandlers {
    * @param {Item} droppedItem - The dropped weapon upgrade item
    * @private
    */
-  static async _handleWeaponUpgradeDrop(event, actor, droppedItem) {
+  static async _handleWeaponUpgradeDrop(event, actor, droppedItem, targetId = event.currentTarget?.dataset?.itemId) {
     event.stopPropagation();
+
+    const targetItem = actor.items.get(targetId);
+    if (!targetItem || targetItem.type !== 'weapon') {
+      ui.notifications.warn('Weapon upgrades can only be attached to weapons.');
+      return;
+    }
 
     let upgradeItem = droppedItem;
     if (!droppedItem.parent || droppedItem.parent.id !== actor.id) {
       const imported = await Item.create(droppedItem.toObject(), { parent: actor });
       upgradeItem = imported;
-    }
-
-    let targetItemId = $(event.currentTarget).data('itemId');
-    let targetItem = actor.items.get(targetItemId);
-
-    if (!targetItem || targetItem.type !== 'weapon') {
-      ui.notifications.warn('Weapon upgrades can only be attached to weapons.');
-      return;
     }
 
     const currentUpgrades = targetItem.system.attachedUpgrades || [];

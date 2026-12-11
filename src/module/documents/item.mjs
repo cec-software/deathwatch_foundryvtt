@@ -1,8 +1,25 @@
+import { FIRE_SELECTOR_KEY } from '../helpers/combat/fire-selector.mjs';
+import { detachUpgrade, pruneDeletedMagazine } from '../sheets/shared/handlers/ammunition-handlers.mjs';
+
 /**
  * Extend the basic Item with some very simple modifications.
  * @extends {Item}
  */
 export class DeathwatchItem extends Item {
+  static async _onDeleteOperation(documents, operation, user) {
+    await super._onDeleteOperation(documents, operation, user);
+    if (user.id !== game.user.id) return;
+    for (const item of documents) {
+      const actor = item.actor;
+      const isSelector = item.type === 'weapon-upgrade' && item.system.key === FIRE_SELECTOR_KEY;
+      if (!actor || (!isSelector && item.type !== 'ammunition')) continue;
+      const weapons = [...actor.items.values()].filter(candidate => candidate.type === 'weapon');
+      await Promise.all(weapons.map(weapon => isSelector
+        ? detachUpgrade(actor, weapon, item.id, item)
+        : pruneDeletedMagazine(actor, weapon, item.id)));
+    }
+  }
+
   /**
    * Augment the basic Item data model with additional dynamic data.
    */

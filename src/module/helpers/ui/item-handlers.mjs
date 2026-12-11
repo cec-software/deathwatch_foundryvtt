@@ -1,3 +1,5 @@
+import { getFireSelectorState } from '../combat/fire-selector.mjs';
+
 /**
  * Item type handlers for organizing and preparing items for display
  */
@@ -9,9 +11,15 @@ export class ItemHandlers {
    * @returns {Object} The processed weapon item
    */
   static weapon(item, context) {
-    if (item.system.loadedAmmo) {
-      item.loadedAmmoItem = context.items.find(i => i._id === item.system.loadedAmmo);
-    }
+    const { enabled, magazineIds, activeAmmoId } = getFireSelectorState(item, context.items);
+    item.hasFireSelector = enabled;
+    item.loadedAmmoItem = activeAmmoId
+      ? context.items.find(i => (i.id ?? i._id) === activeAmmoId)
+      : null;
+    item.selectorMagazines = magazineIds.map(id => {
+      const ammo = context.items.find(i => (i.id ?? i._id) === id);
+      return { id, name: ammo.name, capacity: ammo.system.capacity, active: id === activeAmmoId };
+    });
     item.attachedQualities = (item.system.attachedQualities || [])
       .map(q => {
         const qualityId = typeof q === 'string' ? q : q.id;
@@ -82,7 +90,8 @@ export class ItemHandlers {
       switch (item.type) {
         case 'weapon':
           categories.weapons.push(this.weapon(item, context));
-          if (item.loadedAmmoItem) loadedAmmoIds.add(item.system.loadedAmmo);
+          if (item.loadedAmmoItem) loadedAmmoIds.add(item.loadedAmmoItem.id ?? item.loadedAmmoItem._id);
+          for (const magazine of item.selectorMagazines) loadedAmmoIds.add(magazine.id);
           break;
         case 'armor':
           categories.armor.push(this.armor(item, context));
@@ -131,7 +140,7 @@ export class ItemHandlers {
 
     // Add unloaded ammunition
     for (const item of items) {
-      if (item.type === 'ammunition' && !loadedAmmoIds.has(item._id)) {
+      if (item.type === 'ammunition' && !loadedAmmoIds.has(item.id ?? item._id)) {
         categories.ammunition.push(item);
       }
     }

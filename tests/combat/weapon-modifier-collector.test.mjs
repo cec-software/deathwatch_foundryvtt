@@ -1,7 +1,36 @@
 // tests/combat/weapon-modifier-collector.test.mjs
 import { WeaponModifierCollector } from '../../src/module/helpers/combat/weapon-modifier-collector.mjs';
+import { readFileSync } from 'node:fs';
+import DeathwatchWeapon from '../../src/module/data/item/weapon.mjs';
+import { CombatHelper } from '../../src/module/helpers/combat/combat.mjs';
 
 describe('WeaponModifierCollector', () => {
+  it('reapplies Godwyn stats and Hellfire effects from the selected magazine only', () => {
+    const readPackItem = path => JSON.parse(readFileSync(new URL(`../../src/packs-source/${path}`, import.meta.url)));
+    const godwyn = readPackItem('weapons/imperial/bolt/bolter-godwyn.json');
+    const kraken = readPackItem('ammunition/clip-kraken.json');
+    const hellfire = readPackItem('ammunition/clip-hellfire.json');
+    const standard = { _id: 'standard', type: 'ammunition', system: {} };
+    const selector = { _id: 'selector', type: 'weapon-upgrade', system: { key: 'fire-selector' } };
+    const actor = { items: new Map([standard, kraken, hellfire, selector].map(item => [item._id, item])) };
+    const system = Object.assign(new DeathwatchWeapon(), godwyn.system, {
+      attachedUpgrades: [{ id: selector._id }], fireSelectorAmmoIds: [standard._id, kraken._id, hellfire._id]
+    });
+    const weapon = { name: godwyn.name, system, actor };
+    system.parent = weapon;
+
+    for (const [loadedAmmo, range, penetration, furyThreshold] of [
+      [standard._id, 100, 5, 10], [kraken._id, 150, 8, 10],
+      [hellfire._id, 100, 5, 9], [standard._id, 100, 5, 10]
+    ]) {
+      system.loadedAmmo = loadedAmmo;
+      system._applyOwnModifiers();
+      expect(CombatHelper.captureDamageProfile(actor, weapon)).toMatchObject({
+        range, penetration, furyThreshold, ignoresNaturalArmour: loadedAmmo === hellfire._id
+      });
+    }
+  });
+
   describe('collectWeaponModifiers', () => {
     it('should collect modifiers from weapon', () => {
       const weapon = {

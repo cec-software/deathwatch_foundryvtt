@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { ActionHandler as LiveActionHandler, initializeActionHandler } from '../../src/module/token-action-hud/action-handler.mjs';
 
 describe('Token Action HUD - ActionHandler', () => {
   let ActionHandler;
@@ -52,6 +53,33 @@ describe('Token Action HUD - ActionHandler', () => {
   });
 
   describe('Weapon Categorization', () => {
+    test('displays the active selector magazine capacity after switching', async () => {
+      initializeActionHandler({
+        api: { ActionHandler: class {
+          groupHandler = { addGroup: jest.fn() };
+          addActions() {}
+        } }
+      });
+      const weapon = { id: 'weapon', type: 'weapon', name: 'Bolter', system: {
+        equipped: true, class: 'Basic', clip: '28', loadedAmmo: 'standard',
+        attachedUpgrades: [{ id: 'selector' }], fireSelectorAmmoIds: ['standard', 'kraken']
+      } };
+      const items = [
+        weapon,
+        { id: 'standard', type: 'ammunition', system: { capacity: { value: 9, max: 28 } } },
+        { id: 'kraken', type: 'ammunition', system: { capacity: { value: 4, max: 12 } } },
+        { id: 'selector', type: 'weapon-upgrade', system: { key: 'fire-selector' } }
+      ];
+      const hud = new LiveActionHandler();
+      mockActor.items = Object.assign(items, { get: id => items.find(item => item.id === id) });
+      hud.actors = [mockActor];
+      await hud.buildSystemActions(['ranged-weapons']);
+      expect(hud.groupHandler.addGroup.mock.calls[0][0].info1.text).toBe('9/28');
+      weapon.system.loadedAmmo = 'kraken';
+      await hud.buildSystemActions(['ranged-weapons']);
+      expect(hud.groupHandler.addGroup.mock.calls[1][0].info1.text).toBe('4/12');
+    });
+
     test('categorizes ranged weapons correctly', () => {
       mockActor.items = [
         {

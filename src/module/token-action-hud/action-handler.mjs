@@ -11,6 +11,16 @@ import {
   CHARACTERISTICS,
   CHARACTERISTIC_LABELS
 } from "../helpers/constants/characteristic-constants.mjs";
+import { getActorFireSelectorState } from '../helpers/combat/fire-selector.mjs';
+
+function getSelectorAmmoDisplay(actor, weapon) {
+  const state = getActorFireSelectorState(weapon, actor);
+  if (!state.enabled) return null;
+  const ammo = state.activeAmmoId
+    ? actor.items.get?.(state.activeAmmoId) ?? actor.items.find?.(item => item.id === state.activeAmmoId)
+    : null;
+  return `${ammo?.system.capacity?.value ?? 0}/${ammo?.system.capacity?.max ?? weapon.system.clip ?? 0}`;
+}
 
 export let ActionHandler = null;
 
@@ -113,11 +123,13 @@ export function createActionHandler(BaseActionHandler) {
       );
 
       for (const weapon of rangedWeapons) {
+        const ammoDisplay = getSelectorAmmoDisplay(actor, weapon);
         // Add weapon as a group with nested attack/damage actions
         this.addAction("rangedWeapons", {
           id: `weapon-${weapon.id}`,
           name: weapon.name,
           img: weapon.img,
+          ...(ammoDisplay && { info1: { text: ammoDisplay } }),
           actions: [
             {
               id: `${weapon.id}-attack`,
@@ -409,9 +421,9 @@ export function initializeActionHandler(coreModule) {
         const clipSize = weapon.system.clip || "";
 
         // Display format: "current/max" or just "max" if no ammo loaded
-        const ammoDisplay = loadedAmmo
+        const ammoDisplay = getSelectorAmmoDisplay(actor, weapon) ?? (loadedAmmo
           ? `${currentAmmo}/${clipSize}`
-          : clipSize;
+          : clipSize);
         const ammoInfo = ammoDisplay ? ` (Ammo: ${ammoDisplay})` : "";
 
         // Add weapon subgroup

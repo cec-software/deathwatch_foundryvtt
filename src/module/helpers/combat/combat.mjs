@@ -14,6 +14,7 @@ import { CyberneticHelper } from "../cybernetic-helper.mjs";
 import { WeaponModifierCollector } from "./weapon-modifier-collector.mjs";
 import { ModifierCollector } from "../character/modifier-collector.mjs";
 import { flameAttack } from "../../macros/flame-attack.mjs";
+import { getActorFireSelectorState } from './fire-selector.mjs';
 
 /**
  * Main combat helper providing attack resolution, damage application, and combat utilities.
@@ -172,6 +173,7 @@ export class CombatHelper {
               calledShotLocation: attackResult.calledShotLocation ?? null,
               rangeLabel: attackResult.rangeLabel ?? null,
               distance: attackResult.distance ?? null,
+              ...(attackResult.damageProfile && { damageProfile: attackResult.damageProfile }),
               sourceToken: this.getTokenReference(attackerToken),
               targetToken: this.getTokenReference(targetToken)
             }
@@ -240,6 +242,7 @@ export class CombatHelper {
    * @param {Item} weapon - Weapon item
    * @param {number} [ammoExpended=1] - Number of rounds expended
    * @param {boolean} [hasAmmoManagement=true] - Whether weapon uses ammo management
+   * @param {string|null} [ammoId=weapon.system.loadedAmmo] - Magazine used for this attack
    * @returns {Promise<{success: boolean, remainingAmmo: number}>} Result of ammo deduction
    *
    * @example
@@ -248,7 +251,7 @@ export class CombatHelper {
    *   console.log('Out of ammo!');
    * }
    */
-  static async deductAmmo(actor, weapon, ammoExpended = 1, hasAmmoManagement = true) {
+  static async deductAmmo(actor, weapon, ammoExpended = 1, hasAmmoManagement = true, ammoId = weapon.system.loadedAmmo) {
     const isHorde = actor.type === 'horde';
 
     // Hordes don't track ammo
@@ -257,12 +260,12 @@ export class CombatHelper {
     }
 
     // Check if weapon has ammo management enabled
-    if (!hasAmmoManagement || !weapon.system.loadedAmmo) {
+    if (!hasAmmoManagement || !ammoId) {
       return { success: false, remainingAmmo: -1 };
     }
 
     // Get loaded ammo item
-    const loadedAmmo = actor.items.get(weapon.system.loadedAmmo);
+    const loadedAmmo = actor.items.get(ammoId);
     if (!loadedAmmo) {
       return { success: false, remainingAmmo: -1 };
     }
@@ -342,21 +345,29 @@ export class CombatHelper {
     const advances = actor.system.characteristics.bs.advances || {};
     const bsAdv = (advances.simple ? 5 : 0) + (advances.intermediate ? 5 : 0) + (advances.trained ? 5 : 0) + (advances.expert ? 5 : 0);
     const targetNumber = CombatDialogHelper.calculateClearJamTarget(bs, bsAdv);
+    const jammedAmmoId = weapon.system.jammedAmmoId;
 
     const roll = await FoundryAdapter.evaluateRoll('1d100');
     const success = roll.total <= targetNumber;
 
     if (success) {
-      await FoundryAdapter.updateDocument(weapon, { "system.jammed": false });
-      if (weapon.system.loadedAmmo) {
-        const loadedAmmo = actor.items.get(weapon.system.loadedAmmo);
-        if (loadedAmmo) {
-          await FoundryAdapter.updateDocument(loadedAmmo, { "system.capacity.value": 0 });
-        }
+      const ammoId = jammedAmmoId ?? weapon.system.loadedAmmo;
+      const loadedAmmo = ammoId ? actor.items.get(ammoId) : null;
+      if (!jammedAmmoId) await FoundryAdapter.updateDocument(weapon, { "system.jammed": false });
+      if (loadedAmmo) {
+        await FoundryAdapter.updateDocument(loadedAmmo, { "system.capacity.value": 0 });
+      }
+      const unload = ammoId && weapon.system.loadedAmmo === ammoId;
+      if (jammedAmmoId) {
+        const update = { "system.jammed": false, "system.jammedAmmoId": null };
+        if (unload) update["system.loadedAmmo"] = null;
+        await FoundryAdapter.updateDocument(weapon, update);
+      } else if (unload) {
         await FoundryAdapter.updateDocument(weapon, { "system.loadedAmmo": null });
       }
       const safeWeaponName = Sanitizer.escape(weapon.name);
-      FoundryAdapter.showNotification('info', `${safeWeaponName} jam cleared! Weapon needs reloading.`);
+      const reload = unload || !weapon.system.loadedAmmo;
+      FoundryAdapter.showNotification('info', `${safeWeaponName} jam cleared!${reload ? ' Weapon needs reloading.' : ''}`);
     } else {
       const safeWeaponName = Sanitizer.escape(weapon.name);
       FoundryAdapter.showNotification('warn', `Failed to clear jam on ${safeWeaponName}.`);
@@ -406,6 +417,11 @@ export class CombatHelper {
    */
   /* istanbul ignore next */
   static async _flameWeaponRoll(actor, weapon) {
+    const selector = getActorFireSelectorState(weapon, actor);
+    if (selector.enabled) {
+      const validation = CombatDialogHelper.validateWeaponForAttack(weapon, actor);
+      if (!validation.valid) return FoundryAdapter.showNotification('warn', validation.message);
+    }
     const dmg = weapon.system.effectiveDamage || weapon.system.dmg;
     if (!dmg) return FoundryAdapter.showNotification('warn', 'This weapon has no damage value.');
 
@@ -423,7 +439,7 @@ export class CombatHelper {
     // Deduct ammunition (flamers consume 1 round per shot)
     const clip = weapon.system.clip;
     const hasAmmoManagement = clip && clip !== '—' && clip !== '-' && clip !== '';
-    await this.deductAmmo(actor, weapon, 1, hasAmmoManagement);
+    await this.deductAmmo(actor, weapon, 1, hasAmmoManagement, selector.enabled ? selector.activeAmmoId : undefined);
   }
 
   /**
@@ -622,21 +638,32 @@ export class CombatHelper {
    * // Returns: 2 if weapon has Devastating(2), 0 otherwise
    * @private
    */
-  static async _getMagnitudeBonusDamage(weapon, actor) {
-    let total = 0;
-
-    // Check ammo modifiers via collector
-    if (weapon && actor) {
-      const weaponMods = WeaponModifierCollector.collectWeaponModifiers(weapon, actor, {});
-      total += weaponMods.magnitudeBonus.reduce((sum, mod) => sum + (parseInt(mod.modifier) || 0), 0);
-    }
+  static async _getMagnitudeBonusDamage(weapon, actor, modifierBonus = this._getMagnitudeModifierBonus(weapon, actor)) {
 
     // Check Devastating weapon quality
     const { WeaponQualityHelper } = await import('./weapon-quality-helper.mjs');
     const devastatingValue = await WeaponQualityHelper.getDevastatingValue(weapon);
-    total += devastatingValue;
+    return modifierBonus + devastatingValue;
+  }
 
-    return total;
+  static _getMagnitudeModifierBonus(weapon, actor) {
+    if (!weapon || !actor) return 0;
+    const mods = WeaponModifierCollector.collectWeaponModifiers(weapon, actor, {});
+    return mods.magnitudeBonus.reduce((sum, mod) => sum + (parseInt(mod.modifier) || 0), 0);
+  }
+
+  static captureDamageProfile(actor, weapon) {
+    const system = weapon.system;
+    return {
+      formula: system.effectiveDamage || system.dmg,
+      penetration: Number(system.effectivePenetration ?? system.penetration ?? system.pen) || 0,
+      damageType: system.dmgType || 'Impact',
+      range: parseInt(system.effectiveRange || system.range) || 0,
+      furyThreshold: this._getFuryThreshold(weapon, actor),
+      characteristicDamage: this._getCharacteristicDamageEffect(weapon, actor),
+      magnitudeModifierBonus: this._getMagnitudeModifierBonus(weapon, actor),
+      ignoresNaturalArmour: this._getIgnoresNaturalArmour(weapon, actor)
+    };
   }
 
   /**
@@ -821,25 +848,29 @@ export class CombatHelper {
    */
   /* istanbul ignore next */
   static async weaponDamageRoll(actor, weapon, options = {}) {
-    const dmg = weapon.system.effectiveDamage || weapon.system.dmg;
+    const damageProfile = options.attackResult?.damageProfile;
+    const dmg = damageProfile?.formula ?? (weapon.system.effectiveDamage || weapon.system.dmg);
     if (!dmg) return ui.notifications.warn("This weapon has no damage value.");
 
     // Flamer attack: create simple chat message with data attributes for macro consumption
     if (options.isFlamerAttack) {
+      const selector = getActorFireSelectorState(weapon, actor);
+      if (selector.enabled) {
+        const validation = CombatDialogHelper.validateWeaponForAttack(weapon, actor);
+        if (!validation.valid) return ui.notifications.warn(validation.message);
+      }
       const dmg = weapon.system.effectiveDamage || weapon.system.dmg;
       if (!dmg) {
         ui.notifications.warn("This weapon has no damage value.");
         return;
       }
 
-      // Roll damage
-      const damageRoll = await new Roll(dmg).evaluate();
-      const damage = damageRoll.total;
-
       // Extract weapon data
       const penetration = weapon.system.effectivePenetration ?? weapon.system.penetration ?? weapon.system.pen ?? 0;
       const damageType = weapon.system.dmgType || 'Energy';
       const range = parseInt(weapon.system.effectiveRange || weapon.system.range) || 20;
+      const damageRoll = await new Roll(dmg).evaluate();
+      const damage = damageRoll.total;
       const timestamp = Date.now();
       const safeWeaponName = Sanitizer.escape(weapon.name);
 
@@ -874,7 +905,9 @@ export class CombatHelper {
       const hasAmmoManagement = clip && clip !== '—' && clip !== '-' && clip !== '';
       const isHorde = actor.type === 'horde';
 
-      if (!isHorde && hasAmmoManagement && weapon.system.loadedAmmo) {
+      if (selector.enabled) {
+        await this.deductAmmo(actor, weapon, 1, hasAmmoManagement, selector.activeAmmoId);
+      } else if (!isHorde && hasAmmoManagement && weapon.system.loadedAmmo) {
         const loadedAmmo = actor.items.get(weapon.system.loadedAmmo);
         if (loadedAmmo) {
           const newAmmoValue = Math.max(0, loadedAmmo.system.capacity.value - 1);
@@ -993,7 +1026,8 @@ export class CombatHelper {
             }
 
             const hitLocations = this.determineMultipleHitLocations(firstHitLocation, numHits);
-            const penetration = weapon.system.effectivePenetration ?? weapon.system.penetration ?? weapon.system.pen ?? 0;
+            const penetration = damageProfile?.penetration ?? weapon.system.effectivePenetration ?? weapon.system.penetration ?? weapon.system.pen ?? 0;
+            const damageType = damageProfile?.damageType ?? (weapon.system.dmgType || 'Impact');
             const isAccurate = weapon.system.isAccurate || false;
             const isAiming = aimUsed > 0;
             const isSingleShot = numHits === 1;
@@ -1015,12 +1049,12 @@ export class CombatHelper {
             const isLightningClaw = await WeaponQualityHelper.isLightningClaw(weapon);
             const hasLightningClawPair = await WeaponQualityHelper.hasLightningClawPair(actor);
             const isMelta = await WeaponQualityHelper.isMelta(weapon);
-            const weaponRange = parseInt(weapon.system.range) || 0;
+            const weaponRange = damageProfile?.range ?? (parseInt(weapon.system.range) || 0);
             const isMeltaRange = isMelta && distance !== null && weaponRange > 0 && distance < (weaponRange * 0.5);
-            const furyThreshold = this._getFuryThreshold(weapon, actor);
-            const charDamageEffect = this._getCharacteristicDamageEffect(weapon, actor);
-            const magnitudeBonusDamage = await this._getMagnitudeBonusDamage(weapon, actor);
-            const ignoresNaturalArmour = this._getIgnoresNaturalArmour(weapon, actor);
+            const furyThreshold = damageProfile?.furyThreshold ?? this._getFuryThreshold(weapon, actor);
+            const charDamageEffect = damageProfile ? damageProfile.characteristicDamage : this._getCharacteristicDamageEffect(weapon, actor);
+            const magnitudeBonusDamage = await this._getMagnitudeBonusDamage(weapon, actor, damageProfile?.magnitudeModifierBonus);
+            const ignoresNaturalArmour = damageProfile?.ignoresNaturalArmour ?? this._getIgnoresNaturalArmour(weapon, actor);
             const isForce = weapon.system.attachedQualities?.some(q => (typeof q === 'string' ? q : q.id) === 'force') || false;
             const psyRating = actor.system?.psyRating?.value || 0;
             const forceWeaponData = (isForce && psyRating > 0) ? { attackerId: actor.id, psyRating } : null;
@@ -1072,7 +1106,7 @@ export class CombatHelper {
 
                 hordeHitResults.push({
                   damage: totalDamage, penetration, location: hitLocations[i],
-                  damageType: weapon.system.dmgType || 'Impact',
+                  damageType,
                   isPrimitive, isRazorSharp, degreesOfSuccess,
                   isScatter, isLongOrExtremeRange, isMeltaRange, magnitudeBonusDamage, ignoresNaturalArmour
                 });
@@ -1080,7 +1114,7 @@ export class CombatHelper {
                 const coverArmorPoints = coverByLocation.get(hitLocations[i]) ?? 0;
                 const applyButton = targetToken ? ChatMessageBuilder.createDamageApplyButton({
                   damage: totalDamage, penetration, location: hitLocations[i], targetId: targetToken.actor.id,
-                  damageType: weapon.system.dmgType || 'Impact', isPrimitive, isRazorSharp, degreesOfSuccess,
+                  damageType, isPrimitive, isRazorSharp, degreesOfSuccess,
                   isScatter, isLongOrExtremeRange, isShocking, isToxic, isMeltaRange,
                   charDamageEffect, forceWeaponData, tokenInfo, magnitudeBonusDamage, ignoresNaturalArmour,
                   criticalDamageBonus, coverArmorPoints, weaponQualities: weapon.system.attachedQualities || []
@@ -1101,7 +1135,7 @@ export class CombatHelper {
                 
                   const applyFuryButton = targetToken ? ChatMessageBuilder.createDamageApplyButton({
                     damage: totalDamage, penetration, location: hitLocations[i], targetId: targetToken.actor.id,
-                    damageType: weapon.system.dmgType || 'Impact', isPrimitive, isRazorSharp, degreesOfSuccess,
+                    damageType, isPrimitive, isRazorSharp, degreesOfSuccess,
                     isScatter, isLongOrExtremeRange, isShocking, isToxic, isMeltaRange,
                     charDamageEffect, forceWeaponData, tokenInfo, magnitudeBonusDamage, ignoresNaturalArmour,
                     criticalDamageBonus, coverArmorPoints, weaponQualities: weapon.system.attachedQualities || []

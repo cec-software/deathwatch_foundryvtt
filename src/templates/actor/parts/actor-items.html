@@ -67,6 +67,23 @@
             <div class="item-ammo">
               {{#if (eq item.system.class "Melee")}}
                 {{!-- Empty for melee weapons --}}
+              {{else if item.hasFireSelector}}
+                <select class="fire-selector-ammo" data-weapon-id="{{item._id}}" aria-label="{{item.name}} active magazine" {{#unless @root.editable}}disabled{{/unless}}>
+                  <option value="" disabled {{#unless item.loadedAmmoItem}}selected{{/unless}}>No magazine selected</option>
+                  {{#each item.selectorMagazines as |magazine|}}
+                    <option value="{{magazine.id}}" {{#if magazine.active}}selected{{/if}}>{{magazine.name}} ({{magazine.capacity.value}}/{{magazine.capacity.max}})</option>
+                  {{/each}}
+                </select>
+                {{#if @root.editable}}
+                  {{#each item.selectorMagazines as |magazine|}}
+                    <div class="ammo-inline">
+                      <span class="ammo-name">{{magazine.name}}</span>
+                      <span class="ammo-count">{{magazine.capacity.value}}/{{magazine.capacity.max}}</span>
+                      <button type="button" class="item-control ammo-edit-btn" data-action="editAmmo" data-item-id="{{magazine.id}}" title="Edit {{magazine.name}}" aria-label="Edit {{magazine.name}}"><i class="fas fa-edit" aria-hidden="true"></i></button>
+                      <button type="button" class="item-control ammo-remove" data-action="removeAmmo" data-ammo-id="{{magazine.id}}" data-weapon-id="{{item._id}}" title="Remove {{magazine.name}}" aria-label="Remove {{magazine.name}}"><i class="fas fa-times" aria-hidden="true"></i></button>
+                    </div>
+                  {{/each}}
+                {{/if}}
               {{else if item.loadedAmmoItem}}
                 <div class="ammo-inline">
                   <img src="{{item.loadedAmmoItem.img}}" title="{{item.loadedAmmoItem.name}}" width="18" height="18"/>

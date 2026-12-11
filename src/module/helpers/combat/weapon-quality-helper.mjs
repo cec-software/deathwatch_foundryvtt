@@ -113,8 +113,8 @@ export class WeaponQualityHelper {
    * @param {Object} weapon - The weapon item
    * @returns {Promise<number>} Blast value (e.g., 5 for Blast(5))
    */
-  static async getBlastValue(weapon) {
-    if (weapon.system.effectiveBlast) return weapon.system.effectiveBlast;
+  static async getBlastValue(weapon, effectiveBlast = weapon.system.effectiveBlast) {
+    if (effectiveBlast) return effectiveBlast;
     return this._getNumericQualityValue(weapon, 'blast');
   }
 

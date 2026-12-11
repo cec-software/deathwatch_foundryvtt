@@ -20,6 +20,7 @@ import { EnrichmentHelper } from "./shared/utils/enrichment-helper.mjs";
 import { TemplateCompiler } from "./shared/utils/template-compiler.mjs";
 import { HistoryDialogBuilder } from "./shared/utils/history-dialog-builder.mjs";
 import { AdjustmentDialog } from "./shared/utils/adjustment-dialog.mjs";
+import { detachUpgrade, installMagazine, removeMagazine, selectMagazine } from "./shared/handlers/ammunition-handlers.mjs";
 
 const { HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
@@ -345,8 +346,8 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
   static async _onRemoveAmmo(event, target) {
     const weaponId = target.dataset.weaponId;
     const weapon = this.actor.items.get(weaponId);
-    if (!weapon) return;
-    await weapon.update({ "system.loadedAmmo": null });
+    if (!weapon || this.isEditable === false) return;
+    if (!await removeMagazine(this.actor, weapon, target.dataset.ammoId)) return;
     ui.notifications.info('Ammunition removed.');
     this.render();
   }
@@ -362,10 +363,8 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
     const upgradeId = target.dataset.upgradeId;
     const weaponId = target.dataset.weaponId;
     const weapon = this.actor.items.get(weaponId);
-    if (!weapon) return;
-    const currentUpgrades = weapon.system.attachedUpgrades || [];
-    const updatedUpgrades = currentUpgrades.filter(u => u.id !== upgradeId);
-    await weapon.update({ "system.attachedUpgrades": updatedUpgrades });
+    if (!weapon || this.isEditable === false) return;
+    if (!await detachUpgrade(this.actor, weapon, upgradeId)) return;
     ui.notifications.info('Weapon upgrade removed.');
     this.render();
   }
@@ -565,9 +564,16 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
       if (collapsedSections[el.dataset.section]) el.classList.add('collapsed');
     });
 
-    // Item-on-item drop zones (ammo→weapon, upgrade→weapon, history→armor)
+    // Magazine selection uses the normal item update cycle.
+    html.querySelectorAll('.fire-selector-ammo').forEach(select => {
+      select.addEventListener('change', async event => {
+        event.stopPropagation();
+        if (!this.isEditable) return;
+        const weapon = this.actor.items.get(select.dataset.weaponId);
+        if (!weapon || !await selectMagazine(this.actor, weapon, select.value)) this.render();
+      });
+    });
     html.querySelectorAll('.inventory .items-list li.item').forEach(li => {
-      li.addEventListener('drop', (ev) => this._onDropItemOnItem(ev), false);
       li.addEventListener('dragover', (ev) => ev.preventDefault(), false);
     });
 
@@ -609,7 +615,7 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
   /* -------------------------------------------- */
 
   /**
-   * Override _onDropItem to intercept gear drops for stacking logic.
+   * Handle drops onto inventory rows and stack matching gear.
    * Uses the Foundry V2 pattern: _onDrop resolves the item, then calls _onDropItem.
    * This avoids async/DataTransfer timing issues that occur when awaiting in _onDrop.
    * @param {DragEvent} event - The originating drop event
@@ -618,6 +624,15 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
    * @override
    */
   async _onDropItem(event, item) {
+    const row = event.target?.closest?.('.inventory .items-list li.item[data-item-id]');
+    if (row && ['ammunition', 'weapon-upgrade', 'armor-history'].includes(item?.type)) {
+      if (this.isEditable === false) return;
+      const targetId = row.dataset.itemId;
+      if (item.type !== 'ammunition' || this.actor.items.get(targetId)?.type === 'weapon') {
+        return this._onDropItemOnItem(item, targetId);
+      }
+    }
+
     // Only intercept gear items
     if (!item || item.type !== 'gear') return super._onDropItem(event, item);
 
@@ -644,30 +659,16 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
   }
 
   /* istanbul ignore next */
-  async _onDropItemOnItem(event) {
-    event.preventDefault();
-
-    const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
-    if (data.type !== 'Item') return;
-
-    const droppedItem = await Item.implementation.fromDropData(data);
-    if (!droppedItem) return;
-
+  async _onDropItemOnItem(droppedItem, targetId) {
     // Handle armor history drops
     if (droppedItem.type === 'armor-history') {
-      event.stopPropagation();
-
-      // Extract currentTarget reference BEFORE any await operations
-      // (event.currentTarget becomes null after event dispatch completes)
-      const targetItemId = event.currentTarget?.dataset?.itemId;
-
       let historyItem = droppedItem;
       if (!droppedItem.parent) {
         const imported = await Item.create(droppedItem.toObject(), { parent: this.actor });
         historyItem = imported;
       }
 
-      let targetItem = this.actor.items.get(targetItemId);
+      let targetItem = this.actor.items.get(targetId);
 
       if (!targetItem || targetItem.type !== 'armor') {
         const armorItems = this.actor.items.filter(i => i.type === 'armor');
@@ -703,50 +704,28 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
     }
     // Handle ammunition drops on weapons
     else if (droppedItem.type === 'ammunition') {
-      let targetItemId = event.currentTarget.dataset.itemId;
-      let targetItem = this.actor.items.get(targetItemId);
+      const targetItem = this.actor.items.get(targetId);
 
       if (!targetItem || targetItem.type !== 'weapon') return;
-      event.stopPropagation();
-
-      const weaponClass = targetItem.system.class?.toLowerCase();
-      if (weaponClass?.includes('melee')) {
-        ui.notifications.warn('Ammunition cannot be loaded into melee weapons.');
-        return;
-      }
-
-      if (targetItem.system.loadedAmmo) {
-        ui.notifications.warn(`${targetItem.name} already has ammunition loaded.`);
-        return;
-      }
-
       if (!droppedItem.parent || droppedItem.parent.id !== this.actor.id) {
         ui.notifications.warn('Ammunition must be in your inventory to load it.');
         return;
       }
 
-      await targetItem.update({ "system.loadedAmmo": droppedItem.id });
-      ui.notifications.info(`${droppedItem.name} loaded into ${targetItem.name}.`);
+      await installMagazine(this.actor, targetItem, droppedItem.id ?? droppedItem._id);
     }
     // Handle weapon upgrade drops
     else if (droppedItem.type === 'weapon-upgrade') {
-      event.stopPropagation();
-
-      // Extract currentTarget reference BEFORE any await operations
-      // (event.currentTarget becomes null after event dispatch completes)
-      const targetItemId = event.currentTarget?.dataset?.itemId;
+      const targetItem = this.actor.items.get(targetId);
+      if (!targetItem || targetItem.type !== 'weapon') {
+        ui.notifications.warn('Weapon upgrades can only be attached to weapons.');
+        return;
+      }
 
       let upgradeItem = droppedItem;
       if (!droppedItem.parent || droppedItem.parent.id !== this.actor.id) {
         const imported = await Item.create(droppedItem.toObject(), { parent: this.actor });
         upgradeItem = imported;
-      }
-
-      let targetItem = this.actor.items.get(targetItemId);
-
-      if (!targetItem || targetItem.type !== 'weapon') {
-        ui.notifications.warn('Weapon upgrades can only be attached to weapons.');
-        return;
       }
 
       const currentUpgrades = targetItem.system.attachedUpgrades || [];

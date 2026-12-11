@@ -1,5 +1,7 @@
 import { jest } from '@jest/globals';
 import { DeathwatchActorSheetV2 } from '../../src/module/sheets/actor-sheet-v2.mjs';
+import { DropHandlers } from '../../src/module/sheets/shared/handlers/drop-handlers.mjs';
+import { getFireSelectorState } from '../../src/module/helpers/combat/fire-selector.mjs';
 
 /**
  * Tests for item-on-item drop handlers in actor sheet.
@@ -10,7 +12,8 @@ import { DeathwatchActorSheetV2 } from '../../src/module/sheets/actor-sheet-v2.m
  * Root cause: JavaScript event objects reset currentTarget to null after event dispatch.
  * When code uses await (yielding control), currentTarget is lost.
  *
- * Fix: Extract currentTarget reference BEFORE any await operations.
+ * The Foundry drop handler resolves the item before delegating to the
+ * actor sheet. The inventory row remains available via event.target.
  */
 describe('DeathwatchActorSheetV2 - Drop Handlers', () => {
   let mockActor;
@@ -18,6 +21,14 @@ describe('DeathwatchActorSheetV2 - Drop Handlers', () => {
   let mockEvent;
   let mockDroppedItem;
   let mockTargetElement;
+
+  async function dispatchItemDrop(event) {
+    const row = event.currentTarget;
+    event.target = { closest: () => row };
+    const item = await Item.implementation.fromDropData({ type: 'Item' });
+    event.currentTarget = null;
+    return DeathwatchActorSheetV2.prototype._onDropItem.call(sheet, event, item);
+  }
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -76,7 +87,8 @@ describe('DeathwatchActorSheetV2 - Drop Handlers', () => {
 
     // Mock sheet instance
     sheet = {
-      actor: mockActor
+      actor: mockActor,
+      _onDropItemOnItem: DeathwatchActorSheetV2.prototype._onDropItemOnItem
     };
 
     // Mock global Foundry APIs
@@ -105,6 +117,70 @@ describe('DeathwatchActorSheetV2 - Drop Handlers', () => {
         info: jest.fn()
       }
     };
+  });
+
+  describe('Fire Selector ammunition drops', () => {
+    let weapon;
+    let ordinary;
+    let ammo;
+
+    beforeEach(() => {
+      mockActor.id = 'actor1';
+      weapon = mockActor.items.get('weapon123');
+      weapon.system = { class: 'Basic', clip: '28', attachedUpgrades: [{ id: 'selector' }], loadedAmmo: 'standard' };
+      mockActor.items.set('selector', { _id: 'selector', type: 'weapon-upgrade', system: { key: 'fire-selector' } });
+      ordinary = { _id: 'ordinary', name: 'Bolt pistol', type: 'weapon', system: { clip: '12' }, update: jest.fn() };
+      mockActor.items.set(ordinary._id, ordinary);
+      for (const gun of [weapon, ordinary]) {
+        gun.update.mockImplementation(async changes => {
+          for (const [key, value] of Object.entries(changes)) gun.system[key.slice(7)] = value;
+        });
+      }
+      ammo = Object.fromEntries(['standard', 'kraken', 'hellfire', 'spare'].map(id => {
+        const item = { id, _id: id, name: id, type: 'ammunition', parent: mockActor, system: { capacity: { value: 8 } } };
+        mockActor.items.set(id, item);
+        return [id, item];
+      }));
+      mockTargetElement.dataset.itemId = weapon._id;
+      foundry.applications.ux.TextEditor.implementation.getDragEventData.mockReturnValue({ type: 'Item' });
+    });
+
+    async function drop(itemId, target = weapon) {
+      const event = { ...mockEvent, currentTarget: { dataset: { itemId: target._id } } };
+      Item.implementation.fromDropData.mockResolvedValueOnce(ammo[itemId]);
+      await dispatchItemDrop(event);
+    }
+
+    it('seeds the legacy load and enforces capacity and reservations across drop paths', async () => {
+      expect(getFireSelectorState(weapon, mockActor.items).magazineIds).toEqual(['standard']);
+      expect(weapon.update).not.toHaveBeenCalled();
+
+      await drop('kraken');
+      Item.implementation.fromDropData.mockImplementationOnce(async () => {
+        mockEvent.currentTarget = null;
+        return ammo.hellfire;
+      });
+      await DropHandlers._onDropItemOnItem(mockEvent, mockActor);
+      expect(weapon.system).toMatchObject({
+        fireSelectorAmmoIds: ['standard', 'kraken', 'hellfire'],
+        loadedAmmo: 'standard'
+      });
+      await drop('kraken', ordinary);
+      await drop('standard');
+      await drop('spare');
+      expect(weapon.update).toHaveBeenCalledTimes(2);
+      expect(ordinary.update).not.toHaveBeenCalled();
+      await drop('spare', ordinary);
+      expect(ordinary.system.loadedAmmo).toBe('spare');
+    });
+
+    it('serializes overlapping drops and rejects an ordinary weapon’s loaded magazine', async () => {
+      ordinary.system.loadedAmmo = 'hellfire';
+      await Promise.all([drop('kraken'), drop('spare')]);
+      await drop('hellfire');
+      expect(weapon.system.fireSelectorAmmoIds).toEqual(['standard', 'kraken', 'spare']);
+      expect(weapon.update).toHaveBeenCalledTimes(2);
+    });
   });
 
   describe('_onDropItemOnItem - Armor History', () => {
@@ -151,7 +227,7 @@ describe('DeathwatchActorSheetV2 - Drop Handlers', () => {
 
       // Should NOT throw after fix (currentTarget extracted before await)
       await expect(
-        DeathwatchActorSheetV2.prototype._onDropItemOnItem.call(sheet, mockEvent)
+        dispatchItemDrop(mockEvent)
       ).resolves.not.toThrow();
     });
 
@@ -170,7 +246,7 @@ describe('DeathwatchActorSheetV2 - Drop Handlers', () => {
 
       // With fix, this should work even though currentTarget becomes null
       // Without fix, this would throw
-      await DeathwatchActorSheetV2.prototype._onDropItemOnItem.call(sheet, mockEvent);
+      await dispatchItemDrop(mockEvent);
 
       // Verify armor was updated with the history
       const armorItem = Array.from(mockActor.items.values()).find(i => i._id === 'armor123');
@@ -184,7 +260,7 @@ describe('DeathwatchActorSheetV2 - Drop Handlers', () => {
       mockDroppedItem.parent = mockActor;
       mockDroppedItem.id = 'history1'; // Foundry uses .id not ._id
 
-      await DeathwatchActorSheetV2.prototype._onDropItemOnItem.call(sheet, mockEvent);
+      await dispatchItemDrop(mockEvent);
 
       const armorItem = Array.from(mockActor.items.values()).find(i => i._id === 'armor123');
       expect(armorItem.update).toHaveBeenCalledWith({
@@ -237,7 +313,7 @@ describe('DeathwatchActorSheetV2 - Drop Handlers', () => {
 
       // Should NOT throw after fix (currentTarget extracted before await)
       await expect(
-        DeathwatchActorSheetV2.prototype._onDropItemOnItem.call(sheet, mockEvent)
+        dispatchItemDrop(mockEvent)
       ).resolves.not.toThrow();
     });
 
@@ -255,20 +331,21 @@ describe('DeathwatchActorSheetV2 - Drop Handlers', () => {
       });
 
       // With fix, this should work even though currentTarget becomes null
-      await DeathwatchActorSheetV2.prototype._onDropItemOnItem.call(sheet, mockEvent);
+      await dispatchItemDrop(mockEvent);
 
       // Verify weapon was updated with the upgrade
       const weaponItem = Array.from(mockActor.items.values()).find(i => i._id === 'weapon123');
       expect(weaponItem.update).toHaveBeenCalledWith({
         "system.attachedUpgrades": [{ id: 'upgrade1-imported' }]
       });
+      expect(Item.create).toHaveBeenCalledTimes(1);
     });
 
     test('should attach upgrade to weapon item successfully', async () => {
       // Item already in actor inventory
       mockDroppedItem.parent = mockActor;
 
-      await DeathwatchActorSheetV2.prototype._onDropItemOnItem.call(sheet, mockEvent);
+      await dispatchItemDrop(mockEvent);
 
       const weaponItem = Array.from(mockActor.items.values()).find(i => i._id === 'weapon123');
       expect(weaponItem.update).toHaveBeenCalledWith({

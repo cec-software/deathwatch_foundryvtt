@@ -343,6 +343,17 @@
   overflow: hidden;
 }
 
+.deathwatch .fire-selector-ammo {
+  width: 100%;
+  color-scheme: dark;
+}
+
+.deathwatch .fire-selector-ammo,
+.deathwatch .fire-selector-ammo option {
+  background-color: var(--dw-color-bg-primary);
+  color: var(--dw-color-text-primary);
+}
+
 .deathwatch .ammo-inline img {
   flex: 0 0 18px;
   border: none;
@@ -362,10 +373,16 @@
   white-space: nowrap;
 }
 
-.deathwatch .ammo-inline a {
+.deathwatch .ammo-inline .item-control {
   flex: 0 0 auto;
   font-size: 10px;
   margin: 0 1px;
+}
+
+.deathwatch .ammo-inline button.item-control {
+  min-width: 20px;
+  min-height: 20px;
+  padding: 0 2px;
 }
 
 .deathwatch .items-list .item-armor,

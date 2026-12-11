@@ -64,6 +64,68 @@ describe('Ranged Combat with Preset Options', () => {
     setupQualityPack([]);
   });
 
+  function setupSelectorAttack() {
+    const actor = makeActor();
+    const standard = { type: 'ammunition', system: { capacity: { value: 12 } }, update: jest.fn() };
+    const kraken = { type: 'ammunition', system: { capacity: { value: 8 } }, update: jest.fn() };
+    actor.items = new Map([
+      ['standard', standard], ['kraken', kraken],
+      ['selector', { type: 'weapon-upgrade', system: { key: 'fire-selector' } }]
+    ]);
+    actor.sheet = { render: jest.fn() };
+    const weapon = makeWeapon({
+      loadedAmmo: 'kraken', effectivePenetration: 8, effectiveRange: 150,
+      attachedUpgrades: [{ id: 'selector' }], fireSelectorAmmoIds: ['standard', 'kraken']
+    });
+    const switchMagazine = () => Object.assign(weapon.system, {
+      loadedAmmo: 'standard', effectivePenetration: 5, effectiveRange: 100
+    });
+    return { actor, weapon, standard, kraken, switchMagazine };
+  }
+
+  it('rejects a stale selector dialog before rolling or deducting ammo', async () => {
+    const { actor, weapon, standard, kraken, switchMagazine } = setupSelectorAttack();
+    const dialog = jest.spyOn(foundry.applications.api.DialogV2, 'wait').mockImplementation(async ({ buttons }) => {
+      switchMagazine();
+      await buttons[0].callback(null, null, {
+        element: { querySelector: () => ({ value: '0', checked: false }) }
+      });
+    });
+    const originalRoll = global.Roll;
+    global.Roll = jest.fn();
+    try {
+      await RangedCombatHelper.attackDialog(actor, weapon);
+      expect(ui.notifications.warn).toHaveBeenCalledWith('The active magazine changed. Reopen the attack dialog.');
+      expect(global.Roll).not.toHaveBeenCalled();
+      expect(kraken.update).not.toHaveBeenCalled();
+      expect(standard.update).not.toHaveBeenCalled();
+    } finally {
+      global.Roll = originalRoll;
+      dialog.mockRestore();
+    }
+  });
+
+  it('keeps the attack profile and deducts from Kraken after a switch during the roll', async () => {
+    const { actor, weapon, standard, kraken, switchMagazine } = setupSelectorAttack();
+    const chat = jest.spyOn(CombatHelper, 'createAttackChatMessage').mockResolvedValue();
+    const tokens = jest.spyOn(CombatHelper, 'getAttackTokens').mockReturnValue({});
+    const originalRoll = global.Roll;
+    global.Roll = jest.fn(() => ({ evaluate: async () => {
+      switchMagazine();
+      return { total: 30 };
+    } }));
+    try {
+      await RangedCombatHelper.attackDialog(actor, weapon, { skipDialog: true });
+      expect(chat.mock.calls[0][5].attackResult.damageProfile).toMatchObject({ penetration: 8, range: 150 });
+      expect(kraken.update).toHaveBeenCalledWith({ 'system.capacity.value': 7 });
+      expect(standard.update).not.toHaveBeenCalled();
+    } finally {
+      global.Roll = originalRoll;
+      chat.mockRestore();
+      tokens.mockRestore();
+    }
+  });
+
   it.each([
     ['successful attack', false, false],
     ['jam and premature detonation', true, true]

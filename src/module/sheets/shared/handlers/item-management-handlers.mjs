@@ -2,6 +2,7 @@ import { ErrorHandler } from '../../../helpers/error-handler.mjs';
 import { Validation } from '../../../helpers/validation.mjs';
 import { onManageActiveEffect } from '../../../helpers/effects.mjs';
 import { ModifierHelper } from '../../../helpers/character/modifiers.mjs';
+import { detachUpgrade, removeMagazine } from './ammunition-handlers.mjs';
 
 /**
  * Handles item management operations (equip, create, delete) and related actions.
@@ -88,7 +89,7 @@ export class ItemManagementHandlers {
       const weapon = Validation.requireDocument(actor.items.get(weaponId), 'Weapon', 'Remove Ammo');
       Validation.requireDocument(actor.items.get(ammoId), 'Ammunition', 'Remove Ammo');
 
-      await weapon.update({ "system.loadedAmmo": null });
+      if (!await removeMagazine(actor, weapon, ammoId)) return;
       ui.notifications.info('Ammunition removed.');
     }, 'Remove Ammunition'));
 
@@ -106,10 +107,7 @@ export class ItemManagementHandlers {
       const weaponId = $(ev.currentTarget).data('weaponId');
       const weapon = Validation.requireDocument(actor.items.get(weaponId), 'Weapon', 'Remove Upgrade');
 
-      const currentUpgrades = weapon.system.attachedUpgrades || [];
-      const updatedUpgrades = currentUpgrades.filter(u => u.id !== upgradeId);
-
-      await weapon.update({ "system.attachedUpgrades": updatedUpgrades });
+      if (!await detachUpgrade(actor, weapon, upgradeId)) return;
       ui.notifications.info('Weapon upgrade removed.');
     }, 'Remove Weapon Upgrade'));
   }
