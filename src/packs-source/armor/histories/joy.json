@@ -10,10 +10,20 @@
     "modifiers": [
       {
         "_id": "deathisjoy0000001",
-        "name": "Death is Joy - Critical Damage",
+        "name": "Death is Joy - Melee Critical Damage",
         "modifier": 2,
         "type": "equipment",
         "effectType": "critical-damage",
+        "valueAffected": "melee",
+        "enabled": true
+      },
+      {
+        "_id": "deathisjoy0000003",
+        "name": "Death is Joy - Ranged Critical Damage",
+        "modifier": 2,
+        "type": "equipment",
+        "effectType": "critical-damage",
+        "valueAffected": "ranged",
         "enabled": true
       },
       {

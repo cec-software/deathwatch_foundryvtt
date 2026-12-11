@@ -6,16 +6,16 @@
   "system": {
     "book": "Deathwatch Core Rulebook",
     "page": "163",
-    "head": 10,
+    "head": 12,
     "body": 12,
-    "left_arm": 10,
-    "right_arm": 10,
-    "left_leg": 10,
-    "right_leg": 10,
+    "left_arm": 12,
+    "right_arm": 12,
+    "left_leg": 12,
+    "right_leg": 12,
     "req": 60,
     "renown": "Hero",
     "attachedHistories": [],
-    "description": "<p>Artificer Armour is a masterwork of the Adeptus Mechanicus, individually crafted by skilled Techmarines and Artificers. Each suit is unique, incorporating advanced materials and arcane technologies that provide superior protection compared to standard Power Armour. These suits are often adorned with intricate designs, purity seals, and personal heraldry.</p><p>Artificer Armour is highly prized and typically reserved for veteran warriors, officers, and heroes of the Chapter who have earned such a prestigious honor through countless battles.</p>",
+    "description": "<p>Artificer Armour is a masterwork of the Adeptus Mechanicus, individually crafted by skilled Techmarines and Artificers. Each suit is unique, incorporating advanced materials and arcane technologies that provide superior protection compared to standard Power Armour. These suits are often adorned with intricate designs, purity seals, and personal heraldry.</p><p>Artificer Armour is highly prized and typically reserved for veteran warriors, officers, and heroes of the Chapter who have earned such a prestigious honor through countless battles.</p><p><b>Acquisition:</b> Artificer armour is obtained as Signature Gear. Techmarines require Distinguished Renown. Roll twice on the Power Armour History table for this suit.</p>",
     "modifiers": [
       {
         "_id": "8a9a28be7dfc0e5b",

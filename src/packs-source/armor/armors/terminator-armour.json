@@ -15,7 +15,7 @@
     "req": 100,
     "renown": "Famed",
     "attachedHistories": [],
-    "description": "<p>Tactical Dreadnought Armour, commonly known as Terminator Armour, is the most powerful personal armor available to the Adeptus Astartes. These massive suits are relics from the Dark Age of Technology, combining thick ceramite plates with an exoskeleton that allows the wearer to move despite the immense weight. Each suit is a priceless artifact, maintained and revered by the Chapter.</p><p>Terminator Armour provides unparalleled protection and is equipped with a teleport homer, allowing for precision deep strikes into the heart of battle. Only the most veteran warriors of the 1st Company are honored to wear these legendary suits.</p>",
+    "description": "<p>Tactical Dreadnought Armour, commonly known as Terminator Armour, is the most powerful personal armor available to the Adeptus Astartes. These massive suits are relics from the Dark Age of Technology, combining thick ceramite plates with an exoskeleton that allows the wearer to move despite the immense weight. Each suit is a priceless artifact, maintained and revered by the Chapter.</p><p>Terminator Armour provides unparalleled protection and is equipped with a teleport homer, allowing for precision deep strikes into the heart of battle. Only the most veteran warriors of the 1st Company are honored to wear these legendary suits.</p><p><b>Crux Terminatus:</b> Protection Rating 35 with no chance of Overload. Roll once on the Power Armour History table.</p><p><b>Requisition:</b> The listed 100 includes 60 for the suit and at least 40 to arm it.</p>",
     "modifiers": [
       {
         "_id": "c1f9f59c5c38f35b",

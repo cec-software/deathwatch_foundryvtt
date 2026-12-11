@@ -13,7 +13,7 @@
         "name": "Titanic Strength",
         "modifier": "10",
         "type": "equipment",
-        "effectType": "characteristic",
+        "effectType": "characteristic-post-multiplier",
         "valueAffected": "str",
         "enabled": true
       }
