@@ -66,6 +66,12 @@ Compendium updates and existing characters:
         Pending | Demeanours | Match renamed entries by stable source ID or an explicit legacy mapping. Preserve embedded IDs and player edits.
         Pending | Psychic powers | Update the 12 corrected damage formulas, War Cry's opposed flag, Wings of Sanguinius's description, Astrotelepathy's action label, Onslaught's citation, and Tyranid Psychic Scream's description. Wings retains Sustained: Yes with Free Action upkeep in the description. Match each power by source ID, including powers embedded in older Zoanthrope and Hive Tyrant copies. Keep the Black Crusade Psychic Scream distinct.
 
+        Pending | Specialties and special abilities | Match the ten corrected special abilities by compendium source ID. Update page citations for Guardian of Purity (72 to 69), Bolter Assault (229 to 221), Immovable Defence, Pack Tactics, and Rally Cry (224 to 225). Correct the book title for Tales of the Void, Weak Spot, and Tactical Reassessment. Carry forward the description copyedits for Wings of Angels and Tactical Expertise. Preserve embedded IDs, chosen abilities, and any campaign edits.
+
+Specialties and mode abilities:
+    TODO: Honor specialty starting benefits during character creation. The specialty drop currently creates the embedded item and sets specialtyId. During setup, grant the published starting skills and talents and prompt when the specialty offers a choice of ability. Start with the Assault Marine's trained Pilot (Personal), Swift Attack, and choice of Wings of Angels or Wrathful Descent (Core Rulebook p. 73). Prevent duplicate grants and preserve player choices and existing advances when reopening or migrating a character.
+    TODO: Track the lifetime of Squad Mode activations, including non-sustained abilities that last the encounter. Spend Cohesion once per activation, allow eligible squad members to use the active ability, and expire it at combat end or as the individual ability specifies. Allow repeat activation and charge Cohesion again for short-duration exceptions as specified. Verify sustained abilities through mission end or voluntary deactivation, and cover Tactical Expertise's Command Test and sharing duration. See Living Errata v1.1 PDF pp. 2 and 5.
+
 Modifier-System:
 
 Orks:
