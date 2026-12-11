@@ -44,6 +44,12 @@ Psychic Powers:
     TODO: Add powers from Black Crusade
     TODO: Add chapter specific psychic Powers from First Founding and Honor the Chapter
 
+Compendium updates and existing characters:
+    HIGH PRIORITY TODO: Add a versioned pack migration or GM-run update tool. Foundry imports independent copies, so revised armour AP, ammunition rules, cybernetics, and other pack corrections can be missed on characters already in play. Update existing documents in place without requiring players to rebuild their sheets.
+    Match items using a stable pack ID and recorded compendium source, such as _stats.compendiumSource or flags.core.sourceId. Some entries, including demeanours, currently get generated IDs at build time. Plan stable IDs and explicit mappings for older copies before relying on source IDs. Report ambiguous and unmatched items for review.
+    Preview which actors, items, and fields will change. Apply only the fields covered by each correction and preserve embedded item IDs, equipped state, remaining ammunition, quantities, attached histories and upgrades, and intentional campaign edits. Report conflicts where a field has changed since the previous pack version.
+    Track which migration versions are applied so rerunning an update is safe. Test on a copy of an existing world with changed and unchanged items, older imports, and linked and unlinked actors or tokens. Confirm that new imports already use the updated data.
+
 Modifier-System:
 
 Orks:
