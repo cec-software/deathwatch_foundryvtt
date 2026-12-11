@@ -7,6 +7,11 @@ Skills:
 Traits
 
 Talents:
+    TODO: Scope weapon damage modifiers to attack type. Crushing Blow gives +2 melee damage and Mighty Shot gives +2 ranged damage. Add an attack type restriction and test both talents with melee and ranged attacks, including actors with both talents.
+    TODO: Scope Scourge of Heretics and Slayer of Daemons to eligible melee targets for both their +10 WS and +2 damage. Use a GM-controlled heretic designation and the Daemonic trait respectively. Test the existing Hunter of Aliens restriction alongside these. Address old unconditional modifiers on actor-owned copies.
+    TODO: Apply Machinator Array's characteristic adjustments after Unnatural Characteristics. Verify that +10 Strength and Toughness add one bonus point each after multiplication and test the negative Agility and Fellowship adjustments, including threshold crossings and Unnatural variants. See Living Errata v1.1 PDF p. 3.
+    TODO: Limit Armor-Monger to locations covered by worn armour and account for daily preparation. Model The Flesh is Weak as stacking non-Primitive Machine Armour Points even without worn armour. Preserve repeat purchases and avoid counting both the talent's old armour modifier and the Machine Trait.
+    TODO: Automate Stalwart Defence as an active stance when combat supports its prerequisites, Fate Point and Full Action cost, movement and Dodge restrictions, one Parry per successful strike even beyond normal Reactions, damage reduction, and outnumbering exception. See Living Errata v1.1 PDF p. 3.
 
 Weapon Upgrade:
 
@@ -67,6 +72,7 @@ Compendium updates and existing characters:
         Pending | Psychic powers | Update the 12 corrected damage formulas, War Cry's opposed flag, Wings of Sanguinius's description, Astrotelepathy's action label, Onslaught's citation, and Tyranid Psychic Scream's description. Wings retains Sustained: Yes with Free Action upkeep in the description. Match each power by source ID, including powers embedded in older Zoanthrope and Hive Tyrant copies. Keep the Black Crusade Psychic Scream distinct.
 
         Pending | Specialties and special abilities | Match the ten corrected special abilities by compendium source ID. Update page citations for Guardian of Purity (72 to 69), Bolter Assault (229 to 221), Immovable Defence, Pack Tactics, and Rally Cry (224 to 225). Correct the book title for Tales of the Void, Weak Spot, and Tactical Reassessment. Carry forward the description copyedits for Wings of Angels and Tactical Expertise. Preserve embedded IDs, chosen abilities, and any campaign edits.
+        Pending | Talents | Update Combat Master and Heightened Senses (Sight) citations and carry forward the verified text corrections for Heightened Senses (Sight), Machinator Array, Stalwart Defence, The Flesh is Weak, and Armor-Monger. Migrate Kroot Shaper copies from legacy talent tal00000000285 to trait trt000000000041, preserving the two-point allowance and any Fate Points already spent. Retain the old talent source for compatibility until the migration handles older copies. Add the modifier field changes to this tally as talent combat automation is implemented.
 
 Specialties and mode abilities:
     TODO: Honor specialty starting benefits during character creation. The specialty drop currently creates the embedded item and sets specialtyId. During setup, grant the published starting skills and talents and prompt when the specialty offers a choice of ability. Start with the Assault Marine's trained Pilot (Personal), Swift Attack, and choice of Wings of Angels or Wrathful Descent (Core Rulebook p. 73). Prevent duplicate grants and preserve player choices and existing advances when reopening or migrating a character.

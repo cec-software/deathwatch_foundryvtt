@@ -186,19 +186,16 @@
     },
     {
       "_id": "eitau08000000010",
-      "_sourceId": "tal00000000285",
-      "name": "Touched by the Fates",
-      "type": "talent",
-      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "name": "Touched by the Fates (2)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
       "system": {
-        "book": "Mark Of the Xenos",
-        "page": "15",
-        "prerequisite": "",
-        "benefit": "Possesses Fate Points for narrative use",
-        "description": "<p>This character has been touched by fate and possesses Fate Points that can be used to alter destiny. <strong>The Kroot Shaper possesses 2 Fate Points.</strong></p><p>Fate Points allow a character to re-roll a failed Test, avoid death, or perform other remarkable feats as determined by the GM. Once spent, Fate Points are typically not replenished for NPCs, though exceptional circumstances or GM discretion may allow it.</p><p><em>Note: This talent is primarily narrative for NPCs and represents the character's exceptional destiny and resilience.</em></p>",
-        "compendiumId": "tal00000000285",
+        "book": "Core Rulebook",
+        "page": "135",
+        "description": "<p>The NPC has a number of Fate Points shown in parentheses after the trait. He may use these Fate Points in exactly the same way as Player Characters and may even 'burn' a Fate Point to survive death and destruction at the GM's discretion. The rules for Righteous Fury also apply to this NPC.</p>",
         "modifiers": []
-      }
+      },
+      "_sourceId": "trt000000000041"
     },
     {
       "_id": "eitau08000000011",

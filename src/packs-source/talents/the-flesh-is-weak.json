@@ -8,7 +8,7 @@
     "page": "128",
     "prerequisite": "Mechanicus or Techmarine Implants",
     "benefit": "Gain Machine Trait with AP equal to times taken (can be taken multiple times)",
-    "description": "<p>The character's body has undergone significant bionic replacement to the point where he is far more machine than man. <b>This Talent grants the character the Machine Trait (see page 133) with Armour Points equal to the number of times this Talent has been taken. The character may purchase this Talent multiple times in accordance with his Career Path. In this case, note the number of times this Talent has been taken, such as The Flesh is Weak 3.</b></p>",
+    "description": "<p>The character's body has undergone significant bionic replacement to the point where he is far more machine than man. <b>This Talent grants the character the Machine Trait (see page 133) with Armour Points equal to the number of times this Talent has been taken. The character may purchase this Talent multiple times in accordance with his Career Path. In this case, note the number of times this Talent has been taken, such as The Flesh is Weak 3.</b> These Armour Points stack with those of worn armour and count as non-Primitive Armour.</p>",
     "compendiumId": "tal00000000257",
     "modifiers": [
       {
