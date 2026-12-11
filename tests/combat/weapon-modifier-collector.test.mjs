@@ -20,8 +20,8 @@ describe('WeaponModifierCollector', () => {
     system.parent = weapon;
 
     for (const [loadedAmmo, range, penetration, furyThreshold] of [
-      [standard._id, 100, 5, 10], [kraken._id, 150, 8, 10],
-      [hellfire._id, 100, 5, 9], [standard._id, 100, 5, 10]
+      [standard._id, 100, 4, 10], [kraken._id, 150, 8, 10],
+      [hellfire._id, 100, 4, 9], [standard._id, 100, 4, 10]
     ]) {
       system.loadedAmmo = loadedAmmo;
       system._applyOwnModifiers();
