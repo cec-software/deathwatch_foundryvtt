@@ -10,7 +10,7 @@
     "quantity": 1,
     "req": 5,
     "renown": "",
-    "description": "<p>The Adeptus Astartes fill their large fragmentation (or frag) grenades and missiles with powerful explosives and aerodynamic metallic shards. The high velocity shrapnel created when they detonate is deadly against common infantry.</p><p><b>Damage:</b> 2d10 Explosive, Pen 4</p><p><b>Qualities:</b> Blast (5), Devastating (1)</p><p><b>Used with:</b> Missile Launchers (Cyclone, Soundstrike, Armoursbane)</p>",
+    "description": "<p>The Adeptus Astartes fill their large fragmentation (or frag) grenades and missiles with powerful explosives and aerodynamic metallic shards. The high velocity shrapnel created when they detonate is deadly against common infantry.</p><p><b>Damage:</b> 2d10 Explosive, Pen 4</p><p><b>Qualities:</b> Blast (5), Devastating (1)</p><p><b>Used with:</b> Missile Launchers (Cyclone, Soundstrike, Armoursbane)</p><p><b>Requisition:</b> A standard supply is included when a missile launcher is requisitioned. The listed 5 Requisition applies only to requests deemed excessive.</p>",
     "modifiers": [
       {
         "_id": "frag000000000001",
