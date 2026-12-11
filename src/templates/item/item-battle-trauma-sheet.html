@@ -34,6 +34,8 @@
         <label>Trigger Type:</label>
         <select name="system.triggerType">
           <option value="always" {{#if (eq system.triggerType "always")}}selected{{/if}}>Always Active</option>
+          <option value="missionStart" {{#if (eq system.triggerType "missionStart")}}selected{{/if}}>At Mission Start</option>
+          <option value="gmChosen" {{#if (eq system.triggerType "gmChosen")}}selected{{/if}}>On a GM-Chosen Trigger</option>
           <option value="combat" {{#if (eq system.triggerType "combat")}}selected{{/if}}>During Combat</option>
           <option value="righteousFury" {{#if (eq system.triggerType "righteousFury")}}selected{{/if}}>On Righteous Fury</option>
           <option value="psychicPower" {{#if (eq system.triggerType "psychicPower")}}selected{{/if}}>When Using Psychic Powers</option>

@@ -1,7 +1,7 @@
 {
   "_id": "bt-table00000001",
   "name": "Battle Trauma Table",
-  "description": "<p>Table for determining Battle Traumas when a character fails an Insanity Test.</p><p>Roll 1d10 to determine which Battle Trauma is gained. If the character already has that trauma, reroll.</p><p>Source: Deathwatch Core Rulebook p. 217</p>",
+  "description": "<p>Table for determining Battle Traumas when a character fails an Insanity Test.</p><p>Roll 1d10 to determine which Battle Trauma is gained. If the character already has that trauma, reroll.</p><p>Source: Deathwatch Core Rulebook, Table 9–9 (introduced on p. 279)</p>",
   "img": "systems/deathwatch/icons/tables/table.webp",
   "formula": "1d10",
   "replacement": true,
