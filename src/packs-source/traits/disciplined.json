@@ -5,8 +5,8 @@
   "img": "systems/deathwatch/icons/generic/traits.webp",
   "system": {
     "book": "Core Rulebook",
-    "page": "130",
-    "description": "<p>The horde is made up of hardened and well-disciplined troops who do not break and flee even after having sustained terrible casualties. The horde with this trait does not suffer the –10 penalty to Willpower tests to resist breaking if it is below 50% of its starting magnitude. Also, it does not automatically break (see page 360) if it is below 25% of its starting Magnitude.</p>",
+    "page": "131",
+    "description": "<p>Hardened, disciplined troops can hold even after severe casualties. Below 50% of its starting Magnitude, the Horde makes its Willpower Test to resist breaking without the usual –10 penalty. Below 25% of its starting Magnitude, it makes a Willpower Test at –10 to resist breaking (see page 360).</p>",
     "modifiers": []
   }
 }

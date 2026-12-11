@@ -5,6 +5,10 @@ Mental State:
 Skills:
 
 Traits
+    TODO: Count trait-sourced Armour Points from Armour Plating, Machine, and Natural Armour once. The current calculation can add them to equipped armour and then again as natural armour. Verify equipped and unarmoured actors, hit locations, and attacks that ignore natural armour.
+    TODO: Apply Unnatural Speed after Size and other adjustments to Agility Bonus used for movement. Verify Half, Full, Charge, and Run with Size adjustments and Quadruped. Example: Agility Bonus 4 with Hulking and Unnatural Speed gives Half Move 10 metres (Core Rulebook p. 136).
+    TODO: Enforce Blind at test resolution. Automatically fail Ballistic Skill and vision-based tests, impose −30 on Weapon Skill and other applicable tests, and account for the existing −100 BS and −30 WS modifiers when migrating actor copies so penalties are not applied twice (Core Rulebook p. 130).
+    TODO: Suppress Fieldcraft and Unnatural Perception for Kroot with armour above 3 AP. Test 3 AP and 4 AP, changing equipped armour, and existing Kroot actor copies. Preserve the three +10 Fieldcraft skill bonuses when eligible (Mark of the Xenos p. 15).
 
 Talents:
     TODO: Scope weapon damage modifiers to attack type. Crushing Blow gives +2 melee damage and Mighty Shot gives +2 ranged damage. Add an attack type restriction and test both talents with melee and ranged attacks, including actors with both talents.
@@ -73,6 +77,7 @@ Compendium updates and existing characters:
 
         Pending | Specialties and special abilities | Match the ten corrected special abilities by compendium source ID. Update page citations for Guardian of Purity (72 to 69), Bolter Assault (229 to 221), Immovable Defence, Pack Tactics, and Rally Cry (224 to 225). Correct the book title for Tales of the Void, Weak Spot, and Tactical Reassessment. Carry forward the description copyedits for Wings of Angels and Tactical Expertise. Preserve embedded IDs, chosen abilities, and any campaign edits.
         Pending | Talents | Update Combat Master and Heightened Senses (Sight) citations and carry forward the verified text corrections for Heightened Senses (Sight), Machinator Array, Stalwart Defence, The Flesh is Weak, and Armor-Monger. Migrate Kroot Shaper copies from legacy talent tal00000000285 to trait trt000000000041, preserving the two-point allowance and any Fate Points already spent. Retain the old talent source for compatibility until the migration handles older copies. Add the modifier field changes to this tally as talent combat automation is implemented.
+        Pending | Traits | Update Disciplined (Horde) trt000000000012 to p. 131 and carry forward the corrected breaking rule, including the embedded Renegade Militia Horde trait. Update Unnatural Characteristic (Weapon Skill) trt000000000066 from Black Crusade p. 361 to Core Rulebook p. 136. Preserve embedded IDs, current Magnitude, and any custom characteristic multiplier.
 
 Specialties and mode abilities:
     TODO: Honor specialty starting benefits during character creation. The specialty drop currently creates the embedded item and sets specialtyId. During setup, grant the published starting skills and talents and prompt when the specialty offers a choice of ability. Start with the Assault Marine's trained Pilot (Personal), Swift Attack, and choice of Wings of Angels or Wrathful Descent (Core Rulebook p. 73). Prevent duplicate grants and preserve player choices and existing advances when reopening or migrating a character.
