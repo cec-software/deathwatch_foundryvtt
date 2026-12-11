@@ -7,6 +7,27 @@ describe('ItemHandlers', () => {
   });
 
   describe('processItems', () => {
+    it('lists installed magazines once and excludes them from loose ammunition', () => {
+      const ammo = ['standard', 'kraken', 'ordinary-ammo', 'loose'].map((_id, i) => ({
+        _id, name: _id, type: 'ammunition', system: { capacity: { value: i + 1, max: 28 } }
+      }));
+      const selector = { _id: 'selector', type: 'weapon-upgrade', system: { key: 'fire-selector' } };
+      const weapons = [
+        { _id: 'bolter', type: 'weapon', system: {
+          attachedUpgrades: [{ id: 'selector' }], loadedAmmo: 'kraken',
+          fireSelectorAmmoIds: ['standard', 'kraken', 'kraken', 'missing']
+        } },
+        { _id: 'pistol', type: 'weapon', system: { loadedAmmo: 'ordinary-ammo' } }
+      ];
+      const result = ItemHandlers.processItems([...weapons, ...ammo, selector]);
+      expect(result.weapons[0].selectorMagazines).toEqual([
+        { id: 'standard', name: 'standard', capacity: { value: 1, max: 28 }, active: false },
+        { id: 'kraken', name: 'kraken', capacity: { value: 2, max: 28 }, active: true }
+      ]);
+      expect(result.weapons[1].loadedAmmoItem).toBe(ammo[2]);
+      expect(result.ammunition).toEqual([ammo[3]]);
+    });
+
     it('should categorize implants correctly', () => {
       const items = [
         {

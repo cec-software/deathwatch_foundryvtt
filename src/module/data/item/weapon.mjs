@@ -26,6 +26,8 @@ export default class DeathwatchWeapon extends DeathwatchItemBase {
     schema.reload = new fields.StringField({ initial: "", blank: true });
     schema.jammed = new fields.BooleanField({ initial: false });
     schema.loadedAmmo = new fields.StringField({ initial: null, nullable: true });
+    schema.fireSelectorAmmoIds = new fields.ArrayField(new fields.StringField(), { initial: [] });
+    schema.jammedAmmoId = new fields.StringField({ initial: null, nullable: true });
     schema.attachedQualities = new fields.ArrayField(new fields.ObjectField(), { initial: [] });
     schema.attachedUpgrades = new fields.ArrayField(new fields.ObjectField(), { initial: [] });
     schema.doublesStrengthBonus = new fields.BooleanField({ initial: false });
@@ -84,6 +86,13 @@ export default class DeathwatchWeapon extends DeathwatchItemBase {
 
     // Use WeaponModifierCollector to get all weapon modifiers (weapon + upgrades + ammo)
     const weaponMods = WeaponModifierCollector.collectWeaponModifiers(weapon, actor, {});
+
+    // Actor preparation can reapply modifiers to the same embedded item.
+    delete this.effectiveDamage;
+    delete this.effectivePenetration;
+    delete this.effectiveRof;
+    delete this.effectiveBlast;
+    delete this.effectiveFelling;
 
     const baseDmg = this.dmg || this.damage;
 

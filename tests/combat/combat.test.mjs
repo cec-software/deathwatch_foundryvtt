@@ -13,14 +13,14 @@ describe('CombatHelper', () => {
         { total: 24, render: async () => '' },
         '', 'ranged',
         {
-          attackResult: { targetNumber: 60, hits: 0, aim: 0, distance: 0 },
+          attackResult: { targetNumber: 60, hits: 0, aim: 0, distance: 0, damageProfile: { penetration: 8 } },
           targetToken: { id: 't', document: { parent: { id: 's' } } }
         }
       );
       expect(createMessage.mock.calls[0][0].flags.deathwatch.attackResult).toEqual({
         actorUuid: 'Actor.a', weaponUuid: 'Actor.a.Item.w', attackType: 'ranged',
         roll: 24, targetNumber: 60, hits: 0, aim: 0, distance: 0,
-        calledShotLocation: null, rangeLabel: null,
+        calledShotLocation: null, rangeLabel: null, damageProfile: { penetration: 8 },
         sourceToken: null, targetToken: { sceneId: 's', tokenId: 't' }
       });
     } finally {
@@ -341,6 +341,21 @@ describe('CombatHelper', () => {
       await CombatHelper.clearJam(mockActor, mockWeapon);
 
       expect(mockWeapon.update).not.toHaveBeenCalledWith({ 'system.jammed': false });
+    });
+
+    it('empties only the magazine that jammed after switching to another', async () => {
+      const kraken = { update: jest.fn() };
+      const standard = { update: jest.fn() };
+      mockActor.items = new Map([['kraken', kraken], ['standard', standard]]);
+      Object.assign(mockWeapon.system, {
+        loadedAmmo: 'standard', jammedAmmoId: 'kraken', fireSelectorAmmoIds: ['kraken', 'standard']
+      });
+
+      await CombatHelper.clearJam(mockActor, mockWeapon);
+
+      expect(kraken.update).toHaveBeenCalledWith({ 'system.capacity.value': 0 });
+      expect(standard.update).not.toHaveBeenCalled();
+      expect(mockWeapon.update).toHaveBeenCalledWith({ 'system.jammed': false, 'system.jammedAmmoId': null });
     });
 
     it('creates chat message with result', async () => {

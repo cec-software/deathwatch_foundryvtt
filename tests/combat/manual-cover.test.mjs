@@ -4,6 +4,27 @@ import { CombatDialogHelper } from '../../src/module/helpers/combat/combat-dialo
 import { ChatMessageBuilder } from '../../src/module/helpers/ui/chat-message-builder.mjs';
 
 describe('manual ranged cover', () => {
+  it.each([[{ penetration: 8 }, 8], [undefined, 5]])('uses recorded penetration when present', async (damageProfile, pen) => {
+    const wait = jest.spyOn(foundry.applications.api.DialogV2, 'wait').mockResolvedValue();
+    const flavor = jest.spyOn(ChatMessageBuilder, 'createDamageFlavor');
+    const originalRoll = global.Roll;
+    global.Roll = jest.fn(() => ({ evaluate: async () => ({ total: 12, toMessage: jest.fn() }) }));
+    const actor = { items: [], system: { characteristics: {}, canRighteousFury: () => false } };
+    const weapon = { name: 'Bolter', system: { dmg: '1d10', class: 'Basic', penetration: 5 } };
+    try {
+      await CombatHelper.weaponDamageRoll(actor, weapon, { attackResult: { hits: 1, damageProfile } });
+      const values = { '#attackRoll': '24', '#targetNumber': '50', '#numHits': '1' };
+      await wait.mock.calls[0][0].buttons[0].callback(null, null, {
+        element: { querySelector: selector => ({ value: values[selector] }) }
+      });
+      expect(flavor.mock.calls[0][5]).toBe(pen);
+    } finally {
+      global.Roll = originalRoll;
+      wait.mockRestore();
+      flavor.mockRestore();
+    }
+  });
+
   test('applies penetration once to the combined protection', () => {
     const result = CombatDialogHelper.calculateDamageResult({
       damage: 18, armorValue: 8, coverArmorPoints: 4, penetration: 5, toughnessBonus: 4

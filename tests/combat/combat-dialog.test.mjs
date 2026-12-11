@@ -353,6 +353,20 @@ describe('CombatDialogHelper', () => {
 });
 
 describe('validateWeaponForAttack', () => {
+  it.each(['empty', 'missing', 'uninstalled'])('rejects a selector with an %s active magazine', reason => {
+    const weapon = { name: 'Bolter', system: {
+      clip: '28', loadedAmmo: 'kraken', attachedUpgrades: [{ id: 'selector' }],
+      fireSelectorAmmoIds: reason === 'uninstalled' ? ['other'] : ['kraken']
+    } };
+    const items = new Map([['selector', { type: 'weapon-upgrade', system: { key: 'fire-selector' } }]]);
+    if (reason !== 'missing') {
+      items.set('kraken', { type: 'ammunition', system: { capacity: { value: reason === 'empty' ? 0 : 8 } } });
+    }
+    expect(CombatDialogHelper.validateWeaponForAttack(weapon, { items })).toEqual({
+      valid: false, message: 'Bolter is out of ammunition!'
+    });
+  });
+
   it('returns invalid if weapon is jammed', () => {
     const weapon = { name: 'Bolter', system: { jammed: true } };
     const actor = { items: { get: () => null } };

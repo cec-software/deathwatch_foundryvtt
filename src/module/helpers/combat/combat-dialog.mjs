@@ -1,5 +1,6 @@
 import { AIM_MODIFIERS, RATE_OF_FIRE_MODIFIERS, COMBAT_PENALTIES, SIZE_HIT_MODIFIERS, ROLL_CONSTANTS } from "../constants/index.mjs";
 import { Sanitizer } from "../sanitizer.mjs";
+import { getActorFireSelectorState } from './fire-selector.mjs';
 
 export class CombatDialogHelper {
 
@@ -200,11 +201,14 @@ export class CombatDialogHelper {
       const hasAmmoManagement = clip && clip !== '—' && clip !== '-' && clip !== '';
 
       if (hasAmmoManagement) {
-        if (!weapon.system.loadedAmmo) {
-          return { valid: false, message: `${safeWeaponName} has no ammunition loaded!` };
+        const selector = getActorFireSelectorState(weapon, actor);
+        const ammoId = selector.enabled ? selector.activeAmmoId : weapon.system.loadedAmmo;
+        if (!ammoId) {
+          const reason = weapon.system.loadedAmmo ? 'is out of ammunition' : 'has no ammunition loaded';
+          return { valid: false, message: `${safeWeaponName} ${reason}!` };
         }
-        const loadedAmmo = actor.items.get(weapon.system.loadedAmmo);
-        if (!loadedAmmo || loadedAmmo.system.capacity.value <= 0) {
+        const loadedAmmo = actor.items.get(ammoId);
+        if (!(loadedAmmo?.system.capacity?.value > 0)) {
           return { valid: false, message: `${safeWeaponName} is out of ammunition!` };
         }
       }
@@ -390,7 +394,7 @@ export class CombatDialogHelper {
     const hasAmmoManagement = clip && clip !== '—' && clip !== '-' && clip !== '';
     const loadedAmmo = hasAmmoManagement && weapon.system.loadedAmmo
       ? actor.items.get(weapon.system.loadedAmmo) : null;
-    const currentAmmo = loadedAmmo?.system.capacity.value || 0;
+    const currentAmmo = loadedAmmo?.system.capacity?.value || 0;
     const safeWeaponName = Sanitizer.escape(weapon.name);
 
     if (rofOption === 1) {

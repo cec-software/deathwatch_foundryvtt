@@ -1,3 +1,5 @@
+import { getActorFireSelectorState } from './fire-selector.mjs';
+
 /**
  * WeaponModifierCollector
  *
@@ -63,7 +65,8 @@ export class WeaponModifierCollector {
 
     // Collect from loaded ammo
     if (weapon.system.loadedAmmo && actor.items) {
-      const ammoId = this._extractId(weapon.system.loadedAmmo);
+      const selector = getActorFireSelectorState(weapon, actor);
+      const ammoId = selector.enabled ? selector.activeAmmoId : this._extractId(weapon.system.loadedAmmo);
       const ammo = actor.items.get(ammoId);
       if (ammo?.system?.modifiers) {
         this._collectFromSource(ammo.system.modifiers, modifiers, context, ammo.name);
