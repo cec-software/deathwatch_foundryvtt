@@ -363,7 +363,7 @@
         "equipped": false,
         "attachedQualities": [
           { "id": "blast", "value": "1" },
-          { "id": "overheat" },
+          { "id": "overheats" },
           { "id": "unreliable" }
         ],
         "attachedUpgrades": [],
