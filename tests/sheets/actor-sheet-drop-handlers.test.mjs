@@ -2,6 +2,7 @@ import { jest } from '@jest/globals';
 import { DeathwatchActorSheetV2 } from '../../src/module/sheets/actor-sheet-v2.mjs';
 import { DropHandlers } from '../../src/module/sheets/shared/handlers/drop-handlers.mjs';
 import { getFireSelectorState } from '../../src/module/helpers/combat/fire-selector.mjs';
+import { detachUpgrade, handleAmmunitionLoadUpdate, removeMagazine } from '../../src/module/sheets/shared/handlers/ammunition-handlers.mjs';
 
 /**
  * Tests for item-on-item drop handlers in actor sheet.
@@ -125,6 +126,7 @@ describe('DeathwatchActorSheetV2 - Drop Handlers', () => {
     let ammo;
 
     beforeEach(() => {
+      game.users = { activeGM: game.user };
       mockActor.id = 'actor1';
       weapon = mockActor.items.get('weapon123');
       weapon.system = { class: 'Basic', clip: '28', attachedUpgrades: [{ id: 'selector' }], loadedAmmo: 'standard' };
@@ -180,6 +182,49 @@ describe('DeathwatchActorSheetV2 - Drop Handlers', () => {
       await drop('hellfire');
       expect(weapon.system.fireSelectorAmmoIds).toEqual(['standard', 'kraken', 'spare']);
       expect(weapon.update).toHaveBeenCalledTimes(2);
+    });
+
+    it('keeps a jammed magazine reserved while allowing a different selection', async () => {
+      weapon.system.jammed = true;
+      weapon.system.jammedAmmoId = 'standard';
+      weapon.system.loadedAmmo = 'kraken';
+      weapon.system.fireSelectorAmmoIds = ['standard', 'kraken'];
+
+      expect(await removeMagazine(mockActor, weapon, 'standard')).toBe(false);
+      expect(await detachUpgrade(mockActor, weapon, 'selector')).toBe(false);
+      await drop('standard', ordinary);
+
+      expect(weapon.system.loadedAmmo).toBe('kraken');
+      expect(weapon.update).not.toHaveBeenCalled();
+      expect(ordinary.update).not.toHaveBeenCalled();
+    });
+
+    it('lets only one remote request reserve the same magazine', async () => {
+      const gm = { id: 'gm', isGM: true };
+      const player = { id: 'player' };
+      const oldUser = game.user;
+      game.user = gm;
+      game.users = Object.assign(new Map([[gm.id, gm], [player.id, player]]), { activeGM: gm });
+      const requests = {
+        Request000000001: { weaponId: 'weapon123', ammoId: 'kraken' },
+        Request000000002: { weaponId: 'ordinary', ammoId: 'kraken' }
+      };
+      mockActor.getFlag = jest.fn((_scope, key) => requests[key.split('.')[1]]);
+      mockActor.setFlag = jest.fn();
+      mockActor.testUserPermission = jest.fn(user => user === player);
+      const submit = id => handleAmmunitionLoadUpdate(mockActor, {
+        flags: { deathwatch: { ammoLoadRequests: { [id]: requests[id] } } }
+      }, player.id);
+
+      try {
+        await Promise.all(Object.keys(requests).map(submit));
+        expect(weapon.system.fireSelectorAmmoIds).toEqual(['standard', 'kraken']);
+        expect(ordinary.update).not.toHaveBeenCalled();
+        expect(mockActor.setFlag.mock.calls.map(([, , result]) => result.ok)).toEqual([true, false]);
+        expect(mockActor.testUserPermission).toHaveBeenCalledWith(player, 'OWNER');
+      } finally {
+        game.user = oldUser;
+      }
     });
   });
 

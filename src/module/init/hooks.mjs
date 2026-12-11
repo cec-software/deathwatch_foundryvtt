@@ -4,6 +4,7 @@ import { applyOnFireEffects } from "../macros/on-fire-effects.mjs";
 import { Sanitizer } from "../helpers/sanitizer.mjs";
 import { AnimationHook } from "../hooks/animation-hook.mjs";
 import { registerTemplateCleanupHook } from "./template-cleanup.mjs";
+import { handleAmmunitionLoadUpdate } from "../sheets/shared/handlers/ammunition-handlers.mjs";
 
 /**
  * Registers all runtime hooks for the Deathwatch system.
@@ -56,6 +57,10 @@ export class InitHooks {
    * Register hooks for actor lifecycle events
    */
   static _registerActorHooks() {
+    Hooks.on('updateActor', (actor, changes, options, userId) => {
+      handleAmmunitionLoadUpdate(actor, changes, userId).catch(error => console.error(error));
+    });
+
     // Sync token name when actor name changes (for unlinked tokens like enemies/NPCs)
     Hooks.on('updateActor', (actor, changes, options, userId) => {
       if (!changes.name) return;
