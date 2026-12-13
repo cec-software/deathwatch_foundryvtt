@@ -4,6 +4,8 @@ import { ScrollPositionManager } from "./shared/utils/scroll-position-manager.mj
 import { TabManager } from "./shared/utils/tab-manager.mjs";
 import { EnrichmentHelper } from "./shared/utils/enrichment-helper.mjs";
 import { TemplateCompiler } from "./shared/utils/template-compiler.mjs";
+import { isWorldContentSource } from '../migrations/content-sources.mjs';
+import { ContentMigrationApp } from '../ui/content-migration-app.mjs';
 
 const { HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
@@ -30,7 +32,8 @@ export class DeathwatchItemSheetV2 extends HandlebarsApplicationMixin(
       weaponDamage: DeathwatchItemSheetV2._onWeaponDamage,
       removeHistory: DeathwatchItemSheetV2._onHistoryRemove,
       removeQuality: DeathwatchItemSheetV2._onQualityRemove,
-      toggleBadgeDropdown: DeathwatchItemSheetV2._onToggleBadgeDropdown
+      toggleBadgeDropdown: DeathwatchItemSheetV2._onToggleBadgeDropdown,
+      updateActorCopies: DeathwatchItemSheetV2._onUpdateActorCopies
     }
   };
 
@@ -48,6 +51,20 @@ export class DeathwatchItemSheetV2 extends HandlebarsApplicationMixin(
   /** @override */
   get title() {
     return this.document.name;
+  }
+
+  _getHeaderControls() {
+    const controls = super._getHeaderControls?.() ?? [];
+    if (game.user?.isGM && isWorldContentSource(this.item)) {
+      controls.push({ action: 'updateActorCopies', icon: 'fas fa-arrows-rotate', label: 'Update Actor Copies' });
+    }
+    return controls;
+  }
+
+  static _onUpdateActorCopies() {
+    if (game.user?.isGM && isWorldContentSource(this.item)) {
+      new ContentMigrationApp({ scope: this.item.uuid }).render({ force: true });
+    }
   }
 
   /** @override — render using per-instance template to avoid static PARTS sharing */

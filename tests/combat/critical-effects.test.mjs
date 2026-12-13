@@ -93,6 +93,7 @@ describe('CriticalEffectsHelper', () => {
       ]);
       mockPack.getDocument.mockResolvedValue({
         _id: 'energy-head0005',
+        uuid: 'Compendium.deathwatch.critical-effects.Item.energy-head0005',
         system: { description: 'Severe head trauma' },
         toObject: () => ({ _id: 'energy-head0005', system: { description: 'Severe head trauma' } })
       });
@@ -100,7 +101,10 @@ describe('CriticalEffectsHelper', () => {
       await CriticalEffectsHelper.applyCriticalEffect(mockActor, 'Head', 'Energy');
 
       expect(global.Item.createDocuments).toHaveBeenCalledWith(
-        [{ _id: 'energy-head0005', system: { description: 'Severe head trauma' } }],
+        [{
+          _id: 'energy-head0005', system: { description: 'Severe head trauma' },
+          flags: { deathwatch: { contentSource: 'Compendium.deathwatch.critical-effects.Item.energy-head0005' } }
+        }],
         { parent: mockActor }
       );
       expect(global.ui.notifications.info).toHaveBeenCalledWith('Critical effect Level 5 added to Test Marine');

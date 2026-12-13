@@ -24,6 +24,17 @@
 
 /* Styles limited to deathwatch sheets */
 
+.deathwatch.content-migration td {
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.deathwatch.content-migration .content-value {
+  max-height: 10rem;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
 /* Effective (computed) fields — readonly with subtle background */
 .deathwatch .effective-field {
   background: rgba(0, 0, 0, 0.05);

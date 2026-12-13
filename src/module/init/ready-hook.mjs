@@ -1,5 +1,6 @@
 import { createItemMacro } from "../macros/hotbar.mjs";
 import { shouldLoadTAH, initialize as initializeTAH } from '../token-action-hud/init.mjs';
+import { offerPendingContentReview } from '../ui/content-migration-app.mjs';
 
 /**
  * Handles initialization that must occur on the 'ready' hook.
@@ -13,6 +14,7 @@ export class ReadyHook {
     await this._configureCombatTracker();
     await this._createSystemMacros();
     await this._initializeTokenActionHUD();
+    await offerPendingContentReview();
   }
 
   /**

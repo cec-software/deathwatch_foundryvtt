@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { ClassicLevel } from 'classic-level';
+import { contentIdProblems } from './pack-document-ids.mjs';
 
 const PACKS_SOURCE = './src/packs-source';
 const PACKS_DEST = './src/packs';
@@ -61,11 +62,10 @@ function getAllFolders(dir, basePath = dir, parentId = null) {
     return { folders, folderMap };
 }
 
-async function compilePackFile(packName) {
+async function compilePackFile(packName, documents) {
     const srcPath = path.join(PACKS_SOURCE, packName);
     const destPath = path.join(PACKS_DEST, packName);
 
-    const sourceFiles = getAllJsonFiles(srcPath);
     const db = new ClassicLevel(destPath, { keyEncoding: 'utf8', valueEncoding: 'json' });
     
     const { folders, folderMap } = getAllFolders(srcPath);
@@ -86,9 +86,8 @@ async function compilePackFile(packName) {
         await foldersDb.put(folder._id, folder);
     }
     
-    for (const filePath of sourceFiles) {
-        const doc = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-        const id = doc._id || randomID();
+    for (const { filePath, doc } of documents) {
+        const id = doc._id ?? (isRollTable || isMacroPack ? randomID() : undefined);
 
         // For macros, merge in the .js source file
         if (isMacroPack) {
@@ -169,7 +168,8 @@ async function compilePackFile(packName) {
             const actorItemsDb = db.sublevel('actors.items', { keyEncoding: 'utf8', valueEncoding: 'json' });
             
             for (const embItem of embeddedItems) {
-                const embId = embItem._id || randomID();
+                const embId = embItem._id;
+                const contentSource = `Compendium.deathwatch.${packName}.Actor.${id}.Item.${embId}`;
                 embeddedItemIds.push(embId);
                 const embEntry = {
                     _id: embId,
@@ -181,7 +181,10 @@ async function compilePackFile(packName) {
                     folder: null,
                     sort: embItem.sort || 0,
                     ownership: { default: 0 },
-                    flags: embItem.flags || {},
+                    flags: {
+                        ...embItem.flags,
+                        deathwatch: { ...embItem.flags?.deathwatch, contentSource }
+                    },
                     _stats: {
                         systemId: 'deathwatch',
                         systemVersion: SYSTEM_VERSION,
@@ -257,7 +260,13 @@ async function compilePackFile(packName) {
                 folder: folderId,
                 sort: doc.sort || 0,
                 ownership: doc.ownership || { default: 0 },
-                flags: doc.flags || {},
+                flags: {
+                    ...doc.flags,
+                    deathwatch: {
+                        ...doc.flags?.deathwatch,
+                        contentSource: `Compendium.deathwatch.${packName}.Item.${id}`
+                    }
+                },
                 _stats: {
                     systemId: 'deathwatch',
                     systemVersion: SYSTEM_VERSION,
@@ -274,22 +283,33 @@ async function compilePackFile(packName) {
     }
     
     await db.close();
-    console.log(`Compiled ${packName} (${sourceFiles.length} entries, ${folders.length} folders)`);
+    console.log(`Compiled ${packName} (${documents.length} entries, ${folders.length} folders)`);
 }
 
 async function compileAll() {
+    const packs = fs.readdirSync(PACKS_SOURCE).filter(f =>
+        fs.statSync(path.join(PACKS_SOURCE, f)).isDirectory() && !f.startsWith('_')
+    ).map(pack => {
+        const ids = new Set();
+        const documents = getAllJsonFiles(path.join(PACKS_SOURCE, pack)).map(filePath => {
+            const doc = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+            const problems = contentIdProblems(pack, doc);
+            if (doc._id && ids.has(doc._id)) problems.push(`duplicate source _id ${doc._id}`);
+            if (problems.length) throw new Error(`${filePath}: ${problems.join('; ')}`);
+            ids.add(doc._id);
+            return { filePath, doc };
+        });
+        return { pack, documents };
+    });
+
     // Delete entire packs destination directory first
     if (fs.existsSync(PACKS_DEST)) {
         fs.rmSync(PACKS_DEST, { recursive: true });
         console.log('Cleared all existing packs');
     }
     
-    const packs = fs.readdirSync(PACKS_SOURCE).filter(f => 
-        fs.statSync(path.join(PACKS_SOURCE, f)).isDirectory() && !f.startsWith('_')
-    );
-    
-    for (const pack of packs) {
-        await compilePackFile(pack);
+    for (const { pack, documents } of packs) {
+        await compilePackFile(pack, documents);
     }
     
     console.log('All packs compiled successfully!');
