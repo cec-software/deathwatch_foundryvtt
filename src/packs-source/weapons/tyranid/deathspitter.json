@@ -18,10 +18,7 @@
     "wt": 0,
     "req": 0,
     "renown": "",
-    "attachedQualities": [
-      { "id": "tearing" },
-      { "id": "living-ammunition" }
-    ],
+    "attachedQualities": [{ "id": "tearing" }, { "id": "living-ammunition" }],
     "description": "<p>A Deathspitter is a complex weapon symbiote that shoots maggot-like organisms at targets with a spasm of agonised muscle. Upon striking the target, the squirming projectile disintegrates in a spray of corrosive slime.</p>",
     "modifiers": []
   }
