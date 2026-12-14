@@ -37,6 +37,7 @@ Gear:
     Deathwatch Relics
     Chapter Relics
     Force Fields (Iron Halo, Rosarius, Conversion Field) — percentage-based damage negation with overload
+    Custom Items on the item sidebar cannot have images changed.
 
 Rites of Battle
     TODO: GEAR - Completed up to Camo-Cloak
