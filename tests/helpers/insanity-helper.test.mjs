@@ -624,7 +624,10 @@ describe('InsanityHelper', () => {
       expect(FoundryAdapter.createEmbeddedDocuments).toHaveBeenCalledWith(
         mockActor,
         "Item",
-        [{ name: "Battle Trauma Test" }]
+        [{
+          name: "Battle Trauma Test",
+          flags: { deathwatch: { contentSource: "Compendium.deathwatch.battle-traumas.bt-000000000001" } }
+        }]
       );
     });
 

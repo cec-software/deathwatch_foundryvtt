@@ -236,6 +236,7 @@ describe('DeathwatchActorSheetV2 - Drop Handlers', () => {
         name: 'Battle Honors',
         type: 'armor-history',
         parent: null,
+        uuid: 'Compendium.deathwatch.armor-histories.Item.history1',
         toObject: jest.fn(() => ({
           _id: 'history1',
           name: 'Battle Honors',
@@ -312,6 +313,38 @@ describe('DeathwatchActorSheetV2 - Drop Handlers', () => {
         "system.attachedHistories": ['history1']
       });
       expect(global.ui.notifications.info).toHaveBeenCalledWith('Battle Honors attached to Power Armor.');
+    });
+  });
+
+  test.each([true, false])('records a world Item source only for an Actor owner (%s)', async isOwner => {
+    mockActor.isOwner = isOwner;
+    const sidebar = {
+      uuid: 'Item.sidebar',
+      type: 'weapon',
+      toObject: () => ({ name: 'Godwyn Bolter', type: 'weapon' })
+    };
+    Item.implementation.fromDropData.mockResolvedValue(sidebar);
+    mockEvent.currentTarget = { dataset: {} };
+    await dispatchItemDrop(mockEvent);
+    if (isOwner) {
+      expect(Item.create).toHaveBeenCalledWith({
+        name: 'Godwyn Bolter', type: 'weapon', flags: { deathwatch: { contentSource: sidebar.uuid } }
+      }, { parent: mockActor, keepId: true });
+    } else {
+      expect(Item.create).not.toHaveBeenCalled();
+    }
+  });
+
+  test('marks a mixed-source gear stack as ineligible while preserving quantity stacking', async () => {
+    const stack = { type: 'gear', name: 'Field Kit', system: { stackable: true, quantity: 2 }, update: jest.fn() };
+    const sidebar = { uuid: 'Item.sidebar', type: 'gear', name: 'Field Kit', system: { stackable: true, quantity: 1 } };
+    sidebar.toObject = () => ({ name: sidebar.name, type: sidebar.type, system: sidebar.system });
+    mockActor.items.find = predicate => [stack].find(predicate);
+    mockEvent.currentTarget = { dataset: {} };
+    Item.implementation.fromDropData.mockResolvedValue(sidebar);
+    await dispatchItemDrop(mockEvent);
+    expect(stack.update).toHaveBeenCalledWith({
+      'system.quantity': 3, 'flags.deathwatch.mixedContentSources': true
     });
   });
 

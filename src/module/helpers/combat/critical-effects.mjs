@@ -1,4 +1,5 @@
 import { Sanitizer } from "../sanitizer.mjs";
+import { contentCopyData } from "../../migrations/content-sources.mjs";
 
 export class CriticalEffectsHelper {
   static LOCATION_MAP = {
@@ -34,7 +35,7 @@ export class CriticalEffectsHelper {
     const effectId = `${damageType.toLowerCase()}-${critLocation}${levelStr}`;
 
     const alreadyHas = existingCriticals.some(i => {
-      const sourceId = i.flags?.core?.sourceId?.split('.').pop() || i._id;
+      const sourceId = (i.flags?.deathwatch?.contentSource || i.flags?.core?.sourceId)?.split('.').pop() || i._id;
       return sourceId === effectId;
     });
 
@@ -52,7 +53,7 @@ export class CriticalEffectsHelper {
 
     const criticalEffect = await pack.getDocument(entry._id);
     let description = criticalEffect.system.description;
-    let itemsToAdd = [criticalEffect.toObject()];
+    const itemsToAdd = [contentCopyData(criticalEffect)];
 
     // Check if description contains "As above" and fetch previous level
     if (description.toLowerCase().includes('as above') && effectLevel > 1) {
@@ -65,11 +66,11 @@ export class CriticalEffectsHelper {
 
         // Check if previous effect already exists
         const hasPrevEffect = existingCriticals.some(i => {
-          const sourceId = i.flags?.core?.sourceId?.split('.').pop() || i._id;
+          const sourceId = (i.flags?.deathwatch?.contentSource || i.flags?.core?.sourceId)?.split('.').pop() || i._id;
           return sourceId === prevEffectId;
         });
         if (!hasPrevEffect) {
-          itemsToAdd.unshift(prevEffect.toObject());
+          itemsToAdd.unshift(contentCopyData(prevEffect));
         }
       }
     }

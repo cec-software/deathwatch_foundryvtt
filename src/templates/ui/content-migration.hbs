@@ -1,0 +1,60 @@
+<section class="scrollable">
+  {{#if error}}
+    <p role="alert">{{error}}</p>
+    <button type="button" data-action="review">Retry Preview</button>
+  {{else if report}}
+    <h2>Update Report</h2>
+    <p>Deathwatch {{report.version}}</p>
+    {{#each report.summary}}<span>{{@key}}: {{this}}. </span>{{/each}}
+    {{#each report.issues}}<p>{{this}}</p>{{/each}}
+    <table>
+      <thead><tr><th>Item</th><th>Field</th><th>Result</th><th>Review</th></tr></thead>
+      <tbody>
+      {{#each report.outcomes}}
+        <tr>
+          <td>{{itemName}}{{#if context}}<br>{{context}}{{/if}}</td>
+          <td>{{path}}{{#if entryId}}<br>{{entryId}}{{/if}}</td>
+          <td>{{status}}{{#if reason}}<br>{{reason}}{{/if}}</td>
+          <td>{{#if canReview}}<button type="button" data-action="retry" data-change-id="{{id}}">Review</button>{{/if}}</td>
+        </tr>
+      {{/each}}
+      </tbody>
+    </table>
+    <button type="button" data-action="review">Open Fresh Preview</button>
+  {{else if pending}}
+    <p>An approved update was interrupted. Resume it with the saved selection.</p>
+    <button type="button" data-action="resume">Resume Apply</button>
+    <button type="button" data-action="defer">Defer</button>
+  {{else}}
+    {{#if sidebar}}<h2>Update Actor Copies</h2>{{/if}}
+    <p>Apply replaces the selected values with their current source values. Players can keep editing during review and Apply.</p>
+    {{#each issues}}<p>{{this}}</p>{{/each}}
+    {{#if hasRows}}
+      <button type="button" data-action="checkAll">Check All</button>
+      <p data-selection-count aria-live="polite">0 selected</p>
+      <table data-review-rows>
+        <thead><tr><th>Apply</th><th>Item</th><th>Field</th><th>Current Value</th><th>Source Value</th></tr></thead>
+        <tbody>
+        {{#each rows}}
+          <tr>
+            <td><input type="checkbox" data-review-row value="{{index}}" aria-label="Update {{itemName}} {{path}}" {{#unless eligible}}disabled{{/unless}}></td>
+            <td>{{itemName}}{{#if context}}<br>{{context}}{{else}}<br>Items sidebar{{/if}}
+              {{#each impacts}}<br>Inherited by {{this}}{{/each}}
+            </td>
+            <td>{{path}}{{#if entryId}}<br>{{entryId}}{{/if}}{{#if reason}}<br>{{reason}}{{/if}}</td>
+            <td><div class="content-value">{{currentValue}}</div></td>
+            <td><div class="content-value">{{proposedValue}}</div></td>
+          </tr>
+        {{/each}}
+        </tbody>
+      </table>
+      <button type="button" data-action="apply" disabled>Apply</button>
+    {{else}}
+      <p>No eligible copies differ from their current source.</p>
+    {{/if}}
+    <button type="button" data-action="finish">Finish without Changes</button>
+    <button type="button" data-action="defer">Defer</button>
+  {{/if}}
+  {{#if hasReport}}<button type="button" data-action="report">View Last Report</button>{{/if}}
+  {{#if hasInterrupted}}<button type="button" data-action="interrupted">View Interrupted Run</button>{{/if}}
+</section>

@@ -1,6 +1,8 @@
 import { Logger } from '../helpers/logger.mjs';
 import { CategoryLoggingConfig } from '../ui/category-logging-config.mjs';
 import { TAHSkillSelector, DEFAULT_TAH_SKILLS } from '../token-action-hud/skill-selector.mjs';
+import { ContentMigrationApp } from '../ui/content-migration-app.mjs';
+import { LAST_REVIEWED_SETTING } from '../migrations/content-runner.mjs';
 
 /**
  * Registers all world and client settings for the Deathwatch system.
@@ -10,6 +12,17 @@ export class SettingsRegistrar {
    * Register all system settings
    */
   static register() {
+    game.settings.register('deathwatch', LAST_REVIEWED_SETTING, {
+      scope: 'world', config: false, type: String, default: ''
+    });
+    game.settings.registerMenu('deathwatch', 'compendiumItemUpdates', {
+      name: 'Compendium Item Updates',
+      label: 'Open Review',
+      icon: 'fas fa-list-check',
+      type: ContentMigrationApp,
+      restricted: true
+    });
+
     // Register Cohesion world settings
     game.settings.register('deathwatch', 'cohesion', {
       name: 'Kill-team Cohesion',

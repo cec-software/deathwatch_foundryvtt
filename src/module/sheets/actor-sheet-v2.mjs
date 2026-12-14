@@ -21,6 +21,7 @@ import { TemplateCompiler } from "./shared/utils/template-compiler.mjs";
 import { HistoryDialogBuilder } from "./shared/utils/history-dialog-builder.mjs";
 import { AdjustmentDialog } from "./shared/utils/adjustment-dialog.mjs";
 import { detachUpgrade, installMagazine, removeMagazine, selectMagazine } from "./shared/handlers/ammunition-handlers.mjs";
+import { contentCopyData, isWorldContentItem, recordedContentIdentity } from "../migrations/content-sources.mjs";
 
 const { HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
@@ -633,28 +634,29 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
       }
     }
 
-    // Only intercept gear items
-    if (!item || item.type !== 'gear') return super._onDropItem(event, item);
+    if (item?.type === 'gear' && item.system.stackable) {
+      const existingItem = this.actor.items.find(i =>
+        i.type === 'gear' && i.name === item.name && i.system.stackable === true
+      );
 
-    // Only intercept stackable gear
-    if (!item.system.stackable) return super._onDropItem(event, item);
-
-    // Search for existing stackable gear with same key on this actor
-    const existingItem = this.actor.items.find(i =>
-      i.type === 'gear' &&
-      i.name === item.name &&
-      i.system.stackable === true
-    );
-
-    if (existingItem) {
-      // Stack it - increment quantity instead of creating duplicate
-      const newQuantity = (existingItem.system.quantity || 1) + (item.system.quantity || 1);
-      await existingItem.update({ 'system.quantity': newQuantity });
-      ui.notifications.info(`${item.name} quantity increased to ${newQuantity}.`);
-      return; // Don't call super - we handled the stacking
+      if (existingItem) {
+        const newQuantity = (existingItem.system.quantity || 1) + (item.system.quantity || 1);
+        const updates = { 'system.quantity': newQuantity };
+        const incomingSource = recordedContentIdentity(contentCopyData(item));
+        if (recordedContentIdentity(existingItem) !== incomingSource) {
+          updates['flags.deathwatch.mixedContentSources'] = true;
+        }
+        await existingItem.update(updates);
+        ui.notifications.info(`${item.name} quantity increased to ${newQuantity}.`);
+        return;
+      }
     }
 
-    // No existing match - use default behavior to create the item
+    if (isWorldContentItem(item)) {
+      if (!this.actor.isOwner) return null;
+      const keepId = !this.actor.items.has(item.id);
+      return Item.create(contentCopyData(item), { parent: this.actor, keepId });
+    }
     return super._onDropItem(event, item);
   }
 
@@ -664,7 +666,7 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
     if (droppedItem.type === 'armor-history') {
       let historyItem = droppedItem;
       if (!droppedItem.parent) {
-        const imported = await Item.create(droppedItem.toObject(), { parent: this.actor });
+        const imported = await Item.create(contentCopyData(droppedItem), { parent: this.actor });
         historyItem = imported;
       }
 
@@ -724,7 +726,7 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
 
       let upgradeItem = droppedItem;
       if (!droppedItem.parent || droppedItem.parent.id !== this.actor.id) {
-        const imported = await Item.create(droppedItem.toObject(), { parent: this.actor });
+        const imported = await Item.create(contentCopyData(droppedItem), { parent: this.actor });
         upgradeItem = imported;
       }
 
@@ -758,7 +760,7 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
       if (existingChapter) await existingChapter.delete();
     }
 
-    const chapterItem = await Item.create(droppedItem.toObject(), { parent: this.actor });
+    const chapterItem = await Item.create(contentCopyData(droppedItem), { parent: this.actor });
     await this.actor.update({ "system.chapterId": chapterItem.id });
     ui.notifications.info(`Chapter set to ${chapterItem.name}.`);
   }
@@ -782,7 +784,7 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
       if (existingSpecialty) await existingSpecialty.delete();
     }
 
-    const specialtyItem = await Item.create(droppedItem.toObject(), { parent: this.actor });
+    const specialtyItem = await Item.create(contentCopyData(droppedItem), { parent: this.actor });
     await this.actor.update({ "system.specialtyId": specialtyItem.id });
     ui.notifications.info(`Specialty set to ${specialtyItem.name}.`);
   }
@@ -828,7 +830,7 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
     }
 
     // Add demeanour to actor
-    await Item.create(droppedItem.toObject(), { parent: this.actor });
+    await Item.create(contentCopyData(droppedItem), { parent: this.actor });
     ui.notifications.info(`${droppedItem.name} added as ${slotType === 'personal' ? 'Personal' : 'Chapter'} Demeanour.`);
   }
 

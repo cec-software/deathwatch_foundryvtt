@@ -33,11 +33,11 @@ Weapon Qualities:
     TODO: Verify Overheats and Arm Weapon Mounting in combat. Overheats needs the 91+ trigger, arm damage or dropping the weapon, and a cooldown round. Tau battlesuit-mounted weapons retain range and can fire one-handed without the −20 penalty. Preserve their listed ammunition and reload values (Core Rulebook pp. 143 and 156, Living Errata v1.1 p. 7).
 
 Gear:
-    TODO: Fire Selector.  Is there an easy way to implement?
     TODO:Relics
     Deathwatch Relics
     Chapter Relics
     Force Fields (Iron Halo, Rosarius, Conversion Field) — percentage-based damage negation with overload
+    Custom Items on the item sidebar cannot have images changed.
 
 Rites of Battle
     TODO: GEAR - Completed up to Camo-Cloak

@@ -2,6 +2,7 @@ import { INSANITY_TRACK, ROLL_CONSTANTS, BATTLE_TRAUMA, INSANITY_REDUCTION } fro
 import { FoundryAdapter } from '../foundry-adapter.mjs';
 import { Sanitizer } from '../sanitizer.mjs';
 import { Logger } from '../logger.mjs';
+import { contentCopyData } from '../../migrations/content-sources.mjs';
 
 /**
  * Helper functions for the Insanity system.
@@ -361,7 +362,7 @@ export class InsanityHelper {
     }
 
     // Add trauma to character
-    await FoundryAdapter.createEmbeddedDocuments(actor, "Item", [selectedTrauma.toObject()]);
+    await FoundryAdapter.createEmbeddedDocuments(actor, "Item", [contentCopyData(selectedTrauma)]);
 
     // Post trauma details to chat
     const actorName = Sanitizer.escape(actor.name);
