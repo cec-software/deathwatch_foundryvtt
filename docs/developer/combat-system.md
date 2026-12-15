@@ -28,6 +28,10 @@ The Focus Power Test uses Willpower and selected bonuses (including up to five t
 
 Phenomena can lead to Perils. Tyranid psykers take 1d10 Energy backlash that ignores armor and Toughness when Phenomena would occur. See [PsychicCombatHelper](../../src/module/helpers/combat/psychic-combat.mjs).
 
+### Force Weapons
+
+The damage card offers a single channel attempt after a Force weapon deals wounds to an individual target. The wielder chooses Fettered, Unfettered, or Push for a Challenging (+0) Focus Power Test opposed by the target's Willpower. The psyker can add five times effective Psy Rating. Unnatural Willpower adds to effective Psy Rating and to successful opposed degrees, and Fatigue penalizes either participant's test. The standard Warp effects apply. Each net Degree of Success deals 1d10 damage that ignores Armour and Toughness Bonus. Critical effects use Energy at the original hit location. When a GM is online, the active GM resolves the request using the original damage card and token. See [ForceChannel](../../src/module/helpers/combat/force-channel.mjs).
+
 ## Fire System
 
 ### Flame Weapons & Psychic Powers (quality: `flame`)

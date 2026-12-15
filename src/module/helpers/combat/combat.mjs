@@ -1060,7 +1060,7 @@ export class CombatHelper {
             const ignoresNaturalArmour = damageProfile?.ignoresNaturalArmour ?? this._getIgnoresNaturalArmour(weapon, actor);
             const isForce = weapon.system.attachedQualities?.some(q => (typeof q === 'string' ? q : q.id) === 'force') || false;
             const psyRating = actor.system?.psyRating?.value || 0;
-            const forceWeaponData = (isForce && psyRating > 0) ? { attackerId: actor.id, psyRating } : null;
+            const forceWeaponData = (isForce && psyRating > 0) ? { attackerId: actor.id, attackerUuid: actor.uuid, psyRating } : null;
             const criticalDamageBonus = this.getCriticalDamageBonus(actor, isMelee, weapon.name);
             
             const hordeHitResults = [];

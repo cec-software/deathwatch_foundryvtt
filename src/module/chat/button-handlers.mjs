@@ -6,7 +6,7 @@ import { CohesionHelper } from "../helpers/cohesion.mjs";
 import { ErrorHandler } from "../helpers/error-handler.mjs";
 import { Validation } from "../helpers/validation.mjs";
 import { Sanitizer } from "../helpers/sanitizer.mjs";
-import { ROLL_CONSTANTS } from "../helpers/constants/index.mjs";
+import { ForceChannel } from "../helpers/combat/force-channel.mjs";
 import { MODIFIER_TYPES } from "../helpers/constants/modifier-constants.mjs";
 
 /**
@@ -27,7 +27,7 @@ export class ChatButtonHandlers {
       this._registerShockingTestButton(html);
       this._registerToxicTestButton(html);
       this._registerCharDamageButton(html);
-      this._registerForceChannelButton(html);
+      this._registerForceChannelButton(html, message);
       this._registerRollCriticalButton(html);
       this._registerCohesionRallyButton(html);
       this._registerCohesionDamageAcceptButton(html);
@@ -126,6 +126,7 @@ export class ChatButtonHandlers {
       const forceAttackerId = d.forceAttackerId;
       const forcePsyRating = parseInt(d.forcePsyRating) || 0;
       const forceWeaponData = isForce ? { attackerId: forceAttackerId, psyRating: forcePsyRating } : null;
+      if (forceWeaponData && d.forceAttackerUuid) forceWeaponData.attackerUuid = d.forceAttackerUuid;
 
       const magnitudeBonusDamage = parseInt(d.magnitudeBonusDamage) || 0;
       const ignoresNaturalArmour = Validation.parseBoolean(d.ignoresNaturalArmour);
@@ -298,68 +299,24 @@ export class ChatButtonHandlers {
   /**
    * Register Force Channel button handler (for Force weapon quality)
    */
-  static _registerForceChannelButton(html) {
-    html.querySelectorAll('.force-channel-btn').forEach(btn => btn.addEventListener('click', ErrorHandler.wrap(async (ev) => {
-      const button = ev.currentTarget;
-      const attackerId = button.dataset.attackerId;
-      const psyRating = Validation.requireInt(button.dataset.psyRating, 'Psy Rating');
-
-      const attacker = Validation.requireActor(attackerId, 'Force Channel');
-      const target = this._resolveActor(button);
-      Validation.requireDocument(target, 'Target Actor', 'Force Channel');
-      const targetId = button.dataset.targetId;
-
-      const attackerWP = attacker.system.characteristics?.wil?.value || 0;
-      const targetWP = target.system.characteristics?.wil?.value || 0;
-
-      const attackerRoll = await new Roll('1d100').evaluate();
-      const targetRoll = await new Roll('1d100').evaluate();
-
-      const attackerDoS = attackerRoll.total <= attackerWP ? Math.floor((attackerWP - attackerRoll.total) / ROLL_CONSTANTS.DEGREES_DIVISOR) + 1 : 0;
-      const targetDoS = targetRoll.total <= targetWP ? Math.floor((targetWP - targetRoll.total) / ROLL_CONSTANTS.DEGREES_DIVISOR) + 1 : 0;
-
-      const attackerWins = attackerDoS > targetDoS;
-      const netDoS = attackerDoS - targetDoS;
-
-      const safeAttackerName = Sanitizer.escape(attacker.name);
-      const safeTargetName = Sanitizer.escape(target.name);
-      let flavor = `<strong style="background: #4a0080; color: #e0b0ff; padding: 2px 6px; border-radius: 3px;">🔮 Force: Channel Psychic Energy 🔮</strong>`;
-      flavor += `<br><strong>${safeAttackerName}</strong> WP ${attackerWP}: rolled ${attackerRoll.total} (${attackerDoS} DoS)`;
-      flavor += `<br><strong>${safeTargetName}</strong> WP ${targetWP}: rolled ${targetRoll.total} (${targetDoS} DoS)`;
-
-      if (attackerWins && netDoS > 0) {
-        const forceDamageFormula = `${netDoS}d10`;
-        const forceDamageRoll = await new Roll(forceDamageFormula).evaluate();
-        const forceDamage = forceDamageRoll.total;
-
-        flavor += `<br><strong style="color: #9900cc;">SUCCESS (${netDoS} net DoS) - ${forceDamage} Energy Damage (ignores Armour & TB)</strong>`;
-
-        const currentWounds = target.system.wounds.value || 0;
-        const maxWounds = target.system.wounds.max || 0;
-        const newWounds = currentWounds + forceDamage;
-        await target.update({ 'system.wounds.value': newWounds });
-
-        if (newWounds > maxWounds) {
-          const criticalDamage = newWounds - maxWounds;
-          flavor += `<br><strong style="color: darkred; font-size: 1.1em;">☠ CRITICAL DAMAGE: ${criticalDamage} ☠</strong>`;
-          flavor += `<br><button class="roll-critical-btn" data-actor-id="${targetId}" data-location="Body" data-damage-type="Energy" data-critical-damage="${criticalDamage}">Apply Critical Effect</button>`;
-        }
-
-        await forceDamageRoll.toMessage({
-          speaker: ChatMessage.getSpeaker({ actor: attacker }),
-          flavor,
-          rollMode: game.settings.get('core', 'rollMode')
-        });
-      } else {
-        flavor += `<br><strong style="color: green;">FAILED - Target resists the psychic force</strong>`;
-
-        await attackerRoll.toMessage({
-          speaker: ChatMessage.getSpeaker({ actor: attacker }),
-          flavor,
-          rollMode: game.settings.get('core', 'rollMode')
-        });
+  static _registerForceChannelButton(html, message) {
+    html.querySelectorAll('.force-channel-btn').forEach(button => {
+      if (message.getFlag('deathwatch', 'forceChannelUsed')) {
+        button.disabled = true;
+        button.textContent = 'Force channeling attempted';
+        return;
       }
-    }, 'Force Channel')));
+
+      button.addEventListener('click', ErrorHandler.wrap(async () => {
+        if (button.disabled) return;
+        button.disabled = true;
+        try {
+          await ForceChannel.prompt(message);
+        } finally {
+          button.disabled = Boolean(message.getFlag('deathwatch', 'forceChannelUsed'));
+        }
+      }, 'Force Channel'));
+    });
   }
 
   /**

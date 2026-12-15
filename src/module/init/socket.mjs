@@ -7,6 +7,8 @@ import { Logger } from "../helpers/logger.mjs";
 import { RollExecutor } from "../helpers/roll-executor.mjs";
 import { CombatHelper } from "../helpers/combat/combat.mjs";
 import { CombatRouter } from "../helpers/combat/combat-router.mjs";
+import { ForceChannel } from "../helpers/combat/force-channel.mjs";
+import { ErrorHandler } from "../helpers/error-handler.mjs";
 
 /**
  * Handles socket communication for player-initiated world setting changes.
@@ -57,11 +59,19 @@ export class SocketHandler {
         }
       }
 
-      if (data.type === 'applyActorDamage' && game.user.isGM) {
-        const actor = game.actors.get(data.actorId);
+      if (data.type === 'applyActorDamage' && game.user.isGM
+        && (!game.users?.activeGM || game.users.activeGM.id === game.user.id)) {
+        const tokenInfo = data.damageOptions?.tokenInfo;
+        const actor = tokenInfo
+          ? game.scenes.get(tokenInfo.sceneId)?.tokens.get(tokenInfo.tokenId)?.actor
+          : game.actors.get(data.actorId);
         if (actor) {
           await actor.system.receiveDamage(data.damageOptions);
         }
+      }
+
+      if (data.type === 'forceChannel' && game.user.isGM && game.users?.activeGM?.id === game.user.id) {
+        await ErrorHandler.wrap(request => ForceChannel.resolve(request), 'Force Channel')(data);
       }
 
       if (data.type === 'applyHordeBatchDamage' && game.user.isGM && game.users?.activeGM?.id === game.user.id) {

@@ -98,7 +98,7 @@ export class ChatMessageBuilder {
     const safeLocation = Sanitizer.escape(location);
     const safeDamageType = Sanitizer.escape(damageType);
     const charDamageData = charDamageEffect ? ` data-char-damage-formula="${Sanitizer.escape(charDamageEffect.formula)}" data-char-damage-char="${Sanitizer.escape(charDamageEffect.characteristic)}" data-char-damage-name="${Sanitizer.escape(charDamageEffect.name)}"` : '';
-    const forceData = forceWeaponData ? ` data-is-force="true" data-force-attacker-id="${Sanitizer.escape(forceWeaponData.attackerId)}" data-force-psy-rating="${forceWeaponData.psyRating}"` : '';
+    const forceData = forceWeaponData ? ` data-is-force="true" data-force-attacker-id="${Sanitizer.escape(forceWeaponData.attackerId)}" data-force-attacker-uuid="${Sanitizer.escape(forceWeaponData.attackerUuid ?? '')}" data-force-psy-rating="${forceWeaponData.psyRating}"` : '';
     const tokenData = tokenInfo ? ` data-scene-id="${Sanitizer.escape(tokenInfo.sceneId)}" data-token-id="${Sanitizer.escape(tokenInfo.tokenId)}"` : '';
     const magnitudeData = magnitudeBonusDamage > 0 ? ` data-magnitude-bonus-damage="${magnitudeBonusDamage}"` : '';
     const naturalArmourData = ignoresNaturalArmour ? ` data-ignores-natural-armour="true"` : '';
