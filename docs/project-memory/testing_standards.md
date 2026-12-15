@@ -6,7 +6,7 @@ type: feedback
 
 **Prefer Test-Driven Development (TDD) when implementing features or fixing bugs.**
 
-**Why:** Writing tests first clarifies requirements, catches bugs early, and ensures testability. The project has 1948+ tests with comprehensive coverage - TDD maintains this quality.
+**Why:** Writing tests first clarifies requirements, catches bugs early, and ensures testability. Keep tests focused on observable behavior and regressions.
 
 **TDD Workflow:**
 1. **Write failing test first** — Define expected behavior before implementation
@@ -41,12 +41,12 @@ type: feedback
 ```bash
 npm test                                    # Run all tests
 npm test -- tests/combat/combat.test.mjs    # Run specific test file
-npm test -- --testPathPattern="weapon-qualities"  # Run pattern match
+npm test -- --testPathPatterns="weapon-qualities"  # Run pattern match
 npm run test:coverage                       # Generate coverage report
 ```
 
 **Test Structure:**
-- Tests in `tests/` mirror `src/module/` structure
+- Tests are organized by subsystem under `tests/`. See [Test Organization](reference_tests.md).
 - Mock setup in `tests/setup.mjs` (loaded automatically)
 - Jest with ES modules
-- FoundryAdapter pattern for mocking Foundry API
+- Shared Foundry stubs and scoped FoundryAdapter spies. See the [testing guide](../developer/testing.md).

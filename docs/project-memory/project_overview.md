@@ -4,23 +4,10 @@ description: High-level overview of the Deathwatch Foundry VTT system
 type: project
 ---
 
-This is a Foundry VTT v13 game system implementation for Warhammer 40,000: Deathwatch RPG.
+# Project Overview
 
-**Key Components:**
-- 4 actor types: Character, NPC, Enemy, Horde (magnitude-based)
-- 17 item types: weapons, armor, talents, psychic powers, etc.
-- 17 compendium packs with 800+ entries
-- Complex combat system with 24+ automated weapon qualities
-- Kill-team Cohesion & Solo/Squad Mode system
-- Psychic powers with Psy Rating, Phenomena, and Perils
+Deathwatch is a Foundry VTT v13–v14 system for the Warhammer 40,000: Deathwatch RPG. The [system manifest](../../src/system.json) is the source of truth for Foundry compatibility, document types, and registered packs. It declares Character, NPC, Enemy, and Horde actors, 18 item types, and 19 compendium packs.
 
-**Current Status (as of April 2025):**
-- 1567 tests passing (68% coverage)
-- ApplicationV2 migration complete (v1 and v2 sheets coexist)
-- All core systems implemented and tested
+The runtime uses TypeDataModels and ApplicationV2 sheets. Combat covers ranged and melee weapons, psychic powers, critical effects, Righteous Fury, Horde Magnitude, and flame and grenade workflows. Character systems include experience and advancement, Cohesion, Solo/Squad Mode, and Insanity and Corruption. Area templates are created by Region macros in the Macros pack.
 
-**Architecture:**
-- Foundry v13 TypeDataModel pattern for programmatic schemas
-- Helper classes for pure business logic (testable without Foundry instance)
-- FoundryAdapter pattern for mocking Foundry API in tests
-- Polymorphic combat system (base methods overridden by Horde)
+See the [developer index](../developer/README.md) for implementation details and the [features index](../features.md) for player and GM documentation.

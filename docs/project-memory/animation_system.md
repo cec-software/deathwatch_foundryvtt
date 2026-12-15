@@ -1,70 +1,16 @@
 ---
 name: animation-system
 description: Animation hook architecture for weapon attacks - how data-attack-type prevents dual-firing animations
-metadata:
-  type: reference
+type: reference
 ---
 
-## Animation System Architecture
+# Attack Animation Routing
 
-### Chat Message Data Attributes
+The ranged hook listens for `createChatMessage` and handles `.dw-attack-roll` cards explicitly marked `data-attack-type="ranged"`. Keep the attack type explicit. An earlier fallback treated untyped cards as ranged and caused duplicate projectiles on attack paths with their own animations.
 
-Combat helpers (RangedCombatHelper, MeleeCombatHelper, PsychicCombatHelper) create chat messages with `data-attack-type` attribute:
+- Ranged cards provide actor and item IDs, rounds fired, and optional token IDs and animation override. The hook uses Sequencer and JB2A when available.
+- Grenade throws resolve scatter and animate at their final impact location through the grenade helper.
+- Flame weapons and flame psychic powers can play their own effect when the attack is made. The Flame Attack macro applies the effects to selected targets.
+- Melee and ordinary psychic cards use separate attack types so the ranged hook skips them.
 
-- **`"ranged"`** — Guns (bolters, las, plasma, melta)
-  - AnimationHook plays weapon animation via Sequencer + JB2A
-  - Classification: `AnimationHelper.classifyWeapon()` based on name/damage type
-
-- **`"grenade"`** — Thrown weapons and grenades
-  - GrenadeHelper plays multi-stage grenade animation explicitly
-  - AnimationHook skips these (no dual-firing)
-
-- **`"melee"`** — Melee weapons
-  - Automated Animations module handles via item animation key
-  - AnimationHook skips these
-
-- **`"psychic"`** — Psychic powers
-  - Automated Animations module handles via power animation key
-  - AnimationHook skips these
-
-### AnimationHook Behavior
-
-**File:** `src/module/hooks/animation-hook.mjs`
-
-**Rule:** Only processes `attackType === 'ranged'` (line 53). No default fallback.
-
-```javascript
-// Correct: Explicit check, exits early for all non-ranged
-if (attackType !== 'ranged') {
-  return;
-}
-
-// WRONG: Default fallback causes dual-firing
-const attackType = attackDiv.dataset.attackType || 'ranged'; // ❌
-```
-
-### Weapon Class Detection
-
-**File:** `src/module/helpers/combat/ranged-combat.mjs` (lines 855-858)
-
-```javascript
-const weaponClass = weapon.system.class?.toLowerCase() || '';
-const isGrenade = weaponClass.includes('thrown') || weaponClass.includes('grenade');
-const attackType = isGrenade ? 'grenade' : 'ranged';
-```
-
-**Pattern:** Case-insensitive substring matching for weapon class.
-
-### Preventing Dual-Firing Bugs
-
-**Why:** When `data-attack-type` is missing, AnimationHook would default to ranged animation. If GrenadeHelper also plays animation, BOTH fire.
-
-**Fix:** Always set explicit `data-attack-type` in chat message content:
-```html
-<div class="dw-attack-roll"
-  data-attack-type="grenade"  <!-- REQUIRED -->
-  data-actor-id="..."
-  data-item-id="...">
-```
-
-**Related:** [[testing_standards]] for TDD approach, [[systematic-debugging]] for root cause analysis
+See the [hook](../../src/module/hooks/animation-hook.mjs), [hook tests](../../tests/hooks/animation-hook.test.mjs), and [animation setup guide](../developer/automated-animations-setup.md).

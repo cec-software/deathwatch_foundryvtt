@@ -4,60 +4,13 @@ description: Test file organization and structure
 type: reference
 ---
 
-Test files are located in `tests/` directory, mirroring `src/module/` structure:
+# Test Organization
 
-**Directory Structure:**
-- `tests/combat/` - Combat system tests (ranged, melee, weapon qualities, psychic)
-- `tests/character/` - Character data computation (modifiers, XP, skills, wounds)
-- `tests/hotbar/` - Hotbar macro tests (preset options)
-- `tests/setup.mjs` - Global mocks (loaded automatically via jest.config.mjs)
+[Jest configuration](../../jest.config.mjs) loads [tests/setup.mjs](../../tests/setup.mjs) and discovers `tests/**/*.test.mjs`. The setup provides Foundry globals and factories such as `createMockActor()` and `createMockWeapon()`. Use the existing tests to match the shape of Foundry collections and documents when mocking them.
 
-**Test Files:**
-- `*.test.mjs` - ES module test files
-- Use Jest with ES modules
-- Import from `@jest/globals`
+- Combat rolls and damage are under [tests/combat](../../tests/combat), and individual quality tests are under [tests/weapon-qualities](../../tests/weapon-qualities).
+- Actor modifiers are under [tests/modifiers](../../tests/modifiers). XP and rank cases are in [xp-calculator.test.mjs](../../tests/helpers/xp-calculator.test.mjs).
+- Shared compendium identity and world review cases are under [tests/migrations](../../tests/migrations).
+- Macro and hotbar behavior is covered under [tests/macros](../../tests/macros) and [tests/hotbar](../../tests/hotbar).
 
-**Running Tests:**
-```bash
-npm test                                      # All tests
-npm test -- tests/combat/combat.test.mjs      # Specific file
-npm test -- --testPathPattern="weapon-qualities"  # Pattern match
-npm run test:watch                            # Watch mode
-npm run test:coverage                         # Coverage report
-```
-
-**Mock Factories (available in all tests):**
-```javascript
-const actor = createMockActor({ system: { wounds: { value: 10, max: 20 } } });
-const weapon = createMockWeapon({ system: { dmg: '2d10+5', class: 'Melee' } });
-```
-
-**Global Mocks (setup.mjs):**
-```javascript
-global.game = { packs: new Map(), settings: { get: jest.fn() } };
-global.ui = { notifications: { warn: jest.fn(), info: jest.fn() } };
-global.ChatMessage = { getSpeaker: jest.fn(), create: jest.fn() };
-```
-
-**Test Structure Pattern:**
-```javascript
-import { jest } from '@jest/globals';
-import { YourClass } from '../src/module/path/to/file.mjs';
-
-describe('YourClass', () => {
-  beforeEach(() => {
-    jest.clearAllMocks();
-  });
-
-  describe('methodName', () => {
-    it('describes expected behavior', () => {
-      expect(YourClass.method()).toBe(expected);
-    });
-  });
-});
-```
-
-**Coverage:**
-- Current: 68% overall
-- Goal: 90%+ on calculation/logic methods, 70%+ on document classes
-- Reports generated at `coverage/lcov-report/index.html`
+See the [testing guide](../developer/testing.md) for commands and coverage output, and [Testing Standards](testing_standards.md) for the project's TDD approach.

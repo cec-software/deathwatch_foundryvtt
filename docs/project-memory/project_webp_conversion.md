@@ -1,41 +1,13 @@
 ---
 name: project_webp_conversion
-description: Ongoing WebP icon conversion initiative status and workflow
+description: WebP conversion history and current image utility behavior
 type: project
 ---
 
-**Converting weapon icons from JPG/PNG to WebP format for reduced file sizes and faster loading.**
+# WebP Icon Conversion
 
-**Why:** WebP provides superior compression (30-50% smaller) compared to PNG/JPG while maintaining visual quality. Critical for web performance with 800+ compendium items containing icon assets.
+The April 2026 icon work converted a first batch of weapon artwork to WebP. Check the current asset tree and references before planning further conversion.
 
-**How to apply:**
+[convertToWebp.mjs](../../builds/scripts/convertToWebp.mjs) converts PNG and JPG images using `CWEBP_PATH` and removes original files after successful conversion. It accepts a single file or a directory to recurse through. The `--trim` and `--trim-black` modes use `MAGICK_PATH`, overwrite WebP files, and accept an optional fuzz percentage such as `15%`. In directory mode trimming visits WebP files directly inside the directory. Configure the tool paths in `env/.env` or set `ENV_FILE=local` to use `env/local.env`.
 
-**Conversion workflow:**
-```bash
-# Convert image(s) - auto-deletes originals after successful conversion
-node builds/scripts/convertToWebp.mjs src/icons/weapons/whip.jpg
-
-# Convert entire directory recursively
-node builds/scripts/convertToWebp.mjs src/icons/weapons
-
-# Remove white background + trim padding
-node builds/scripts/convertToWebp.mjs --trim src/icons/weapons/chainsword.webp
-
-# Remove black background + trim
-node builds/scripts/convertToWebp.mjs --trim-black src/icons/weapons/chainsword.webp 15%
-```
-
-**Current status (April 2026):**
-- ✅ 10 weapon icons converted (whip, wrist-blade, xenophase-blade, chain-fist, power-fist, rending-blade, thunder-hammer, lightning-claw, chainfist, force-sword)
-- ⏳ Remaining weapon icons to convert
-- ⏳ Armor icons
-- ⏳ Enemy/NPC portraits
-- ⏳ UI elements
-
-**Safety notes:**
-- Script auto-deletes original files after conversion (⚠️ keep backups)
-- Trim operations overwrite files (no undo)
-- Test on single file before batch operations
-- Use `--trim` after conversion (convert first, trim second)
-
-**Reference:** See `docs/workflows/webp-conversion/SKILL.md` for complete documentation.
+Work from recoverable originals, verify a sample before converting a directory, and update artwork references in content and runtime files. See [build commands](../developer/build-deploy.md#build--deploy).

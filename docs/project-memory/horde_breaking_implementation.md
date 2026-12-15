@@ -1,28 +1,15 @@
 ---
 name: horde_breaking_implementation
-description: Horde breaking mechanics - turn timing, auto-break vs test triggers, condition application
+description: Horde breaking thresholds, turn timing, and combat tracker sync
 type: project
 ---
 
-Horde breaking rules (Deathwatch Core p. 360) implemented in `src/module/helpers/combat/horde-breaking.mjs`.
+# Horde Breaking
 
-**Timing:** Check at START of horde's turn (after turn advances, before horde acts)
-- Hook: `Hooks.on('updateCombat', ...)` with `if (!("turn" in changed)) return;`
-- Damage tracking: `system.magnitudeThisTurn` field (reset after breaking check)
+The Horde DataModel accumulates Magnitude lost in `system.magnitudeThisTurn`. The GM-side `updateCombat` hook checks this counter at the start of the Horde's turn when the update includes `turn`. The hook resets the counter after processing the check.
 
-**Two separate triggers:**
-1. **Auto-break:** Magnitude <25% of starting value → breaks immediately (unless Disciplined trait)
-2. **Damage test:** Lost 25%+ magnitude in single turn → Willpower test required
-   - Penalty: -10 if currently <50% magnitude (unless Disciplined)
+- **Automatic break.** Below 25% of starting Magnitude, the Horde breaks even when it has taken no new damage. Disciplined suppresses automatic breaking.
+- **Willpower test.** Losing at least 25% of starting Magnitude during the tracked interval calls for a test. Below 50% remaining Magnitude the test takes a −10 penalty. Disciplined removes that penalty.
+- **Broken and defeated.** `applyBroken()` sets `broken`, posts a chat message, and marks the combatant defeated if present. The separate destruction path in `receiveBatchDamage()` applies `dead` at maximum Magnitude loss.
 
-**Why separate:** Auto-break checks EVERY turn start (persistent low magnitude), damage test only when damage threshold crossed.
-
-**Condition application:** Apply BOTH "broken" and "dead" conditions
-- "broken" = narrative status (visible on sheet)
-- "dead" = triggers Foundry combat tracker defeated state (persists across reloads)
-
-**Disciplined trait effects:**
-- No -10 penalty at <50% magnitude
-- No auto-break at <25% magnitude (still requires WP test if took 25%+ damage)
-
-**How to apply:** Turn-based tracking requires field on actor schema + hook at turn start + reset after check. Always apply both conditions when breaking to ensure combat tracker sync.
+Keep persistent low-Magnitude checks separate from checks based on the damage counter. See the [helper](../../src/module/helpers/combat/horde-breaking.mjs), [turn hook](../../src/module/init/socket.mjs), [Horde DataModel](../../src/module/data/actor/horde.mjs), and [breaking tests](../../tests/combat/horde-breaking.test.mjs).

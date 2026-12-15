@@ -4,39 +4,15 @@ description: Build script locations and purposes
 type: reference
 ---
 
-Build scripts are located in `builds/scripts/`:
+# Build Scripts
 
-**compactJson.mjs**
-- Compacts JSON with smart key ordering per item type
-- Inlines short objects (≤80 chars at their indent level)
-- Not alphabetical - logical ordering (book/page → stats → description → modifiers)
+Scripts live in [builds/scripts](../../builds/scripts). [package.json](../../package.json) defines the command order.
 
-**compilePacks.mjs**
-- Converts JSON source files to LevelDB packs
-- Processes all directories in `src/packs-source/`
-- Supports Item, Actor, and RollTable types
-- Creates folders from subdirectories
+- `compactJson.mjs` organizes and compacts source records. `npm run format:json` then runs Prettier.
+- `validatePacks.mjs` checks document IDs, talent compendium IDs, and weapon quality ID/key matches. It also synchronizes linked embedded content and warns about missing images.
+- `compilePacks.mjs` writes LevelDB data for Item, Actor, RollTable, and Macro packs. It builds pack folders from source subdirectories and fills macro commands from sibling JavaScript sources.
+- `copyLocal.mjs` reads the configured `LOCAL_DIR`, clears that directory's contents, and copies runtime files from `src/`. The default scripts read `env/.env` and the `:local` scripts read `env/local.env`.
+- `stageRelease.mjs` stages the manifest and system files for the CI release. See the [release workflow](../../.github/workflows/release.yml) and [release guide](../releases.md).
+- `migrateEnemyIds.mjs` is a maintenance script for assigning enemy and Horde IDs. Existing source IDs are part of compendium provenance, so preserve them during ordinary data edits.
 
-**validatePacks.mjs**
-- Validates unique `_id` fields across ALL packs
-- Checks talent `compendiumId` matches `_id`
-- Validates weapon quality keys
-- Checks embedded items sync
-
-**copyLocal.mjs**
-- Deploys `src/` folder to local Foundry installation
-- Uses `LOCAL_DIR` from `.env` file
-- Example: `LOCAL_DIR=path/to/FoundryVTT/Data/systems/deathwatch`
-
-**migrateEnemyIds.mjs**
-- Assigns sequential faction-based IDs to enemy actors
-- Format: `enmy{faction}{pad}{num}` (e.g., `enmytyranid00001`)
-- Used when adding new enemies to compendium
-
-**Commands:**
-```bash
-npm run format:json   # compactJson + prettier
-npm run build:packs   # compactJson + prettier + validatePacks + compilePacks
-npm run build:copy    # copyLocal (deploys to Foundry)
-npm run build:all     # build:packs + build:copy
-```
+See the [build and deploy guide](../developer/build-deploy.md) for setup and commands.

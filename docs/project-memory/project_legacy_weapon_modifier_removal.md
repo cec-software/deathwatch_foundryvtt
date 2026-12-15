@@ -1,47 +1,13 @@
 ---
-name: Legacy Weapon Modifier Removal
-description: Removed 170 lines of duplicate weapon modifier logic by consolidating into WeaponModifierCollector
+name: project_legacy_weapon_modifier_removal
+description: April 2026 consolidation of weapon, upgrade, and ammunition modifier collection
 type: project
 ---
 
-Successfully removed legacy weapon modifier methods from DeathwatchWeapon class on 2026-04-22.
+# Weapon Modifier Consolidation
 
-**Why:** Duplicate modifier logic existed in three places:
-- WeaponModifierCollector (new centralized system)
-- _applyWeaponUpgradeModifiers() (legacy)
-- _applyAmmunitionModifiers() (legacy)
+In April 2026, duplicate upgrade and ammunition processing was removed from the weapon DataModel. Collect weapon, upgrade, and active ammunition modifiers through `WeaponModifierCollector`. Use the actor's item collection to resolve attached upgrades and ammunition. The fire-selector state can determine the active feed.
 
-**What was removed:**
-- _applyWeaponUpgradeModifiers() method (~63 lines)
-- _applyAmmunitionModifiers() method (~100 lines)
-- prepareDerivedData() legacy method calls
-- Total: ~170 lines of duplicate code
+`DeathwatchWeapon._applyOwnModifiers()` computes derived weapon values. It applies a damage override before additive changes, honors quality exceptions, and filters rate-of-fire and Blast modifiers by weapon class. Attack-time collection supplies context such as `isSingleShot` and `isAutoFire` for conditional modifiers.
 
-**What replaced them:**
-Extended _applyOwnModifiers() to handle all effect types via WeaponModifierCollector:
-- weapon-damage-override (replaces base damage completely)
-- weapon-damage (additive modifiers, sum before applying)
-- weapon-rof (with weaponClass filtering)
-- weapon-blast (with weaponClass filtering)
-- weapon-penetration (max override with base)
-- weapon-penetration-modifier (additive with 0 floor)
-- weapon-felling
-- weapon-range (additive + multiplier)
-- weapon-weight (additive + multiplier)
-
-**Key implementation details:**
-- Damage override applied FIRST, then additive damage on top
-- Quality exceptions supported (e.g., Stalker Pattern exemption)
-- WeaponClass filtering for RoF and Blast modifiers
-- Penetration modifiers use pen ?? penetration ?? 0 fallback
-- Range defaults to base value when no modifiers exist
-- All modifiers of same type summed before applying (prevents "1d10 +2 +3" format)
-
-**Test impact:**
-- Updated 6 test files to call _applyOwnModifiers() instead of legacy methods
-- Changed mockActor.items from jest.fn() to Map for compatibility
-- Added weapon.parent.system reference where missing
-- Final result: 2000 tests passing (baseline was 1999, deleted 1 incorrect test)
-
-**How to apply:**
-When working with weapon modifiers, always use WeaponModifierCollector.collectWeaponModifiers() and apply via _applyOwnModifiers(). Never attempt to process weapon modifiers directly from upgrades or ammo — the collector handles source priority and consolidation.
+See the [modifier guide](../developer/modifiers.md), [weapon DataModel](../../src/module/data/item/weapon.mjs), and [collector tests](../../tests/combat/weapon-modifier-collector.test.mjs).

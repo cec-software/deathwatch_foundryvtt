@@ -14,7 +14,7 @@ Always create NEW commits (don't amend unless explicitly requested). Never skip 
 
 **Branch Strategy:**
 - Main branch: `main`
-- When creating PRs, target `main` branch
+- Target `main` for pull requests. Pushes to `main` trigger the [release workflow](../releases.md).
 
 **Development Commands:**
 
@@ -22,11 +22,11 @@ Always create NEW commits (don't amend unless explicitly requested). Never skip 
 # Testing
 npm test                    # Run the full suite
 npm run test:watch          # Watch mode
-npm run test:coverage       # Coverage report at coverage/lcov-report/index.html
+npm run test:coverage       # Text summary and coverage/coverage-final.json
 
 # Building
 npm run format:json         # Compact and format compendium JSON
-npm run build:packs         # Validate + compile to LevelDB
+npm run build:packs         # Format, validate, and compile to LevelDB
 npm run build:copy          # Deploy to local Foundry (reads env/.env)
 npm run build:all           # build:packs + build:copy
 ```

@@ -4,43 +4,12 @@ description: Compendium pack workflow and ID conventions
 type: project
 ---
 
-**Source files:** `src/packs-source/` (JSON, version controlled)  
-**Compiled packs:** `src/packs/` (LevelDB, generated, not version controlled)
+# Compendium Sources and Provenance
 
-**Workflow:**
-1. Edit JSON files in `src/packs-source/{pack-name}/`
-2. Run `npm run build:packs` to validate and compile
-3. Commit source JSON files (never commit compiled packs)
-4. Run `npm run build:copy` to deploy to local Foundry
+Edit the tracked files in `src/packs-source/` and generate LevelDB packs with `npm run build:packs`. Use neighboring entries as schema examples. Keep exported pack IDs stable and unique across top-level source documents. Embedded item IDs on enemy and Horde actors must be stable and unique within each parent actor.
 
-**ID Conventions:**
+Talent `system.compendiumId` matches the talent's `_id`. Weapon quality `system.key` matches the quality's `_id`. The validator also synchronizes selected fields of linked embedded enemy items. Review the resulting JSON diff because the validation command can write those changes.
 
-**CRITICAL:** All `_id` fields must be unique across ALL compendium packs. Duplicate IDs cause data corruption.
+Preserve Foundry provenance when copying content. The GM review workflow uses recorded source UUIDs to propose changes to existing copies and applies the approved definition fields. Compendium data changes and DataModel schema compatibility use different entry points.
 
-Common prefixes:
-- Ammunition: `clip00000000###`
-- Weapons: `weap00000000###`
-- Armor: `armr00000000###`
-- Talents: `tal000000000###`
-- Traits: `trt000000000###`
-- Enemies: `enmy{faction}{pad}{num}` (e.g., `enmytyranid00001`)
-- Hordes: `hord{faction}{pad}{num}` (e.g., `hordtyranid00001`)
-
-**Talents MUST have compendiumId:** All talent items must have `system.compendiumId` set to match their `_id`. This is used by XPCalculator and chapter/specialty cost overrides.
-
-**Build Pipeline:**
-1. `compactJson.mjs` - Smart key ordering + inline compaction
-2. `prettier` - Adds spacing to inlined JSON
-3. `validatePacks.mjs` - Validates unique IDs, talent compendiumIds, quality keys
-4. `compilePacks.mjs` - Converts JSON to LevelDB
-
-**Validation:**
-```bash
-npm run build:packs  # Full validation + compilation
-```
-
-Build will fail if:
-- Duplicate `_id` found across any packs
-- Talent missing `system.compendiumId`
-- Invalid weapon quality keys
-- Embedded items out of sync
+See the [pack guide](../developer/compendium.md), [build script reference](reference_build_scripts.md), and [migration guide](../developer/migration-system.md).
