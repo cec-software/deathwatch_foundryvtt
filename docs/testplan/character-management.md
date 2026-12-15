@@ -357,7 +357,7 @@
 - Fate Points not tracking spent vs burned
 
 **Reference:** 
-- [.claude/docs/modifiers.md](../../.claude/docs/modifiers.md)
+- [docs/developer/modifiers.md](../developer/modifiers.md)
 - `src/module/helpers/character/xp-calculator.mjs`
 - `src/module/helpers/character/wounds-calculator.mjs`
 

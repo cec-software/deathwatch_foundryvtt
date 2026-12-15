@@ -14,28 +14,27 @@ Always create NEW commits (don't amend unless explicitly requested). Never skip 
 
 **Branch Strategy:**
 - Main branch: `main`
-- Development branch: `claude` (current branch)
 - When creating PRs, target `main` branch
 
 **Development Commands:**
 
 ```bash
 # Testing
-npm test                    # Run all 2129 tests across 121 suites
+npm test                    # Run the full suite
 npm run test:watch          # Watch mode
 npm run test:coverage       # Coverage report at coverage/lcov-report/index.html
 
 # Building
 npm run format:json         # Compact and format compendium JSON
 npm run build:packs         # Validate + compile to LevelDB
-npm run build:copy          # Deploy to local Foundry (via .env LOCAL_DIR)
+npm run build:copy          # Deploy to local Foundry (reads env/.env)
 npm run build:all           # build:packs + build:copy
 ```
 
 **Local Deployment:**
-Set `LOCAL_DIR` in `.env` to your Foundry systems directory. Running `npm run build:copy` deploys `src/` folder there.
+See the [build and deploy guide](../developer/build-deploy.md) for current configuration. Copy `env/local.env.example` to `env/local.env`, set `LOCAL_DIR` to the existing Deathwatch system directory, and use `npm run build:copy:local`.
 
-Example `.env`:
+Example `env/local.env`:
 ```
 LOCAL_DIR=path/to/FoundryVTT/Data/systems/deathwatch
 ```

@@ -340,8 +340,8 @@
 - Drag-and-drop not working (Foundry permissions)
 
 **Reference:** 
-- [.claude/docs/compendium.md](../../.claude/docs/compendium.md)
-- [.claude/docs/build-deploy.md](../../.claude/docs/build-deploy.md)
+- [docs/developer/compendium.md](../developer/compendium.md)
+- [docs/developer/build-deploy.md](../developer/build-deploy.md)
 - `scripts/build-packs.mjs`
 
 _Compendium protocols sanctified. The sacred repositories are complete._ ⚙️

@@ -343,7 +343,7 @@
 - Vision settings not applying to tokens
 
 **Reference:** 
-- [.claude/docs/architecture.md](../../.claude/docs/architecture.md)
+- [docs/developer/architecture.md](../developer/architecture.md)
 - `src/module/documents/actor.mjs`
 - `src/module/sheets/`
 

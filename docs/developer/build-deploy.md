@@ -6,7 +6,7 @@
 
 ```bash
 npm install                 # Install dependencies
-npm test                    # Verify installation (1823 tests should pass)
+npm test                    # Verify installation
 npm run build:all           # Build packs and deploy locally (requires .env setup)
 ```
 
@@ -19,7 +19,7 @@ npm run build:all           # Build packs and deploy locally (requires .env setu
 ### Testing
 
 ```bash
-npm test                    # Run all tests (1823 passing tests across 110 suites)
+npm test                    # Run all tests
 npm run test:watch          # Watch mode
 npm run test:coverage       # Generate coverage report at coverage/lcov-report/index.html
 
@@ -27,7 +27,7 @@ npm run test:coverage       # Generate coverage report at coverage/lcov-report/i
 npm test -- tests/combat/combat.test.mjs
 
 # Run tests matching a pattern
-npm test -- --testPathPattern="weapon-qualities"
+npm test -- --testPathPatterns="weapon-qualities"
 ```
 
 ### Build & Deploy
@@ -47,9 +47,6 @@ node builds/scripts/convertToWebp.mjs --trim-black <file.webp>  # Remove black b
 ---
 
 ## Git Branch Strategy
-
-**Main branch**: `main`  
-**Development branch**: `claude`
 
 When creating PRs, target the `main` branch.
 

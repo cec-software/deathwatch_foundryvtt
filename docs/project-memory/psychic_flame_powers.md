@@ -103,7 +103,7 @@ Dropdown shows source as "Brother Marcus (22, Pen 8, Energy)" regardless of whet
 
 **Documentation:**
 - `README.md` (flame weapons & powers section)
-- `.claude/docs/combat-system.md` (psychic flame powers section)
+- `docs/developer/combat-system.md` (psychic flame powers section)
 - `docs/macro-guide.md` (psychic flame workflow)
 
 ## Related Memories

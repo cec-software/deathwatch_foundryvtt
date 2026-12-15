@@ -308,7 +308,7 @@
 - Power Armor not auto-passing WP test
 
 **Reference:** 
-- [.claude/docs/combat-system.md](../../.claude/docs/combat-system.md) (Fire System section)
+- [docs/developer/combat-system.md](../developer/combat-system.md) (Fire System section)
 - `src/module/helpers/combat/flame-attack.mjs`
 - `src/module/helpers/combat/on-fire-effects.mjs`
 

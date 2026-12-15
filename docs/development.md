@@ -1,5 +1,7 @@
 # Development
 
+See the [developer reference](developer/README.md) for subsystem guides and the [workflow index](workflows/README.md) for common development tasks.
+
 ## Prerequisites
 - [Node.js 24 or later](https://nodejs.org/)
 - [Foundry VTT v13 or v14](https://foundryvtt.com/)

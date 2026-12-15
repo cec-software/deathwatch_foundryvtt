@@ -38,4 +38,4 @@ node builds/scripts/convertToWebp.mjs --trim-black src/icons/weapons/chainsword.
 - Test on single file before batch operations
 - Use `--trim` after conversion (convert first, trim second)
 
-**Reference:** See `.claude/skills/webp-conversion/SKILL.md` for complete documentation.
+**Reference:** See `docs/workflows/webp-conversion/SKILL.md` for complete documentation.

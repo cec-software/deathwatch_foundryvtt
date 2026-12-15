@@ -3,10 +3,10 @@
 This directory contains deep-dive developer reference documentation for the Deathwatch system. These documents are loaded on-demand when working on specific subsystems.
 
 **Relationship to other documentation:**
-- **[CLAUDE.md](../../CLAUDE.md)** → Quick start index + essential commands
-- **[.claude/memory/](../memory/MEMORY.md)** → Session learnings, workflow preferences, project history
-- **[.claude/docs/](README.md)** → This directory: deep-dive developer reference (YOU ARE HERE)
-- **[docs/](../../docs/)** → User-facing guides (for GMs/players)
+- **[AGENTS.md](../../AGENTS.md)** → Quick start index + essential commands
+- **[Project memory](../project-memory/MEMORY.md)** → Session learnings, workflow preferences, project history
+- **[Development setup](../development.md)** → Installation, commands, and project structure
+- **[docs/](../)** → Player and GM guides, development documentation, and project memory
 
 ---
 
@@ -33,7 +33,7 @@ This directory contains deep-dive developer reference documentation for the Deat
 
 ## Documentation Philosophy
 
-**Root CLAUDE.md** provides:
+**Root AGENTS.md** provides:
 - Quick start (what commands to run)
 - System overview (what this system does)
 - Pointers to detailed docs
@@ -49,7 +49,7 @@ This directory contains deep-dive developer reference documentation for the Deat
 - Workflow preferences discovered during development
 - Project history context
 
-Use the right doc for the right task. If you're implementing a feature, start with CLAUDE.md to understand the overview, then dive into the relevant reference doc.
+Use the right doc for the right task. If you're implementing a feature, start with AGENTS.md to understand the overview, then dive into the relevant reference doc.
 
 ---
 

@@ -1,14 +1,10 @@
-# Memory Index
+# Project Memory Index
 
-This directory contains project-specific memory for Claude Code. These memories are version controlled and shared with the repository.
+These version-controlled notes capture shared project context, development practices, and implementation history for the Deathwatch Foundry VTT system.
 
-**Documentation Structure:**
-- **[CLAUDE.md](../../CLAUDE.md)** — Quick start + essential commands + pointers to detailed docs
-- **[.claude/memory/](MEMORY.md)** — This directory: Session learnings, workflow preferences, project history (evolves over time)
-- **[.claude/docs/](../docs/README.md)** — Deep-dive developer reference documentation (loaded on demand)
-- **[docs/](../../docs/)** — User-facing guides for GMs and players (not for Claude)
+Start with the repository [AGENTS.md](../../AGENTS.md), then read the notes relevant to your task. Use the [developer reference index](../developer/README.md) for detailed subsystem documentation.
 
-When starting work on this project, read CLAUDE.md first for quick start, then consult memory files for workflow context, and dive into `.claude/docs/` for detailed subsystem documentation.
+When adding or moving a note, update this index. Keep notes focused and actionable. Use `name`, `description`, and `type` frontmatter when applicable. Keep personal preferences in your coding assistant's user configuration. The UI preferences below describe conventions for this project.
 
 ---
 
@@ -48,7 +44,3 @@ When starting work on this project, read CLAUDE.md first for quick start, then c
 - [Build Scripts](reference_build_scripts.md) — Location and purpose of build pipeline scripts
 - [Test Organization](reference_tests.md) — Test file structure and patterns
 - [Animation System Architecture](animation_system.md) — Chat message data attributes, AnimationHook behavior, preventing dual-firing bugs
-
----
-
-**Note:** These are project-level memories that should be version controlled. User-specific preferences (coding style, personal workflow) should remain in `~/.claude/` user directory.

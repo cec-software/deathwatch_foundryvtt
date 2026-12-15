@@ -293,7 +293,7 @@
 - Psy Rating not scaling damage
 
 **Reference:** 
-- [.claude/docs/combat-system.md](../../.claude/docs/combat-system.md) (Psychic Powers section)
+- [docs/developer/combat-system.md](../developer/combat-system.md) (Psychic Powers section)
 - `src/module/helpers/combat/psychic-combat.mjs`
 
 _Psychic protocols sanctified. The Warp bends to your will, Librarian._ ⚙️

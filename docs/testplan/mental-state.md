@@ -330,7 +330,7 @@
 - Chapter curses not triggering at appropriate thresholds
 
 **Reference:** 
-- [.claude/docs/insanity-corruption.md](../../.claude/docs/insanity-corruption.md)
+- [docs/developer/insanity-corruption.md](../developer/insanity-corruption.md)
 - `src/module/helpers/character/mental-state.mjs`
 
 _Mental fortitude protocols verified. The Emperor's light shields us from madness._ ⚙️
