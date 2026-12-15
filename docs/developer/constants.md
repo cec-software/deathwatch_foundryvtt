@@ -2,7 +2,7 @@
 
 **Location**: `src/module/helpers/constants/` (organized by domain)
 
-All system-wide numeric constants are organized into domain-specific files with JSDoc comments referencing the source rulebook page. Use these constants instead of hardcoded "magic numbers".
+Use the shared domain constants for characteristic keys, rule values, and settings-related calculations. Cite the rulebook page when adding a rule-derived constant.
 
 ---
 
@@ -15,21 +15,21 @@ All system-wide numeric constants are organized into domain-specific files with 
 - `squad-constants.mjs` — Squad mode, cohesion, hordes
 - `insanity-constants.mjs` — Insanity Points thresholds, battle traumas
 - `corruption-constants.mjs` — Corruption Points thresholds, primarch's curses
-- `index.mjs` — Re-exports all constants for convenience
+- `index.mjs` — Re-exports the shared domain constants listed above
 
 ---
 
 ## Key Constants
 
-- `CHARACTERISTIC_CONSTANTS.BONUS_DIVISOR` — Characteristic bonus = value / 10 (Core p. 31)
+- `CHARACTERISTIC_CONSTANTS.BONUS_DIVISOR` — Base characteristic bonus = floor(value / 10) (Core p. 31)
 - `ROLL_CONSTANTS.DEGREES_DIVISOR` — Degrees of Success/Failure = difference / 10 (Core p. 27)
 - `HIT_LOCATION_RANGES` — Hit location determination ranges (Core p. 243)
 - `INITIATIVE_CONSTANTS` — Initiative formula and decimal precision
 - `WOUNDS_CONSTANTS` — Wounds calculation multipliers (SB + 2×TB, Core p. 214)
-- `HORDE_CONSTANTS` — Horde damage bonus calculation (magnitude / 10, Core p. 358)
+- `HORDE_CONSTANTS` — Horde outgoing damage dice (floor of remaining Magnitude / 10, capped at two dice)
 - `RANGE_MODIFIERS` — Point Blank (+30), Short (+10), Normal (0), Long (-10), Extreme (-30)
 - `COMBAT_PENALTIES` — Called Shot (-20), Running Target (-20)
-- `COHESION` — Cohesion rank thresholds, command skill bonuses, damage thresholds
+- `COHESION` — Cohesion rank bonuses, Command training bonuses, and the raw damage threshold
 
 ---
 
@@ -55,9 +55,6 @@ const bonus = Math.floor(
 );
 const dos = Math.floor((target - roll) / ROLL_CONSTANTS.DEGREES_DIVISOR);
 
-// ❌ Bad: Magic number without explanation
-const bonus = Math.floor(characteristic / 10);
-const dos = Math.floor((target - roll) / 10);
 ```
 
 ---
@@ -66,20 +63,7 @@ const dos = Math.floor((target - roll) / 10);
 
 1. Identify the domain (combat, character, psychic, etc.)
 2. Add constant to appropriate file in `src/module/helpers/constants/`
-3. Include JSDoc comment with rulebook page reference
+3. Include the source rulebook page for rule-derived values
 4. Export from `index.mjs` if needed for cross-domain usage
 
-**Example**:
-
-```javascript
-/**
- * Weapon jam chance modifier for Full Auto fire.
- * @constant {number}
- * @source Core Rulebook p. 256
- */
-export const FULL_AUTO_JAM_MODIFIER = -20;
-```
-
----
-
-_The sacred numbers are documented. No magic shall remain hidden._ ⚙️
+Use the existing modifiers in [combat constants](../../src/module/helpers/constants/combat-constants.mjs) as a reference.

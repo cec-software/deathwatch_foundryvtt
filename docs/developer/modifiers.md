@@ -2,17 +2,13 @@
 
 ## Overview
 
-**Two modifier systems exist:**
-- **System Modifiers** (`actor.system.modifiers` array) — Custom Deathwatch modifier system, displayed in Effects tab > Modifiers section
-- **Active Effects** (`actor.effects` collection) — Foundry core system, NOT currently displayed in UI (prepared but not rendered)
-
-For characteristic damage and manual modifiers, use System Modifiers. They integrate with the modifier-collector and show in the Effects tab.
+Store manual modifiers and characteristic damage in `actor.system.modifiers`. The actor sheet shows these entries under **Effects → Modifiers**. Foundry Active Effects separately provide status conditions and can contribute to modifier collection.
 
 ---
 
 ## Modifier Schema
 
-Items, talents, chapters, and traits can modify character attributes via the `modifier` field:
+Modifier-bearing documents store entries in `system.modifiers`. The numeric value or formula is the entry's `modifier` field:
 
 ```json
 {
@@ -52,10 +48,10 @@ Items, talents, chapters, and traits can modify character attributes via the `mo
 
 2. **WeaponModifierCollector** (`src/module/helpers/combat/weapon-modifier-collector.mjs`)
    - For weapon-specific modifiers (damage, penetration, range, righteous fury, etc.)
-   - Collected per attack (context-dependent)
+   - Collected for derived weapon stats and in attack contexts
    - Sources: weapon.system.modifiers, attached upgrades, loaded ammunition
 
-**Performance optimization**: Actor data models convert `actor.items` Map to Array once at the start of `prepareDerivedData()` and pass the array to all modifier methods. This eliminates redundant Map→Array conversions (previously 3+ per update, now only 1), providing ~3x performance improvement. Both collector classes accept Map or Array for backward compatibility.
+Actor preparation passes an item array to the actor modifier collector. The weapon modifier collector resolves references using `actor.items.get(id)`.
 
 ---
 
@@ -97,7 +93,7 @@ console.log(weaponMods.prematureDetonation);   // { threshold: 101, source: null
 Some modifiers only apply in specific contexts:
 
 - **Motion Predictor** (`requiresAutoFire: true`): Only active during semi-auto/full-auto attacks
-- **Single-shot upgrades** (`singleShotOnly: true`): Only active when `roundsFired === 1`
+- **Single-shot upgrades** (`singleShotOnly: true`): Only active when the caller supplies `isSingleShot`
 
 Pass context object to enable filtering:
 
@@ -121,35 +117,11 @@ const fullAutoMods = WeaponModifierCollector.collectWeaponModifiers(weapon, acto
 
 1. **Weapon's own modifiers** (`weapon.system.modifiers`)
 2. **Attached upgrades** (`weapon.system.attachedUpgrades` → `upgrade.system.modifiers`)
-3. **Loaded ammunition** (`weapon.system.loadedAmmo` → `ammo.system.modifiers`)
+3. **Loaded ammunition** (the active fire-selector feed or `weapon.system.loadedAmmo` → `ammo.system.modifiers`)
 
-All modifiers include a `source` field identifying which item provided the modifier.
+Collected modifier entries carry a `source` identifying the contributing item. The result also carries flags and single-effect values.
 
-### Migration from WeaponUpgradeHelper
-
-**Old pattern** (deprecated):
-
-```javascript
-const upgradeModifiers = await WeaponUpgradeHelper.getModifiers(weapon, isSingleShot, isAutoFire);
-const bsBonus = upgradeModifiers
-  .filter(m => m.effectType === 'characteristic' && m.valueAffected === 'bs')
-  .reduce((sum, m) => sum + parseInt(m.modifier), 0);
-```
-
-**New pattern** (recommended):
-
-```javascript
-const weaponMods = WeaponModifierCollector.collectWeaponModifiers(weapon, actor, { isSingleShot, isAutoFire });
-const bsBonus = weaponMods.characteristic
-  .filter(m => m.valueAffected === 'bs')
-  .reduce((sum, m) => sum + parseInt(m.modifier), 0);
-```
-
-**Benefits**:
-- Collects weapon + upgrade + ammo modifiers in one pass
-- Pre-grouped by effect type (no filter needed for most cases)
-- Consistent with ModifierCollector pattern
-- Easier to test and maintain
+`WeaponUpgradeHelper` provides upgrade lookup. Use `WeaponModifierCollector.collectWeaponModifiers()` when calculating combat values that can also depend on the weapon or active ammunition.
 
 ---
 
@@ -165,14 +137,14 @@ Cybernetics can provide characteristic replacements (e.g., servo-arm replaces na
 - `replacementValue` — Fixed characteristic value (e.g., 75 for standard servo-arm)
 - `unnaturalMultiplier` — Unnatural characteristic multiplier (e.g., 2 for Unnatural Strength x2)
 - `replacementLabel` — Display name for UI (e.g., "Servo-Arm")
-- `canBeModified` — Whether the replacement value can be affected by other modifiers (usually false)
+- `canBeModified` — Stored on the item. The replacement lookup uses the configured value and multiplier.
 
 ### Weapon-Cybernetic Linking
 
-Weapons can reference a cybernetic item via `weapon.system.cyberneticSource` (item ID). When set:
+A nonempty `weapon.system.cyberneticSource` opts the weapon into cybernetic Strength. The helper takes the first equipped cybernetic that replaces Strength and has a configured value.
 
-- Weapon damage rolls automatically use the cybernetic's strength bonus instead of character's natural strength
-- Example: Servo-arm weapon has `dmg: "2d10+SBx2"` and `cyberneticSource: "cyb000000001"`
+- The damage roll uses the resulting Strength Bonus when a matching equipped cybernetic exists
+- Example: Servo-arm weapon has `dmg: "2d10"` and `cyberneticSource: "cyb000000001"`
 - When attacking with the weapon, system uses servo-arm's Str 75 (SB 14) instead of character's natural strength
 
 ### Characteristic Test Flow

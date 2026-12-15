@@ -1,88 +1,28 @@
 # Insanity & Corruption System
 
-**Location**: `src/module/helpers/character/insanity-helper.mjs`, `corruption-helper.mjs`
+The Character DataModel stores points and history for both tracks. The character sheet provides point entry and history, and the helpers post changes and test results to chat.
 
-Space Marines can accumulate **Insanity Points (IP)** and **Corruption Points (CP)** through psychic exposure, warp taint, and traumatic experiences.
+## Insanity
 
----
+Adding Insanity Points can trigger a Willpower test when the total crosses a new 10-point threshold. The current track determines the modifier to this test. Failed tests can award a Battle Trauma from the Battle Trauma Table.
 
-## Insanity Points
+| Insanity Points | Track | Trauma test modifier |
+|---|---|---|
+| 0–30 | 0 | +0 |
+| 31–60 | 1 | −10 |
+| 61–90 | 2 | −20 |
+| 91–99 | 3 | −30 |
+| 100 or more | Removal threshold | — |
 
-### Threshold-Based Penalties
+The chapter item's curse data determines the active Primarch's Curse level from the character's Insanity Points. The character sheet lets players spend 100 XP per point removed, subject to the current track floor of 0, 31, 61, or 91 IP. Reaching 100 IP invokes the character removal workflow.
 
-- **10+ IP**: -5 WP
-- **20+ IP**: -10 WP
-- **30+ IP**: -15 WP
+## Corruption
 
-### Battle Traumas
+Corruption Points track taint. At 100 CP or more, the system invokes the Purity Threshold removal workflow. The sheet provides point and history tracking for Corruption. Primarch's Curse progression follows the Insanity track.
 
-Trigger at high thresholds (40+, 60+, 80+) with permanent effects:
+## Source
 
-**Examples**:
-- **Paranoia** (40+ IP): -10 to Fellowship tests with strangers
-- **Flashbacks** (60+ IP): WP test at start of combat or lose first turn
-- **Catatonia** (80+ IP): Character becomes unresponsive (campaign-ending)
-
-### XP Recovery
-
-Spend 100 XP to roll 1d5 IP reduction (purchasable via character sheet).
-
-**UI**: Integrated mental state panel on character sheet with IP tracking, trauma list, and XP purchase button.
-
----
-
-## Corruption Points
-
-### Tracking Warp Taint
-
-- Accumulate through warp exposure, chaos artifacts, dark rituals
-- Max 100 CP
-- **No recovery mechanism** (permanent taint)
-
-### Primarch's Curse
-
-Activates at 100 CP with chapter-specific mutations:
-
-**Blood Angels**: Red Thirst & Black Rage
-- Automatic Frenzy in combat
-- Must pass WP test to avoid attacking nearest target (ally or enemy)
-- +10 STR, +10 AG, -20 INT while frenzied
-
-**Space Wolves**: Wulfen Transformation
-- Physical mutation (fangs, claws)
-- +20 STR, +10 TG, -20 Fellowship
-- Unarmed attacks deal 1d10+SB Rending damage
-
-**Dark Angels**: Fallen Obsession
-- Paranoid distrust of all non-Dark Angels
-- Must hunt Fallen at all costs
-- -20 Fellowship with non-chapter members
-
-**Curse effects are permanent and irreversible.**
-
----
-
-## Key Files
-
-- `src/module/data/actor/character.mjs` — IP/CP data fields
-- `src/module/helpers/constants/insanity-constants.mjs` — Thresholds, trauma definitions
-- `src/module/helpers/constants/corruption-constants.mjs` — CP thresholds, curse definitions
-
----
-
-## UI Integration
-
-**Character Sheet Mental State Panel**:
-- IP/CP current values and thresholds
-- Active battle traumas list
-- XP purchase button for IP reduction
-- Warning indicators when approaching curse thresholds
-
-**Chat Integration**:
-- Insanity test results post to chat
-- Trauma acquisition announcements
-- Primarch's Curse activation warnings
-
----
-
-_The scars of the warp are recorded. May the Emperor protect._ ⚙️
+- [Character data and derived state](../../src/module/data/actor/character.mjs)
+- [Insanity tests, trauma, and XP reduction](../../src/module/helpers/insanity/insanity-helper.mjs) and [Insanity thresholds](../../src/module/helpers/constants/insanity-constants.mjs)
+- [Corruption and character removal](../../src/module/helpers/corruption/corruption-helper.mjs) and [Corruption threshold](../../src/module/helpers/constants/corruption-constants.mjs)
+- [Chapter curse configuration](../../src/module/data/item/chapter.mjs)

@@ -27,7 +27,9 @@ This directory contains deep-dive developer reference documentation for the Deat
 | **Data** | [compendium.md](compendium.md) | Pack system, ID conventions, adding content |
 | **Infrastructure** | [foundry-adapter.md](foundry-adapter.md) | FoundryAdapter pattern, testability |
 | **Constants** | [constants.md](constants.md) | System constants, eliminating magic numbers |
-| **Migrations** | [migration-system.md](migration-system.md) | Data versioning, upgrade protocols |
+| **Migrations** | [migration-system.md](migration-system.md) | DataModel compatibility and compendium item updates |
+| **Macros** | [macro-development.md](macro-development.md) | Compendium script and metadata pairs |
+| **Animations** | [automated-animations-setup.md](automated-animations-setup.md) | Ranged attack playback and animation metadata |
 
 ---
 

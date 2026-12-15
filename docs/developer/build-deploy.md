@@ -2,12 +2,12 @@
 
 ## Quick Start
 
-**Prerequisites**: Node.js v24+ (tested on v24.13.0)
+**Prerequisites**: Node.js v24 and npm
 
 ```bash
 npm install                 # Install dependencies
 npm test                    # Verify installation
-npm run build:all           # Build packs and deploy locally (requires .env setup)
+npm run build:all:local     # Build packs and deploy after configuring env/local.env
 ```
 
 **First-time setup**: Copy `env/local.env.example` to `env/local.env`, set `LOCAL_DIR` to your existing Deathwatch system directory, and run `npm run build:all:local`. The default copy command reads `env/.env`.
@@ -21,7 +21,7 @@ npm run build:all           # Build packs and deploy locally (requires .env setu
 ```bash
 npm test                    # Run all tests
 npm run test:watch          # Watch mode
-npm run test:coverage       # Generate coverage report at coverage/lcov-report/index.html
+npm run test:coverage       # Generate coverage summary and JSON report
 
 # Run specific test file
 npm test -- tests/combat/combat.test.mjs
@@ -34,7 +34,8 @@ npm test -- --testPathPatterns="weapon-qualities"
 
 ```bash
 npm run format:json         # Compact and format all compendium JSON files
-npm run build:packs         # Validate + compile packs to LevelDB (merges .js into macros)
+npm run build:validate      # Validate pack sources and sync select embedded fields
+npm run build:packs         # Format, validate, and compile to LevelDB
 npm run build:copy          # Copy src/ to local Foundry installation (see .env)
 npm run build:all           # Run build:packs + build:copy
 node builds/scripts/convertToWebp.mjs <file-or-dir>  # Convert PNG/JPG to WebP (⚠️ auto-deletes originals)
@@ -42,7 +43,7 @@ node builds/scripts/convertToWebp.mjs --trim <file.webp>  # Remove white backgro
 node builds/scripts/convertToWebp.mjs --trim-black <file.webp>  # Remove black background + trim
 ```
 
-**Local deployment**: Set `LOCAL_DIR` in `env/.env` to your Deathwatch system directory (e.g., `path/to/FoundryVTT/Data/systems/deathwatch`). Running `npm run build:copy` deploys the `src/` folder contents there.
+Set `LOCAL_DIR` to your existing Deathwatch system directory. The copy script clears that directory before copying runtime files from `src/` and skips `packs-source`. The default copy command reads `env/.env`. The `:local` variants read `env/local.env`.
 
 ---
 
@@ -63,70 +64,25 @@ LOCAL_DIR=path/to/FoundryVTT/Data/systems/deathwatch
 
 ### Build Pipeline
 
-1. **Source files** → `src/packs-source/*.json` (version controlled)
-2. **Validation** → `npm run build:packs` checks for duplicate IDs, valid schemas
-3. **Compilation** → Generates LevelDB files in `src/packs/` (not version controlled)
-   - For macros: Reads `.js` files and merges into compiled pack (JSON source stays clean)
-4. **Deployment** → `npm run build:copy` copies `src/` to `LOCAL_DIR`
+1. Edit the tracked sources under `src/packs-source/`.
+2. Run `npm run build:packs` to format and validate the sources and compile LevelDB packs in `src/packs/`.
+3. Run the configured copy command to deploy the built system to `LOCAL_DIR`.
 
-### Macro Development Pattern
+### Macro Sources
 
-**Edit macros with syntax highlighting:**
-
-Macros use a two-file pattern for better developer experience:
-- **Source code**: `src/packs-source/macros/macro-name.js` (editable JavaScript with syntax highlighting)
-- **Metadata**: `src/packs-source/macros/macro-name.json` (Foundry metadata, empty `command` field)
-- **Compilation**: `compilePacks.mjs` reads `.js` files and merges into LevelDB pack
-
-**Workflow:**
-1. Edit `macro-name.js` (full JavaScript syntax support)
-2. Run `npm run build:packs` (compilation reads `.js` file)
-3. The compiled pack contains merged JS (JSON source stays clean)
-4. Deploy with `npm run build:copy`
-
-**Important:** The `.json` file's `command` field MUST remain empty (`""`). The compilation step reads from `.js` files and merges at compile time. This keeps the source JSON files clean in version control.
-
----
-
-## Data Extraction Scripts
-
-Located in `builds/scripts/`:
-
-- `parse-rank-tables.mjs` - Extract general rank data
-- `parse-deathwatch-tables.mjs` - Extract Deathwatch-specific ranks
-- `parse-specialty-tables.mjs` - Extract specialty progressions
-- `parse-chapter-tables.mjs` - Extract chapter overrides
-- `convert-skills-json.mjs` - Convert skills.json to nested format
-- `update-talent-ranks.mjs` - Bulk update talent compendium
-- `convertToWebp.mjs` - Image format conversion (PNG/JPG → WebP)
-
----
+Compendium script macros have sibling `.js` and `.json` files. The pack compiler inserts the script into the compiled macro. See [macro development](macro-development.md).
 
 ## Testing Strategy
 
-See [testing.md](testing.md) for comprehensive testing documentation.
-
-**Quick reference:**
-
-- **Unit tests**: Pure helpers, calculators, modifiers (90%+ coverage)
-- **Integration tests**: DataModels, document interactions (70%+ coverage)
-- **Sheet tests**: UI interactions, action handlers (basic coverage)
-- **Mock setup**: `tests/setup.mjs` (automatically loaded by Jest)
+See the [testing guide](testing.md) for commands, test locations, mocks, and coverage goals.
 
 ---
 
-## Deployment Checklist
+## Releases
 
-Before deploying a new version:
+Pushes to `main` trigger the release workflow. It computes a version with GitVersion, runs tests, compiles packs, stages the manifest and ZIP, and publishes a tagged GitHub Release. See [Releases](../releases.md) for version bumps and release assets.
 
-- [ ] Run `npm test` - All tests passing?
-- [ ] Run `npm run build:packs` - Packs compile successfully?
-- [ ] Test in local Foundry instance - Features work as expected?
-- [ ] Update version in `src/system.json`
-- [ ] Update CHANGELOG.md with user-facing changes
-- [ ] If data structure changed, implement migration (see [migration-system.md](migration-system.md))
-- [ ] Create git tag: `git tag v0.0.X`
-- [ ] Push to GitHub: `git push origin main --tags`
+For a local check, run the tests, build the packs, and verify the changed behavior in Foundry. Check [schema migrations and compendium item updates](migration-system.md) when persisted data changes.
 
 ---
 

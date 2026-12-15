@@ -12,6 +12,7 @@ Defined in `src/styles/variables.css`:
 - `--dw-font-size-lg`: 14px
 - `--dw-font-size-xl`: 16px
 - `--dw-font-size-xxl`: 20px
+- `--dw-font-size-display`: 24px
 
 ### Characteristic Boxes
 
@@ -72,11 +73,11 @@ Defined in `src/styles/components/characteristics.css`:
 - ✅ Dialog titles and content with user data
 - ❌ System-generated constants ("Impact", "Energy")
 - ❌ Numeric values (damage, penetration)
-- ❌ Foundry API calls (they handle their own escaping)
+- Escape user-provided text that you interpolate into HTML passed to Foundry.
 
-**Example pattern**: See `src/module/helpers/chat-message-builder.mjs` for usage examples.
+**Example pattern**: See `src/module/helpers/ui/chat-message-builder.mjs` for usage examples.
 
-**Testing**: Always test with XSS payloads like `<script>alert("XSS")</script>` and `<img src=x onerror="alert(1)">`.
+See [sanitizer tests](../../tests/helpers/sanitizer.test.mjs) for escaping coverage.
 
 ---
 
@@ -88,7 +89,7 @@ Defined in `src/styles/components/characteristics.css`:
 
 ### Logging Methods
 
-#### Direct Logging (Always Logged)
+#### Direct Logging (Filtered by Log Level)
 
 - `Logger.debug(context, ...args)` — Debug messages (verbose, for developers)
 - `Logger.info(context, ...args)` — Important events (system initialization, etc.)
@@ -107,7 +108,7 @@ Logger.category('CHARACTER.MODIFIERS').info('Applied modifier:', mod);
 
 **Categories are hierarchical** (e.g., `COMBAT.RANGED`, `CHARACTER.WOUNDS`). See `CATEGORY_REGISTRY` in `logger.mjs` for all available categories.
 
-**Performance**: Categories return no-op stubs when disabled (zero runtime overhead).
+**Performance**: Disabled categories return no-op loggers.
 
 ### Log Levels
 
@@ -130,11 +131,11 @@ Users can enable/disable specific categories in settings. Categories are grouped
 - **Items**: `ITEMS.WEAPONS`, `ITEMS.ARMOR`, `ITEMS.CYBERNETICS`, `ITEMS.EQUIPMENT`
 - **System**: `SYSTEM.INIT`, `SYSTEM.SETTINGS`, `SYSTEM.MIGRATION`, `SYSTEM.ERROR`
 
-### When to Use Direct vs Category Logging
+### When to Use Direct and Category Logging
 
 **Use direct logging** (`Logger.debug(context, ...args)`):
 - ✅ System initialization/shutdown events
-- ✅ Critical errors that should always be logged
+- ✅ Critical errors that should bypass category filtering
 - ✅ Deprecation warnings
 - ✅ One-off debug messages during development
 
@@ -142,7 +143,7 @@ Users can enable/disable specific categories in settings. Categories are grouped
 - ✅ Detailed subsystem logic (combat calculations, modifier application)
 - ✅ Recurring events that could spam logs (weapon quality applications, damage rolls)
 - ✅ Debug information that users might want to selectively enable
-- ✅ Performance-sensitive hot paths (category check is fast, disabled categories have zero overhead)
+- ✅ Performance-sensitive hot paths (category check is fast, disabled category loggers are no-ops)
 
 **Never use**:
 - ❌ User-facing notifications (use `ui.notifications` instead)
@@ -187,7 +188,7 @@ To add a new category:
    Logger.category('COMBAT.NEW_FEATURE').debug('Feature activated');
    ```
 
-3. Users can enable/disable it in System Settings → Log Categories
+3. Users can enable/disable it in System Settings → Configure Category Logging
 
 **Migration note**: The old `debug()` function from `debug.mjs` is deprecated and now delegates to `Logger.debug()`. Update code to use `Logger` directly.
 
@@ -228,7 +229,7 @@ To add a new category:
 
 - ✅ All public static methods in helper classes
 - ✅ All public instance methods in DataModel classes
-- ✅ All sheet class methods (getData, activateListeners, etc.)
+- ✅ Public sheet methods and lifecycle overrides such as `_prepareContext()`
 - ✅ All methods in initialization modules
 - ❌ Private methods (prefixed with `_`)
 - ❌ Trivial getters/setters with obvious behavior
@@ -244,7 +245,7 @@ To add a new category:
 
 **Problem**: Chat messages with dark backgrounds + dark text are unreadable in dark Foundry themes.
 
-**Solution**: Use bright text colors and translucent backgrounds that work across themes.
+Use theme text colors or pair explicit foreground and background colors. Check contrast in both Foundry themes.
 
 ```javascript
 // ✅ GOOD: Bright text with translucent background

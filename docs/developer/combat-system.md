@@ -2,87 +2,43 @@
 
 ## Combat Flow
 
-### 1. Attack Roll → `ranged-combat.mjs` or `melee-combat.mjs`
+`CombatRouter` dispatches weapon attacks to the ranged or melee helper, or to the dedicated flame or grenade workflow where applicable. The attack helper rolls against the modified characteristic and supplies the result for damage resolution. Damage can also be rolled separately through `CombatHelper.weaponDamageRoll()`.
 
-- Opens dialog with modifiers (aim, range, rate of fire, etc.)
-- Rolls 1d100 vs modified characteristic
-- Computes DoS (Degrees of Success)
-- Determines hit locations (single/multi-hit)
-- Posts chat message with "Apply Damage" buttons
+The damage roll builds the formula and applies relevant qualities and modifiers. Chat damage controls call the combat helper and actor damage methods. Effective penetration reduces armor to a minimum of zero. Remaining armor and Toughness Bonus reduce damage, with special handling for qualities and cover. For individual actors, wounds beyond maximum can trigger critical effects.
 
-### 2. Damage Application → `combat.mjs` → `applyDamage()`
-
-- Rolls damage (if not pre-rolled)
-- Applies weapon qualities (Tearing, Melta, Force, etc.)
-- Looks up armor by hit location
-- Computes damage reduction (armor + TB + penetration)
-- Applies wounds
-- Checks for critical damage (wounds > max)
-- Posts damage summary to chat
-
-### 3. Weapon Qualities → `weapon-quality-helper.mjs`
-
-- Each quality is a pure function: `applyQualityName(damageRoll, weaponData, attackData)`
-- Called during damage roll or damage application phase
-- Examples: Tearing (reroll 1s on damage dice), Accurate (+DoS to damage), Melta (2d10 at half range)
-
----
+`WeaponQualityHelper` resolves attached qualities. Their mechanical effects are applied in the attack and damage helpers. For example, Tearing adds a die and drops the lowest die. Accurate provides +10 when aiming and can add up to 2d10 to the first hit of an aimed single shot, at one die per two degrees of success. Melta doubles penetration at a distance strictly below half the weapon's range.
 
 ## Righteous Fury
 
-**Ranged/Melee**: Roll 1d100 to confirm (target 95+). If confirmed, roll damage and crit.
+Eligible damage rolls can trigger Fury at the applicable die threshold (normally a natural 10, with a 5 on a d5 also qualifying). Confirmation rolls `1d100` against the attack target number and succeeds at or below it. Volatile and Deathwatch Training against xenos auto-confirm. Confirmed Fury adds 1d10 damage, and qualifying bonus rolls can continue the chain. See [RighteousFuryHelper](../../src/module/helpers/combat/righteous-fury-helper.mjs).
 
-**Deathwatch Training**: Auto-confirms Righteous Fury against xenos (no confirmation roll needed). Implemented in `righteous-fury-helper.mjs`.
+## Hordes
 
----
+Hordes track Magnitude lost in `system.wounds.value`. A hit that deals damage after armor and Toughness normally removes one Magnitude. Blast adds its rating in hits, Explosive damage adds one hit on the applicable ranged paths, and melee gets one hit per two degrees of success with a minimum of one on success. Power Field adds one melee hit. Flame uses `ceil(range / 4) + 1d5`. The psychic Horde hit calculation uses effective Psy Rating. A Horde's outgoing damage bonus is one d10 per ten points of remaining Magnitude, capped at two dice. See [HordeCombatHelper](../../src/module/helpers/combat/horde-combat.mjs).
 
 ## Psychic Powers
 
-### Focus Power Test (`psychic-combat.mjs`)
+The Focus Power Test uses Willpower and selected bonuses (including up to five times effective Psy Rating), capped at 90.
 
-1. Select power level (Fettered/Unfettered/Push)
-2. Roll 1d100 vs WP + modifiers
-3. Compute effective Psy Rating (PR): base PR + power level modifier (−1/0/+1)
-4. On success: resolve power effect, roll damage if applicable
-5. On failure: roll on Psychic Phenomena (d100) → may cascade to Perils of the Warp (d100)
+| Power level | Effective Psy Rating | Side effects |
+|---|---|---|
+| Fettered | Half base, rounded up | No Phenomena |
+| Unfettered | Base | Phenomena on doubles |
+| Push | Base + 3 | Phenomena on every roll, plus Fatigue on doubles |
 
-**Tyranid psykers**: Use Hive Mind backlash (1d10 Energy damage) instead of Phenomena/Perils.
-
-**Opposed tests**: Powers like Compel, Dominate, Mind Probe trigger opposed WP tests. Chat message includes "Oppose Test" button for target.
-
----
+Phenomena can lead to Perils. Tyranid psykers take 1d10 Energy backlash that ignores armor and Toughness when Phenomena would occur. See [PsychicCombatHelper](../../src/module/helpers/combat/psychic-combat.mjs).
 
 ## Fire System
 
 ### Flame Weapons & Psychic Powers (quality: `flame`)
 
-**Workflow:**
-1. Weapons: Click Attack button → rolls damage once, displays in chat (no attack roll)
-2. Psychic Powers: Focus Power Test → on success, rolls damage like weapon
-3. Optional: Target token to play animation (like standard attacks)
-4. Ammunition deducted for weapons only (1 round per shot, non-horde actors)
-5. GM selects all tokens in cone (shift-click or drag-select) and runs Flame Attack macro once
-6. Macro processes all selected tokens automatically: each makes Agility dodge test and Catch Fire test
-7. Alternative: Select and process one token at a time (original single-token workflow)
 
-**Combat routing:**
-- Weapons: `CombatRouter.executeAttack()` detects flame quality, routes to `weaponDamageRoll()`
-- Psychic Powers: `PsychicCombatHelper.focusPowerDialog()` → on success, `_rollPsychicDamage()` detects flame
-- Damage button disabled for flame weapons (tooltip explains workflow)
+1. Roll a flame weapon attack to post a flame damage card without a Ballistic Skill test. The flame power path posts the same card after a successful Focus Power Test. Weapon attacks consume one round where ammunition tracking applies.
+2. Select the tokens in the affected area. The Macros pack's **Templates** folder provides Region placement macros to help mark the area.
+3. Run **Flame Attack** from the Macros pack. It offers the most recent flame cards found among the last 20 chat messages and supports manual input. The selected card supplies damage, penetration, and damage type. The dialog has a separate range input for Horde hit calculations.
+4. Click **Burn** to process the selected tokens. Individual targets get a GM-side Agility dodge dialog. A failed dodge resolves damage and a separate Agility test to catch fire. Hordes receive a batch of `ceil(range / 4) + 1d5` damage rolls.
 
-**Psychic flame powers:**
-- Avenger (Codex discipline) - works exactly like Astartes heavy flamer
-- Penetration: 2×PR (calculated after Focus Power Test)
-- Same chat message format and Flame Attack macro workflow
-
-**Damage application:**
-- Individual targets: Agility dodge test → if failed, apply damage + catch fire test (AG)
-- Hordes: ceil(range/4) + 1d5 hits, 1.5× multiplier
-
-**Chat message metadata:**
-- `data-flamer-damage`, `data-flamer-pen`, `data-flamer-type`, `data-flamer-range`
-- `data-actor-id`, `data-weapon-name`, `data-timestamp`
-- Parsed by Flame Attack macro for damage application
+The card exposes `data-flamer-damage`, `data-flamer-pen`, `data-flamer-type`, `data-flamer-range`, `data-actor-id`, `data-weapon-name`, and `data-timestamp`. See the [Flame Attack macro implementation](../../src/module/macros/flame-attack.mjs).
 
 ### On Fire Status
 
@@ -117,7 +73,7 @@ Available in the Macros compendium (Compendium Packs > Deathwatch: Macros):
 - **Psychic powers** → Opens Focus Power Test directly
 - **Other items** → Generic item roll (posts description to chat)
 
-**Macro presets**: Edit the macro command to pre-load attack options. See `docs/hotbar-macros.md` for full list of options.
+**Macro presets**: Edit the macro command to pre-load attack options. See [Hotbar Macros](../hotbar-macros.md) for full list of options.
 
 ---
 

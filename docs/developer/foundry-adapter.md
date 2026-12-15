@@ -1,145 +1,38 @@
 # FoundryAdapter Pattern
 
-**Location**: `src/module/helpers/foundry-adapter.mjs`
+[FoundryAdapter](../../src/module/helpers/foundry-adapter.mjs) wraps common Foundry calls used by system helpers. Use the existing adapter for rolls, chat, notifications, document mutations, settings, dialogs, collection lookups, and socket calls. `CanvasHelper.measureDistance()`, exported from the same module, handles canvas distance measurement. Foundry hooks and sheet lifecycle methods remain integration entry points.
 
-All Foundry VTT API calls should be routed through `FoundryAdapter` to enable:
+## Common Methods
 
-1. **Testability** - Mock entire Foundry API in one place (see `tests/setup.mjs`)
-2. **Version Migration** - Update Foundry API calls in one place when upgrading
-3. **Error Handling** - Centralized error handling and logging
-4. **Type Safety** - Consistent JSDoc documentation
+| Area | Methods |
+|---|---|
+| Rolls and chat | `evaluateRoll`, `sendRollToChat`, `createChatMessage`, `getChatSpeaker` |
+| Notifications | `showNotification` |
+| Documents | `updateDocument`, `createEmbeddedDocuments`, `deleteEmbeddedDocuments`, `deleteDocument` |
+| Settings | `getSetting`, `setSetting`, `registerSetting` |
+| Dialogs | `showDialog`, `showConfirmDialog`, `showPromptDialog` |
+| Actors and items | `getActor`, `getItem`, `createActor`, `createItem` |
+| User and socket | `isGM`, `getUser`, `onSocketMessage`, `emitSocketMessage` |
 
----
+`showDialog()` adapts button and render callbacks to DialogV2, supplying a jQuery wrapper around the dialog element for callers that use the older callback shape. Use the native callback shape when working directly with DialogV2. See [Foundry API patterns](foundry-api.md#dialogv2).
 
-## Adapter Coverage (26 methods)
+## Testing
 
-### Rolls
-- `evaluateRoll()`
-- `sendRollToChat()`
-
-### Chat
-- `createChatMessage()`
-- `getChatSpeaker()`
-
-### Notifications
-- `showNotification()`
-
-### Documents
-- `updateDocument()`
-- `createEmbeddedDocuments()`
-- `deleteEmbeddedDocuments()`
-- `deleteDocument()`
-
-### Settings ⭐
-- `getSetting()`
-- `setSetting()`
-- `registerSetting()`
-
-### Dialogs ⭐
-- `showDialog()`
-- `showConfirmDialog()`
-- `showPromptDialog()`
-
-### Actors/Items
-- `getActor()`
-- `getItem()`
-- `createActor()`
-- `createItem()`
-
-### User
-- `isGM()`
-- `getUser()`
-
-### Socket
-- `onSocketMessage()`
-- `emitSocketMessage()`
-
----
-
-## Migration Status
-
-### ✅ Fully Migrated Files
-
-- `helpers/cohesion.mjs` - All 9 API calls migrated
-
-### ⏳ Partially Migrated
-
-- 73+ settings calls across 20+ files
-- 21+ dialog calls across multiple files
-- Pattern established, migration ongoing
-- Priority: Settings API (most common), Dialog API (UI-heavy)
-
----
-
-## Pattern Example
+[Jest setup](../../tests/setup.mjs) supplies the Foundry globals consumed by the real adapter. For an isolated unit test, spy on a specific adapter method and restore it afterwards.
 
 ```javascript
-// ❌ Before: Direct Foundry API call
-const cohesion = game.settings.get("deathwatch", "cohesion");
-await game.settings.set("deathwatch", "cohesion", newValue);
-const actor = game.actors.get(actorId);
+import { jest } from '@jest/globals';
+import { FoundryAdapter } from '../../src/module/helpers/foundry-adapter.mjs';
+import { CohesionHelper } from '../../src/module/helpers/cohesion.mjs';
 
-// ✅ After: Use FoundryAdapter
-import { FoundryAdapter } from "./helpers/foundry-adapter.mjs";
+afterEach(() => jest.restoreAllMocks());
 
-const cohesion = FoundryAdapter.getSetting("deathwatch", "cohesion");
-await FoundryAdapter.setSetting("deathwatch", "cohesion", newValue);
-const actor = FoundryAdapter.getActor(actorId);
-```
+it('does not post a cohesion damage prompt when the pool is empty', async () => {
+  jest.spyOn(FoundryAdapter, 'getSetting').mockReturnValueOnce({ value: 0, max: 10 });
+  const post = jest.spyOn(FoundryAdapter, 'createChatMessage');
 
----
+  await CohesionHelper.handleCohesionDamage();
 
-## When Migrating
-
-1. Import `FoundryAdapter` at the top of the file
-2. Replace direct API calls with adapter methods
-3. Run tests to verify functionality
-4. Document JSDoc comments clearly marking "Non-pure — uses Foundry API via FoundryAdapter"
-
----
-
-## Testing with FoundryAdapter
-
-**Mock setup** (`tests/setup.mjs`):
-
-```javascript
-// Mock the entire adapter
-jest.mock('../src/module/helpers/foundry-adapter.mjs', () => ({
-  FoundryAdapter: {
-    getSetting: jest.fn(),
-    setSetting: jest.fn(),
-    getActor: jest.fn(),
-    // ... all other methods
-  }
-}));
-```
-
-**Test example**:
-
-```javascript
-import { FoundryAdapter } from '../src/module/helpers/foundry-adapter.mjs';
-
-describe('Cohesion System', () => {
-  beforeEach(() => {
-    FoundryAdapter.getSetting.mockReturnValue({ value: 7, max: 10 });
-  });
-
-  it('calculates cohesion correctly', () => {
-    const cohesion = CohesionHelper.getCurrentCohesion();
-    expect(cohesion.value).toBe(7);
-    expect(FoundryAdapter.getSetting).toHaveBeenCalledWith('deathwatch', 'cohesion');
-  });
+  expect(post).not.toHaveBeenCalled();
 });
 ```
-
----
-
-## Note
-
-This is a **gradual migration**. New code should use the adapter. Existing code can be migrated opportunistically when touched for other reasons.
-
-**Do not do a mass find-replace migration** - migrate file-by-file with test verification.
-
----
-
-_The adapter protocols sanctify our testing rituals._ ⚙️

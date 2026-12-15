@@ -1,114 +1,30 @@
 # Cohesion & Kill-Team System
 
-## Overview
+The shared pool is stored in `deathwatch.cohesion` as `{ value, max }`. Other world settings track the squad leader actor ID (`squadLeader`), the GM's adjustment (`cohesionModifier`), sustained abilities (`activeSquadAbilities`), and whether the pool has already lost Cohesion this round (`cohesionDamageThisRound`).
 
-Cohesion is a **world-level resource** stored in settings:
+## Maximum Cohesion
 
-```javascript
-game.settings.get("deathwatch", "cohesion"); // { value: 7, max: 10 }
-game.settings.get("deathwatch", "squadLeader"); // Actor ID
-game.settings.get("deathwatch", "cohesionModifier"); // GM modifier
-game.settings.get("deathwatch", "activeSquadAbilities"); // Array of active Squad Mode abilities
-```
+`CohesionHelper.calculateCohesionMax()` adds the squad leader's Fellowship Bonus (Fellowship divided by 10, rounded down), rank bonus, highest Command training bonus, and GM adjustment. The result is floored at zero.
 
----
+| Input | Bonus |
+|---|---|
+| Rank 1–3 / 4–5 / 6–8 | +0 / +1 / +2 |
+| Command untrained / trained / mastered / expert | +0 / +1 / +2 / +3 |
 
-## Key Files
+For example, Fellowship 45, Rank 5, mastered Command, and a +1 GM modifier give 8 maximum Cohesion.
 
-- `src/module/helpers/cohesion.mjs` — Cohesion calculation, damage, rally
-- `src/module/ui/cohesion-panel.mjs` — Floating UI panel (toggle with shield icon in Token Controls)
-- `src/module/helpers/mode-helper.mjs` — Solo/Squad Mode logic
+## Mode and Abilities
 
----
+Each character stores its mode in `system.mode` (`solo` or `squad`). The Cohesion Panel exposes the pool, leader, character modes, and sustained abilities. A Cohesion Challenge succeeds when `1d10` is at or below current Cohesion. When the pool reaches zero, the GM-side settings hook drops the squad to Solo Mode and clears sustained abilities.
 
-## Cohesion Calculation
+Abilities use embedded `special-ability` items. `CohesionPanel.activateSquadAbility()` checks mode, cost, and whether the actor is already sustaining an ability. Activation spends Cohesion and records the ability in the world setting if it is sustained. Deactivation removes that entry while keeping the activation cost spent. Non-GM activation and deactivation requests go through `activateSquadAbility` and `deactivateSquadAbility` on the system socket.
 
-**Formula**: Squad Leader's FS Bonus + Rank + Command skill DoS + GM modifier
+## Cohesion Damage and Rally
 
-**Example**:
-- Squad Leader: FS 45 (Bonus 4), Rank 3, Command skill test → 2 DoS
-- GM modifier: +1
-- **Cohesion Max**: 4 + 3 + 2 + 1 = 10
+The qualifying damage check uses at least 10 raw damage from a weapon with Accurate, Blast, or Devastating. The helper also provides a Fear eligibility check. The Cohesion damage prompt offers a Command or Fellowship rally test. Success prevents the loss. Failure or accepting the damage costs 1 Cohesion and marks the round as damaged. Recovery uses `recoverCohesion()`, capped at the pool maximum.
 
----
+## Source and Tests
 
-## Mode Tracking
-
-Each character has `system.mode` (`solo` or `squad`). Cohesion panel shows all characters with colored indicators:
-
-- **Green**: Squad Mode active
-- **Red**: Solo Mode active
-- **Gray**: Not in combat or inactive
-
----
-
-## Socket Communication
-
-Non-GM players send `activateSquadAbility` / `deactivateSquadAbility` socket messages; GM processes them and updates world settings.
-
-**Why socket-based?** Cohesion is a shared resource. Only GM can modify world settings, so players send requests via socket and GM processes them.
-
----
-
-## Solo Mode vs Squad Mode
-
-### Solo Mode
-- Character acts independently
-- No access to Squad Mode abilities
-- No cohesion cost for special actions
-
-### Squad Mode
-- Character is part of the kill-team
-- Can activate Squad Mode abilities (costs cohesion)
-- Shares in cohesion pool benefits
-- Takes damage when cohesion drops below thresholds
-
----
-
-## Squad Abilities
-
-Stored in `system.squadAbilities` on each character:
-
-```json
-{
-  "squadAbilities": [
-    {
-      "name": "Tactical Spacing",
-      "cost": 2,
-      "description": "Grant all squad members +10 to Dodge tests",
-      "active": false
-    }
-  ]
-}
-```
-
-**Activation**: Player clicks "Activate" button → socket message → GM updates `activeSquadAbilities` setting → UI updates for all players
-
-**Deactivation**: Same process in reverse, cohesion refunded
-
----
-
-## Cohesion Damage
-
-Cohesion can be damaged by:
-- Mission failures
-- Character deaths
-- Critical events (GM discretion)
-
-**Threshold effects** (Core Rulebook p. 268):
-- **Below 4**: Squad begins to falter
-- **Below 2**: Squad in disarray
-- **0**: Squad breaks, all characters forced to Solo Mode
-
----
-
-## Rally Tests
-
-**Command test** (Challenging, +0) by Squad Leader to restore cohesion:
-- Success: Restore 1d5 cohesion
-- Each DoS: +1 additional cohesion
-- Failure: No effect, can retry next round
-
----
-
-_The Kill-Team protocols are sanctified. For the Emperor!_ ⚙️
+- [Cohesion calculations](../../src/module/helpers/cohesion.mjs) and [mode and ability checks](../../src/module/helpers/mode-helper.mjs)
+- [Cohesion Panel](../../src/module/ui/cohesion-panel.mjs), [world settings](../../src/module/init/settings.mjs), [socket handlers](../../src/module/init/socket.mjs), and [chat actions](../../src/module/chat/button-handlers.mjs)
+- [Cohesion tests](../../tests/helpers/cohesion.test.mjs)
