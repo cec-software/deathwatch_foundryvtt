@@ -1,6 +1,7 @@
 import { CohesionPanel } from "../ui/cohesion-panel.mjs";
 import { ModeHelper } from "../helpers/mode-helper.mjs";
 import { HordeBreakingHelper } from "../helpers/combat/horde-breaking.mjs";
+import { FoundryAdapter } from "../helpers/foundry-adapter.mjs";
 import { FireHelper } from "../helpers/combat/fire-helper.mjs";
 import { Logger } from "../helpers/logger.mjs";
 import { RollExecutor } from "../helpers/roll-executor.mjs";
@@ -63,8 +64,10 @@ export class SocketHandler {
         }
       }
 
-      if (data.type === 'applyHordeBatchDamage' && game.user.isGM) {
-        const actor = game.actors.get(data.actorId);
+      if (data.type === 'applyHordeBatchDamage' && game.user.isGM && game.users?.activeGM?.id === game.user.id) {
+        const actor = data.tokenUuid
+          ? (await fromUuid(data.tokenUuid))?.actor
+          : game.actors.get(data.actorId);
         if (actor && actor.type === 'horde') {
           await actor.system.receiveBatchDamage(data.hits);
         }
@@ -117,31 +120,38 @@ export class SocketHandler {
    * Check for horde breaking at start of horde's turn (GM only)
    */
   static _registerHordeBreakingHooks() {
-    Hooks.on('updateCombat', async (combat, changed, options, userId) => {
-      // Only GM processes horde breaking checks
-      if (!game.user.isGM) return;
+    const checking = new WeakSet();
+    Hooks.on('updateCombat', async (combat, changed) => {
+      if (!game.user.isGM || game.users?.activeGM?.id !== game.user.id || !combat.started) return;
+      if (!("turn" in changed || "round" in changed)) return;
 
-      // Only check when turn changes (not round changes or other updates)
-      if (!("turn" in changed)) return;
+      const combatant = combat.combatants.get(combat.current?.combatantId);
+      const actor = combatant?.actor;
+      if (actor?.type !== 'horde' || combatant.defeated || checking.has(actor)) return;
 
-      const combatant = combat.combatants.get(combat.current.combatantId);
-      if (!combatant?.actor || combatant.actor.type !== 'horde') return;
-
-      const actor = combatant.actor;
-      const checkResult = await HordeBreakingHelper.checkBreaking(actor);
-
-      if (checkResult.shouldCheck) {
+      checking.add(actor);
+      try {
+        const { combatId, pendingLoss, pendingTurn } = actor.system.hordeBreaking ?? {};
+        const checkResult = HordeBreakingHelper.checkBreaking(actor, combat.id);
         if (checkResult.autoBreaks) {
-          // Auto-break (magnitude < 25%)
           await HordeBreakingHelper.applyBroken(actor, true);
         } else if (checkResult.needsTest) {
-          // Prompt WP test
-          await HordeBreakingHelper.promptBreakingTest(actor, checkResult);
+          const result = await HordeBreakingHelper.promptBreakingTest(actor, checkResult);
+          if (result === null) return;
         }
-      }
 
-      // Reset counter for new turn
-      await HordeBreakingHelper.resetTurnCounter(actor);
+        // Preserve a new qualifying loss recorded while the GM was rolling.
+        const latest = actor.system.hordeBreaking;
+        if (combatId === combat.id && pendingLoss &&
+            latest?.combatId === combatId && latest.pendingTurn === pendingTurn && latest.pendingLoss === pendingLoss) {
+          await FoundryAdapter.updateDocument(actor, {
+            "system.hordeBreaking.pendingLoss": 0,
+            "system.hordeBreaking.pendingTurn": ""
+          });
+        }
+      } finally {
+        checking.delete(actor);
+      }
     });
   }
 }

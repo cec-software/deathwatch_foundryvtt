@@ -6,10 +6,10 @@ type: project
 
 # Horde Breaking
 
-The Horde DataModel accumulates Magnitude lost in `system.magnitudeThisTurn`. The GM-side `updateCombat` hook checks this counter at the start of the Horde's turn when the update includes `turn`. The hook resets the counter after processing the check.
+The Horde DataModel tracks damage in `system.hordeBreaking`, scoped to the combat, round, and active combatant. Losses in the same turn accumulate. Losing at least 25% of starting Magnitude in one turn queues a Willpower Test for the Horde's next turn. The active GM's `updateCombat` hook handles both turn changes and round rollover. A dismissed prompt leaves its test pending.
 
-- **Automatic break.** Below 25% of starting Magnitude, the Horde breaks even when it has taken no new damage. Disciplined suppresses automatic breaking.
-- **Willpower test.** Losing at least 25% of starting Magnitude during the tracked interval calls for a test. Below 50% remaining Magnitude the test takes a −10 penalty. Disciplined removes that penalty.
-- **Broken and defeated.** `applyBroken()` sets `broken`, posts a chat message, and marks the combatant defeated if present. The separate destruction path in `receiveBatchDamage()` applies `dead` at maximum Magnitude loss.
+- **Ordinary Hordes.** A pending test takes −10 below 50% of starting Magnitude. Below 25%, the Horde automatically breaks at the start of its turn.
+- **Fearless and Disciplined.** Fearless skips all Magnitude-based breaking checks. Disciplined rolls without the ordinary penalty and replaces automatic breaking below 25% with a test at −10, per Living Errata v1.1.
+- **Retreat and destruction.** Broken Hordes stay in initiative. Chat gives the GM the highest movement rate for fleeing or the Fighting Withdrawal instructions. Destruction applies `dead` when Magnitude reaches zero.
 
-Keep persistent low-Magnitude checks separate from checks based on the damage counter. See the [helper](../../src/module/helpers/combat/horde-breaking.mjs), [turn hook](../../src/module/init/socket.mjs), [Horde DataModel](../../src/module/data/actor/horde.mjs), and [breaking tests](../../tests/combat/horde-breaking.test.mjs).
+See the [helper](../../src/module/helpers/combat/horde-breaking.mjs), [turn hook](../../src/module/init/socket.mjs), [Horde DataModel](../../src/module/data/actor/horde.mjs), and [breaking tests](../../tests/combat/horde-breaking.test.mjs).

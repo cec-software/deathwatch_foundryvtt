@@ -106,7 +106,8 @@
         "book": "Core Rulebook",
         "page": "131",
         "description": "<p>Hardened, disciplined troops can hold even after severe casualties. Below 50% of its starting Magnitude, the Horde makes its Willpower Test to resist breaking without the usual –10 penalty. Below 25% of its starting Magnitude, it makes a Willpower Test at –10 to resist breaking (see page 360).</p>",
-        "modifiers": []
+        "modifiers": [],
+        "key": "trt000000000012"
       }
     },
     {

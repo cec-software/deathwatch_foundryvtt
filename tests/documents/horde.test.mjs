@@ -1,6 +1,7 @@
 import { jest } from '@jest/globals';
 import DeathwatchHorde from '../../src/module/data/actor/horde.mjs';
 import { CombatHelper } from '../../src/module/helpers/combat/combat.mjs';
+import { HordeBreakingHelper } from '../../src/module/helpers/combat/horde-breaking.mjs';
 import { FoundryAdapter } from '../../src/module/helpers/foundry-adapter.mjs';
 
 describe('DeathwatchHorde', () => {
@@ -163,8 +164,7 @@ describe('CombatHelper.applyDamage with horde', () => {
     });
 
     expect(FoundryAdapter.updateDocument).toHaveBeenCalledWith(hordeActor, {
-      "system.wounds.value": 6,
-      "system.magnitudeThisTurn": 1
+      "system.wounds.value": 6
     });
   });
 
@@ -185,8 +185,7 @@ describe('CombatHelper.applyDamage with horde', () => {
     });
 
     expect(FoundryAdapter.updateDocument).toHaveBeenCalledWith(hordeActor, {
-      "system.wounds.value": 7,
-      "system.magnitudeThisTurn": 2
+      "system.wounds.value": 7
     });
     expect(FoundryAdapter.createChatMessage).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -250,8 +249,7 @@ describe('CombatHelper.applyDamage with horde', () => {
     });
 
     expect(FoundryAdapter.updateDocument).toHaveBeenCalledWith(hordeActor, {
-      "system.wounds.value": 30,
-      "system.magnitudeThisTurn": 1
+      "system.wounds.value": 30
     });
     expect(FoundryAdapter.createChatMessage).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -278,8 +276,7 @@ describe('CombatHelper.applyDamage with horde', () => {
     // 2 penetrating hits, 1 absorbed = magnitude +2
     expect(FoundryAdapter.updateDocument).toHaveBeenCalledTimes(1);
     expect(FoundryAdapter.updateDocument).toHaveBeenCalledWith(hordeActor, {
-      "system.wounds.value": 2,
-      "system.magnitudeThisTurn": 2
+      "system.wounds.value": 2
     });
     expect(FoundryAdapter.createChatMessage).toHaveBeenCalledTimes(1);
     expect(FoundryAdapter.createChatMessage).toHaveBeenCalledWith(
@@ -362,9 +359,71 @@ describe('CombatHelper.applyDamage with horde', () => {
 
     // 2 penetrating × (1 + 1 bonus) = 4 magnitude
     expect(FoundryAdapter.updateDocument).toHaveBeenCalledWith(hordeActor, {
-      "system.wounds.value": 4,
-      "system.magnitudeThisTurn": 4
+      "system.wounds.value": 4
     });
+  });
+
+  it.each([
+    ['same combatant turn', 'attacker-a', true, false],
+    ['different combatant turns', 'attacker-b', false, false],
+    ['same turn submitted concurrently', 'attacker-a', true, true]
+  ])('checks Magnitude loss across two damage batches from %s', async (_label, secondCombatant, needsTest, concurrent) => {
+    const horde = new DeathwatchHorde();
+    horde.wounds = { value: 0, max: 20 };
+    const actor = { type: 'horde', name: 'Mob', items: [], system: horde };
+    horde.parent = actor;
+    const previousCombat = game.combat;
+    game.combat = {
+      id: 'battle', started: true, round: 1,
+      current: { combatantId: 'attacker-a' },
+      combatants: [{ actor }]
+    };
+    FoundryAdapter.updateDocument.mockImplementation(async (_actor, changes) => {
+      await Promise.resolve();
+      horde.wounds.value = changes['system.wounds.value'];
+      horde.hordeBreaking = changes['system.hordeBreaking'];
+    });
+
+    try {
+      const hits = Array.from({ length: 3 }, () => ({ damage: 10, penetration: 0 }));
+      if (concurrent) {
+        await Promise.all([horde.receiveBatchDamage(hits), horde.receiveBatchDamage(hits)]);
+      } else {
+        await horde.receiveBatchDamage(hits);
+        game.combat.current.combatantId = secondCombatant;
+        await horde.receiveBatchDamage(hits);
+      }
+      game.combat.round = 2;
+      game.combat.current.combatantId = 'horde';
+
+      const result = await HordeBreakingHelper.checkBreaking(actor, game.combat.id);
+      expect(horde.wounds.value).toBe(6);
+      expect(result.shouldCheck).toBe(needsTest);
+    } finally {
+      game.combat = previousCombat;
+    }
+  });
+
+  it('routes even player-owned token damage through the active GM during combat', async () => {
+    const horde = new DeathwatchHorde();
+    const tokenUuid = 'Scene.battle.Token.horde';
+    const actor = { id: 'horde', token: { uuid: tokenUuid }, testUserPermission: () => true, system: horde };
+    horde.parent = actor;
+    const { combat, users, user } = game;
+    game.user = { id: 'player', isGM: false };
+    game.users = { activeGM: { id: 'gm' } };
+    game.combat = { id: 'battle', started: true, current: { combatantId: 'attacker' }, combatants: [{ actor }] };
+    try {
+      const hits = [{ damage: 10, penetration: 0 }];
+      await horde.receiveBatchDamage(hits);
+
+      expect(game.socket.emit).toHaveBeenCalledWith('system.deathwatch', expect.objectContaining({
+        type: 'applyHordeBatchDamage', tokenUuid, hits
+      }));
+      expect(FoundryAdapter.updateDocument).not.toHaveBeenCalled();
+    } finally {
+      Object.assign(game, { combat, users, user });
+    }
   });
 
   it('still uses wound-based damage for non-horde actors', async () => {

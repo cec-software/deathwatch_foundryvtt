@@ -1,78 +1,96 @@
 import { FoundryAdapter } from '../foundry-adapter.mjs';
 import { Sanitizer } from '../sanitizer.mjs';
+import { CHARACTERISTICS } from '../constants/characteristic-constants.mjs';
+
+const BREAKING_THRESHOLD = 25;
+const PENALTY_THRESHOLD = 50;
+const BREAKING_PENALTY = -10;
+const FEARLESS = 'tal00000000002';
+const DISCIPLINED = 'trt000000000012';
+const FIGHTING_WITHDRAWAL = 'trt000000000014';
+
+function hasRuleItem(actor, type, id, legacyNames) {
+  return actor.items?.some(item => {
+    if (item.type !== type) return false;
+    const key = item.system?.key || item.system?.compendiumId;
+    if (key) return key === id;
+    const sources = [item._stats?.compendiumSource, item.flags?.core?.sourceId];
+    return sources.some(source => source?.endsWith(`.${id}`)) || legacyNames.includes(item.name);
+  }) ?? false;
+}
 
 /**
- * Helper for horde breaking mechanics (Deathwatch Core p. 360).
- *
- * Breaking rules:
- * - When horde loses 25%+ magnitude in a single turn, must test at turn start
- * - Willpower test with -10 penalty if below 50% of starting magnitude
- * - Auto-breaks if below 25% of starting magnitude (unless Disciplined trait)
- * - Disciplined trait: no -10 penalty and no auto-break at <25%
+ * Deathwatch Core p. 360 and Living Errata v1.1, p. 3.
  */
 export class HordeBreakingHelper {
+  static getCombatTurn(actor, combat) {
+    const combatantId = combat?.current?.combatantId;
+    if (!combat?.started || !combatantId || !combat.combatants.some(combatant => combatant.actor === actor)) {
+      return null;
+    }
+    return { combatId: combat.id, turn: `${combat.round}:${combatantId}` };
+  }
+
+  /**
+   * Track damage in the active combatant's turn, keeping a qualifying loss
+   * pending until the Horde's own turn.
+   */
+  static trackMagnitudeLoss(horde, { combatId, turn }, loss) {
+    const previous = horde.hordeBreaking;
+    const state = previous?.combatId === combatId ? previous : {};
+    const turnLoss = (state.turn === turn ? state.turnLoss : 0) + loss;
+    const qualifies = turnLoss * 100 >= horde.wounds.max * BREAKING_THRESHOLD;
+
+    return {
+      combatId,
+      turn,
+      turnLoss,
+      pendingLoss: qualifies ? Math.max(turnLoss, state.pendingLoss || 0) : (state.pendingLoss || 0),
+      pendingTurn: qualifies ? turn : (state.pendingTurn || '')
+    };
+  }
 
   /**
    * Check if horde should make a breaking test at start of its turn.
    * Called by combat turn start hook (GM only).
    *
    * @param {Actor} actor - Horde actor
-   * @returns {Promise<Object>} Breaking check result
+   * @param {string} combatId - Combat whose pending Magnitude loss applies
+   * @returns {Object} Breaking check result
    * @property {boolean} return.shouldCheck - Whether any check is needed
    * @property {boolean} return.autoBreaks - Whether horde auto-breaks
    * @property {boolean} return.needsTest - Whether WP test is needed
    * @property {number} return.penalty - WP test penalty
-   * @property {number} return.percentLost - Percentage lost this turn
+   * @property {number} return.percentLost - Percentage lost in a qualifying turn
    * @property {number} return.currentPercent - Current magnitude percentage
    */
-  static async checkBreaking(actor) {
-    if (actor.type !== 'horde') {
+  static checkBreaking(actor, combatId = actor.system?.hordeBreaking?.combatId) {
+    if (actor.type !== 'horde' || actor.statuses?.has('dead') || actor.statuses?.has('broken')) {
       return { shouldCheck: false };
     }
 
-    const horde = actor.system;
-    const magnitudeLost = horde.magnitudeThisTurn || 0;
-    const maxMagnitude = horde.wounds.max || 0;
-    const currentMagnitude = maxMagnitude - (horde.wounds.value || 0);
-
-    // Calculate percentages
-    const percentLost = (magnitudeLost / maxMagnitude) * 100;
-    const currentPercent = (currentMagnitude / maxMagnitude) * 100;
-
-    // Check for Disciplined trait
-    const hasDisciplined = actor.items.some(i =>
-      i.type === 'trait' &&
-      (i.name === 'Disciplined' || i.name === 'Disciplined (Horde)')
-    );
-
-    // Auto-break if <25% magnitude (unless Disciplined) - always check, regardless of damage this turn
-    if (currentPercent < 25 && !hasDisciplined) {
-      return {
-        shouldCheck: true,
-        autoBreaks: true,
-        needsTest: false,
-        percentLost,
-        currentPercent,
-        hasDisciplined
-      };
+    const { wounds, hordeBreaking } = actor.system;
+    const currentMagnitude = wounds.max - (wounds.value || 0);
+    if (currentMagnitude <= 0 || hasRuleItem(actor, 'talent', FEARLESS, ['Fearless'])) {
+      return { shouldCheck: false };
     }
 
-    // No WP test needed if didn't lose 25%+ this turn
-    if (percentLost < 25) {
-      return {
-        shouldCheck: false,
-        percentLost,
-        currentPercent
-      };
+    const magnitudeLost = hordeBreaking?.combatId === combatId ? hordeBreaking?.pendingLoss || 0 : 0;
+    const percentLost = (magnitudeLost * 100) / wounds.max;
+    const currentPercent = (currentMagnitude * 100) / wounds.max;
+    const belowBreakingThreshold = currentPercent < BREAKING_THRESHOLD;
+    if (!belowBreakingThreshold && percentLost < BREAKING_THRESHOLD) {
+      return { shouldCheck: false, percentLost, currentPercent };
     }
 
-    // Need WP test - lost 25%+ this turn and above 25% magnitude
-    const penalty = (currentPercent < 50 && !hasDisciplined) ? -10 : 0;
-
+    const hasDisciplined = hasRuleItem(actor, 'trait', DISCIPLINED, ['Disciplined', 'Disciplined (Horde)']);
+    const autoBreaks = belowBreakingThreshold && !hasDisciplined;
+    const penalty = belowBreakingThreshold || (currentPercent < PENALTY_THRESHOLD && !hasDisciplined)
+      ? BREAKING_PENALTY : 0;
     return {
       shouldCheck: true,
-      autoBreaks: false,
-      needsTest: true,
+      autoBreaks,
+      needsTest: !autoBreaks,
       penalty,
       percentLost,
       currentPercent,
@@ -86,20 +104,25 @@ export class HordeBreakingHelper {
    *
    * @param {Actor} actor - Horde actor
    * @param {Object} checkResult - Result from checkBreaking()
-   * @returns {Promise<boolean>} True if horde holds, false if breaks
+   * @returns {Promise<boolean|null>} Whether the Horde holds, or null if dismissed
    */
   static async promptBreakingTest(actor, checkResult) {
-    const { penalty, percentLost, currentPercent } = checkResult;
-    const wp = actor.system.characteristics.wil?.value || 0;
+    const { penalty, percentLost, currentPercent, hasDisciplined } = checkResult;
+    const wp = actor.system.characteristics[CHARACTERISTICS.WIL]?.value || 0;
     const targetNumber = wp + penalty;
+    const disciplinedTest = hasDisciplined && currentPercent < BREAKING_THRESHOLD;
+    const reason = disciplinedTest
+      ? 'Disciplined Horde below 25% Magnitude'
+      : `Lost ${percentLost.toFixed(0)}% Magnitude in one turn`;
+    const penaltyReason = disciplinedTest ? 'Disciplined below 25%' : 'below 50%';
 
     const safeActorName = Sanitizer.escape(actor.name);
     const content = `
       <div class="horde-breaking-test" style="color: #f0f0f0;">
-        <p style="color: #f0f0f0;"><strong>${safeActorName}</strong> lost <strong style="color: #ff6666;">${percentLost.toFixed(0)}%</strong> magnitude last turn!</p>
+        <p style="color: #f0f0f0;"><strong>${safeActorName}</strong> — ${reason}</p>
         <p style="color: #f0f0f0;"><strong>Current Status:</strong> ${currentPercent.toFixed(0)}% remaining</p>
         <hr style="border-color: #666;">
-        <p style="color: #f0f0f0;"><strong>Base Willpower:</strong> ${wp} ${penalty !== 0 ? `(${penalty} below 50%)` : ''}</p>
+        <p style="color: #f0f0f0;"><strong>Base Willpower:</strong> ${wp} ${penalty !== 0 ? `(${penalty}, ${penaltyReason})` : ''}</p>
         <div style="margin: 10px 0;">
           <label for="situational-modifier" style="display: block; margin-bottom: 4px; color: #f0f0f0;">
             <strong>Situational Modifier:</strong>
@@ -123,6 +146,7 @@ export class HordeBreakingHelper {
     const result = await foundry.applications.api.DialogV2.wait({
       window: { title: `${actor.name} - Horde Breaking Test` },
       content,
+      rejectClose: false,
       buttons: [
         {
           label: "Roll Test",
@@ -136,7 +160,7 @@ export class HordeBreakingHelper {
             const success = roll.total <= finalTarget;
 
             const flavorParts = [`<strong>Horde Breaking Test</strong>`];
-            if (penalty !== 0) flavorParts.push(`WP ${wp} ${penalty} (below 50%)`);
+            if (penalty !== 0) flavorParts.push(`WP ${wp} ${penalty} (${penaltyReason})`);
             if (situationalModifier !== 0) flavorParts.push(`${situationalModifier > 0 ? '+' : ''}${situationalModifier} situational`);
             flavorParts.push(`Target: ${finalTarget}`);
             flavorParts.push(success ? '✅ <strong style="color: green;">HOLDS!</strong>' : '❌ <strong style="color: red;">BREAKS!</strong>');
@@ -162,19 +186,20 @@ export class HordeBreakingHelper {
       default: "roll"
     });
 
-    return result === "roll";
+    return typeof result === 'boolean' ? result : null;
   }
 
   /**
    * Apply Broken status to horde.
-   * Sets "broken" condition, marks defeated in combat tracker, posts message.
+   * Sets the Broken condition and posts the retreat instructions.
    *
    * @param {Actor} actor - Horde actor
    * @param {boolean} autoBreak - Whether this is an automatic break (vs failed test)
    * @returns {Promise<void>}
    */
   static async applyBroken(actor, autoBreak = false) {
-    // Apply Broken condition (horde scattered but not dead)
+    if (actor.statuses?.has('broken') || actor.statuses?.has('dead')) return;
+
     if (actor.setCondition) {
       await actor.setCondition('broken', true);
     }
@@ -188,40 +213,26 @@ export class HordeBreakingHelper {
     const reason = autoBreak
       ? `<p style="color: #ff4444; font-weight: bold;">Magnitude below 25% (${currentPercent}% remaining) - automatically breaks!</p>`
       : `<p style="color: #ff4444; font-weight: bold;">Failed Willpower test!</p>`;
+    const fightingWithdrawal = hasRuleItem(actor, 'trait', FIGHTING_WITHDRAWAL, [
+      'Fighting Withdrawal', 'Fighting Withdrawal (Horde)'
+    ]);
+    const { half, full, charge, run } = horde.movement ?? {};
+    const movement = [half, full, charge, run].filter(Number.isFinite);
+    const fleeDistance = movement.length ? `up to ${Math.max(...movement)} m` : 'at its highest movement rate';
+    const retreat = fightingWithdrawal
+      ? 'Withdraw at an appropriate movement rate and continue making ranged attacks while retreating.'
+      : `Flee ${fleeDistance} along a route chosen by the GM.`;
 
     await FoundryAdapter.createChatMessage({
       content: `
         <div class="horde-broken" style="border: 3px solid #cc0000; padding: 12px; background: rgba(139, 0, 0, 0.2);">
           <h3 style="color: #ff0000; margin-top: 0; font-weight: bold; text-shadow: 0 0 10px #ff0000;">💀 HORDE BREAKS!</h3>
-          <p style="font-size: 1.1em;"><strong style="color: #ffffff;">${safeActorName}</strong> <span style="color: #ffffff;">has broken and scattered!</span></p>
+          <p style="font-size: 1.1em;"><strong style="color: #ffffff;">${safeActorName}</strong> <span style="color: #ffffff;">has broken!</span></p>
           ${reason}
-          <p style="font-size: 0.95em; color: #dddddd;"><em>Individual creatures flee, lurk, or stalk according to their nature.</em></p>
+          <p style="font-size: 0.95em; color: #dddddd;"><em>${retreat}</em></p>
         </div>
       `,
       speaker: FoundryAdapter.getChatSpeaker(actor)
     });
-
-    // Mark defeated in combat tracker (optional - combat tracker syncs with dead status automatically)
-    if (game.combat) {
-      const combatant = game.combat.combatants.find(c => c.actorId === actor.id);
-      if (combatant) {
-        await combatant.update({ defeated: true });
-      }
-    }
-  }
-
-  /**
-   * Reset magnitude-this-turn counter.
-   * Called at start of horde's turn after breaking check.
-   *
-   * @param {Actor} actor - Horde actor
-   * @returns {Promise<void>}
-   */
-  static async resetTurnCounter(actor) {
-    if (actor.type === 'horde') {
-      await FoundryAdapter.updateDocument(actor, {
-        "system.magnitudeThisTurn": 0
-      });
-    }
   }
 }

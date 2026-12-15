@@ -1,9 +1,11 @@
 import DeathwatchEnemy from './enemy.mjs';
 import { HordeCombatHelper } from '../../helpers/combat/horde-combat.mjs';
+import { HordeBreakingHelper } from '../../helpers/combat/horde-breaking.mjs';
 import { FoundryAdapter } from '../../helpers/foundry-adapter.mjs';
 import { Sanitizer } from '../../helpers/sanitizer.mjs';
 
 const { fields } = foundry.data;
+const pendingMagnitudeUpdates = new WeakMap();
 
 /**
  * Horde DataModel for groups of weaker enemies (Ork Boyz, Tyranid Gaunts, etc.).
@@ -32,7 +34,7 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
   static defineSchema() {
     const schema = super.defineSchema();
     schema.gearArmor = new fields.NumberField({ initial: 0, min: 0, integer: true });
-    schema.magnitudeThisTurn = new fields.NumberField({ initial: 0, min: 0, integer: true });
+    schema.hordeBreaking = new fields.ObjectField({ initial: {} });
     return schema;
   }
 
@@ -79,15 +81,18 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
    */
   async receiveBatchDamage(hits) {
     const actor = this.parent;
+    const combatTurn = HordeBreakingHelper.getCombatTurn(actor, game.combat);
+    const activeGM = game.users?.activeGM;
 
-    // Check permissions - if player lacks permission, route through socket
+    // Use one client for encounter damage so overlapping batches share the same update queue.
+    const routeToGM = combatTurn && activeGM && activeGM.id !== game.user.id;
     const canUpdate = game.user.isGM || actor.testUserPermission(game.user, "OWNER");
 
-    if (!canUpdate) {
-      // Route through socket - GM will execute with their permissions
+    if (!canUpdate || routeToGM) {
       game.socket.emit('system.deathwatch', {
         type: 'applyHordeBatchDamage',
         actorId: actor.id,
+        tokenUuid: actor.token?.uuid,
         hits: hits,
         userId: game.user.id,
         userName: game.user.name
@@ -122,18 +127,8 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
       hitResults.push({ damage, penetration, location, lost });
     }
 
-    const currentMagnitude = this.wounds.value || 0;
-    const maxMagnitude = this.wounds.max || 0;
-
     if (totalMagnitudeLost > 0) {
-      const newMagnitude = currentMagnitude + totalMagnitudeLost;
-      const newMagnitudeThisTurn = (this.magnitudeThisTurn || 0) + totalMagnitudeLost;
-      await FoundryAdapter.updateDocument(actor, {
-        "system.wounds.value": newMagnitude,
-        "system.magnitudeThisTurn": newMagnitudeThisTurn
-      });
-
-      const destroyed = newMagnitude >= maxMagnitude;
+      const { newMagnitude, maxMagnitude, destroyed } = await this._applyMagnitudeLoss(totalMagnitudeLost, combatTurn);
       const magnitudeBonusDamage = hits[0]?.magnitudeBonusDamage || 0;
 
       let message = `<strong>${actor.name}</strong> takes <strong>${hits.length}</strong> hit${hits.length > 1 ? 's' : ''}, loses <strong style="color: red;">${totalMagnitudeLost} Magnitude</strong> (${newMagnitude}/${maxMagnitude})`;
@@ -167,10 +162,6 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
         speaker: FoundryAdapter.getChatSpeaker(actor)
       });
 
-      // Apply defeated condition when destroyed
-      if (destroyed && actor.setCondition) {
-        await actor.setCondition('dead', true);
-      }
     } else {
       const safeActorName = Sanitizer.escape(actor.name);
       const message = `<strong>${safeActorName}</strong> takes <strong>${hits.length}</strong> hit${hits.length > 1 ? 's' : ''} — armor and toughness absorb all damage<br><em>Armor: ${baseArmorValue} | TB: ${effectiveTB}</em>`;
@@ -178,6 +169,29 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
         content: message,
         speaker: FoundryAdapter.getChatSpeaker(actor)
       });
+    }
+  }
+
+  async _applyMagnitudeLoss(loss, combatTurn) {
+    const actor = this.parent;
+    const previous = pendingMagnitudeUpdates.get(actor);
+    // Serialize updates so separate damage batches read the latest Magnitude and turn counter.
+    const pending = Promise.resolve(previous).catch(() => {}).then(async () => {
+      const horde = actor.system;
+      const maxMagnitude = horde.wounds.max || 0;
+      const newMagnitude = (horde.wounds.value || 0) + loss;
+      const destroyed = newMagnitude >= maxMagnitude;
+      const update = { "system.wounds.value": newMagnitude };
+      if (combatTurn) update["system.hordeBreaking"] = HordeBreakingHelper.trackMagnitudeLoss(horde, combatTurn, loss);
+      await FoundryAdapter.updateDocument(actor, update);
+      if (destroyed && actor.setCondition) await actor.setCondition('dead', true);
+      return { newMagnitude, maxMagnitude, destroyed };
+    });
+    pendingMagnitudeUpdates.set(actor, pending);
+    try {
+      return await pending;
+    } finally {
+      if (pendingMagnitudeUpdates.get(actor) === pending) pendingMagnitudeUpdates.delete(actor);
     }
   }
 }

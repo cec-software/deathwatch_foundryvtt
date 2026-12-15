@@ -566,6 +566,9 @@ export class CombatHelper {
    * await CombatHelper.applyDamageWithPermissionCheck(enemyActor, damageOptions);
    */
   static async applyDamageWithPermissionCheck(targetActor, options) {
+    // The Horde DataModel routes single and batch hits to the same token actor.
+    if (targetActor.type === 'horde') return targetActor.system.receiveDamage(options);
+
     // Check if current user can update the actor
     const canUpdate = game.user.isGM || targetActor.testUserPermission(game.user, "OWNER");
 
