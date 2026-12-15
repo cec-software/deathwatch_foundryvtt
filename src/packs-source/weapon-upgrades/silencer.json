@@ -8,6 +8,8 @@
     "page": "157",
     "key": "silencer",
     "singleShotOnly": false,
+    "req": 3,
+    "wt": 0.5,
     "description": "<p>Silencers lower the noise from a weapon's discharge, preventing detection of the shot. Awareness Tests to hear shots made with a silenced weapon suffer an additional –20 penalty and can only be attempted at half the normal distance.</p><p><b>Upgrades:</b> Autogun, autopistol, needle sniper rifle.</p>",
     "modifiers": []
   }

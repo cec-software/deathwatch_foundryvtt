@@ -18,7 +18,6 @@ Talents:
     TODO: Automate Stalwart Defence as an active stance when combat supports its prerequisites, Fate Point and Full Action cost, movement and Dodge restrictions, one Parry per successful strike even beyond normal Reactions, damage reduction, and outnumbering exception. See Living Errata v1.1 PDF p. 3.
 
 Weapon Upgrade:
-    TODO: Verify the published Requisition and weight values for Motion Predictor and Silencer against the equipment table before filling their missing fields.
     TODO: Validate upgrade compatibility before creating an embedded upgrade in both weapon drop paths. Enforce weapon class and family restrictions, firing-mode requirements, and the single-sight limit. Keep existing attachments available for GM review when introducing validation.
     TODO: Use the selected firing mode for Red-Dot Laser Sight and Motion Predictor. Test a single shot, both burst modes, and a burst that fires only one remaining round. Only the single-shot mode should qualify for Red-Dot.
     TODO: Apply Deathwatch Suspensor bracing and firing effects to the upgraded heavy weapon. Brain Leech Worms already overrides damage, and its additional Cohesion damage after a damaging hit remains a GM action. Track that trigger separately when implementing Cohesion automation.
