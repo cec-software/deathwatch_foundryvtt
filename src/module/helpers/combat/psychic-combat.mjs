@@ -657,8 +657,7 @@ export class PsychicCombatHelper {
         const librariesAvailable = AnimationHelper.areAnimationLibrariesAvailable();
 
         if (librariesAvailable) {
-          const flameConfig = AnimationHelper.getAnimationConfig('flame');
-          await AnimationHelper.playWeaponAnimation(attackerToken, targetToken, flameConfig, 1);
+          void AnimationHelper.playFlameAnimation(attackerToken, targetToken, range);
         }
       }
 

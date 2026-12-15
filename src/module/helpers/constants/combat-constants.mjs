@@ -43,6 +43,9 @@ export const RANGE_MODIFIERS = {
   EXTREME: -30       // >= 3x weapon range
 };
 
+// Flame weapon quality (Deathwatch Core p. 142)
+export const FLAME_CONE_ANGLE_DEGREES = 30;
+
 // Size Hit Modifiers (applied to attacker when targeting creature of this size)
 export const SIZE_HIT_MODIFIERS = {
   "Miniscule": -30,

@@ -1,3 +1,6 @@
+import { FLAME_CONE_ANGLE_DEGREES } from '../constants/combat-constants.mjs';
+import { Logger } from '../logger.mjs';
+
 /**
  * Animation helper for weapon animations using Sequencer and JB2A.
  * Provides utility functions for validating animation libraries and classifying weapons.
@@ -157,6 +160,46 @@ export class AnimationHelper {
     } catch (error) {
       // Silently fail - animation is cosmetic
       console.warn("[Deathwatch] Animation playback error:", error);
+    }
+  }
+
+  /**
+   * Play a flame cone with the same radius and angle as the attack template.
+   * The target supplies the aim direction.
+   * @param {Token} sourceToken - Attacking token
+   * @param {Token} targetToken - Token used to aim the cone
+   * @param {number} range - Effective attack range in meters
+   */
+  static async playFlameAnimation(sourceToken, targetToken, range) {
+    const source = sourceToken.center;
+    const target = targetToken.center;
+    const grid = globalThis.canvas?.grid;
+    const radius = (range / (grid?.distance || 3)) * (grid?.size || 100);
+    if (!source || !target || !Number.isFinite(radius) || radius <= 0) return;
+
+    const aim = Math.atan2(target.y - source.y, target.x - source.x);
+    const endpoint = {
+      x: source.x + radius * Math.cos(aim),
+      y: source.y + radius * Math.sin(aim)
+    };
+
+    // Sequencer rotates the mask with the effect. Sample the arc at one-degree intervals.
+    const points = [[0, 0]];
+    for (let degree = 0; degree <= FLAME_CONE_ANGLE_DEGREES; degree++) {
+      const angle = (degree - FLAME_CONE_ANGLE_DEGREES / 2) * Math.PI / 180;
+      points.push([radius * Math.cos(angle), radius * Math.sin(angle)]);
+    }
+
+    try {
+      const sequence = new Sequence();
+      sequence.effect()
+        .file(this.getAnimationConfig('flame').file)
+        .atLocation({ x: source.x, y: source.y })
+        .stretchTo(endpoint)
+        .shape('polygon', { points, fillColor: '#FFFFFF', fillAlpha: 1, isMask: true });
+      await sequence.play();
+    } catch (error) {
+      Logger.warn('COMBAT.RANGED', 'Flame animation playback failed', error);
     }
   }
 

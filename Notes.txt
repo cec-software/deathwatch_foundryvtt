@@ -92,6 +92,7 @@ Campaign Systems
     Rank advancement UI — visual progression through Deathwatch ranks
 
 WOW:
-
+    Tie flame attacks to cone template.
+    Tie Flame attacks so cone size matches range
 Powers:
     We need to add Exalted Psychic Powers.   They are located in @src/rules/powers-Exalted.md  
