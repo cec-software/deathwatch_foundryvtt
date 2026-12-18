@@ -1,6 +1,14 @@
 System:
 Mental State:
     TODO: still need to test the form out in combat.
+Damage and Criticals
+    Enemies using the full injury rules take Critical Damage just like PCs. If the GM uses the optional Sudden Death rule for minor enemies, their first point of Critical Damage kills them. Deathwatch Core Rulebook, p. 250
+    Need to potentially support "Sudden Deth rule for minor enemies (no criticals)
+    Hordes and Critical \ RF 
+        Hordes don’t take Critical Damage, Adept. They track Magnitude instead of Wounds. Each hit that deals at least 1 Damage after Armour and Toughness normally removes 1 Magnitude. Deathwatch Core Rulebook, p. 359
+        Righteous Fury can still help. Its bonus Damage can turn a hit that would have been fully absorbed into one that removes 1 Magnitude. If the hit already got through, the extra Damage from Righteous Fury doesn’t remove any additional Magnitude. Deathwatch Living Errata v1.1, p. 5)
+
+    10 or more total Critical Damage is lethal on every standard Critical Effects table. Some results kill earlier. Critical Damage is one running total across the whole body. If you already have 6 Critical Damage from an arm hit and then take 4 more from a leg hit, you use the 10+ row on the leg table for that latest hit’s damage type. Deathwatch Core Rulebook, pp. 250–259
 
 Skills:
 
@@ -16,6 +24,7 @@ Talents:
     TODO: Apply Machinator Array's characteristic adjustments after Unnatural Characteristics. Verify that +10 Strength and Toughness add one bonus point each after multiplication and test the negative Agility and Fellowship adjustments, including threshold crossings and Unnatural variants. See Living Errata v1.1 PDF p. 3.
     TODO: Limit Armor-Monger to locations covered by worn armour and account for daily preparation. Model The Flesh is Weak as stacking non-Primitive Machine Armour Points even without worn armour. Preserve repeat purchases and avoid counting both the talent's old armour modifier and the Machine Trait.
     TODO: Automate Stalwart Defence as an active stance when combat supports its prerequisites, Fate Point and Full Action cost, movement and Dodge restrictions, one Parry per successful strike even beyond normal Reactions, damage reduction, and outnumbering exception. See Living Errata v1.1 PDF p. 3.
+    True Grit verify half crit damage for PC\death watch marines
 
 Weapon Upgrade:
     TODO: Validate upgrade compatibility before creating an embedded upgrade in both weapon drop paths. Enforce weapon class and family restrictions, firing-mode requirements, and the single-sight limit. Keep existing attachments available for GM review when introducing validation.
@@ -23,6 +32,8 @@ Weapon Upgrade:
     TODO: Apply Deathwatch Suspensor bracing and firing effects to the upgraded heavy weapon. Brain Leech Worms already overrides damage, and its additional Cohesion damage after a damaging hit remains a GM action. Track that trigger separately when implementing Cohesion automation.
 
 Weapon Qualities:
+    Weapon Qualities do not show on the wepaon dialogs
+
     TODO: Read rated Toxic from the attached weapon quality and carry it through damage resolution. Both Venom Cannons specify Toxic (1d10). Verify rated and unrated Toxic and keep the published weapon profiles separate from NPC variants (Living Errata v1.1 PDF p. 12).
     TODO: Give Strangleweb Flame targeting without ignition, then resolve Deadly Snare. Test the template, escape, and repeat damage, and verify that it never applies On Fire (Mark of the Xenos pp. 29–30).
     TODO: Apply Devastating's rated Magnitude damage per hit against a Horde, including absorbed hits. Keep other bonuses that require penetrating hits separate. Track the additional point of Cohesion damage against squads independently of Wounds (Core Rulebook p. 142).
@@ -96,3 +107,21 @@ WOW:
     Tie Flame attacks so cone size matches range
 Powers:
     We need to add Exalted Psychic Powers.   They are located in @src/rules/powers-Exalted.md  
+
+Kestrel-9 Notes
+
+
+Need to find a script\macro to set vision for all tokens
+Clicking on talents and other things on the sheet shows them in the chat.  (View description vs acting on it.)
+Can we account for gang up?
+Dead enemies stay in combat tracker?  getting to 
+Sometimes skills from the HUD show as NaN
+You can place grenades in bolt pistols?
+Righteous Fury should not be rolling on hordes
+Unjamming and backpack ammo
+Clicking on Force Channel he ccould not do it.
+Need to build an adventure for use with cohesion
+
+Combat pacing is still a little slow
+
+
