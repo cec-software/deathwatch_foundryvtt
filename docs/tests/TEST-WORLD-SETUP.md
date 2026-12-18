@@ -319,39 +319,32 @@ After setup (or after reset), verify:
 
 ---
 
-## Quick Setup Script (Optional)
+## Automated Setup for Flamer vs. Orks
 
-For faster setup, you can use a Foundry macro to automate some steps. This is optional and not required for manual testing.
+1. Sign in as GM in a Deathwatch test world. Use one GM client to run the setup macro.
+2. Create a hotbar macro named **Automated Test Setup** and set its type to **Script**.
+3. Paste the entire [Automated Test Setup script](../example-macros/automated-test-setup.js) into the command field and save it.
+4. Run the macro and choose **Load**. It opens a test scene with a Marine, a loaded Astartes Flamer, two Ork Boyz to the east, and a third Ork outside the intended cone.
 
-```javascript
-// Quick Test World Reset Macro
-// Run this after each test to reset to initial state
+| Action | Result |
+| --- | --- |
+| **Load** | Creates the scenario on first use. On later runs, opens the existing scene with its current state. |
+| **Reset** | After confirmation, replaces the generated scene and actors. The new scene starts without any conditions, templates, or encounters. The Marine has 6 fuel again. |
+| **Remove** | After confirmation, deletes the generated scene, its contents and encounters, and its fixture actors. |
 
-(async () => {
-  ui.notifications.info("Resetting test world...");
-  
-  // Reset Marine health
-  const marines = game.actors.filter(a => a.type === "character");
-  const maxWounds = { "Tactical": 22, "Heavy": 23, "Assault": 21, "Librarian": 20 };
-  
-  for (let marine of marines) {
-    await marine.update({
-      "system.wounds.value": maxWounds[marine.name] || 20,
-      "system.fatigue.value": 0
-    });
-  }
-  
-  // Reset cohesion
-  await game.settings.set("deathwatch", "cohesion", { value: 7, max: 10 });
-  
-  // Clear combat tracker
-  if (game.combat) {
-    await game.combat.delete();
-  }
-  
-  ui.notifications.info("Test world reset complete!");
-})();
-```
+Keep any documents you wish to retain outside the generated scene. Reset and Remove use document flags, so they preserve unrelated scenes and actors with similar names. They stop if another scene or encounter references the fixtures. Chat history and world settings remain available between runs. Deathwatch's normal actor creation may create its shared **Enemies** folder.
+
+### Verify the scenario
+
+1. Load once, reload the browser, then Load again. Check that Foundry reopens the same scene and still shows one Marine and three Orks.
+2. Select the Marine, target the nearer Ork, and place **Flamer Template** from the Macros compendium. Check that the two Orks to the east are inside the cone and the control is outside.
+3. Attack from the Marine's sheet and check that the fuel goes from 6 to 5. Select the two intended targets and use **Flame Attack** from the Macros compendium. Resolve Dodge and Catch Fire as prompted. Check that the control's wounds and conditions stay the same.
+4. Move one of the Orks, apply a condition, and start a test encounter. Run **Reset** and check the original positions, clear conditions, full fuel, and empty encounter state. Run **Remove** and confirm only the generated scenario is gone.
+5. If a player role can execute script macros in the test world, confirm the macro rejects that role before offering any setup action.
+
+Live verification on **Foundry v14.371** covered Load, reopening after a browser reload, the flame attack workflow, Reset, Remove, and rejection in a player session. Live verification on v13 and timing against manual setup in an empty world are pending.
+
+To evaluate setup cost, time the first Load from an empty test world after macro installation and a Reset from a used scene. The other test scenarios use the manual setup above.
 
 ---
 

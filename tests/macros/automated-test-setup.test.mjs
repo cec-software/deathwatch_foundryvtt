@@ -1,0 +1,254 @@
+import { readFile } from 'node:fs/promises';
+import { jest } from '@jest/globals';
+
+const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+const macroPath = new URL('../../docs/example-macros/automated-test-setup.js', import.meta.url);
+const scenarioId = 'flamer-vs-orks';
+
+let execute;
+
+beforeAll(async () => {
+  execute = new AsyncFunction('game', 'foundry', 'ui', 'fromUuid', 'Actor', 'Scene', 'CONST',
+    await readFile(macroPath, 'utf8'));
+});
+
+function createWorld() {
+  let lastId = 0;
+  const writes = [];
+  const game = {
+    system: { id: 'deathwatch' },
+    user: { isGM: true },
+    actors: new Map(),
+    scenes: new Map(),
+    combats: new Map()
+  };
+
+  function createDocument(collection, data) {
+    if (collection) expect(data._id).toBeUndefined();
+    const doc = { ...structuredClone(data), id: String(++lastId) };
+    doc.getFlag = (scope, key) => doc.flags?.[scope]?.[key];
+    doc.toObject = () => structuredClone({ ...data, _id: doc.id });
+    doc.delete = jest.fn(async () => {
+      writes.push(['delete', doc.id]);
+      if (collection) collection.delete(doc.id);
+      return doc;
+    });
+    doc.update = jest.fn(async changes => {
+      writes.push(['update', doc.id]);
+      doc.system.loadedAmmo = changes['system.loadedAmmo'];
+      return doc;
+    });
+    if (collection) {
+      collection.set(doc.id, doc);
+      writes.push(['create', doc.id]);
+    }
+    return doc;
+  }
+
+  const Actor = {
+    create: jest.fn(async data => {
+      const actor = createDocument(game.actors, data);
+      actor.items = new Map();
+      actor.getTokenDocument = jest.fn(async (placement, options) => ({
+        toObject: () => ({ _id: 'prototype-id', actorId: actor.id, ...placement, parentId: options?.parent.id })
+      }));
+      actor.createEmbeddedDocuments = jest.fn(async (type, documents) => {
+        expect(type).toBe('Item');
+        return documents.map(item => createDocument(actor.items, item));
+      });
+      return actor;
+    })
+  };
+  const Scene = {
+    create: jest.fn(async data => {
+      const scene = createDocument(game.scenes, data);
+      scene.tokens = new Map();
+      scene.view = jest.fn(async () => scene);
+      scene.getDimensions = () => ({ sceneX: 200, sceneY: 300, size: 100 });
+      scene.createEmbeddedDocuments = jest.fn(async (type, documents) => {
+        expect(type).toBe('Token');
+        return documents.map(token => createDocument(scene.tokens, token));
+      });
+      return scene;
+    })
+  };
+  const confirm = jest.fn(async () => true);
+  const wait = jest.fn();
+  const notifications = { warn: jest.fn(), error: jest.fn(), info: jest.fn() };
+  const sources = new Map([
+    ['Compendium.deathwatch.weapons.Item.flam00000000001',
+      { _id: 'flamer-source', type: 'weapon', name: 'Astartes Flamer', system: { clip: '6' } }],
+    ['Compendium.deathwatch.ammunition.Item.clip00000000013',
+      { _id: 'fuel-source', type: 'ammunition', name: 'Fuel', system: { capacity: { value: 10, max: 10 } } }],
+    ['Compendium.deathwatch.enemies.Actor.enmyork000000001',
+      { _id: 'ork-source', type: 'enemy', name: 'Ork Boy', system: { wounds: { base: 15, max: 15, value: 0 } } }]
+  ]);
+  const fromUuid = jest.fn(async uuid => {
+    const source = sources.get(uuid);
+    return source && {
+      documentName: uuid.includes('.Actor.') ? 'Actor' : 'Item',
+      type: source.type,
+      toObject: () => structuredClone(source)
+    };
+  });
+  const run = action => {
+    wait.mockImplementationOnce(async options => options.buttons.find(button => button.action === action).action);
+    return execute(game, { applications: { api: { DialogV2: { confirm, wait } } } }, { notifications },
+      fromUuid, Actor, Scene, { GRID_TYPES: { SQUARE: 1 } });
+  };
+  const addCombat = (scene, combatants = []) => {
+    const combat = createDocument(game.combats, { name: 'Encounter', combatants });
+    combat.scene = scene;
+    return combat;
+  };
+  return { Actor, Scene, game, run, confirm, wait, notifications, writes, sources, fromUuid, addCombat };
+}
+
+test.each([
+  ['a non-GM', world => { world.game.user.isGM = false; }],
+  ['another game system', world => { world.game.system.id = 'another-system'; }]
+])('rejects %s before opening a dialog or writing documents', async (_label, changeWorld) => {
+  const world = createWorld();
+  changeWorld(world);
+  await world.run('load');
+  expect(world.wait).not.toHaveBeenCalled();
+  expect(world.writes).toEqual([]);
+});
+
+test('loads the tagged scene, actors, linked tokens, and loaded fuel without duplicating them on repeat load', async () => {
+  const world = createWorld();
+  await world.run('load');
+  const [scene] = world.game.scenes.values();
+  const actors = [...world.game.actors.values()];
+  const [marine] = actors;
+  expect(world.game.scenes.size).toBe(1);
+  expect(scene.active).toBe(false);
+  expect(scene.grid).toMatchObject({ distance: 3, type: 1 });
+  expect(scene.getFlag('deathwatch', 'testScenario')).toEqual({ id: scenarioId, role: 'scene' });
+  expect(actors.map(actor => actor.getFlag('deathwatch', 'testScenario'))).toEqual(
+    ['marine', 'ork-near', 'ork-far', 'ork-control'].map(role => ({ id: scenarioId, role }))
+  );
+  expect(actors.map(actor => actor.system.wounds)).toEqual([20, 15, 15, 15].map(max => ({ base: max, max, value: 0 })));
+  expect(marine.system.fatigue.value).toBe(0);
+  const positions = [[400, 700], [600, 700], [800, 700], [700, 1000]];
+  expect([...scene.tokens.values()]).toEqual(actors.map((actor, index) => expect.objectContaining({
+    actorId: actor.id, actorLink: true, x: positions[index][0], y: positions[index][1], parentId: scene.id
+  })));
+  const items = [...marine.items.values()];
+  const fuel = items.find(item => item.type === 'ammunition');
+  const flamer = items.find(item => item.type === 'weapon');
+  expect(fuel.system.capacity).toEqual({ value: 6, max: 6 });
+  expect(flamer.system).toMatchObject({ equipped: true, loadedAmmo: fuel.id });
+  expect(world.notifications.error).not.toHaveBeenCalled();
+  world.writes.length = 0;
+  await world.run('load');
+  expect(world.writes).toEqual([]);
+  expect(scene.view).toHaveBeenCalledTimes(2);
+});
+
+test('places tokens on the initial level of a Foundry v14 scene', async () => {
+  const world = createWorld();
+  const create = world.Scene.create.getMockImplementation();
+  world.Scene.create.mockImplementation(async data => {
+    const scene = await create(data);
+    scene.firstLevel = { id: 'initial-level' };
+    return scene;
+  });
+  await world.run('load');
+  const [scene] = world.game.scenes.values();
+  expect([...scene.tokens.values()].map(token => token.level)).toEqual(Array(4).fill('initial-level'));
+  expect(scene.view).toHaveBeenCalledTimes(1);
+});
+
+test('declining Reset or Remove performs no writes', async () => {
+  const world = createWorld();
+  await world.run('load');
+  world.confirm.mockResolvedValue(false);
+  world.writes.length = 0;
+  await world.run('reset');
+  await world.run('remove');
+  expect(world.confirm).toHaveBeenCalledTimes(2);
+  expect(world.writes).toEqual([]);
+});
+
+test.each([undefined, { type: 'gear' }])('rejects an invalid fuel source before deleting fixtures', async source => {
+  const world = createWorld();
+  await world.run('load');
+  world.sources.set('Compendium.deathwatch.ammunition.Item.clip00000000013', source);
+  world.writes.length = 0;
+  await world.run('reset');
+  expect(world.writes).toEqual([]);
+  expect(world.notifications.error).toHaveBeenCalledWith(expect.stringContaining('Fuel'));
+});
+
+test('reports interrupted creation, refuses to load its partial fixtures, and recovers on Reset', async () => {
+  const world = createWorld();
+  world.Scene.create.mockRejectedValueOnce(new Error('Scene write failed'));
+  await world.run('load');
+  const partial = [...world.game.actors.values()];
+  expect(partial.length).toBeGreaterThan(0);
+  expect(world.notifications.error).toHaveBeenCalledWith(expect.stringContaining('Scene write failed'));
+  world.writes.length = 0;
+  await world.run('load');
+  expect(world.writes).toEqual([]);
+  expect(world.notifications.warn).toHaveBeenCalledWith(expect.stringContaining('Reset'));
+  await world.run('reset');
+  expect(world.game.scenes.size).toBe(1);
+  expect(world.game.actors.size).toBe(4);
+  expect(partial.every(actor => actor.delete.mock.calls.length === 1)).toBe(true);
+});
+
+test('removes only tagged fixtures and their scene encounter, even without compendium sources', async () => {
+  const world = createWorld();
+  await world.run('load');
+  const [scene] = world.game.scenes.values();
+  const [marine] = world.game.actors.values();
+  const otherActor = await world.Actor.create({ name: marine.name });
+  const otherScene = await world.Scene.create({ name: scene.name });
+  const encounter = world.addCombat(scene);
+  const otherEncounter = world.addCombat(otherScene);
+  world.sources.clear();
+  await world.run('remove');
+  expect([...world.game.actors.values()]).toEqual([otherActor]);
+  expect([...world.game.scenes.values()]).toEqual([otherScene]);
+  expect([...world.game.combats.values()]).toEqual([otherEncounter]);
+  expect(encounter.delete).toHaveBeenCalledTimes(1);
+});
+
+test.each(['token', 'combatant'])('preserves all fixtures if an external %s references a generated actor', async kind => {
+  const world = createWorld();
+  await world.run('load');
+  const [marine] = world.game.actors.values();
+  const otherScene = await world.Scene.create({ name: 'Other Scene' });
+  if (kind === 'token') {
+    await otherScene.createEmbeddedDocuments('Token', [{ name: 'External marine', actorId: marine.id }]);
+  } else {
+    world.addCombat(otherScene, [{ name: 'External marine', actorId: marine.id }]);
+  }
+  world.writes.length = 0;
+  await world.run('remove');
+  expect(world.writes).toEqual([]);
+  expect(world.notifications.error).toHaveBeenCalledWith(expect.stringContaining('External marine'));
+});
+
+test('reports a deletion failure and can retry without deleting other fixture documents early', async () => {
+  const world = createWorld();
+  await world.run('load');
+  const [scene] = world.game.scenes.values();
+  scene.delete.mockRejectedValueOnce(new Error('Scene deletion failed'));
+  await world.run('remove');
+  expect(world.game.actors.size).toBe(4);
+  expect(world.notifications.error).toHaveBeenCalledWith(expect.stringContaining('Scene deletion failed'));
+  await world.run('remove');
+  expect(world.game.actors.size).toBe(0);
+});
+
+test('keeps a second macro invocation from dispatching while the first is pending', async () => {
+  const world = createWorld();
+  const first = world.run('load');
+  await world.run('load');
+  await first;
+  expect(world.wait).toHaveBeenCalledTimes(1);
+  expect(world.game.scenes.size).toBe(1);
+  expect(world.game.actors.size).toBe(4);
+});

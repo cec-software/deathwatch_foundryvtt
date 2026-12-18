@@ -17,6 +17,8 @@ Set `system.animationKey` on a weapon to override classification. Supported valu
 
 ## Other Attack Paths
 
+Flame attacks use the targeted token to aim the JB2A effect. The attack's effective range sets the distance, and Sequencer clips the flames to a 30° cone.
+
 Grenades use their own animation helper after the final landing point is calculated, including any scatter. Keep explicit attack types on melee, psychic, and grenade cards so the ranged hook skips them. If a separate animation module also plays effects for ranged attacks, remove its overlapping ranged configuration to avoid duplicate playback.
 
 - [Chat animation hook](../../src/module/hooks/animation-hook.mjs)

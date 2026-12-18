@@ -269,6 +269,56 @@ describe('CombatRouter - Flamer Attack Workflow', () => {
       delete global.ChatMessage.getSpeaker;
     });
 
+    it.each([10, 20, 30])('aims a 30-degree animation using the effective %im range', async (effectiveRange) => {
+      const { CombatHelper } = await import('../../src/module/helpers/combat/combat.mjs');
+      const center = { x: 120, y: 200 };
+      const effect = {
+        file: jest.fn().mockReturnThis(),
+        atLocation: jest.fn().mockReturnThis(),
+        stretchTo: jest.fn().mockReturnThis(),
+        shape: jest.fn().mockReturnThis()
+      };
+      const play = jest.fn().mockResolvedValue(undefined);
+      global.Sequence = jest.fn(() => ({ effect: () => effect, play }));
+      const originalGrid = global.canvas.grid;
+      global.canvas.grid = { distance: 3, size: 90 };
+      global.game.modules = new Map([
+        ['sequencer', { active: true }],
+        ['JB2A_DnD5e', { active: true }]
+      ]);
+      global.game.user.targets.first.mockReturnValue({ center: { x: 120, y: 260 } });
+      global.game.settings = { get: jest.fn().mockReturnValue('roll') };
+      global.ChatMessage.getSpeaker = jest.fn().mockReturnValue({ actor: mockActor.id });
+
+      try {
+        await CombatHelper.weaponDamageRoll(
+          { ...mockActor, getActiveTokens: () => [{ center }] },
+          { ...mockFlameWeapon, system: { ...mockFlameWeapon.system, range: '15m', effectiveRange } },
+          { isFlamerAttack: true }
+        );
+
+        const radius = effectiveRange * 30;
+        expect(effect.atLocation).toHaveBeenCalledWith(center);
+        const [endpoint] = effect.stretchTo.mock.calls[0];
+        expect(endpoint.x).toBeCloseTo(center.x);
+        expect(endpoint.y).toBeCloseTo(center.y + radius);
+        const [[shape, { isMask, points }]] = effect.shape.mock.calls;
+        expect(shape).toBe('polygon');
+        expect(isMask).toBe(true);
+        expect(points[0]).toEqual([0, 0]);
+        for (const point of points.slice(1)) {
+          expect(Math.hypot(...point)).toBeCloseTo(radius);
+        }
+        expect(Math.atan2(points[1][1], points[1][0])).toBeCloseTo(-Math.PI / 12);
+        expect(Math.atan2(points.at(-1)[1], points.at(-1)[0])).toBeCloseTo(Math.PI / 12);
+        expect(play).toHaveBeenCalledTimes(1);
+        expect(global.ChatMessage.create.mock.calls[0][0].content).toContain(`data-flamer-range="${effectiveRange}"`);
+      } finally {
+        global.canvas.grid = originalGrid;
+        delete global.Sequence;
+      }
+    });
+
     it('should use standard dialog flow when isFlamerAttack is false or undefined', async () => {
       const CombatHelper = (await import('../../src/module/helpers/combat/combat.mjs')).CombatHelper;
 
