@@ -32,8 +32,6 @@ Weapon Upgrade:
     TODO: Apply Deathwatch Suspensor bracing and firing effects to the upgraded heavy weapon. Brain Leech Worms already overrides damage, and its additional Cohesion damage after a damaging hit remains a GM action. Track that trigger separately when implementing Cohesion automation.
 
 Weapon Qualities:
-    Weapon Qualities do not show on the wepaon dialogs
-
     TODO: Read rated Toxic from the attached weapon quality and carry it through damage resolution. Both Venom Cannons specify Toxic (1d10). Verify rated and unrated Toxic and keep the published weapon profiles separate from NPC variants (Living Errata v1.1 PDF p. 12).
     TODO: Give Strangleweb Flame targeting without ignition, then resolve Deadly Snare. Test the template, escape, and repeat damage, and verify that it never applies On Fire (Mark of the Xenos pp. 29–30).
     TODO: Apply Devastating's rated Magnitude damage per hit against a Horde, including absorbed hits. Keep other bonuses that require penetrating hits separate. Track the additional point of Cohesion damage against squads independently of Wounds (Core Rulebook p. 142).

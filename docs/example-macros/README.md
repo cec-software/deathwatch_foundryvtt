@@ -10,6 +10,12 @@ This folder contains **learning examples** for advanced users who want to write 
 
 These examples demonstrate advanced macro scripting techniques:
 
+### Scene Management
+
+**[Teleport Tokens to a Scene Region](teleport-to-scene-region.js)** moves the GM's selected tokens to an existing Region in another scene. Create a Script macro from the file, select the tokens, and choose the destination scene and Region. The manual field accepts a Region name, ID, or UUID and takes precedence over the Region dropdown.
+
+The dropdown lists saved Scene Regions. Give the destination Region at least one shape with room for the tokens to land. The macro handles the move directly, so the Region can have an empty Behaviors tab.
+
 ### Skill Test Examples
 
 **`contextual-awareness.js`** - Awareness test with scene conditions
