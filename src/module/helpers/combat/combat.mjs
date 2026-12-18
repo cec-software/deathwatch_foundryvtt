@@ -5,6 +5,7 @@ import { ChatMessageBuilder } from "../ui/chat-message-builder.mjs";
 import { RangedCombatHelper } from "./ranged-combat.mjs";
 import { MeleeCombatHelper } from "./melee-combat.mjs";
 import { WeaponQualityHelper } from "./weapon-quality-helper.mjs";
+import { DamageCard } from "../ui/damage-card.mjs";
 import { RighteousFuryHelper } from "./righteous-fury-helper.mjs";
 import { Logger } from "../logger.mjs";
 import { HordeCombatHelper } from "./horde-combat.mjs";
@@ -150,6 +151,7 @@ export class CombatHelper {
   ${dataAttrsString}>
   <div class="attack-flavor">${flavor}</div>
   ${rollHtml}
+  ${options.psychicOpposition ? '<button type="button" class="dw-psychic-oppose">Opposed Willpower Test</button>' : ''}
   ${offerDamage ? '<button type="button" class="dw-roll-attack-damage">Roll Damage</button>' : ''}
 </div>`;
 
@@ -158,7 +160,8 @@ export class CombatHelper {
       speaker,
       content,
       rolls: [roll],
-      rollMode: game.settings.get('core', 'rollMode'),
+      ...DamageCard.messageVisibility(options.visibility ?? DamageCard.visibility()),
+      ...(options.psychicOpposition && { flags: { deathwatch: { psychicOpposition: options.psychicOpposition } } }),
       ...(attackResult && {
         flags: {
           deathwatch: {
@@ -834,7 +837,12 @@ export class CombatHelper {
    * @see {@link RighteousFuryHelper.rollConfirmation}
    */
   static async rollRighteousFury(actor, weapon, targetNumber, hitLocation) {
-    return RighteousFuryHelper.rollConfirmation(actor, targetNumber, hitLocation);
+    const { confirmed, roll } = await RighteousFuryHelper.rollConfirmation(targetNumber);
+    await FoundryAdapter.sendRollToChat(roll, {
+      speaker: FoundryAdapter.getChatSpeaker(actor),
+      flavor: ChatMessageBuilder.createRighteousFuryFlavor(targetNumber, confirmed)
+    });
+    return confirmed;
   }
 
   /**
@@ -942,11 +950,9 @@ export class CombatHelper {
       ? options.targetToken
       : recordedTarget
         ? game.scenes.get(recordedTarget.sceneId)?.tokens.get(recordedTarget.tokenId)
-        : game.user.targets.first();
-    if (recordedTarget && !targetToken?.actor) {
-      return ui.notifications.warn('The original target for this attack is unavailable.');
-    }
+        : Object.hasOwn(options.attackResult ?? {}, 'targetToken') ? null : game.user.targets.first();
     const tokenInfo = this.getTokenReference(targetToken);
+    const visibility = options.visibility ?? DamageCard.visibility();
 
     const isHordeTarget = targetToken?.actor?.type === 'horde';
     const weaponClass = weapon.system.class?.toLowerCase() || '';
@@ -989,7 +995,7 @@ export class CombatHelper {
     `;
 
     const safeWeaponName = Sanitizer.escape(weapon.name);
-    foundry.applications.api.DialogV2.wait({
+    return foundry.applications.api.DialogV2.wait({
       window: { title: `Damage: ${safeWeaponName}` },
       content: content,
       buttons: [
@@ -997,8 +1003,8 @@ export class CombatHelper {
           label: "Roll Damage", action: "roll",
           callback: async (event, button, dialog) => {
             const el = dialog.element;
-            const attackRollInput = el.querySelector('#attackRoll').value;
-            const targetNumberInput = el.querySelector('#targetNumber').value;
+            const attackRollInput = options.attackResult?.roll ?? el.querySelector('#attackRoll').value;
+            const targetNumberInput = options.attackResult?.targetNumber ?? el.querySelector('#targetNumber').value;
             const numHits = parseInt(el.querySelector('#numHits').value) || 1;
             const miscDamageModifier = el.querySelector('#miscDamageModifier').value?.trim() || '';
             const coverByLocation = new Map();
@@ -1062,11 +1068,9 @@ export class CombatHelper {
             const forceWeaponData = (isForce && psyRating > 0) ? { attackerId: actor.id, attackerUuid: actor.uuid, psyRating } : null;
             const criticalDamageBonus = this.getCriticalDamageBonus(actor, isMelee, weapon.name);
             
-            const hordeHitResults = [];
+            const hits = [];
 
             for (let i = 0; i < numHits; i++) {
-              let totalDamage = 0;
-              
               let damageFormula = CombatDialogHelper.buildDamageFormula({
                 baseDmg: dmg,
                 degreesOfSuccess,
@@ -1096,65 +1100,19 @@ export class CombatHelper {
               }
 
               const roll = await new Roll(damageFormula).evaluate();
-              totalDamage += roll.total;
-
-              if (isHordeTarget) {
-                if (actor.system.canRighteousFury() && RighteousFuryHelper.hasNaturalTen(roll, furyThreshold) && targetNumber > 0) {
-                  const { totalDamage: furyDamage } = await RighteousFuryHelper.processFuryChain(
-                    actor, targetNumber, hitLocations[i], isVolatile, furyThreshold, targetToken?.actor
-                  );
-                  totalDamage += furyDamage;
-                }
-
-                hordeHitResults.push({
-                  damage: totalDamage, penetration, location: hitLocations[i],
-                  damageType,
-                  isPrimitive, isRazorSharp, degreesOfSuccess,
-                  isScatter, isLongOrExtremeRange, isMeltaRange, magnitudeBonusDamage, ignoresNaturalArmour
-                });
-              } else {
-                const coverArmorPoints = coverByLocation.get(hitLocations[i]) ?? 0;
-                const applyButton = targetToken ? ChatMessageBuilder.createDamageApplyButton({
-                  damage: totalDamage, penetration, location: hitLocations[i], targetId: targetToken.actor.id,
-                  damageType, isPrimitive, isRazorSharp, degreesOfSuccess,
-                  isScatter, isLongOrExtremeRange, isShocking, isToxic, isMeltaRange,
-                  charDamageEffect, forceWeaponData, tokenInfo, magnitudeBonusDamage, ignoresNaturalArmour,
-                  criticalDamageBonus, coverArmorPoints, weaponQualities: weapon.system.attachedQualities || []
-                }) : '';
-                const flavor = ChatMessageBuilder.createDamageFlavor(weapon.name, i + 1, numHits, hitLocations[i], degreesOfSuccess, penetration, isMelee, strBonus, applyButton, coverArmorPoints);
-              
-                await roll.toMessage({
-                  speaker: ChatMessage.getSpeaker({ actor }),
-                  flavor
-                });
-              
-                if (actor.system.canRighteousFury() && RighteousFuryHelper.hasNaturalTen(roll, furyThreshold) && targetNumber > 0) {
-                  const { totalDamage: furyDamage, furyCount } = await RighteousFuryHelper.processFuryChain(
-                    actor, targetNumber, hitLocations[i], isVolatile, furyThreshold, targetToken?.actor
-                  );
-                
-                  totalDamage += furyDamage;
-                
-                  const applyFuryButton = targetToken ? ChatMessageBuilder.createDamageApplyButton({
-                    damage: totalDamage, penetration, location: hitLocations[i], targetId: targetToken.actor.id,
-                    damageType, isPrimitive, isRazorSharp, degreesOfSuccess,
-                    isScatter, isLongOrExtremeRange, isShocking, isToxic, isMeltaRange,
-                    charDamageEffect, forceWeaponData, tokenInfo, magnitudeBonusDamage, ignoresNaturalArmour,
-                    criticalDamageBonus, coverArmorPoints, weaponQualities: weapon.system.attachedQualities || []
-                  }) : '';
-                  const summaryContent = ChatMessageBuilder.createRighteousFurySummary(furyCount, hitLocations[i], totalDamage, applyFuryButton, coverArmorPoints);
-                
-                  await ChatMessage.create({
-                    speaker: ChatMessage.getSpeaker({ actor }),
-                    content: summaryContent
-                  });
-                }
-              }
+              const fury = await RighteousFuryHelper.resolveHit(roll, {
+                actor, targetNumber, targetActor: targetToken?.actor, isVolatile, furyThreshold
+              });
+              hits.push(DamageCard.hit({
+                penetration, location: hitLocations[i], damageType, isPrimitive, isRazorSharp,
+                degreesOfSuccess, isScatter, isLongOrExtremeRange, isShocking, isToxic, isMeltaRange,
+                charDamageEffect, forceWeaponData, tokenInfo, magnitudeBonusDamage, ignoresNaturalArmour,
+                criticalDamageBonus, coverArmorPoints: coverByLocation.get(hitLocations[i]) ?? 0,
+                weaponQualities: weapon.system.attachedQualities || []
+              }, roll, fury));
             }
 
-            if (isHordeTarget && hordeHitResults.length > 0) {
-              await targetToken.actor.system.receiveBatchDamage(hordeHitResults, targetToken.document ?? targetToken);
-            }
+            await DamageCard.publish(actor, weapon.name, targetToken, tokenInfo, hits, visibility);
           }
         },
         { label: "Cancel", action: "cancel" }

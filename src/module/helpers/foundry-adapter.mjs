@@ -55,8 +55,8 @@ export class FoundryAdapter {
    * @returns {Promise<ChatMessage>}
    */
   /* istanbul ignore next */
-  static async createChatMessage(messageData) {
-    return await ChatMessage.create(messageData);
+  static async createChatMessage(messageData, options) {
+    return await ChatMessage.create(messageData, options);
   }
 
   /**

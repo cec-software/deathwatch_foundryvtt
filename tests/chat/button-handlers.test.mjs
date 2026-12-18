@@ -30,7 +30,9 @@ describe('ChatButtonHandlers', () => {
     const damage = jest.spyOn(CombatHelper, 'weaponDamageRoll').mockResolvedValue();
     try {
       await ChatButtonHandlers._rollAttackDamage({ getFlag: () => attackResult });
-      expect(damage).toHaveBeenCalledWith(actor, weapon, { attackResult, targetToken });
+      expect(damage).toHaveBeenCalledWith(actor, weapon, {
+        attackResult, targetToken, visibility: { whisper: [], blind: false }
+      });
     } finally {
       damage.mockRestore();
       global.fromUuid = oldFromUuid;

@@ -108,12 +108,13 @@ describe('deathwatch.mjs', () => {
       const initialization = initCallback();
       const button = { addEventListener: jest.fn() };
       const mockHtml = {
-        querySelectorAll: jest.fn(selector => selector === '.dw-roll-attack-damage' ? [button] : [])
+        querySelectorAll: jest.fn(selector => selector === '.dw-roll-attack-damage' ? [button] : []),
+        querySelector: jest.fn()
       };
 
       try {
         expect(Hooks.on).toHaveBeenCalledWith('renderChatMessageHTML', expect.any(Function));
-        renderChatCallback({}, mockHtml);
+        renderChatCallback({ getFlag: jest.fn() }, mockHtml);
         expect(button.addEventListener).toHaveBeenCalledWith('click', expect.any(Function));
       } finally {
         await initialization;

@@ -213,15 +213,11 @@ describe('PsychicCombatHelper - Flamer Workflow (Avenger)', () => {
       2
     );
 
-    // Should use standard FoundryAdapter flow, not ChatMessage.create
-    expect(global.ChatMessage.create).not.toHaveBeenCalled();
-    expect(sendRollToChat).toHaveBeenCalled();
-
-    // Verify no flamer data in standard flow (check flavor argument)
-    const rollArgs = sendRollToChat.mock.calls[0];
-    const flavor = rollArgs[1]?.flavor || '';
-    expect(flavor).not.toContain('data-flamer-damage');
-    expect(flavor).not.toContain('🔥 Psychic Flame');
-    expect(flavor).toContain('Smite'); // Should show power name
+    expect(global.ChatMessage.create).toHaveBeenCalledTimes(1);
+    const [{ content }] = global.ChatMessage.create.mock.calls[0];
+    expect(content).toContain('Smite');
+    expect(content).toContain('22 damage');
+    expect(content).not.toContain('data-flamer-damage');
+    expect(sendRollToChat).not.toHaveBeenCalled();
   });
 });

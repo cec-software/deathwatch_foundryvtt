@@ -6,7 +6,7 @@ import { ChatMessageBuilder } from '../../src/module/helpers/ui/chat-message-bui
 describe('manual ranged cover', () => {
   it.each([[{ penetration: 8 }, 8], [undefined, 5]])('uses recorded penetration when present', async (damageProfile, pen) => {
     const wait = jest.spyOn(foundry.applications.api.DialogV2, 'wait').mockResolvedValue();
-    const flavor = jest.spyOn(ChatMessageBuilder, 'createDamageFlavor');
+    ChatMessage.create.mockClear();
     const originalRoll = global.Roll;
     global.Roll = jest.fn(() => ({ evaluate: async () => ({ total: 12, toMessage: jest.fn() }) }));
     const actor = { items: [], system: { characteristics: {}, canRighteousFury: () => false } };
@@ -17,11 +17,10 @@ describe('manual ranged cover', () => {
       await wait.mock.calls[0][0].buttons[0].callback(null, null, {
         element: { querySelector: selector => ({ value: values[selector] }) }
       });
-      expect(flavor.mock.calls[0][5]).toBe(pen);
+      expect(ChatMessage.create.mock.calls[0][0].content).toContain("Pen " + pen);
     } finally {
       global.Roll = originalRoll;
       wait.mockRestore();
-      flavor.mockRestore();
     }
   });
 
@@ -61,10 +60,10 @@ describe('manual ranged cover', () => {
 
   test('uses the collapsed damage dialog to apply cover only to the matching burst hit', async () => {
     const wait = jest.spyOn(foundry.applications.api.DialogV2, 'wait').mockResolvedValue();
-    const toMessage = jest.fn();
+    ChatMessage.create.mockClear();
     const originalRoll = global.Roll;
     global.Roll = class {
-      async evaluate() { return { total: 18, toMessage }; }
+      async evaluate() { return { total: 18 }; }
     };
     const targetToken = { id: 'marine-token', parent: { id: 'gate' }, actor: { id: 'marine', name: 'Marine', type: 'character' } };
     const actor = { items: [], system: { characteristics: {}, canRighteousFury: () => false } };
@@ -82,12 +81,12 @@ describe('manual ranged cover', () => {
         querySelector: selector => ({ value: values[selector] }),
         querySelectorAll: () => [{ dataset: { coverLocation: 'Left Leg' }, validity: {}, value: '4' }]
       } });
-      const flavors = toMessage.mock.calls.map(([message]) => message.flavor);
-      expect(flavors).toHaveLength(3);
-      expect(flavors[0]).toContain('Left Leg · +4 AP from cover');
-      expect(flavors[0]).toContain('data-token-id="marine-token"');
-      expect(flavors[1]).not.toContain('data-cover-armor-points');
-      expect(flavors[2]).not.toContain('data-cover-armor-points');
+      expect(ChatMessage.create).toHaveBeenCalledTimes(1);
+      const { content: card, flags } = ChatMessage.create.mock.calls[0][0];
+      expect(card.match(/class="dw-apply-hit"/g)).toHaveLength(3);
+      expect(card).toContain('Cover 4 AP');
+      expect(flags.deathwatch.damageCard.tokenInfo).toEqual({ sceneId: 'gate', tokenId: 'marine-token' });
+      expect(flags.deathwatch.damageCard.hits.map(hit => hit.coverArmorPoints)).toEqual([4, 0, 0]);
 
       await CombatHelper.weaponDamageRoll(actor, weapon, {
         targetToken: { actor: { id: 'horde', name: 'Horde', type: 'horde' } }

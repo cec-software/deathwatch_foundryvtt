@@ -8,6 +8,8 @@ import { Validation } from "../helpers/validation.mjs";
 import { Sanitizer } from "../helpers/sanitizer.mjs";
 import { ForceChannel } from "../helpers/combat/force-channel.mjs";
 import { MODIFIER_TYPES } from "../helpers/constants/modifier-constants.mjs";
+import { DamageCard } from "../helpers/ui/damage-card.mjs";
+import { DamageCardActions } from "./damage-card-actions.mjs";
 
 /**
  * Handles chat message button event listeners.
@@ -17,7 +19,10 @@ export class ChatButtonHandlers {
    * Register all chat button handlers
    */
   static register() {
+    DamageCard.preserveLegacyScroll();
+    DamageCardActions.register();
     Hooks.on('renderChatMessageHTML', (message, html) => {
+      DamageCardActions.render(message, html);
       html.querySelectorAll('.dw-roll-attack-damage').forEach(button => {
         button.addEventListener('click', ErrorHandler.wrap(async () => {
           await this._rollAttackDamage(message);
@@ -32,8 +37,42 @@ export class ChatButtonHandlers {
       this._registerCohesionRallyButton(html);
       this._registerCohesionDamageAcceptButton(html);
       this._registerExtinguishButton(html);
+      this._registerRecordedPsychicOpposition(message, html);
       this._registerPsychicOpposeButton(html);
     });
+  }
+
+  static _registerRecordedPsychicOpposition(message, html) {
+    const button = html.querySelector('.dw-psychic-oppose');
+    if (!button) return;
+    const opposition = message.getFlag('deathwatch', 'psychicOpposition');
+    if (!opposition) return;
+    if (message.getFlag('deathwatch', 'psychicOppositionResolved')) {
+      button.textContent = 'Opposition resolved';
+      button.disabled = true;
+      return;
+    }
+    button.disabled = !message.isOwner;
+    button.addEventListener('click', ErrorHandler.wrap(async () => {
+      await foundry.applications.api.DialogV2.wait({
+        window: { title: 'Opposed Willpower Test' },
+        content: `<p><strong>${Sanitizer.escape(opposition.targetName)}</strong></p>
+          <div class="form-group"><label for="dw-opposition-wp">Willpower</label>
+            <input id="dw-opposition-wp" type="number" value="${opposition.targetWP}" required></div>
+          <div class="form-group"><label for="dw-opposition-modifier">Modifier</label>
+            <input id="dw-opposition-modifier" type="number" value="0" required></div>
+          <div class="form-group"><label for="dw-opposition-roll">Manual roll (optional)</label>
+            <input id="dw-opposition-roll" type="number" min="1" max="100"></div>`,
+        buttons: [{ label: 'Resolve', action: 'resolve', callback: async (_event, _button, dialog) => {
+          const wp = Validation.requireInt(dialog.element.querySelector('#dw-opposition-wp').value, 'Willpower');
+          const modifier = Validation.requireInt(dialog.element.querySelector('#dw-opposition-modifier').value, 'Modifier');
+          const input = dialog.element.querySelector('#dw-opposition-roll');
+          if (!input.checkValidity()) throw new Error('Manual roll must be between 1 and 100.');
+          const manual = input.value === '' ? null : Validation.requireInt(input.value, 'Manual roll');
+          await PsychicCombatHelper.completeOpposition(message, { wp, modifier, manual, visibility: DamageCard.visibility() });
+        } }, { label: 'Cancel', action: 'cancel' }]
+      });
+    }, 'Psychic Oppose Test'));
   }
 
   static async _rollAttackDamage(message) {
@@ -55,13 +94,14 @@ export class ChatButtonHandlers {
     const target = attackResult.targetToken;
     const targetToken = target
       ? game.scenes.get(target.sceneId)?.tokens.get(target.tokenId)
-      : game.user.targets.first();
+      : Object.hasOwn(attackResult, 'targetToken') ? null : game.user.targets.first();
     if (target && !targetToken?.actor) {
       ui.notifications.warn('The original target for this attack is unavailable.');
-      return;
     }
 
-    await CombatHelper.weaponDamageRoll(actor, weapon, { attackResult, targetToken: targetToken ?? null });
+    await CombatHelper.weaponDamageRoll(actor, weapon, {
+      attackResult, targetToken: targetToken ?? null, visibility: DamageCard.visibility(message)
+    });
   }
 
   /**

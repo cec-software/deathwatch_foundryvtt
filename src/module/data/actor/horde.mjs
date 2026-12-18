@@ -3,6 +3,7 @@ import { HordeCombatHelper } from '../../helpers/combat/horde-combat.mjs';
 import { HordeBreakingHelper } from '../../helpers/combat/horde-breaking.mjs';
 import { FoundryAdapter } from '../../helpers/foundry-adapter.mjs';
 import { Sanitizer } from '../../helpers/sanitizer.mjs';
+import { DamageCard } from '../../helpers/ui/damage-card.mjs';
 
 const { fields } = foundry.data;
 const pendingMagnitudeUpdates = new WeakMap();
@@ -81,7 +82,7 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
    * Apply multiple hits as a single magnitude update with one summary message.
    * @param {Array<Object>} hits - Array of damage options per hit
    */
-  async receiveBatchDamage(hits, token = this.parent.token, combatId) {
+  async receiveBatchDamage(hits, token = this.parent.token, combatId, chat) {
     const actor = this.parent;
     const combatTurn = HordeBreakingHelper.getCombatTurn(actor, game, token, combatId);
     const activeGM = game.users?.activeGM;
@@ -97,6 +98,7 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
         tokenUuid: token?.uuid,
         combatId: combatTurn?.combatId,
         hits: hits,
+        ...(chat && { chat }),
         userId: game.user.id,
         userName: game.user.name
       });
@@ -130,8 +132,25 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
       hitResults.push({ damage, penetration, location, lost });
     }
 
-    if (totalMagnitudeLost > 0) {
-      const { newMagnitude, maxMagnitude, destroyed } = await this._applyMagnitudeLoss(totalMagnitudeLost, combatTurn);
+    const outcome = totalMagnitudeLost > 0 ? await this._applyMagnitudeLoss(totalMagnitudeLost, combatTurn) : null;
+    if (chat) {
+      const summary = outcome
+        ? `Loses ${outcome.actualLoss} Magnitude (${Math.max(0, outcome.maxMagnitude - outcome.newMagnitude)}/${outcome.maxMagnitude})${outcome.destroyed ? ' · Horde destroyed' : ''}`
+        : 'Armour and Toughness absorb all damage';
+      const breakdowns = hits.map(({ breakdown, ...options }) => ({ ...breakdown, options }));
+      return DamageCard.post({
+        speaker: FoundryAdapter.getChatSpeaker(actor),
+        content: DamageCard.render(chat.title, breakdowns, {
+          intro: `${chat.intro}<p>${summary} · Armour ${baseArmorValue} · TB ${effectiveTB}</p>`,
+          outcomes: hitResults.map(hit => hit.lost ? 'Penetrated' : 'Absorbed')
+        }),
+        rolls: [...chat.rolls, ...breakdowns.flatMap(hit => hit.rolls)],
+        ...(chat.psychicDamageTest && { flags: { deathwatch: { psychicDamageTest: chat.psychicDamageTest } } })
+      }, chat.visibility);
+    }
+
+    if (outcome) {
+      const { newMagnitude, maxMagnitude, destroyed } = outcome;
       const magnitudeBonusDamage = hits[0]?.magnitudeBonusDamage || 0;
 
       let message = `<strong>${actor.name}</strong> takes <strong>${hits.length}</strong> hit${hits.length > 1 ? 's' : ''}, loses <strong style="color: red;">${totalMagnitudeLost} Magnitude</strong> (${newMagnitude}/${maxMagnitude})`;
@@ -182,13 +201,15 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
     const pending = Promise.resolve(previous).catch(() => {}).then(async () => {
       const horde = actor.system;
       const maxMagnitude = horde.wounds.max || 0;
-      const newMagnitude = (horde.wounds.value || 0) + loss;
+      const previousLoss = horde.wounds.value || 0;
+      const newMagnitude = previousLoss + loss;
+      const actualLoss = Math.min(loss, Math.max(0, maxMagnitude - previousLoss));
       const destroyed = newMagnitude >= maxMagnitude;
       const update = { "system.wounds.value": newMagnitude };
       if (combatTurn) update["system.hordeBreaking"] = HordeBreakingHelper.trackMagnitudeLoss(horde, combatTurn, loss);
       await FoundryAdapter.updateDocument(actor, update);
       if (destroyed && actor.setCondition) await actor.setCondition('dead', true);
-      return { newMagnitude, maxMagnitude, destroyed };
+      return { newMagnitude, maxMagnitude, destroyed, actualLoss };
     });
     pendingMagnitudeUpdates.set(actor, pending);
     try {

@@ -6,6 +6,8 @@ import { Validation } from '../../helpers/validation.mjs';
 import { Sanitizer } from '../../helpers/sanitizer.mjs';
 import { SkillLoader } from '../../helpers/character/skill-loader.mjs';
 import { ModifierCollector } from '../../helpers/character/modifier-collector.mjs';
+import { isTouchedByTheFates } from '../item/touched-by-the-fates.mjs';
+import { DamageCard } from '../../helpers/ui/damage-card.mjs';
 
 const { fields } = foundry.data;
 
@@ -159,11 +161,12 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
 
   /**
    * Whether this actor type can trigger Righteous Fury.
-   * Only characters can. Override in DeathwatchCharacter.
+   * Characters override this check. NPCs and enemies need the trait.
    * @returns {boolean}
    */
   canRighteousFury() {
-    return false;
+    const actor = this.parent;
+    return ['npc', 'enemy'].includes(actor?.type) && Array.from(actor.items?.values() ?? []).some(isTouchedByTheFates);
   }
 
   /**
@@ -245,6 +248,7 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
       const criticalDamage = baseCriticalDamage + (isCritical ? criticalDamageBonus : 0);
       const newWounds = baseNewWounds + (isCritical ? criticalDamageBonus : 0);
 
+      options.beforeDamageEffects?.();
       await FoundryAdapter.updateDocument(actor, { "system.wounds.value": newWounds });
 
       const drainLifeMessage = (hasDrainLife && attackerActor)
@@ -261,7 +265,7 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
         isCritical ? 'warn' : 'info',
         isCritical ? `${safeActorName} is taking CRITICAL DAMAGE!` : `${safeActorName} takes ${damageResult.woundsTaken} wounds!`
       );
-      await FoundryAdapter.createChatMessage({
+      const messageData = {
         content: message,
         speaker: FoundryAdapter.getChatSpeaker(actor),
         ...(forceWeaponData && {
@@ -271,17 +275,21 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
             }
           }
         })
-      });
+      };
+      if (options.chatVisibility) await DamageCard.post(messageData, options.chatVisibility);
+      else await FoundryAdapter.createChatMessage(messageData);
     } else {
       const safeActorName = Sanitizer.escape(actor.name);
       FoundryAdapter.showNotification('info', `${safeActorName}'s armor absorbs all damage!`);
       const message = CombatDialogHelper.buildArmorAbsorbMessage(
         actor.name, location, damage, defenses.armorValue, penetration, damageResult.effectiveTB, coverArmorPoints
       );
-      await FoundryAdapter.createChatMessage({
+      const messageData = {
         content: message,
         speaker: FoundryAdapter.getChatSpeaker(actor)
-      });
+      };
+      if (options.chatVisibility) await DamageCard.post(messageData, options.chatVisibility);
+      else await FoundryAdapter.createChatMessage(messageData);
     }
   }
 }

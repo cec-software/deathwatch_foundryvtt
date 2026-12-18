@@ -336,7 +336,7 @@ it('routes player damage to the active GM and the unlinked Horde token actor', a
 
     expect(globalThis.fromUuid).toHaveBeenCalledWith(tokenUuid);
     expect(actor.system.receiveBatchDamage).toHaveBeenCalledTimes(1);
-    expect(actor.system.receiveBatchDamage).toHaveBeenCalledWith(hits, expect.objectContaining({ actor }), 'battle');
+    expect(actor.system.receiveBatchDamage).toHaveBeenCalledWith(hits, expect.objectContaining({ actor }), 'battle', undefined);
   } finally {
     socketOn.mockRestore();
     globalThis.fromUuid = originalFromUuid;

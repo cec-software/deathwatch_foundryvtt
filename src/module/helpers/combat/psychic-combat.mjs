@@ -1,8 +1,8 @@
-import { FOCUS_POWER_AUTO_FAILURE, FOCUS_POWER_BONUS_PER_PSY_RATING, POWER_LEVELS, POWER_LEVEL_LABELS, ROLL_CONSTANTS } from "../constants/index.mjs";
+import { CHARACTERISTICS, FOCUS_POWER_AUTO_FAILURE, FOCUS_POWER_BONUS_PER_PSY_RATING, POWER_LEVELS, POWER_LEVEL_LABELS, ROLL_CONSTANTS } from "../constants/index.mjs";
 import { CombatDialogHelper } from "./combat-dialog.mjs";
 import { ModifierCollector } from "../character/modifier-collector.mjs";
 import { FoundryAdapter } from "../foundry-adapter.mjs";
-import { ChatMessageBuilder } from "../ui/chat-message-builder.mjs";
+import { DamageCard } from "../ui/damage-card.mjs";
 import { RighteousFuryHelper } from "./righteous-fury-helper.mjs";
 import { Sanitizer } from "../sanitizer.mjs";
 import { CombatHelper } from "./combat.mjs";
@@ -26,8 +26,7 @@ import { CombatHelper } from "./combat.mjs";
  * await PsychicCombatHelper.focusPowerDialog(librarian, smitePower);
  */
 export class PsychicCombatHelper {
-  /** Stored target number for Righteous Fury confirmation (Phase 4) */
-  static lastFocusPowerTarget = null;
+  static #resolvingOpposition = new Set();
 
   /**
    * Calculate effective Psy Rating based on power level.
@@ -538,7 +537,9 @@ export class PsychicCombatHelper {
             const wpBonus = Math.min(Math.max(parseInt(el.querySelector("#wpBonus").value) || 0, 0), maxWpBonus);
             const { targetNumber, modifierParts } = PsychicCombatHelper.buildFocusPowerModifiers(wp, wpBonus, miscModifier, psychicMods);
 
-            this.lastFocusPowerTarget = targetNumber;
+            const targetToken = game.user.targets?.first();
+            const visibility = DamageCard.visibility();
+            const isOpposed = power.system.opposed?.toLowerCase() === "yes";
 
             const hitRoll = await FoundryAdapter.evaluateRoll("1d100");
             const roll = hitRoll.total;
@@ -553,51 +554,95 @@ export class PsychicCombatHelper {
 
             const speaker = FoundryAdapter.getChatSpeaker(actor);
 
-            // Wrap successful manifestations with animation metadata
+            const focus = { targetNumber, powerLevel, effectivePR, modifierParts, dos };
+            const psychicOpposition = isOpposed ? {
+              actorUuid: actor.uuid, powerUuid: power.uuid, focus,
+              targetToken: CombatHelper.getTokenReference(targetToken),
+              targetId: targetToken?.actor?.id ?? null,
+              targetName: targetToken?.actor?.name ?? 'Target',
+              targetWP: targetToken?.actor?.system?.characteristics?.[CHARACTERISTICS.WIL]?.value ?? 0
+            } : null;
+
             if (success) {
-              // Render roll to HTML
-              const rollHtml = await hitRoll.render();
-
-              // Capture token information for animation
-              const sourceToken = actor.getActiveTokens()[0];
-              const targetToken = game.user.targets?.first();
-
-              // Create attack chat message (psychic powers don't need damage-type/weapon-class)
               await CombatHelper.createAttackChatMessage(actor, power, hitRoll, flavor, 'psychic', {
-                attackerToken: sourceToken,
-                targetToken,
-                powerLevel
+                attackerToken: CombatHelper.getSourceToken(actor), targetToken, powerLevel, visibility, psychicOpposition
               });
             } else {
-              // Failed manifestation - no wrapper, no animation
               await FoundryAdapter.sendRollToChat(hitRoll, { speaker, flavor });
-            }
-
-            // Add Oppose button for opposed powers when psyker succeeds
-            if (success && power.system.opposed?.toLowerCase() === "yes") {
-              const targetToken = game.user.targets?.first();
-              const targetName = targetToken?.actor?.name || "Target";
-              const targetId = targetToken?.actor?.id || "";
-              const targetWP = targetToken?.actor?.system?.characteristics?.wil?.value || 0;
-              const sceneId = targetToken?.document?.parent?.id || "";
-              const tokenId = targetToken?.document?.id || "";
-              const safePowerNameData = Sanitizer.escape(power.name);
-              const safeTargetNameData = Sanitizer.escape(targetName);
-              const safeTargetNameDisplay = Sanitizer.escape(targetName);
-              const opposeContent = `<button class="psychic-oppose-btn" data-power-name="${safePowerNameData}" data-psyker-dos="${dos}" data-target-name="${safeTargetNameData}" data-target-id="${targetId}" data-target-wp="${targetWP}" data-scene-id="${sceneId}" data-token-id="${tokenId}">⚔ Opposed Willpower Test: ${safeTargetNameDisplay} (WP ${targetWP})</button>`;
-              await FoundryAdapter.createChatMessage({ content: opposeContent, speaker });
             }
 
             await PsychicCombatHelper.handlePhenomenaAndFatigue(effects, psychicMods.noPerils, psychicMods.noPerilsSource, actor);
 
-            if (success && power.system.damageFormula) {
-              await PsychicCombatHelper._rollPsychicDamage(actor, power, effectivePR, targetNumber, dos);
+            if (success && !isOpposed && power.system.damageFormula) {
+              await PsychicCombatHelper._rollPsychicDamage(actor, power, effectivePR, targetNumber, dos, {
+                targetToken: targetToken ?? null, visibility, focus
+              });
             }
           }
         },
         { label: "Cancel", action: "cancel" }
       ]
     });
+  }
+
+  static async confirmFury(targetNumber, defender) {
+    const roll = await FoundryAdapter.evaluateRoll('1d100');
+    const success = roll.total < FOCUS_POWER_AUTO_FAILURE && roll.total <= targetNumber;
+    if (!defender) return { confirmed: success, roll, targetNumber };
+
+    const defenderRoll = await FoundryAdapter.evaluateRoll('1d100');
+    const dos = success ? CombatDialogHelper.calculateDegreesOfSuccess(roll.total, targetNumber) : 0;
+    const result = this.resolveOpposedTest(dos, defender.wp, defenderRoll.total, defender.modifier, defender.successBonus);
+    return {
+      confirmed: success && (!result.targetSuccess || result.psykerWins),
+      roll, targetNumber, defenderRoll, defenderTargetNumber: result.targetNumber
+    };
+  }
+
+  static async completeOpposition(message, { wp, modifier, manual, visibility: defenderVisibility }) {
+    const context = message.getFlag('deathwatch', 'psychicOpposition');
+    if (!context || !message.isOwner || message.isContentVisible === false
+      || message.getFlag('deathwatch', 'psychicOppositionResolved') || this.#resolvingOpposition.has(message.id)) return;
+    const visibility = DamageCard.intersectVisibility(DamageCard.visibility(message), defenderVisibility);
+    if (!visibility) {
+      FoundryAdapter.showNotification('warn', 'Choose a roll mode that shares at least one viewer with the Focus Power Test.');
+      return;
+    }
+
+    this.#resolvingOpposition.add(message.id);
+    try {
+      const actor = await fromUuid(context.actorUuid);
+      const power = await fromUuid(context.powerUuid);
+      const reference = context.targetToken;
+      const targetToken = reference ? game.scenes.get(reference.sceneId)?.tokens.get(reference.tokenId) : null;
+      if (!actor || !power || (context.targetId && targetToken?.actor?.id !== context.targetId)) {
+        FoundryAdapter.showNotification('warn', 'The original psyker, power, or target is unavailable.');
+        return;
+      }
+      const roll = manual === null ? await FoundryAdapter.evaluateRoll('1d100') : null;
+      const targetRoll = roll?.total ?? manual;
+      const focus = context.focus;
+      const result = this.resolveOpposedTest(focus.dos, wp, targetRoll, modifier);
+      const manifests = !result.targetSuccess || result.psykerWins;
+      const defender = { wp, modifier, successBonus: 0, targetNumber: result.targetNumber, roll: targetRoll };
+      const intro = `<p>${this.buildOpposedResultMessage(Sanitizer.escape(context.targetName), wp, targetRoll, { ...result, psykerWins: manifests }, Sanitizer.escape(power.name), focus.dos)}</p>`;
+      const rolls = roll ? [roll] : [];
+
+      await FoundryAdapter.updateDocument(message, { 'flags.deathwatch.psychicOppositionResolved': true });
+      if (!message.getFlag('deathwatch', 'psychicOppositionResolved')) return;
+      if (manifests && power.system.damageFormula) {
+        await this._rollPsychicDamage(actor, power, focus.effectivePR, focus.targetNumber, focus.dos, {
+          targetToken, defender, visibility, intro, rolls, focus
+        });
+      } else {
+        await DamageCard.post({
+          content: intro, rolls, speaker: FoundryAdapter.getChatSpeaker(targetToken?.actor ?? actor),
+          flags: { deathwatch: { psychicDamageTest: { focus, defender } } }
+        }, visibility);
+      }
+    } finally {
+      this.#resolvingOpposition.delete(message.id);
+    }
   }
 
   /**
@@ -614,7 +659,10 @@ export class PsychicCombatHelper {
    * @param {number} dos - Degrees of success
    */
   /* istanbul ignore next */
-  static async _rollPsychicDamage(actor, power, effectivePR, targetNumber, dos) {
+  static async _rollPsychicDamage(actor, power, effectivePR, targetNumber, dos, {
+    targetToken = game.user.targets?.first(), visibility = DamageCard.visibility(),
+    defender, intro, rolls, focus
+  } = {}) {
     const damageFormula = this.substitutePR(power.system.damageFormula, effectivePR);
 
     // Calculate penetration - evaluate formula after PR substitution
@@ -632,9 +680,8 @@ export class PsychicCombatHelper {
 
     const damageType = power.system.damageType || "Energy";
 
-    const targetToken = game.user.targets?.first();
     const targetActor = targetToken?.actor;
-    const tokenInfo = targetToken?.document ? { sceneId: targetToken.document.parent.id, tokenId: targetToken.document.id } : null;
+    const tokenInfo = CombatHelper.getTokenReference(targetToken);
 
     // Check for weapon qualities (can be string or object with id property)
     const hasFlame = power.system.attachedQualities?.some(q => (typeof q === 'string' ? q : q.id) === 'flame');
@@ -681,54 +728,29 @@ export class PsychicCombatHelper {
       });
     }
 
-    const isHordeTarget = targetActor?.type === "horde";
-    const hordeHitResults = [];
-
+    const hits = [];
+    const damageBonus = hasTainted ? Math.floor((actor.system.corruption?.current || 0) / 10) : 0;
     for (let i = 0; i < numHits; i++) {
       let damageRoll = await FoundryAdapter.evaluateRoll(damageFormula);
-
-      // Apply Tearing: roll twice, take higher
+      let discardedRoll;
       if (hasTearing) {
-        const roll2 = await FoundryAdapter.evaluateRoll(damageFormula);
-        if (roll2.total > damageRoll.total) {
-          damageRoll = roll2;
+        const second = await FoundryAdapter.evaluateRoll(damageFormula);
+        discardedRoll = second;
+        if (second.total > damageRoll.total) {
+          discardedRoll = damageRoll;
+          damageRoll = second;
         }
       }
 
-      let totalDamage = damageRoll.total;
-
-      // Apply Tainted: add Corruption Bonus
-      if (hasTainted) {
-        const corruptionBonus = Math.floor((actor.system.corruption?.current || 0) / 10);
-        totalDamage += corruptionBonus;
-      }
-
-      // Righteous Fury check
-      if (actor.system.canRighteousFury?.() && RighteousFuryHelper.hasNaturalTen(damageRoll, 10) && targetNumber > 0) {
-        const { totalDamage: furyDamage } = await RighteousFuryHelper.processFuryChain(
-          actor, targetNumber, "Body", false, 10, targetActor
-        );
-        totalDamage += furyDamage;
-      }
-
-      if (isHordeTarget) {
-        hordeHitResults.push({ damage: totalDamage, penetration, location: "Body", damageType });
-      } else {
-        const applyButton = targetToken ? ChatMessageBuilder.createDamageApplyButton({
-          damage: totalDamage, penetration, location: "Body", targetId: targetActor.id,
-          damageType, degreesOfSuccess: dos, tokenInfo
-        }) : "";
-
-        const hitInfo = numHits > 1 ? ` (${i + 1}/${numHits})` : "";
-        const safePowerName = Sanitizer.escape(power.name);
-        const flavor = `<strong style="font-size: 1.1em;">\uD83D\uDD2E ${safePowerName}${hitInfo}</strong><br><strong>Penetration:</strong> ${penetration} | <strong>Type:</strong> ${damageType}<br>${applyButton}`;
-        const speaker = FoundryAdapter.getChatSpeaker(actor);
-        await FoundryAdapter.sendRollToChat(damageRoll, { speaker, flavor });
-      }
+      const fury = await RighteousFuryHelper.resolveHit(damageRoll, {
+        actor, targetNumber, confirm: () => this.confirmFury(targetNumber, defender)
+      });
+      hits.push(DamageCard.hit({
+        penetration, damageType, location: 'Body', degreesOfSuccess: dos, tokenInfo
+      }, damageRoll, fury, damageRoll.total + damageBonus, discardedRoll ? [discardedRoll] : []));
     }
-
-    if (isHordeTarget && hordeHitResults.length > 0) {
-      await targetActor.system.receiveBatchDamage(hordeHitResults, targetToken?.document);
-    }
+    await DamageCard.publish(actor, power.name, targetToken, tokenInfo, hits, visibility, {
+      intro, rolls, psychicDamageTest: focus && { focus, defender: defender ?? null }
+    });
   }
 }
