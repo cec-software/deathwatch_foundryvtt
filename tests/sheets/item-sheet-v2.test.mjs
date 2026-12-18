@@ -1,6 +1,8 @@
 import { jest } from '@jest/globals';
 import { DeathwatchItemSheetV2 } from '../../src/module/sheets/item-sheet-v2.mjs';
 import { MODIFIER_TYPES } from '../../src/module/helpers/constants/modifier-constants.mjs';
+import DeathwatchWeapon from '../../src/module/data/item/weapon.mjs';
+import { WeaponQualityHelper } from '../../src/module/helpers/combat/weapon-quality-helper.mjs';
 
 describe('DeathwatchItemSheetV2', () => {
   let sheet;
@@ -95,6 +97,70 @@ describe('DeathwatchItemSheetV2', () => {
       expect(mockItem.update).toHaveBeenCalledWith({
         'system.attachedHistories': ['hist-2']
       });
+    });
+  });
+
+  describe('weapon quality drops', () => {
+    it.each([
+      ['a compendium quality onto a sidebar weapon', 'tearing', 'tearing', '', false],
+      ['a sidebar quality onto an owned weapon', 'world-quality', 'proven', '4', true],
+      ['a custom quality without a rule key', 'custom-quality', '', '', true]
+    ])('saves and displays %s', async (_description, id, key, value, owned) => {
+      const quality = { id, name: 'Dropped Quality', type: 'weapon-quality', system: { key, value } };
+      const event = { preventDefault: jest.fn(), stopPropagation: jest.fn() };
+      foundry.applications.ux.TextEditor.implementation.getDragEventData.mockReturnValueOnce({ type: 'Item' });
+      Item.implementation.fromDropData.mockResolvedValueOnce(quality);
+      const compendiumQuality = {
+        id: key, name: 'Catalog Quality', system: { key, value: key === 'proven' ? '3' : '' }
+      };
+      const pack = {
+        index: new Map(key ? [[key, compendiumQuality]] : []),
+        getDocument: jest.fn(async id => pack.index.get(id))
+      };
+      game.packs.set('deathwatch.weapon-qualities', pack);
+      mockItem.actor = owned ? { items: new Map() } : null;
+      mockItem.update.mockImplementation(async changes => {
+        mockItem.system.attachedQualities = changes['system.attachedQualities'];
+        return mockItem;
+      });
+      const context = {};
+      sheet.render = jest.fn(() => sheet._prepareWeaponData(context, mockItem.actor));
+
+      try {
+        await sheet._onDrop(event);
+        expect(mockItem.system.attachedQualities).toEqual([
+          { id: key || id, name: quality.name, ...(value && { value }) }
+        ]);
+        expect(sheet.render).toHaveBeenCalled();
+        expect(context.attachedQualities).toEqual([
+          { _id: key || id, name: quality.name, system: { key: key || undefined, value: key ? value : undefined } }
+        ]);
+        expect(ui.notifications.info).toHaveBeenCalledWith('Dropped Quality attached to Test Weapon.');
+        if (key) expect(await WeaponQualityHelper.hasQuality(mockItem, key)).toBe(true);
+        if (value) expect(await WeaponQualityHelper.getProvenRating(mockItem)).toBe(4);
+      } finally {
+        game.packs.delete('deathwatch.weapon-qualities');
+      }
+    });
+
+    it('does not announce success when Foundry skips the update', async () => {
+      foundry.applications.ux.TextEditor.implementation.getDragEventData.mockReturnValueOnce({ type: 'Item' });
+      Item.implementation.fromDropData.mockResolvedValueOnce({
+        id: 'tearing', name: 'Tearing', type: 'weapon-quality', system: { key: 'tearing', value: '' }
+      });
+
+      await sheet._onDrop({ preventDefault: jest.fn(), stopPropagation: jest.fn() });
+
+      expect(ui.notifications.info).not.toHaveBeenCalled();
+      expect(ui.notifications.warn).toHaveBeenCalledWith('Could not attach Tearing to Test Weapon.');
+    });
+
+    it('converts legacy string entries without losing existing ratings', () => {
+      const source = { attachedQualities: ['tearing', { id: 'proven', value: '3' }] };
+
+      expect(DeathwatchWeapon.migrateData(source).attachedQualities).toEqual([
+        { id: 'tearing' }, { id: 'proven', value: '3' }
+      ]);
     });
   });
 

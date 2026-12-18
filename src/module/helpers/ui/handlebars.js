@@ -70,7 +70,7 @@ function registerHandlebarsHelpers() {
         return qualities.map(q => {
             if (typeof q === 'object' && q !== null) {
                 const key = q.id || q._id || q.key || "";
-                const name = key.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+                const name = q.name ?? key.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
                 return q.value ? `${name} (${q.value})` : name;
             }
             return String(q).replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());

@@ -18,6 +18,11 @@ describe('Weapon Quality Lookup', () => {
             _id: 'accurate',
             name: 'Accurate',
             system: { key: 'accurate' }
+          },
+          'proven': {
+            _id: 'proven',
+            name: 'Proven',
+            system: { key: 'proven', value: '3' }
           }
         };
         return docs[id] || null;
@@ -45,6 +50,12 @@ describe('Weapon Quality Lookup', () => {
       const key = await WeaponQualityHelper.getQualityKey('tearing');
       expect(key).toBe(null);
     });
+  });
+
+  it('uses the compendium rating for a quality without a weapon-specific value', async () => {
+    const weapon = { system: { attachedQualities: [{ id: 'proven' }] } };
+
+    expect(await WeaponQualityHelper.getProvenRating(weapon)).toBe(3);
   });
 
   describe('hasQuality', () => {

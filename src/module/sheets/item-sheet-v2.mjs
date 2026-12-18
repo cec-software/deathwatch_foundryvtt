@@ -199,16 +199,16 @@ export class DeathwatchItemSheetV2 extends HandlebarsApplicationMixin(
     const qualityIds = Array.isArray(this.item.system.attachedQualities) ? this.item.system.attachedQualities : [];
     const pack = game.packs.get('deathwatch.weapon-qualities');
     context.attachedQualities = qualityIds.map(q => {
-      const qualityId = typeof q === 'string' ? q : q.id;
-      let quality = actor?.items.get(qualityId);
-      if (!quality && pack) quality = pack.index.get(qualityId);
-      if (!quality) return null;
+      const { id, name, value } = typeof q === 'string' ? { id: q } : q;
+      if (!id) return null;
+      const quality = actor?.items.get(id) ?? pack?.index.get(id) ?? game.items?.get(id);
+      if (!name && !quality) return null;
       return {
-        _id: quality._id || quality.id,
-        name: quality.name,
+        _id: id,
+        name: name ?? quality.name,
         system: {
-          key: quality.system?.key,
-          value: (typeof q === 'object' && q.value !== undefined) ? q.value : quality.system?.value
+          key: quality?.system?.key,
+          value: value ?? quality?.system?.value
         }
       };
     }).filter(q => q);
@@ -360,7 +360,7 @@ export class DeathwatchItemSheetV2 extends HandlebarsApplicationMixin(
         const newValue = ev.currentTarget.value;
         const attachedQualities = (this.item.system.attachedQualities || []).map(q => {
           const id = typeof q === 'string' ? q : q.id;
-          if (id === qualityId) return { id: qualityId, value: newValue };
+          if (id === qualityId) return { ...(typeof q === 'string' ? { id } : q), value: newValue };
           return q;
         });
         await this.item.update({ "system.attachedQualities": attachedQualities });
@@ -391,17 +391,24 @@ export class DeathwatchItemSheetV2 extends HandlebarsApplicationMixin(
     if (this.item.type === 'weapon' && droppedItem.type === 'weapon-quality') {
       event.preventDefault();
       event.stopPropagation();
+      const { key, value } = droppedItem.system;
+      const qualityId = key || droppedItem.id;
       const currentQualities = this.item.system.attachedQualities || [];
       const qualityExists = currentQualities.some(q => {
         const id = typeof q === 'string' ? q : q.id;
-        return id === droppedItem.id;
+        return id === qualityId;
       });
       if (!qualityExists) {
-        const newQuality = droppedItem.system.value
-          ? { id: droppedItem.id, value: droppedItem.system.value }
-          : droppedItem.id;
-        await this.item.update({ "system.attachedQualities": [...currentQualities, newQuality] });
-        ui.notifications.info(`${droppedItem.name} attached to ${this.item.name}.`);
+        const newQuality = { id: qualityId, name: droppedItem.name };
+        if (value !== undefined && value !== '') newQuality.value = value;
+        const qualities = currentQualities.filter(q => (typeof q === 'string' ? q : q.id) !== droppedItem.id);
+        const updated = await this.item.update({ "system.attachedQualities": [...qualities, newQuality] });
+        if (updated?.system.attachedQualities?.some(q => q.id === qualityId)) {
+          this.render();
+          ui.notifications.info(`${droppedItem.name} attached to ${this.item.name}.`);
+        } else {
+          ui.notifications.warn(`Could not attach ${droppedItem.name} to ${this.item.name}.`);
+        }
       } else {
         ui.notifications.warn(`${droppedItem.name} is already attached to ${this.item.name}.`);
       }
