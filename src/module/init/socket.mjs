@@ -25,6 +25,7 @@ export class SocketHandler {
 
     // Register socket listener
     this._registerSocketListener();
+    this._registerForceChannelHook();
 
     // Register hooks for settings changes
     this._registerSettingsHooks();
@@ -66,20 +67,16 @@ export class SocketHandler {
           ? game.scenes.get(tokenInfo.sceneId)?.tokens.get(tokenInfo.tokenId)?.actor
           : game.actors.get(data.actorId);
         if (actor) {
-          await actor.system.receiveDamage(data.damageOptions);
+          // Armour and Toughness bypass is only granted by the Force workflow.
+          await actor.system.receiveDamage({ ...data.damageOptions, ignoresArmourAndToughness: false });
         }
       }
 
-      if (data.type === 'forceChannel' && game.user.isGM && game.users?.activeGM?.id === game.user.id) {
-        await ErrorHandler.wrap(request => ForceChannel.resolve(request), 'Force Channel')(data);
-      }
-
       if (data.type === 'applyHordeBatchDamage' && game.user.isGM && game.users?.activeGM?.id === game.user.id) {
-        const actor = data.tokenUuid
-          ? (await fromUuid(data.tokenUuid))?.actor
-          : game.actors.get(data.actorId);
+        const token = data.tokenUuid ? await fromUuid(data.tokenUuid) : undefined;
+        const actor = data.tokenUuid ? token?.actor : game.actors.get(data.actorId);
         if (actor && actor.type === 'horde') {
-          await actor.system.receiveBatchDamage(data.hits);
+          await actor.system.receiveBatchDamage(data.hits, token, data.combatId);
         }
       }
 
@@ -90,6 +87,16 @@ export class SocketHandler {
       if (data.type === 'tah-action' && game.user.isGM) {
         await handleTAHSocketAction(data);
       }
+    });
+  }
+
+  static _registerForceChannelHook() {
+    Hooks.on('createChatMessage', async (message, _options, userId) => {
+      if (!game.user.isGM || game.users?.activeGM?.id !== game.user.id) return;
+      const request = message.getFlag('deathwatch', 'forceChannelRequest');
+      if (!request || !message.whisper?.includes(game.user.id)) return;
+      // Foundry supplies the creating user through the document lifecycle hook.
+      await ErrorHandler.wrap(data => ForceChannel.resolve(data, game.users.get(userId)), 'Force Channel')(request);
     });
   }
 

@@ -23,11 +23,17 @@ function hasRuleItem(actor, type, id, legacyNames) {
  * Deathwatch Core p. 360 and Living Errata v1.1, p. 3.
  */
 export class HordeBreakingHelper {
-  static getCombatTurn(actor, combat) {
-    const combatantId = combat?.current?.combatantId;
-    if (!combat?.started || !combatantId || !combat.combatants.some(combatant => combatant.actor === actor)) {
-      return null;
-    }
+  static getCombatTurn(actor, game, token, combatId) {
+    const matches = combat => combat?.started && combat.current?.combatantId
+      && combat.combatants.some(combatant => combatant.actor === actor
+        && (!token || combatant.token?.uuid === token.uuid));
+    const encounters = [...(game.combats?.values() ?? [])].filter(matches);
+    const active = encounters.filter(combat => combat.isActive ?? combat.active);
+    const requested = combatId ? game.combats?.get(combatId) : game.combat;
+    const combat = matches(requested) ? requested
+      : (active.length === 1 ? active[0] : encounters.length === 1 ? encounters[0] : null);
+    if (!combat) return null;
+    const { combatantId } = combat.current;
     return { combatId: combat.id, turn: `${combat.round}:${combatantId}` };
   }
 

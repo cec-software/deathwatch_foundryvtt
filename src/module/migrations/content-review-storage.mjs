@@ -1,26 +1,23 @@
 const JOURNAL_ID = 'dwContentLog0001';
 const WRITER_ID = 'dwContentLock001';
 const LOG_FLAG = 'updateReviewLog';
-const WRITER_FLAG = 'updaterBrowser';
+const WRITER_FLAG = 'updaterLease';
+const LEASE_DURATION_MS = 5 * 60 * 1000;
+const LEASE_REFRESH_MS = 30 * 1000;
 
 export function requireContentGM(game) {
   if (!game.user?.isGM) throw new Error('A GM must run the compendium updater.');
 }
 
-function browserWriterId() {
-  try {
-    const storage = globalThis.localStorage;
-    const existing = storage?.getItem('deathwatch.updaterBrowser');
-    if (existing) return existing;
-    const id = foundry.utils.randomID();
-    storage?.setItem('deathwatch.updaterBrowser', id);
-    return storage ? id : null;
-  } catch {
-    return null;
-  }
-}
-
 export function contentReviewStore(game) {
+  // Use the synchronized clock when it supplies an epoch timestamp. A persistent
+  // reservation must also expire across world restarts on uptime-based clocks.
+  const now = () => {
+    const clientTime = Date.now();
+    const serverTime = game.time?.serverTime;
+    return Math.abs(serverTime - clientTime) < LEASE_DURATION_MS ? serverTime : clientTime;
+  };
+
   function privateJournal() {
     requireContentGM(game);
     const entry = game.journal.get(JOURNAL_ID);
@@ -32,32 +29,63 @@ export function contentReviewStore(game) {
   }
 
   return {
-    async withWriter(run, holdsBrowserLock) {
+    async withWriter(run) {
       requireContentGM(game);
-      const browser = holdsBrowserLock ? browserWriterId() : null;
-      const previous = game.journal.get(WRITER_ID);
-      if (previous) {
-        if (!browser || previous.getFlag('deathwatch', WRITER_FLAG) !== browser) {
-          throw new Error('A compendium update is already running or was interrupted in another session.');
+      let id = WRITER_ID;
+      let previous = game.journal.get(id);
+      while (previous) {
+        const lease = previous.getFlag('deathwatch', WRITER_FLAG);
+        if (!lease) {
+          throw new Error('An older updater reservation exists. Once its GM session is closed, delete the Deathwatch Compendium Update Reservation journal and reopen the review.');
         }
-        // The same browser's exclusive lock proves its earlier Apply is no longer running.
-        await previous.delete({ broadcast: false, render: false });
+        if (lease.expiresAt > now()) {
+          throw new Error('A compendium update is already running. An interrupted reservation expires after five minutes.');
+        }
+        // Every client uses the same successor. Creating it claims the slot without
+        // deleting an expired reservation that another client may be recovering.
+        id = lease.nextId;
+        previous = game.journal.get(id);
       }
 
+      const lease = { expiresAt: now() + LEASE_DURATION_MS, nextId: foundry.utils.randomID() };
       let reservation;
       try {
         reservation = await JournalEntry.implementation.create({
-          _id: WRITER_ID, name: 'Deathwatch Compendium Update Reservation', ownership: { default: 0 },
-          flags: { deathwatch: { [WRITER_FLAG]: browser } }
-        }, { keepId: true, broadcast: false, render: false });
+          _id: id, name: 'Deathwatch Compendium Update Reservation', ownership: { default: 0 },
+          flags: { deathwatch: { [WRITER_FLAG]: lease } }
+        }, { keepId: true, render: false });
       } catch (error) {
         throw new Error('Could not reserve the world updater. Check for another active or interrupted review.', { cause: error });
       }
       if (!reservation) throw new Error('Could not reserve the world updater.');
+
+      const ownsReservation = () => game.journal.get(id) === reservation
+        && !game.journal.has(lease.nextId) && lease.expiresAt > now();
+      const assertWriter = () => {
+        requireContentGM(game);
+        if (!ownsReservation()) throw new Error('The compendium update reservation expired. Reopen the review to resume.');
+      };
+      let refreshing;
+      const timer = setInterval(() => {
+        if (refreshing || !ownsReservation()) return;
+        const expiresAt = now() + LEASE_DURATION_MS;
+        refreshing = reservation.update({ [`flags.deathwatch.${WRITER_FLAG}.expiresAt`]: expiresAt }, { render: false })
+          .then(updated => {
+            if (updated) lease.expiresAt = expiresAt;
+          })
+          .catch(() => { /* Stop writes when the last successful renewal expires. */ })
+          .finally(() => { refreshing = undefined; });
+      }, LEASE_REFRESH_MS);
+
       try {
-        return await run();
+        return await run(assertWriter);
       } finally {
-        await reservation.delete({ broadcast: false, render: false });
+        clearInterval(timer);
+        await refreshing;
+        // Near expiry, leave the slot for recovery to avoid deleting it during takeover.
+        if (ownsReservation() && lease.expiresAt - now() > LEASE_REFRESH_MS) {
+          await reservation.delete({ render: false });
+        }
       }
     },
     async read() {

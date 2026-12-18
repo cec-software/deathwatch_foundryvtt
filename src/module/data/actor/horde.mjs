@@ -72,16 +72,18 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
    * @override
    */
   async receiveDamage(options) {
-    return this.receiveBatchDamage([options]);
+    const { tokenInfo } = options;
+    const token = tokenInfo ? game.scenes.get(tokenInfo.sceneId)?.tokens.get(tokenInfo.tokenId) : undefined;
+    return this.receiveBatchDamage([options], token);
   }
 
   /**
    * Apply multiple hits as a single magnitude update with one summary message.
    * @param {Array<Object>} hits - Array of damage options per hit
    */
-  async receiveBatchDamage(hits) {
+  async receiveBatchDamage(hits, token = this.parent.token, combatId) {
     const actor = this.parent;
-    const combatTurn = HordeBreakingHelper.getCombatTurn(actor, game.combat);
+    const combatTurn = HordeBreakingHelper.getCombatTurn(actor, game, token, combatId);
     const activeGM = game.users?.activeGM;
 
     // Use one client for encounter damage so overlapping batches share the same update queue.
@@ -92,7 +94,8 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
       game.socket.emit('system.deathwatch', {
         type: 'applyHordeBatchDamage',
         actorId: actor.id,
-        tokenUuid: actor.token?.uuid,
+        tokenUuid: token?.uuid,
+        combatId: combatTurn?.combatId,
         hits: hits,
         userId: game.user.id,
         userName: game.user.name

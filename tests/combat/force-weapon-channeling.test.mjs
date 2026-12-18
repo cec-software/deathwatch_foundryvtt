@@ -15,7 +15,7 @@ describe('Force Weapon Channeling', () => {
   describe('channeling from a damage card', () => {
     const gm = { id: 'gm', isGM: true };
     const player = { id: 'player', isGM: false };
-    let attacker, target, message, button, dialogue, rolls, phenomena, originalGame;
+    let attacker, target, message, button, dialogue, rolls, phenomena, originalGame, originalHooks, onCreateMessage;
 
     beforeEach(() => {
       originalGame = { ...game };
@@ -49,6 +49,10 @@ describe('Force Weapon Channeling', () => {
       game.scenes = new Map([['scene', { tokens: new Map([['token', { actor: target }]]) }]]);
       game.messages = new Map([[message.id, message]]);
       game.socket = { emit: jest.fn(), on: (_namespace, callback) => { game.socket.receive = callback; } };
+      originalHooks = globalThis.Hooks;
+      globalThis.Hooks = { on: (event, callback) => {
+        if (event === 'createChatMessage') onCreateMessage = callback;
+      } };
       dialogue = jest.spyOn(foundry.applications.api.DialogV2, 'wait').mockResolvedValue({ powerLevel: 'fettered' });
       rolls = jest.spyOn(FoundryAdapter, 'evaluateRoll');
       jest.spyOn(FoundryAdapter, 'sendRollToChat').mockResolvedValue(undefined);
@@ -57,11 +61,16 @@ describe('Force Weapon Channeling', () => {
 
     afterEach(() => {
       Object.assign(game, originalGame);
+      globalThis.Hooks = originalHooks;
       jest.restoreAllMocks();
     });
 
     function bindCard() {
       ChatButtonHandlers._registerForceChannelButton({ querySelectorAll: () => [button] }, message);
+    }
+
+    function requestMessage(data) {
+      return { whisper: data.whisper, getFlag: (scope, key) => data.flags[scope][key] };
     }
 
     it('rolls one die for one net degree and applies the damage once to the original hit location', async () => {
@@ -157,22 +166,37 @@ describe('Force Weapon Channeling', () => {
       message.isOwner = false;
       dialogue.mockResolvedValue({ powerLevel: 'push' });
       rolls.mockResolvedValueOnce({ total: 44 }).mockResolvedValueOnce({ total: 10 });
+      const post = jest.spyOn(FoundryAdapter, 'createChatMessage').mockResolvedValue(undefined);
       bindCard();
       await button.click();
 
       expect(rolls).not.toHaveBeenCalled();
-      expect(game.socket.emit).toHaveBeenCalledTimes(1);
-      const [, payload] = game.socket.emit.mock.calls[0];
+      expect(game.socket.emit).not.toHaveBeenCalled();
+      const request = requestMessage(post.mock.calls[0][0]);
       game.user = { id: 'other-gm', isGM: true };
-      SocketHandler._registerSocketListener();
-      await game.socket.receive(payload);
+      SocketHandler._registerForceChannelHook();
+      await onCreateMessage(request, {}, player.id);
       expect(rolls).not.toHaveBeenCalled();
 
       game.user = gm;
       message.isOwner = true;
-      await game.socket.receive(payload);
+      await onCreateMessage(request, {}, player.id);
       expect(phenomena).toHaveBeenCalledWith({ phenomena: true, fatigue: true }, false, '', attacker);
       expect(target.system.receiveDamage).not.toHaveBeenCalled();
+    });
+
+    it('ignores a channel request from a player who does not own the attacker', async () => {
+      const otherPlayer = { id: 'other-player', isGM: false };
+      game.users.set(otherPlayer.id, otherPlayer);
+      SocketHandler._registerForceChannelHook();
+      const request = requestMessage({ whisper: [gm.id], flags: { deathwatch: {
+        forceChannelRequest: { messageId: message.id, powerLevel: 'fettered' }
+      } } });
+
+      await onCreateMessage(request, {}, otherPlayer.id);
+
+      expect(message.update).not.toHaveBeenCalled();
+      expect(rolls).not.toHaveBeenCalled();
     });
 
     it('uses Energy at the hit location when a player channels against an armoured GM-owned token', async () => {
@@ -194,14 +218,14 @@ describe('Force Weapon Channeling', () => {
       await button.click();
 
       expect(actorData.wounds.value).toBe(9);
-      const [, payload] = game.socket.emit.mock.calls[0];
+      const request = requestMessage(post.mock.calls[0][0]);
       game.user = gm;
       message.isOwner = true;
-      SocketHandler._registerSocketListener();
-      await game.socket.receive(payload);
+      SocketHandler._registerForceChannelHook();
+      await onCreateMessage(request, {}, player.id);
 
       expect(actorData.wounds.value).toBe(16);
-      expect(post.mock.calls[0][0].content).toMatch(
+      expect(post.mock.calls[1][0].content).toMatch(
         /data-scene-id="scene" data-token-id="token" data-location="Left Leg" data-damage-type="Energy" data-critical-damage="6"/
       );
     });

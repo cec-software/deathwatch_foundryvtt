@@ -1,5 +1,5 @@
 import { jest } from '@jest/globals';
-import { applyContentReview, previewContentReview, shouldReviewContent } from '../../src/module/migrations/content-runner.mjs';
+import { applyContentReview, previewContentReview, relinkContentTarget, shouldReviewContent } from '../../src/module/migrations/content-runner.mjs';
 
 const uuid = 'Compendium.deathwatch.weapons.Item.bolter';
 function world() {
@@ -45,6 +45,40 @@ test('skips a player edit visible at the final check', async () => {
   const result = await applyContentReview(game, { review, selectedIds: [review.rows[1].id] }, store);
   expect(result.outcomes.map(row => row.status)).toEqual(['excluded', 'stale']);
   expect(item.update).not.toHaveBeenCalled();
+});
+
+test('surfaces an unresolved compendium source with enough information to relink the copy', async () => {
+  const { game, item } = world();
+  game.packs.get('deathwatch.weapons').getDocument.mockResolvedValue(null);
+
+  const review = await previewContentReview(game);
+
+  expect(review.rows).toEqual([]);
+  expect(review.unresolved).toEqual([expect.objectContaining({
+    identity: uuid, itemName: item.name, locator: { actorId: 'marine', itemId: item.id }
+  })]);
+});
+
+test('relinks an old copy to a selected replacement and preserves its original provenance and field values', async () => {
+  const { game, item, source } = world();
+  const newUuid = 'Compendium.deathwatch.weapons.Item.newBolter';
+  game.packs.get('deathwatch.weapons').getDocument.mockImplementation(async id => id === 'newBolter' ? source : undefined);
+  item.update.mockImplementation(async patch => {
+    item.flags = { deathwatch: { contentSourceRelink: patch['flags.deathwatch.contentSourceRelink'] } };
+    return item;
+  });
+  const { unresolved: [copy] } = await previewContentReview(game);
+
+  await expect(relinkContentTarget(game, copy, 'Compendium.deathwatch.gear.Item.newBolter')).rejects.toThrow(/original Deathwatch compendium/);
+  await relinkContentTarget(game, copy, newUuid);
+
+  expect(item.update).toHaveBeenCalledTimes(1);
+  expect(item.update).toHaveBeenCalledWith({ 'flags.deathwatch.contentSourceRelink': { from: uuid, to: newUuid } });
+  expect(item._stats.compendiumSource).toBe(uuid);
+  expect(item.system.dmg).toBe('1d10+12');
+  const review = await previewContentReview(game);
+  expect(review.unresolved).toEqual([]);
+  expect(review.rows.map(row => row.sourceIdentity)).toEqual([newUuid, newUuid]);
 });
 
 test('skips a replaced target even when it reuses the same embedded ID', async () => {

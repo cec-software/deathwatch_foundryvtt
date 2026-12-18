@@ -32,15 +32,24 @@ test('persists approval data in a non-broadcast private Journal and refuses play
   }
 });
 
-test('reserves one world writer even when two GM clients have separate browser locks', async () => {
+test('blocks a second GM and resumes an expired reservation without Web Locks', async () => {
   const gm = { id: 'gm', isGM: true };
-  const journal = new Map();
-  const first = { user: gm, journal };
-  const second = { user: gm, journal };
+  const writerId = 'dwContentLock001';
+  const successorId = 'expiredSuccessor';
+  const timestamp = Date.now();
+  const time = { serverTime: timestamp };
+  const existing = { getFlag: () => ({ expiresAt: timestamp + 1000, nextId: successorId }) };
+  const journal = new Map([[writerId, existing]]);
+  const first = { user: gm, journal, time };
+  const second = { user: gm, journal, time };
   const before = globalThis.JournalEntry;
   const create = jest.fn(async data => {
     if (journal.has(data._id)) throw new Error('Duplicate ID');
-    const doc = { delete: async () => journal.delete(data._id) };
+    const doc = {
+      id: data._id,
+      getFlag: (_scope, key) => data.flags.deathwatch[key],
+      delete: async () => journal.delete(data._id)
+    };
     journal.set(data._id, doc);
     return doc;
   });
@@ -48,13 +57,64 @@ test('reserves one world writer even when two GM clients have separate browser l
   let finish;
   const hold = new Promise(resolve => { finish = resolve; });
   try {
+    await expect(contentReviewStore(first).withWriter(async () => undefined, false)).rejects.toThrow(/already running/i);
+    expect(create).not.toHaveBeenCalled();
+    time.serverTime = timestamp + 1001;
     const firstRun = contentReviewStore(first).withWriter(() => hold, false);
     await expect(contentReviewStore(second).withWriter(async () => undefined, false)).rejects.toThrow(/already running/i);
+    expect(create.mock.calls[0][0]._id).toBe(successorId);
+    expect(journal.get(writerId)).toBe(existing);
     finish();
     await firstRun;
     await expect(contentReviewStore(second).withWriter(async () => 'complete', false)).resolves.toBe('complete');
   } finally {
     finish();
+    globalThis.JournalEntry = before;
+  }
+});
+
+test('renews a live reservation and fences a suspended writer before takeover', async () => {
+  const journal = new Map();
+  const game = { user: { isGM: true }, journal };
+  const before = globalThis.JournalEntry;
+  const create = jest.fn(async data => {
+    if (journal.has(data._id)) throw new Error('Duplicate ID');
+    const lease = data.flags.deathwatch.updaterLease;
+    const doc = {
+      getFlag: () => lease,
+      update: jest.fn(async changes => {
+        lease.expiresAt = changes['flags.deathwatch.updaterLease.expiresAt'];
+        return doc;
+      }),
+      delete: async () => journal.delete(data._id)
+    };
+    journal.set(data._id, doc);
+    return doc;
+  });
+  globalThis.JournalEntry = { implementation: { create } };
+  jest.useFakeTimers();
+  let finish;
+  let assertWriter;
+  const hold = new Promise(resolve => { finish = resolve; });
+  const store = contentReviewStore(game);
+  const firstRun = store.withWriter(assert => {
+    assertWriter = assert;
+    return hold;
+  });
+  try {
+    await jest.advanceTimersByTimeAsync(6 * 60 * 1000);
+    expect(assertWriter).not.toThrow();
+    await expect(store.withWriter(async () => undefined)).rejects.toThrow(/already running/i);
+
+    jest.setSystemTime(Date.now() + 6 * 60 * 1000);
+    expect(assertWriter).toThrow(/reservation expired/i);
+    await expect(store.withWriter(async assert => assert())).resolves.toBeUndefined();
+    expect(create).toHaveBeenCalledTimes(2);
+    expect(create.mock.calls[1][0]._id).toBe(create.mock.calls[0][0].flags.deathwatch.updaterLease.nextId);
+  } finally {
+    finish();
+    await firstRun;
+    jest.useRealTimers();
     globalThis.JournalEntry = before;
   }
 });

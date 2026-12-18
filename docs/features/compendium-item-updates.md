@@ -15,13 +15,15 @@ The package review can update linked copies in the Items sidebar, on world actor
 
 The updater compares an item's name, image, and definition fields such as its description, book reference, or damage formula. It protects play state such as quantities, equipped status, loaded ammunition, rounds remaining, and attached upgrades. It can also block changes that conflict with that state, such as reducing a magazine's capacity below its remaining rounds.
 
-An interrupted **Apply** saves its selection and progress in the GM-only **Deathwatch Compendium Review Log**. Reopen the review and choose **Resume Apply** while the same system version is installed. If the system version has changed, use a fresh preview to approve changes for that version.
+An interrupted **Apply** saves its selection and progress in the GM-only **Deathwatch Compendium Review Log**. Reopen the review and choose **Resume Apply** while the same system version is installed. If the updater still reports an active reservation after the browser closed unexpectedly, retry after five minutes. If the system version has changed, use a fresh preview to approve changes for that version.
+
+If the preview lists an item under **Unavailable Sources**, choose **Relink Source** and paste the UUID of its replacement in the original Deathwatch compendium. The replacement must have the same item type. The new link appears in a fresh preview, where you can choose which definition changes to apply.
 
 ## Update copies of a custom world item
 
 Create an independent item in the world **Items** sidebar and drag it from there onto the actors that use it. After editing the sidebar item, open its sheet as a GM and choose **Update Actor Copies** from the sheet header controls. Review and apply changes to the copies linked to that item, including eligible copies on scene tokens. The sheet action is available for independent sidebar items. Items imported from Deathwatch compendiums are handled through **Compendium Item Updates**.
 
-Both reviews use the recorded source and require the source and copy to have the same item type. A matching display name alone does not establish a link. Copies with missing or conflicting source information, or stacks made from mixed sources, are skipped. Check the item's origin if an expected copy is absent from the preview.
+Both reviews use the recorded source and require the source and copy to have the same item type. A matching display name alone does not establish a link. The package preview reports unavailable recorded sources and conflicting Deathwatch links. Items without a recorded source and stacks made from mixed sources are skipped.
 
 ## Maintain bundled actor items
 

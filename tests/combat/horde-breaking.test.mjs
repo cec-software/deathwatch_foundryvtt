@@ -330,13 +330,13 @@ it('routes player damage to the active GM and the unlinked Horde token actor', a
     SocketHandler._registerSocketListener();
     const [, onMessage] = socketOn.mock.lastCall;
     const hits = [{ damage: 12, penetration: 2 }];
-    await onMessage({ type: 'applyHordeBatchDamage', tokenUuid, hits });
+    await onMessage({ type: 'applyHordeBatchDamage', tokenUuid, combatId: 'battle', hits });
     game.users.activeGM = { id: 'other-gm' };
     await onMessage({ type: 'applyHordeBatchDamage', tokenUuid, hits });
 
     expect(globalThis.fromUuid).toHaveBeenCalledWith(tokenUuid);
     expect(actor.system.receiveBatchDamage).toHaveBeenCalledTimes(1);
-    expect(actor.system.receiveBatchDamage).toHaveBeenCalledWith(hits);
+    expect(actor.system.receiveBatchDamage).toHaveBeenCalledWith(hits, expect.objectContaining({ actor }), 'battle');
   } finally {
     socketOn.mockRestore();
     globalThis.fromUuid = originalFromUuid;
