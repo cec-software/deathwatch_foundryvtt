@@ -4,7 +4,7 @@ Choose the identifier that matches the lookup. Use a stable `system.key` where t
 
 ## Rule and Catalog Keys
 
-Weapon qualities declare `system.key` and use the same value for the compendium document's `_id`. Weapon `system.attachedQualities` entries refer to that ID. Use `WeaponQualityHelper` to resolve or query qualities, including entries that carry parameters.
+Weapon qualities declare `system.key` and use the same value for the compendium document's `_id`. A weapon stores each attached quality as an object with an `id` and an optional `value`. Dragging a quality onto a weapon uses its rule key as the ID and saves its display name with the attachment. A custom quality with a blank key uses its document ID. Use `WeaponQualityHelper` to query qualities that have a rule in the compendium, including entries that carry parameters.
 
 Use item-specific conventions for other rule lookups. For example, the [talent schema](../../src/module/data/item/talent.mjs) and XP calculator use `system.compendiumId` to identify catalog talents for costs and prerequisites.
 

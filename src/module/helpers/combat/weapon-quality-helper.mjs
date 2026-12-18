@@ -74,7 +74,8 @@ export class WeaponQualityHelper {
       const id = typeof q === 'string' ? q : q.id;
       const key = await this.getQualityKey(id);
       if (key === qualityKey) {
-        const value = typeof q === 'object' ? q.value : await this.getQualityValue(id, 'value');
+        const override = typeof q === 'object' ? q.value : undefined;
+        const value = override ?? await this.getQualityValue(id, 'value');
         return parseInt(value) || 0;
       }
     }

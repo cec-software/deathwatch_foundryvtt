@@ -47,6 +47,11 @@ export default class DeathwatchWeapon extends DeathwatchItemBase {
     if (!source.clip && source.capacity?.max) {
       source.clip = String(source.capacity.max);
     }
+    if (Array.isArray(source.attachedQualities)) {
+      source.attachedQualities = source.attachedQualities.map(quality =>
+        typeof quality === 'string' ? { id: quality } : quality
+      );
+    }
     return super.migrateData(source);
   }
 
