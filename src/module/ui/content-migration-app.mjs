@@ -1,5 +1,5 @@
 import { applyContentReview, LAST_REVIEWED_SETTING, PACKAGE_SCOPE, previewContentReview, readContentReviewState,
-  shouldReviewContent } from '../migrations/content-runner.mjs';
+  relinkContentTarget, shouldReviewContent } from '../migrations/content-runner.mjs';
 import { applyWorldItemUpdate, previewWorldItemUpdate } from '../migrations/world-item-updates.mjs';
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -27,6 +27,7 @@ export class ContentMigrationApp extends HandlebarsApplicationMixin(ApplicationV
       report: ContentMigrationApp.#report,
       interrupted: ContentMigrationApp.#interrupted,
       retry: ContentMigrationApp.#retry,
+      relink: ContentMigrationApp.#relink,
       review: ContentMigrationApp.#review,
       defer: ContentMigrationApp.#defer
     }
@@ -67,7 +68,10 @@ export class ContentMigrationApp extends HandlebarsApplicationMixin(ApplicationV
       }
       const rows = this.review.rows.map((row, index) => ({ ...row, index,
         currentValue: displayValue(row.current), proposedValue: displayValue(row.proposed) }));
-      return { rows, hasRows: Boolean(rows.length), issues: this.review.issues, hasReport: Boolean(latest),
+      const unresolved = this.review.unresolved.map((row, index) => ({
+        ...row, index, canRelink: this.scope === PACKAGE_SCOPE
+      }));
+      return { rows, hasRows: Boolean(rows.length), issues: this.review.issues, unresolved, hasReport: Boolean(latest),
         hasInterrupted: Boolean(interrupted), version: this.review.version, sidebar: this.scope !== PACKAGE_SCOPE };
     } catch (error) {
       return { error: error.message };
@@ -167,6 +171,25 @@ export class ContentMigrationApp extends HandlebarsApplicationMixin(ApplicationV
     this.render();
   }
 
+  static async #relink(_event, target) {
+    const row = this.review.unresolved[Number(target.dataset.sourceIndex)];
+    if (!row) return;
+    const uuid = await foundry.applications.api.DialogV2.input({
+      window: { title: 'Relink Compendium Source' },
+      content: '<label>Replacement item UUID <input type="text" name="uuid" required></label>',
+      ok: { label: 'Relink' },
+      rejectClose: false
+    });
+    if (!uuid?.uuid) return;
+    try {
+      await relinkContentTarget(game, row, uuid.uuid);
+      this.review = null;
+      this.render();
+    } catch (error) {
+      ui.notifications.error(error.message);
+    }
+  }
+
   static #defer() {
     this.close();
   }
@@ -180,7 +203,7 @@ export async function offerPendingContentReview() {
     const state = await readContentReviewState(game);
     if (!state.pending) {
       const review = await previewContentReview(game);
-      if (!review.rows.length && !review.issues.length) {
+      if (!review.rows.length && !review.issues.length && !review.unresolved.length) {
         await game.settings.set('deathwatch', LAST_REVIEWED_SETTING, review.version);
         ui.notifications.info('Compendium update complete. No existing items needed changes.');
         return;

@@ -29,6 +29,16 @@
     {{#if sidebar}}<h2>Update Actor Copies</h2>{{/if}}
     <p>Apply replaces the selected values with their current source values. Players can keep editing during review and Apply.</p>
     {{#each issues}}<p>{{this}}</p>{{/each}}
+    {{#if unresolved}}
+      <h3>Unavailable Sources</h3>
+      <ul>
+        {{#each unresolved}}
+          <li>{{context}} / {{itemName}}<br><code>{{identity}}</code>
+            {{#if canRelink}}<button type="button" data-action="relink" data-source-index="{{index}}">Relink Source</button>{{/if}}
+          </li>
+        {{/each}}
+      </ul>
+    {{/if}}
     {{#if hasRows}}
       <button type="button" data-action="checkAll">Check All</button>
       <p data-selection-count aria-live="polite">0 selected</p>

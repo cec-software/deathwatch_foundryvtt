@@ -91,23 +91,27 @@ export class ForceChannel {
     });
     if (!choices?.powerLevel) return;
 
-    const request = { ...choices, messageId: message.id, userId: game.user.id };
+    const request = { ...choices, messageId: message.id };
     const activeGM = game.users?.activeGM;
     if (activeGM && activeGM.id !== game.user.id) {
-      FoundryAdapter.emitSocketMessage('system.deathwatch', { type: 'forceChannel', ...request });
+      await FoundryAdapter.createChatMessage({
+        content: 'Force channeling requested.',
+        whisper: [activeGM.id],
+        flags: { deathwatch: { forceChannelRequest: request } }
+      });
     } else {
-      await this.resolve(request);
+      await this.resolve(request, game.user);
     }
   }
 
-  static async resolve({ messageId, userId, powerLevel, usePsyRatingBonus = false, focusModifier = 0, defenderModifier = 0 }) {
-    if (!Object.hasOwn(POWER_LEVEL_LABELS, powerLevel) || typeof usePsyRatingBonus !== 'boolean') return;
+  static async resolve({ messageId, powerLevel, usePsyRatingBonus = false, focusModifier = 0, defenderModifier = 0 }, requester) {
+    if (!requester || typeof messageId !== 'string'
+      || !Object.hasOwn(POWER_LEVEL_LABELS, powerLevel) || typeof usePsyRatingBonus !== 'boolean') return;
     const validModifier = value => Number.isInteger(value) && Math.abs(value) <= 60;
     if (!validModifier(focusModifier) || !validModifier(defenderModifier)) return;
 
     const message = game.messages.get(messageId);
-    const requester = game.users.get(userId);
-    if (!message?.isOwner || !requester || message.getFlag('deathwatch', 'forceChannelUsed') || this.#resolving.has(messageId)) return;
+    if (!message?.isOwner || message.getFlag('deathwatch', 'forceChannelUsed') || this.#resolving.has(messageId)) return;
 
     this.#resolving.add(messageId);
     try {

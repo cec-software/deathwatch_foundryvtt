@@ -65,7 +65,7 @@ async function handleHordeFlameAttack(targetActor, targetName, weaponRange, dama
         const roll = await new Roll(damageFormula).evaluate();
         hordeHitResults.push({ damage: roll.total, penetration, location: 'Body', damageType });
     }
-    await targetActor.system.receiveBatchDamage(hordeHitResults);
+    await targetActor.system.receiveBatchDamage(hordeHitResults, targetToken?.document);
 }
 
 /**

@@ -17,7 +17,9 @@ The GM can open **Compendium Item Updates** in system settings. During `ready`, 
 
 The review scans world items and actor items, including items on unlinked scene tokens. Package scope follows recorded Deathwatch compendium sources, including embedded items on compendium actors. World-item scope follows actor and token item copies linked to the selected original world item. The updater reads provenance from `flags.deathwatch.contentSource`, `_stats.compendiumSource`, and `flags.core.sourceId`. The sources must agree when several are present. Preserve document and embedded-item IDs when editing pack source.
 
-The planner compares persisted fields allowed by the item field policy. The GM selects proposed changes in the preview. Apply checks that sources and targets still match the approved differences and records outcomes in a private GM journal. The review can resume an interrupted application for the same version. A world-level reservation prevents concurrent writes. Completing a package review advances the recorded version. An individual world-item review leaves that version tracking to the package workflow.
+The planner compares persisted fields allowed by the item field policy. The GM selects proposed changes in the preview. Apply checks that sources and targets still match the approved differences and records outcomes in a private GM journal. The review can resume an interrupted application for the same version after its world-level reservation expires. Active writers renew their reservation and check it before writes. Completing a package review advances the recorded version. An individual world-item review leaves that version tracking to the package workflow.
+
+The package preview lists missing recorded sources. For a consistent legacy link, the GM can supply a replacement UUID from the same pack and item type. The updater records the replacement separately and honors it while the original provenance still matches.
 
 ## Implementation and Verification
 

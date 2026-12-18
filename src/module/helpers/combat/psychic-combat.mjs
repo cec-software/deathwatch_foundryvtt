@@ -728,7 +728,7 @@ export class PsychicCombatHelper {
     }
 
     if (isHordeTarget && hordeHitResults.length > 0) {
-      await targetActor.system.receiveBatchDamage(hordeHitResults);
+      await targetActor.system.receiveBatchDamage(hordeHitResults, targetToken?.document);
     }
   }
 }

@@ -39,6 +39,21 @@ test('leaves the review pending when a recorded pack source cannot be read', asy
   expect(ui.notifications.error).toHaveBeenCalledWith(expect.stringContaining('remains pending'));
 });
 
+test('does not mark the version reviewed when a recorded legacy source is missing', async () => {
+  game.items.set('world-copy', { id: 'world-copy', name: 'Old Bolter', type: 'weapon',
+    _stats: { compendiumSource: 'Compendium.deathwatch.weapons.Item.old' } });
+  game.packs.set('deathwatch.weapons', { documentName: 'Item', getDocument: async () => undefined });
+  const render = jest.spyOn(ContentMigrationApp.prototype, 'render');
+  try {
+    await offerPendingContentReview();
+    expect(render).toHaveBeenCalledWith({ force: true });
+    expect(game.settings.set).not.toHaveBeenCalled();
+    expect(ui.notifications.info).not.toHaveBeenCalled();
+  } finally {
+    render.mockRestore();
+  }
+});
+
 test('disables review controls during submission without disabling the frame close button', async () => {
   const close = { disabled: false };
   const finish = { disabled: false };

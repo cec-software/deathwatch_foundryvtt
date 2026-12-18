@@ -412,7 +412,7 @@ describe('CombatHelper.applyDamage with horde', () => {
     const { combat, users, user } = game;
     game.user = { id: 'player', isGM: false };
     game.users = { activeGM: { id: 'gm' } };
-    game.combat = { id: 'battle', started: true, current: { combatantId: 'attacker' }, combatants: [{ actor }] };
+    game.combat = { id: 'battle', started: true, current: { combatantId: 'attacker' }, combatants: [{ actor, token: actor.token }] };
     try {
       const hits = [{ damage: 10, penetration: 0 }];
       await horde.receiveBatchDamage(hits);
@@ -423,6 +423,29 @@ describe('CombatHelper.applyDamage with horde', () => {
       expect(FoundryAdapter.updateDocument).not.toHaveBeenCalled();
     } finally {
       Object.assign(game, { combat, users, user });
+    }
+  });
+
+  it('tracks a token in its encounter while the GM views a different one', async () => {
+    const horde = new DeathwatchHorde();
+    horde.wounds = { value: 0, max: 20 };
+    const token = { uuid: 'Scene.battle.Token.horde' };
+    const actor = { id: 'horde', type: 'horde', name: 'Horde', token, system: horde };
+    horde.parent = actor;
+    const { combat, combats } = game;
+    game.combat = { id: 'other', started: true, current: { combatantId: 'other-attacker' }, combatants: [] };
+    const encounter = {
+      id: 'battle', active: true, started: true, round: 2,
+      current: { combatantId: 'attacker' }, combatants: [{ token, actor }]
+    };
+    game.combats = new Map([[game.combat.id, game.combat], [encounter.id, encounter]]);
+    try {
+      await horde.receiveBatchDamage(Array.from({ length: 5 }, () => ({ damage: 10, penetration: 0 })));
+      expect(FoundryAdapter.updateDocument).toHaveBeenCalledWith(actor, expect.objectContaining({
+        'system.hordeBreaking': expect.objectContaining({ combatId: 'battle', turn: '2:attacker', pendingLoss: 5 })
+      }));
+    } finally {
+      Object.assign(game, { combat, combats });
     }
   });
 

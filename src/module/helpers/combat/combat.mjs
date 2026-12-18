@@ -1153,7 +1153,7 @@ export class CombatHelper {
             }
 
             if (isHordeTarget && hordeHitResults.length > 0) {
-              await targetToken.actor.system.receiveBatchDamage(hordeHitResults);
+              await targetToken.actor.system.receiveBatchDamage(hordeHitResults, targetToken.document ?? targetToken);
             }
           }
         },

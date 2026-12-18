@@ -1,5 +1,5 @@
 import { contentReviewStore, requireContentGM } from './content-review-storage.mjs';
-import { recordedContentIdentity, resolveContentSource } from './content-sources.mjs';
+import { hasRecordedPackageSource, recordedContentIdentity, resolveContentRelink, resolveContentSource } from './content-sources.mjs';
 import { persistedContent, planContentReview } from './content-planner.mjs';
 import { buildContentPatch, getContentValue, overridesContentField, protectedStateReason, sameContentValue } from './item-field-policy.mjs';
 import { listContentTargets, readContentTarget, writeContentPatch } from './world-content-documents.mjs';
@@ -25,13 +25,33 @@ export async function previewContentReview(game, scope = PACKAGE_SCOPE) {
   const version = game.system.version;
   const { targets, issues } = listContentTargets(game);
   const sources = new Map();
+  const unresolved = [];
   for (const target of targets) {
     if (scope !== PACKAGE_SCOPE && !(target.locator.actorId || target.locator.tokenId)) continue;
-    if (!matchesScope(recordedContentIdentity(target.item), scope)) continue;
+    const { item, locator, context } = target;
+    const identity = recordedContentIdentity(item);
+    if (!matchesScope(identity, scope)) {
+      if (scope === PACKAGE_SCOPE && !identity && hasRecordedPackageSource(item)) {
+        issues.push(`${context ?? 'Items sidebar'} / ${item.name}: the recorded Deathwatch sources conflict or are invalid.`);
+      }
+      continue;
+    }
     const source = await resolveContentSource(target.item, game);
-    if (source && matchesScope(source.identity, scope)) sources.set(target.item, source);
+    if (source) sources.set(item, source);
+    else unresolved.push({ itemName: item.name, context: context ?? 'Items sidebar', locator, identity });
   }
-  return { scope, version, issues, rows: planContentReview(targets, sources) };
+  return { scope, version, issues, unresolved, rows: planContentReview(targets, sources) };
+}
+
+export async function relinkContentTarget(game, { locator, identity }, uuid) {
+  requireContentGM(game);
+  const item = readContentTarget(game, locator);
+  if (!item) throw new Error('The target Item is no longer available.');
+  const relink = await resolveContentRelink(item, game, identity, uuid);
+  if (readContentTarget(game, locator) !== item || recordedContentIdentity(item) !== identity) {
+    throw new Error('The target or its recorded source changed. Open a fresh preview.');
+  }
+  await writeContentPatch(game, locator, { 'flags.deathwatch.contentSourceRelink': relink });
 }
 
 export async function readContentReviewState(game) {
@@ -66,7 +86,7 @@ function resultFor(row, status, reason) {
   return { ...row, status, reason };
 }
 
-async function applyItemRows(game, scope, rows) {
+async function applyItemRows(game, scope, rows, assertWriter) {
   const { locator } = rows[0];
   const item = readContentTarget(game, locator);
   if (!item) return rows.map(row => resultFor(row, 'stale', 'The target Item is unavailable.'));
@@ -111,11 +131,16 @@ async function applyItemRows(game, scope, rows) {
     if (tokenReason) reason = `${inheritor.context}: ${tokenReason}`;
   }
   if (reason) return [...outcomes, ...writes.map(row => resultFor(row, 'unsafe', reason))];
+  assertWriter();
   await writeContentPatch(game, locator, patch);
   return [...outcomes, ...writes.map(row => resultFor(row, 'applied'))];
 }
 
-async function runApproval(game, action, store) {
+async function runApproval(game, action, store, assertWriter = () => {}) {
+  const save = async state => {
+    assertWriter();
+    await store.save(state);
+  };
   const state = await store.read();
   let pending = state.pending;
   const version = game.system.version;
@@ -124,7 +149,7 @@ async function runApproval(game, action, store) {
       pending.outcomes[row.id] ?? resultFor(row, 'stale', 'The installed system version changed.')) };
     delete state.pending;
     pending = null;
-    await store.save(state);
+    await save(state);
   }
 
   if (action.resume) {
@@ -140,9 +165,11 @@ async function runApproval(game, action, store) {
       if (!selection.has(row.id)) outcomes[row.id] = resultFor(row, row.eligible ? 'excluded' : 'unsafe', row.reason);
       else if (!row.eligible) outcomes[row.id] = resultFor(row, 'unsafe', row.reason);
     }
-    pending = { version, scope: review.scope, rows, issues: review.issues, outcomes };
+    const issues = [...review.issues, ...(review.unresolved ?? []).map(({ context, itemName, identity }) =>
+      `${context} / ${itemName}: source unavailable (${identity}).`)];
+    pending = { version, scope: review.scope, rows, issues, outcomes };
     state.pending = pending;
-    await store.save(state);
+    await save(state);
   }
 
   const batches = new Map();
@@ -155,10 +182,12 @@ async function runApproval(game, action, store) {
   }
   for (const batch of batches.values()) {
     requireContentGM(game);
+    assertWriter();
     let outcomes;
     try {
-      outcomes = await applyItemRows(game, pending.scope, batch);
+      outcomes = await applyItemRows(game, pending.scope, batch, assertWriter);
     } catch (error) {
+      assertWriter();
       outcomes = [];
       for (const row of batch) {
         if (batch.length === 1) {
@@ -166,24 +195,25 @@ async function runApproval(game, action, store) {
           continue;
         }
         try {
-          outcomes.push(...await applyItemRows(game, pending.scope, [row]));
+          outcomes.push(...await applyItemRows(game, pending.scope, [row], assertWriter));
         } catch (writeError) {
           outcomes.push(resultFor(row, 'failed', writeError.message));
         }
       }
     }
     for (const outcome of outcomes) pending.outcomes[outcome.id] = outcome;
-    await store.save(state);
+    await save(state);
   }
 
   const report = { scope: pending.scope, version, issues: pending.issues,
     outcomes: pending.rows.map(row => pending.outcomes[row.id]) };
   state.reports ??= {};
   state.reports[pending.scope] = report;
-  await store.save(state);
+  await save(state);
+  assertWriter();
   if (report.scope === PACKAGE_SCOPE) await game.settings.set('deathwatch', LAST_REVIEWED_SETTING, version);
   delete state.pending;
-  await store.save(state);
+  await save(state);
   return report;
 }
 
@@ -192,14 +222,14 @@ export async function applyContentReview(game, action, store = contentReviewStor
   if (writers.has(game)) throw new Error('A compendium update is already running.');
   writers.add(game);
   try {
-    const run = holdsBrowserLock => store.withWriter
-      ? store.withWriter(() => runApproval(game, action, store), holdsBrowserLock)
+    const run = () => store.withWriter
+      ? store.withWriter(assertWriter => runApproval(game, action, store, assertWriter))
       : runApproval(game, action, store);
     const locks = globalThis.navigator?.locks;
-    if (!locks) return await run(false);
+    if (!locks) return await run();
     return await locks.request(`deathwatch-content-review:${game.world?.id}`, { ifAvailable: true }, lock => {
       if (!lock) throw new Error('A compendium update is already running.');
-      return run(true);
+      return run();
     });
   } finally {
     writers.delete(game);

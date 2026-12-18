@@ -37,12 +37,26 @@ export function isWorldContentSource(item) {
   return isWorldContentItem(item) && !recordedSources(item.toObject?.() ?? item).length;
 }
 
-function sourceLink(item) {
-  const data = item.toObject?.() ?? item;
+function originalSourceLink(data) {
   if (data.flags?.deathwatch?.mixedContentSources) return null;
   const sources = recordedSources(data).map(parseIdentity);
   const link = sources[0];
   return link && sources.every(source => source?.identity === link.identity) ? link : null;
+}
+
+function sourceLink(item) {
+  const data = item.toObject?.() ?? item;
+  const original = originalSourceLink(data);
+  const relink = data.flags?.deathwatch?.contentSourceRelink;
+  const replacement = parseIdentity(relink?.to);
+  return original?.packId && relink?.from === original.identity && replacement?.packId === original.packId
+    ? replacement : original;
+}
+
+export function hasRecordedPackageSource(item) {
+  const data = item.toObject?.() ?? item;
+  return !data.flags?.deathwatch?.mixedContentSources
+    && recordedSources(data).some(value => typeof value === 'string' && value.startsWith('Compendium.deathwatch.'));
 }
 
 export function recordedContentIdentity(item) {
@@ -51,7 +65,10 @@ export function recordedContentIdentity(item) {
 
 /** Resolve a persisted Item source. Reject failed reads so a review cannot report them as a clean scan. */
 export async function resolveContentSource(item, game) {
-  const link = sourceLink(item);
+  return readSource(item, game, sourceLink(item));
+}
+
+async function readSource(item, game, link) {
   if (!link) return null;
 
   let source;
@@ -73,4 +90,18 @@ export async function resolveContentSource(item, game) {
   }
 
   return source && source.type === item.type ? { identity: link.identity, source } : null;
+}
+
+export async function resolveContentRelink(item, game, previousIdentity, replacementUuid) {
+  const original = originalSourceLink(item.toObject?.() ?? item);
+  const current = sourceLink(item);
+  if (!original?.packId || current?.identity !== previousIdentity || await readSource(item, game, current)) {
+    throw new Error('The recorded source changed or is available again. Open a fresh preview.');
+  }
+
+  const replacement = parseIdentity(replacementUuid.trim());
+  if (replacement?.packId !== original.packId || !await readSource(item, game, replacement)) {
+    throw new Error('Enter the UUID of an available item of the same type in the original Deathwatch compendium.');
+  }
+  return { from: original.identity, to: replacement.identity };
 }
