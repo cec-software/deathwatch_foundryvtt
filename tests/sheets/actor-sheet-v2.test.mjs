@@ -326,28 +326,56 @@ describe('DeathwatchActorSheetV2', () => {
       });
     });
 
-    describe('_onShowSpecialAbility', () => {
-      it('posts mode activation message when ability has effect and modeRequirement', () => {
-        mockItem.system = { effect: 'Some effect', modeRequirement: 'solo', improvements: [] };
-        mockActor.system.rank = 1;
-        const target = { dataset: { itemId: 'item1' }, closest: jest.fn() };
+    describe('read-only item details', () => {
+      const { DialogV2 } = foundry.applications.api;
+      const { TextEditor } = foundry.applications.ux;
+      const target = { dataset: { itemId: 'item1' } };
 
-        DeathwatchActorSheetV2._onShowSpecialAbility.call(sheet, {}, target);
-        expect(mockActor.items.get).toHaveBeenCalledWith('item1');
-        expect(ChatMessage.create).toHaveBeenCalled();
+      beforeEach(() => {
+        TextEditor.enrichHTML = jest.fn(async content => content);
       });
 
-      it('does not throw when no modeRequirement', () => {
-        mockItem.system = { effect: '', modeRequirement: '', improvements: [] };
-        const target = { dataset: { itemId: 'item1' }, closest: jest.fn() };
-        DeathwatchActorSheetV2._onShowSpecialAbility.call(sheet, {}, target);
-        expect(mockActor.items.get).toHaveBeenCalledWith('item1');
+      it.each([
+        'showTalent', 'showTrait', 'showImplant', 'showCybernetic', 'showPsychicPower', 'showSpecialAbility'
+      ])('%s opens a local description without posting to chat', async action => {
+        mockItem.system.description = '<p>Full rules text</p>';
+        mockItem.system.effect = 'Some effect';
+        mockItem.system.modeRequirement = 'solo';
+        mockItem.isOwner = false;
+
+        await DeathwatchActorSheetV2.DEFAULT_OPTIONS.actions[action].call(sheet, {}, target);
+
+        expect(TextEditor.enrichHTML).toHaveBeenCalledWith(mockItem.system.description,
+          expect.objectContaining({ secrets: false, relativeTo: mockItem }));
+        expect(DialogV2.wait).toHaveBeenCalledWith(expect.objectContaining({
+          window: expect.objectContaining({ title: mockItem.name }),
+          content: expect.stringContaining(mockItem.system.description),
+          buttons: [{ action: 'close', label: 'Close' }]
+        }));
+        expect(ChatMessage.create).not.toHaveBeenCalled();
       });
 
-      it('does nothing when item not found', () => {
+      it('shows an ability effect and rank improvements when its description is empty', async () => {
+        mockItem.system.effect = 'Base effect';
+        mockItem.system.improvements = [
+          { rank: 1, effect: 'Current improvement' },
+          { rank: 2, effect: 'Later improvement' }
+        ];
+
+        await DeathwatchActorSheetV2.DEFAULT_OPTIONS.actions.showSpecialAbility.call(sheet, {}, target);
+
+        const [{ content }] = DialogV2.wait.mock.calls[0];
+        expect(content).toContain('Base effect');
+        expect(content).toContain('Current improvement');
+        expect(content).not.toContain('Later improvement');
+        expect(ChatMessage.create).not.toHaveBeenCalled();
+      });
+
+      it('does nothing when item not found', async () => {
         mockActor.items.get = jest.fn(() => null);
-        const target = { dataset: { itemId: 'missing' }, closest: jest.fn() };
-        DeathwatchActorSheetV2._onShowSpecialAbility.call(sheet, {}, target);
+        await DeathwatchActorSheetV2.DEFAULT_OPTIONS.actions.showTalent.call(sheet, {}, target);
+        expect(DialogV2.wait).not.toHaveBeenCalled();
+        expect(ChatMessage.create).not.toHaveBeenCalled();
       });
     });
 

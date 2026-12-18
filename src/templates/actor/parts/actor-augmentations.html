@@ -42,7 +42,7 @@
       </div>
       <div class="item-name">
         <div class="item-image" style="background-image: url({{item.img}})"></div>
-        <h4>{{item.name}}</h4>
+        <h4 class="implant-show" data-action="showCybernetic" data-item-id="{{item._id}}" style="cursor: pointer;">{{item.name}}</h4>
       </div>
       {{> "systems/deathwatch/templates/actor/parts/item-controls.html"}}
     </li>
