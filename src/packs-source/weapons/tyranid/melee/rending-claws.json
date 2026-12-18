@@ -5,7 +5,7 @@
   "img": "systems/deathwatch/icons/weapons/tyranid-rending-claws.webp",
   "system": {
     "book": "Deathwatch Core Rulebook",
-    "page": "",
+    "page": "373",
     "class": "Melee",
     "dmg": "1d10",
     "dmgType": "Rending",
@@ -18,7 +18,7 @@
     "wt": 0,
     "req": 0,
     "renown": "",
-    "attachedQualities": [{ "id": "sanctified" }],
+    "attachedQualities": [{ "id": "razor-sharp" }],
     "description": "<p>Rending Claws are diamond hard growths of bone capable of crushing reinforced ceramite and ripping through the thickest of armour with frightening ease.</p>",
     "modifiers": []
   }

@@ -10,7 +10,7 @@
     "quantity": 1,
     "req": 15,
     "renown": "",
-    "description": "<p>Incendiary explosives are commonly employed to flush out enemies entrenched behind cover. These projectiles contain slow-burning promethium distillate that ignites when the grenade explodes. Any target within the Blast radius must succeed on an Agility Test or catch fire. Furthermore, the area remains on fire for another 1d5 Rounds as the promethium continues to burn. Anyone remaining within that area must continue to take Agility Tests or catch fire until the flames die.</p><p><b>Damage:</b> 1d10+3 Energy, Pen 0</p><p><b>Qualities:</b> Blast (5), Flame</p><p><b>Used with:</b> Missile Launchers (Cyclone, Soundstrike, Armoursbane)</p>",
+    "description": "<p>Incendiary explosives are commonly employed to flush out enemies entrenched behind cover. These projectiles contain slow-burning promethium distillate that ignites when the grenade explodes. Any target within the Blast radius must succeed on an Agility Test or catch fire. Furthermore, the area remains on fire for another 1d5 Rounds as the promethium continues to burn. Anyone remaining within that area must continue to take Agility Tests or catch fire until the flames die.</p><p><b>Damage:</b> 1d10+3 Energy, Pen 0</p><p><b>Qualities:</b> Blast (5)</p><p><b>Used with:</b> Missile Launchers (Cyclone, Soundstrike, Armoursbane)</p>",
     "modifiers": [
       {
         "_id": "incen00000000001",

@@ -1,11 +1,14 @@
 import { CohesionPanel } from "../ui/cohesion-panel.mjs";
 import { ModeHelper } from "../helpers/mode-helper.mjs";
 import { HordeBreakingHelper } from "../helpers/combat/horde-breaking.mjs";
+import { FoundryAdapter } from "../helpers/foundry-adapter.mjs";
 import { FireHelper } from "../helpers/combat/fire-helper.mjs";
 import { Logger } from "../helpers/logger.mjs";
 import { RollExecutor } from "../helpers/roll-executor.mjs";
 import { CombatHelper } from "../helpers/combat/combat.mjs";
 import { CombatRouter } from "../helpers/combat/combat-router.mjs";
+import { ForceChannel } from "../helpers/combat/force-channel.mjs";
+import { ErrorHandler } from "../helpers/error-handler.mjs";
 
 /**
  * Handles socket communication for player-initiated world setting changes.
@@ -22,6 +25,7 @@ export class SocketHandler {
 
     // Register socket listener
     this._registerSocketListener();
+    this._registerForceChannelHook();
 
     // Register hooks for settings changes
     this._registerSettingsHooks();
@@ -56,17 +60,23 @@ export class SocketHandler {
         }
       }
 
-      if (data.type === 'applyActorDamage' && game.user.isGM) {
-        const actor = game.actors.get(data.actorId);
+      if (data.type === 'applyActorDamage' && game.user.isGM
+        && (!game.users?.activeGM || game.users.activeGM.id === game.user.id)) {
+        const tokenInfo = data.damageOptions?.tokenInfo;
+        const actor = tokenInfo
+          ? game.scenes.get(tokenInfo.sceneId)?.tokens.get(tokenInfo.tokenId)?.actor
+          : game.actors.get(data.actorId);
         if (actor) {
-          await actor.system.receiveDamage(data.damageOptions);
+          // Armour and Toughness bypass is only granted by the Force workflow.
+          await actor.system.receiveDamage({ ...data.damageOptions, ignoresArmourAndToughness: false });
         }
       }
 
-      if (data.type === 'applyHordeBatchDamage' && game.user.isGM) {
-        const actor = game.actors.get(data.actorId);
+      if (data.type === 'applyHordeBatchDamage' && game.user.isGM && game.users?.activeGM?.id === game.user.id) {
+        const token = data.tokenUuid ? await fromUuid(data.tokenUuid) : undefined;
+        const actor = data.tokenUuid ? token?.actor : game.actors.get(data.actorId);
         if (actor && actor.type === 'horde') {
-          await actor.system.receiveBatchDamage(data.hits);
+          await actor.system.receiveBatchDamage(data.hits, token, data.combatId);
         }
       }
 
@@ -77,6 +87,16 @@ export class SocketHandler {
       if (data.type === 'tah-action' && game.user.isGM) {
         await handleTAHSocketAction(data);
       }
+    });
+  }
+
+  static _registerForceChannelHook() {
+    Hooks.on('createChatMessage', async (message, _options, userId) => {
+      if (!game.user.isGM || game.users?.activeGM?.id !== game.user.id) return;
+      const request = message.getFlag('deathwatch', 'forceChannelRequest');
+      if (!request || !message.whisper?.includes(game.user.id)) return;
+      // Foundry supplies the creating user through the document lifecycle hook.
+      await ErrorHandler.wrap(data => ForceChannel.resolve(data, game.users.get(userId)), 'Force Channel')(request);
     });
   }
 
@@ -117,31 +137,38 @@ export class SocketHandler {
    * Check for horde breaking at start of horde's turn (GM only)
    */
   static _registerHordeBreakingHooks() {
-    Hooks.on('updateCombat', async (combat, changed, options, userId) => {
-      // Only GM processes horde breaking checks
-      if (!game.user.isGM) return;
+    const checking = new WeakSet();
+    Hooks.on('updateCombat', async (combat, changed) => {
+      if (!game.user.isGM || game.users?.activeGM?.id !== game.user.id || !combat.started) return;
+      if (!("turn" in changed || "round" in changed)) return;
 
-      // Only check when turn changes (not round changes or other updates)
-      if (!("turn" in changed)) return;
+      const combatant = combat.combatants.get(combat.current?.combatantId);
+      const actor = combatant?.actor;
+      if (actor?.type !== 'horde' || combatant.defeated || checking.has(actor)) return;
 
-      const combatant = combat.combatants.get(combat.current.combatantId);
-      if (!combatant?.actor || combatant.actor.type !== 'horde') return;
-
-      const actor = combatant.actor;
-      const checkResult = await HordeBreakingHelper.checkBreaking(actor);
-
-      if (checkResult.shouldCheck) {
+      checking.add(actor);
+      try {
+        const { combatId, pendingLoss, pendingTurn } = actor.system.hordeBreaking ?? {};
+        const checkResult = HordeBreakingHelper.checkBreaking(actor, combat.id);
         if (checkResult.autoBreaks) {
-          // Auto-break (magnitude < 25%)
           await HordeBreakingHelper.applyBroken(actor, true);
         } else if (checkResult.needsTest) {
-          // Prompt WP test
-          await HordeBreakingHelper.promptBreakingTest(actor, checkResult);
+          const result = await HordeBreakingHelper.promptBreakingTest(actor, checkResult);
+          if (result === null) return;
         }
-      }
 
-      // Reset counter for new turn
-      await HordeBreakingHelper.resetTurnCounter(actor);
+        // Preserve a new qualifying loss recorded while the GM was rolling.
+        const latest = actor.system.hordeBreaking;
+        if (combatId === combat.id && pendingLoss &&
+            latest?.combatId === combatId && latest.pendingTurn === pendingTurn && latest.pendingLoss === pendingLoss) {
+          await FoundryAdapter.updateDocument(actor, {
+            "system.hordeBreaking.pendingLoss": 0,
+            "system.hordeBreaking.pendingTurn": ""
+          });
+        }
+      } finally {
+        checking.delete(actor);
+      }
     });
   }
 }

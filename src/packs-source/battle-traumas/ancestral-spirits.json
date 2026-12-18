@@ -8,7 +8,7 @@
     "book": "Deathwatch Core Rulebook",
     "page": "279",
     "key": "ancestral-spirits",
-    "triggerType": "always",
+    "triggerType": "gmChosen",
     "effectType": "behavior",
     "modifier": 0,
     "modifierTarget": "",

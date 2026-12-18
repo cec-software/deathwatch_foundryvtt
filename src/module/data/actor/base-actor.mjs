@@ -224,17 +224,17 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
       isRazorSharp = false, degreesOfSuccess = 0, isScatter = false, isLongOrExtremeRange = false,
       isShocking = false, isToxic = false, hasDrainLife = false, attackerActor = null,
       isMeltaRange = false, charDamageEffect = null, forceWeaponData = null, tokenInfo = null,
-      ignoresNaturalArmour = false, criticalDamageBonus = 0 } = options;
+      ignoresNaturalArmour = false, ignoresArmourAndToughness = false, criticalDamageBonus = 0 } = options;
 
-    const coverArmorPoints = Validation.requireNonNegativeInt(options.coverArmorPoints ?? 0, "Cover AP");
+    const coverArmorPoints = ignoresArmourAndToughness ? 0 : Validation.requireNonNegativeInt(options.coverArmorPoints ?? 0, "Cover AP");
     const defenses = this.getDefenses(location);
-    const effectiveArmorValue = ignoresNaturalArmour
-      ? Math.max(0, defenses.armorValue - defenses.naturalArmorValue)
-      : defenses.armorValue;
+    let effectiveArmorValue = defenses.armorValue;
+    if (ignoresArmourAndToughness) effectiveArmorValue = 0;
+    else if (ignoresNaturalArmour) effectiveArmorValue = Math.max(0, effectiveArmorValue - defenses.naturalArmorValue);
     const damageResult = CombatDialogHelper.calculateDamageResult({
       damage, penetration, felling, isPrimitive, isRazorSharp, degreesOfSuccess,
       isScatter, isLongOrExtremeRange, armorValue: effectiveArmorValue, coverArmorPoints,
-      toughnessBonus: defenses.toughnessBonus,
+      toughnessBonus: ignoresArmourAndToughness ? 0 : defenses.toughnessBonus,
       unnaturalToughnessMultiplier: defenses.unnaturalToughnessMultiplier, isMeltaRange
     });
 
@@ -263,7 +263,14 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
       );
       await FoundryAdapter.createChatMessage({
         content: message,
-        speaker: FoundryAdapter.getChatSpeaker(actor)
+        speaker: FoundryAdapter.getChatSpeaker(actor),
+        ...(forceWeaponData && {
+          flags: {
+            deathwatch: {
+              forceChannel: { ...forceWeaponData, targetId: actor.id, location, tokenInfo }
+            }
+          }
+        })
       });
     } else {
       const safeActorName = Sanitizer.escape(actor.name);

@@ -1,4 +1,4 @@
-import { POWER_LEVELS, POWER_LEVEL_LABELS, ROLL_CONSTANTS } from "../constants/index.mjs";
+import { FOCUS_POWER_AUTO_FAILURE, FOCUS_POWER_BONUS_PER_PSY_RATING, POWER_LEVELS, POWER_LEVEL_LABELS, ROLL_CONSTANTS } from "../constants/index.mjs";
 import { CombatDialogHelper } from "./combat-dialog.mjs";
 import { ModifierCollector } from "../character/modifier-collector.mjs";
 import { FoundryAdapter } from "../foundry-adapter.mjs";
@@ -125,16 +125,18 @@ export class PsychicCombatHelper {
 
   /**
    * Build target number and modifier breakdown for chat display.
-   * Target = WP + wpBonus + psychicTestBonus + misc, capped at 90.
+   * Target = WP + wpBonus + psychicTestBonus + misc.
    * @param {number} wp - Willpower value
    * @param {number} wpBonus - Chosen WP bonus (up to 5 × ePR)
    * @param {number} miscModifier - Misc modifier from dialog
    * @param {{ testBonus: number, parts: Array }} psychicModifiers - From collectPsychicModifiers
+   * @param {object} [options]
+   * @param {boolean} [options.capTarget=true] - Apply the regular power dialog's target cap
    * @returns {{ targetNumber: number, modifierParts: string[] }}
    */
-  static buildFocusPowerModifiers(wp, wpBonus, miscModifier = 0, psychicModifiers = { testBonus: 0, parts: [] }) {
+  static buildFocusPowerModifiers(wp, wpBonus, miscModifier = 0, psychicModifiers = { testBonus: 0, parts: [] }, { capTarget = true } = {}) {
     const raw = wp + wpBonus + psychicModifiers.testBonus + miscModifier;
-    const targetNumber = Math.min(raw, 90);
+    const targetNumber = capTarget ? Math.min(raw, FOCUS_POWER_AUTO_FAILURE - 1) : raw;
 
     const modifierParts = [];
     modifierParts.push(`${wp} Base Willpower`);
@@ -143,7 +145,7 @@ export class PsychicCombatHelper {
       if (part.value !== 0) modifierParts.push(`${part.value >= 0 ? "+" : ""}${part.value} ${part.name}`);
     }
     if (miscModifier !== 0) modifierParts.push(`${miscModifier >= 0 ? "+" : ""}${miscModifier} Misc`);
-    if (raw > 90) modifierParts.push("(capped at 90)");
+    if (targetNumber < raw) modifierParts.push(`(capped at ${targetNumber})`);
 
     return { targetNumber, modifierParts };
   }
@@ -162,7 +164,7 @@ export class PsychicCombatHelper {
   static buildFocusPowerLabel(powerName, targetNumber, effectivePR, powerLevel, success, dos, roll) {
     const levelLabel = POWER_LEVEL_LABELS[powerLevel] || powerLevel;
     let resultText;
-    if (roll >= 91) {
+    if (roll >= FOCUS_POWER_AUTO_FAILURE) {
       resultText = '<strong style="color: red;">FAILED (Automatic failure: 91+)</strong>';
     } else if (success) {
       resultText = `<strong style="color: green;">SUCCESS</strong> (${dos} Degree${dos !== 1 ? "s" : ""} of Success)`;
@@ -209,14 +211,16 @@ export class PsychicCombatHelper {
   }
 
   /**
-   * Substitute PR placeholder in a formula with the effective Psy Rating.
-   * @param {string} formula - Formula containing "PR" (e.g., "1d10*PR", "2*PR")
+   * Resolve Psy Rating placeholders, including scaled dice counts such as 2PRd10.
+   * @param {string} formula - Formula containing "PR" (e.g., "PRd10", "2PRd10", "2*PR")
    * @param {number} effectivePR - The effective Psy Rating value
    * @returns {string} Formula with PR replaced
    */
   static substitutePR(formula, effectivePR) {
     if (!formula) return "";
-    return formula.replace(/PR/g, String(effectivePR));
+    return formula
+      .replace(/\b(\d+)PR(?=d\d)/g, (_, dicePerPR) => String(Number(dicePerPR) * effectivePR))
+      .replace(/PR/g, String(effectivePR));
   }
 
   /**
@@ -237,12 +241,13 @@ export class PsychicCombatHelper {
    * @param {number} targetWP - Target's Willpower value
    * @param {number} targetRoll - Target's d100 roll result
    * @param {number} targetMiscMod - Target's misc modifier (optional)
+   * @param {number} targetSuccessBonus - Extra degrees on a successful defense (optional)
    * @returns {{ targetSuccess: boolean, targetDoS: number, psykerWins: boolean, netDoS: number }}
    */
-  static resolveOpposedTest(psykerDoS, targetWP, targetRoll, targetMiscMod = 0) {
+  static resolveOpposedTest(psykerDoS, targetWP, targetRoll, targetMiscMod = 0, targetSuccessBonus = 0) {
     const targetNumber = targetWP + targetMiscMod;
     const targetSuccess = targetRoll <= targetNumber;
-    const targetDoS = targetSuccess ? Math.floor((targetNumber - targetRoll) / ROLL_CONSTANTS.DEGREES_DIVISOR) : 0;
+    const targetDoS = targetSuccess ? CombatDialogHelper.calculateDegreesOfSuccess(targetRoll, targetNumber) + targetSuccessBonus : 0;
     const psykerWins = psykerDoS > targetDoS;
     const netDoS = psykerDoS - targetDoS;
     return { targetSuccess, targetDoS, psykerWins, netDoS, targetNumber };
@@ -491,8 +496,8 @@ export class PsychicCombatHelper {
       </div>
       <div class="form-group" style="display: flex; gap: 20px; align-items: center;">
         <span><strong>Effective PR:</strong> <span id="effectivePR">${basePR}</span></span>
-        <span><strong>WP Bonus:</strong> <input type="number" id="wpBonus" value="${5 * basePR}" min="0" max="${5 * basePR}" style="width: 50px;" /></span>
-        <span style="font-size: 0.85em; color: #666;">(max +<span id="wpBonusMax">${5 * basePR}</span>)</span>
+        <span><strong>WP Bonus:</strong> <input type="number" id="wpBonus" value="${FOCUS_POWER_BONUS_PER_PSY_RATING * basePR}" min="0" max="${FOCUS_POWER_BONUS_PER_PSY_RATING * basePR}" style="width: 50px;" /></span>
+        <span style="font-size: 0.85em; color: #666;">(max +<span id="wpBonusMax">${FOCUS_POWER_BONUS_PER_PSY_RATING * basePR}</span>)</span>
       </div>
       <div class="form-group">
         <label>Modifier:</label>
@@ -513,7 +518,7 @@ export class PsychicCombatHelper {
         if (levelSelect) levelSelect.addEventListener("change", () => {
           const level = levelSelect.value;
           const ePR = PsychicCombatHelper.calculateEffectivePsyRating(basePR, level);
-          const maxBonus = 5 * ePR;
+          const maxBonus = FOCUS_POWER_BONUS_PER_PSY_RATING * ePR;
           el.querySelector("#effectivePR").textContent = ePR;
           const wpInput = el.querySelector("#wpBonus");
           wpInput.max = maxBonus;
@@ -529,7 +534,7 @@ export class PsychicCombatHelper {
             const powerLevel = el.querySelector("#powerLevel").value;
             const miscModifier = parseInt(el.querySelector("#miscModifier").value) || 0;
             const effectivePR = PsychicCombatHelper.calculateEffectivePsyRating(basePR, powerLevel);
-            const maxWpBonus = 5 * effectivePR;
+            const maxWpBonus = FOCUS_POWER_BONUS_PER_PSY_RATING * effectivePR;
             const wpBonus = Math.min(Math.max(parseInt(el.querySelector("#wpBonus").value) || 0, 0), maxWpBonus);
             const { targetNumber, modifierParts } = PsychicCombatHelper.buildFocusPowerModifiers(wp, wpBonus, miscModifier, psychicMods);
 
@@ -537,7 +542,7 @@ export class PsychicCombatHelper {
 
             const hitRoll = await FoundryAdapter.evaluateRoll("1d100");
             const roll = hitRoll.total;
-            const autoFail = roll >= 91;
+            const autoFail = roll >= FOCUS_POWER_AUTO_FAILURE;
             const success = !autoFail && roll <= targetNumber;
             const dos = success ? CombatDialogHelper.calculateDegreesOfSuccess(roll, targetNumber) : 0;
 
@@ -724,7 +729,7 @@ export class PsychicCombatHelper {
     }
 
     if (isHordeTarget && hordeHitResults.length > 0) {
-      await targetActor.system.receiveBatchDamage(hordeHitResults);
+      await targetActor.system.receiveBatchDamage(hordeHitResults, targetToken?.document);
     }
   }
 }

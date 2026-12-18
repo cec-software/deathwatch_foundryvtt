@@ -8,3 +8,4 @@
 - [Enemy & Horde System](features/enemies-and-hordes.md) — Enemy actors, Magnitude damage, and the enemy compendium.
 - [Macros](features/macros.md) — Item shortcuts, compendium macros, and the scripting API.
 - [Compendium Packs](features/compendium-packs.md) — Pack contents and entry counts.
+- [Compendium Item Updates](features/compendium-item-updates.md) — Review changes in Foundry and sync bundled actor items during pack builds.

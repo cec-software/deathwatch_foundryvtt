@@ -7,6 +7,6 @@
     "book": "Deathwatch Core Rulebook",
     "page": "143",
     "key": "overheats",
-    "description": "<p>A weapon with this Quality overheats on an attack roll of 91 or higher.</p>"
+    "description": "<p>The weapon overheats on an attack roll of 91 or higher. Roll the weapon's damage as Energy Damage with Penetration 0 against the arm holding it, or against a randomly chosen arm if firing two-handed. The wielder can avoid this damage by dropping the weapon as a Free Action. The weapon must cool for the following round and can be fired again in the second round after it overheats.</p>"
   }
 }

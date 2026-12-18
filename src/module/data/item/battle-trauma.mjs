@@ -8,7 +8,7 @@ const { fields } = foundry.data;
  * Battle Traumas are permanent mental wounds gained from failed Insanity Tests.
  * They trigger under specific conditions and impose behavioral or mechanical effects.
  *
- * Source: Deathwatch Core Rulebook p. 217
+ * Source: Deathwatch Core Rulebook, Table 9–9 (introduced on p. 279)
  *
  * @extends {DeathwatchItemBase}
  */
@@ -24,6 +24,8 @@ export default class DeathwatchBattleTrauma extends DeathwatchItemBase {
       initial: "always",
       choices: {
         always: "Always Active",
+        missionStart: "At Mission Start",
+        gmChosen: "On a GM-Chosen Trigger",
         combat: "During Combat",
         righteousFury: "On Righteous Fury",
         psychicPower: "When Using Psychic Powers",

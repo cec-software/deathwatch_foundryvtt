@@ -4,8 +4,8 @@
   "type": "weapon",
   "img": "systems/deathwatch/icons/weapons/kroot-bow.webp",
   "system": {
-    "book": "Deathwatch Core Rulebook",
-    "page": "367",
+    "book": "Mark of the Xenos",
+    "page": "5",
     "class": "Basic",
     "dmg": "1d10+3",
     "dmgType": "Rending",

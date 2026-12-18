@@ -27,7 +27,9 @@ describe('DeathwatchBattleTrauma', () => {
         righteousFury: "On Righteous Fury",
         psychicPower: "When Using Psychic Powers",
         fellowship: "During Social Interaction",
-        willpowerTest: "During Willpower Tests"
+        willpowerTest: "During Willpower Tests",
+        missionStart: "At Mission Start",
+        gmChosen: "On a GM-Chosen Trigger"
       });
     });
 

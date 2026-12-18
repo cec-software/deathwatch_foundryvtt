@@ -148,6 +148,8 @@
         <div class="trauma-trigger">
           Trigger:
           {{#if (eq trauma.system.triggerType "always")}}Always Active
+          {{else if (eq trauma.system.triggerType "missionStart")}}At Mission Start
+          {{else if (eq trauma.system.triggerType "gmChosen")}}On a GM-Chosen Trigger
           {{else if (eq trauma.system.triggerType "combat")}}During Combat
           {{else if (eq trauma.system.triggerType "righteousFury")}}On Righteous Fury
           {{else if (eq trauma.system.triggerType "psychicPower")}}Using Psychic Powers

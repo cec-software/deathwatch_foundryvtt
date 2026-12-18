@@ -331,7 +331,7 @@
 - Oath progress not tracked correctly
 
 **Reference:** 
-- [.claude/docs/cohesion-squad.md](../../.claude/docs/cohesion-squad.md)
+- [docs/developer/cohesion-squad.md](../developer/cohesion-squad.md)
 - `src/module/helpers/character/cohesion-calculator.mjs`
 
 _Squad protocols sanctified. Together, brothers, we are invincible._ ⚙️

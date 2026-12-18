@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { jest } from '@jest/globals';
 import { PsychicCombatHelper } from '../../src/module/helpers/combat/psychic-combat.mjs';
 import { POWER_LEVELS } from "../../src/module/helpers/constants/index.mjs";
@@ -458,6 +459,16 @@ describe('PsychicCombatHelper', () => {
   // ── substitutePR ─────────────────────────────────────────────────────
 
   describe('substitutePR', () => {
+    it.each([
+      ['Codex/smite.json', '3d10'],
+      ['Tyranid/warp-lance.json', '6d10'],
+      ['Chapter/Space Wolves/thunderclap.json', '3d5']
+    ])('resolves %s to the correct dice count at PR 3', (file, expected) => {
+      const entry = new URL(`../../src/packs-source/psychic-powers/${file}`, import.meta.url);
+      const { system } = JSON.parse(readFileSync(entry, 'utf8'));
+      expect(PsychicCombatHelper.substitutePR(system.damageFormula, 3)).toBe(expected);
+    });
+
     it('replaces PR in damage formula', () => {
       expect(PsychicCombatHelper.substitutePR('1d10*PR', 5)).toBe('1d10*5');
     });

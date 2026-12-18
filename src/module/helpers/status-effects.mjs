@@ -185,6 +185,6 @@ export const DW_STATUS_EFFECTS = [
     id: "broken",
     name: "Broken (Horde)",
     img: "icons/svg/unconscious.svg",
-    description: "Horde has broken and scattered. Individual creatures flee, lurk, or stalk according to their nature."
+    description: "The Horde must retreat. Use its highest movement rate or follow its withdrawal trait."
   }
 ];

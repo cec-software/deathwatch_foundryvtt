@@ -302,7 +302,7 @@
 - Unnatural Toughness not multiplying correctly
 
 **Reference:** 
-- [.claude/docs/combat-system.md](../../.claude/docs/combat-system.md)
+- [docs/developer/combat-system.md](../developer/combat-system.md)
 - `src/module/helpers/combat/combat.mjs` (applyDamage function)
 
 _Damage protocols sanctified. The Machine Spirit calculates true._ ⚙️

@@ -5,7 +5,7 @@
   "img": "systems/deathwatch/icons/weapons/tau-pulse-pistol.webp",
   "system": {
     "book": "Deathwatch Core Rulebook",
-    "page": "",
+    "page": "366",
     "class": "Pistol",
     "dmg": "1d10+12",
     "dmgType": "Energy",

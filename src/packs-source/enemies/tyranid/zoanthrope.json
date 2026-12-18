@@ -304,7 +304,7 @@
         "cost": 0,
         "class": "Tyranid",
         "description": "<p>By sending out a burning bolt of warp energy, the Zoanthrope blasts an area with power. The Zoanthrope must choose a single creature within range as the target, though others nearby may be affected. The Zoanthrope does not need to hit with the Warp Blast, though its Focus Power Test is modified as if it were making a ranged attack at the target, taking into account such things as range and concealment. Warp Blast inflicts 1d10 Energy Damage x PR, with a Penetration of 2 x PR. Creatures within 1m x PR of the target are also affected and suffer damage as well.</p>",
-        "damageFormula": "1d10*PR",
+        "damageFormula": "PRd10",
         "penetrationFormula": "2*PR",
         "damageType": "Energy"
       }
@@ -326,7 +326,7 @@
         "cost": 0,
         "class": "Tyranid",
         "description": "<p>More focused than a Warp Blast, the Warp Lance is primarily used against heavily armoured targets and vehicles. Taking the form of a single concentrated beam of energy, it can strike a single target within range. The Zoanthrope does not need to hit with the Warp Lance, though its Focus Power Test is modified as if it were making a ranged attack at the target, taking into account such things as range and concealment. Warp Lance inflicts 2d10 Energy Damage x PR, with a Penetration of 5 x PR.</p>",
-        "damageFormula": "2d10*PR",
+        "damageFormula": "2PRd10",
         "penetrationFormula": "5*PR",
         "damageType": "Energy"
       }
@@ -415,7 +415,7 @@
       "img": "systems/deathwatch/icons/psychic-powers/tyranid.webp",
       "system": {
         "book": "Mark of the Xenos",
-        "page": "29",
+        "page": "30",
         "key": "onslaught",
         "range": "25 metres x PR",
         "sustained": "Yes",
@@ -480,7 +480,7 @@
         "opposed": "No",
         "cost": 0,
         "class": "Tyranid",
-        "description": "<p>As a Half Action, the Tyranid psyker may let forth a terrible silent scream that echoes in the mind as a crippling shriek. All sentient, living creatures (not soulless machines or daemons) within 20 metres suffer a hit that deals 1d10+8 Impact Damage to their head with the Shocking quality (see Weapon Special Qualities on page 142 in Chapter V: Armoury). The victim suffers a -30 penalty to his Toughness Test to resist Stunning. If the Toughness Test is failed, the victim is stunned for 1d5 rounds.</p>",
+        "description": "<p>As a Half Action, the Tyranid psyker may let forth a terrible silent scream that echoes in the mind as a crippling shriek. All sentient, living creatures (not soulless machines or daemons) within 20 metres suffer a hit that deals 1d10+8 Impact Damage to their head with the Shocking quality (see Weapon Special Qualities on page 142 in Chapter V: Armoury). The victim suffers a -30 penalty to his Toughness Test to resist Stunning. If the Toughness Test is failed, the victim is stunned for 1d5 rounds. This damage ignores Armour, but not Toughness Bonus.</p>",
         "damageFormula": "1d10+8",
         "penetrationFormula": "0",
         "damageType": "Impact"

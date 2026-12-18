@@ -566,6 +566,9 @@ export class CombatHelper {
    * await CombatHelper.applyDamageWithPermissionCheck(enemyActor, damageOptions);
    */
   static async applyDamageWithPermissionCheck(targetActor, options) {
+    // The Horde DataModel routes single and batch hits to the same token actor.
+    if (targetActor.type === 'horde') return targetActor.system.receiveDamage(options);
+
     // Check if current user can update the actor
     const canUpdate = game.user.isGM || targetActor.testUserPermission(game.user, "OWNER");
 
@@ -1057,7 +1060,7 @@ export class CombatHelper {
             const ignoresNaturalArmour = damageProfile?.ignoresNaturalArmour ?? this._getIgnoresNaturalArmour(weapon, actor);
             const isForce = weapon.system.attachedQualities?.some(q => (typeof q === 'string' ? q : q.id) === 'force') || false;
             const psyRating = actor.system?.psyRating?.value || 0;
-            const forceWeaponData = (isForce && psyRating > 0) ? { attackerId: actor.id, psyRating } : null;
+            const forceWeaponData = (isForce && psyRating > 0) ? { attackerId: actor.id, attackerUuid: actor.uuid, psyRating } : null;
             const criticalDamageBonus = this.getCriticalDamageBonus(actor, isMelee, weapon.name);
             
             const hordeHitResults = [];
@@ -1151,7 +1154,7 @@ export class CombatHelper {
             }
 
             if (isHordeTarget && hordeHitResults.length > 0) {
-              await targetToken.actor.system.receiveBatchDamage(hordeHitResults);
+              await targetToken.actor.system.receiveBatchDamage(hordeHitResults, targetToken.document ?? targetToken);
             }
           }
         },

@@ -10,6 +10,6 @@
     "quantity": 1,
     "req": 0,
     "renown": "",
-    "description": "<p>Many weapons require larger ammunition sources to function during extended battles. A backpack supply fits over the standard backpack power unit on Astartes power armour. For energy weapons, the supply is a massive battery or charge-unit. A weapon connected to a backpack supply uses that supply for its ammunition and ignores its normal clip size. Backpack Ammo/Power supplies weigh 40 kg and are automatically issued with any heavy weapon.</p><p><b>Used With</b>: Plasma, Melta, and Las weapons.</p>"
+    "description": "<p>Many weapons require larger ammunition sources to function during extended battles. A backpack supply fits over the standard backpack power unit on Astartes power armour. The supply can be a battery or charge unit. For plasma weapons, it uses fuel tanks or canisters. A weapon connected to a backpack supply uses that supply for its ammunition and ignores its normal clip size. Backpack Ammo/Power supplies weigh 40 kg and are automatically issued with any heavy weapon.</p><p><b>Used With</b>: Plasma, Melta, and Las weapons.</p>"
   }
 }

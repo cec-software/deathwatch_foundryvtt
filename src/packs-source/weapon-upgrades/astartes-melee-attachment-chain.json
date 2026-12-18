@@ -1,10 +1,11 @@
 {
+  "_id": "wupg000000000005",
   "name": "Astartes Melee Attachment (Chain)",
   "type": "weapon-upgrade",
   "img": "systems/deathwatch/icons/generic/weapon-upgrade.webp",
   "system": {
     "book": "Deathwatch Core Rulebook",
-    "page": "157",
+    "page": "156",
     "key": "astartes-melee-attachment-chain",
     "singleShotOnly": false,
     "req": 9,

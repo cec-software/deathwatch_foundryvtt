@@ -5,7 +5,7 @@
   "img": "systems/deathwatch/icons/weapons/tau-plasmarifle.webp",
   "system": {
     "book": "Deathwatch Core Rulebook",
-    "page": "",
+    "page": "366",
     "class": "Basic",
     "dmg": "2d10+9",
     "dmgType": "Energy",
@@ -18,7 +18,7 @@
     "wt": 0,
     "req": 0,
     "renown": "",
-    "attachedQualities": [{ "id": "tearing" }],
+    "attachedQualities": [{ "id": "tearing" }, { "id": "arm-weapon-mounting" }],
     "description": "<p>Tau Plasma Rifle</p>",
     "modifiers": []
   }

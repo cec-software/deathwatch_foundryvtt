@@ -176,7 +176,7 @@
         "clip": "—",
         "reload": "—",
         "equipped": true,
-        "attachedQualities": [],
+        "attachedQualities": [{ "id": "arm-weapon-mounting" }],
         "attachedUpgrades": [],
         "description": "<p>A rapid-fire Tau weapon system that unleashes a devastating hail of energy bolts.</p>",
         "modifiers": []

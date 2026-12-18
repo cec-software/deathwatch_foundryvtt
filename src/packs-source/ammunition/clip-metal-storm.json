@@ -8,7 +8,7 @@
     "page": "159",
     "capacity": { "value": 12, "max": 12 },
     "quantity": 1,
-    "req": 20,
+    "req": 15,
     "renown": "",
     "description": "<p>Metal storm rounds are tipped with proximity triggers, causing them to detonate sooner than standard bolt shells and release their payload of explosive frag before fully penetrating the target. When employed in a bolter with a high rate of fire, they can decimate groups of lightly armoured enemies.</p><p><b>Effects</b>: The weapon's Damage and Penetration are each reduced by 2, but it gains the Blast (2) Quality.</p><p><b>Used With</b>: All bolt weapons.</p>",
     "modifiers": [

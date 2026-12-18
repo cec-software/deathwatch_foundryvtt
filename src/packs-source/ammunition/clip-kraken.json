@@ -8,9 +8,9 @@
     "page": "159",
     "capacity": { "value": 12, "max": 12 },
     "quantity": 1,
-    "req": 5,
+    "req": 15,
     "renown": "",
-    "description": "<p>The superior propellants in kraken rounds provide increased range without sacrificing armour penetration, while their ultra-dense adamantine composition and improved explosive charge provide a final burst of force for puncturing the heaviest armours.<p></p><b>Effects</b>: The weapon's Penetration is set to a minimum of 8, and its Range increases by 50%. </p><p><b>Used With</b>: All bolt weapons.</p>",
+    "description": "<p>The superior propellants in kraken rounds provide increased range without sacrificing armour penetration, while their ultra-dense adamantine composition and improved explosive charge provide a final burst of force for puncturing the heaviest armours.</p><p><b>Effects</b>: The weapon's Penetration is set to a minimum of 8, and its Range increases by 50%.</p><p><b>Used With</b>: All bolt weapons.</p>",
     "modifiers": [
       {
         "_id": "38c3bb31af5c685f",

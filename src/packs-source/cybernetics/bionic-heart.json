@@ -7,7 +7,7 @@
     "book": "Deathwatch Core Rulebook",
     "page": "177",
     "equipped": false,
-    "description": "<p>A Space Marine is quite capable of living through the destruction of one of his two hearts. Naturally if this happens, the organ must be replaced. The necessarily lightweight materials of a bionic heart do not provide quite as much shielding as the thick plating of an external bionic, adding only 1 to the Body location's Toughness Bonus.</p>",
+    "description": "<p>A Space Marine is quite capable of living through the destruction of one of his two hearts. Naturally if this happens, the organ must be replaced. The necessarily lightweight materials of a bionic heart do not provide quite as much shielding as the thick plating of an external bionic, adding only 1 to the Body location's Toughness Bonus.</p><p><em>Foundry:</em> Apply +1 Toughness Bonus when resolving a hit to the Body.</p>",
     "modifiers": [
       {
         "_id": "mod000000006",
@@ -16,7 +16,7 @@
         "type": "equipment",
         "effectType": "armor",
         "valueAffected": "body",
-        "enabled": true
+        "enabled": false
       }
     ],
     "req": 15,

@@ -2,6 +2,8 @@
 
 [All features](../features.md)
 
+See [Compendium Item Updates](compendium-item-updates.md) for updating item copies in an existing world and syncing items embedded in bundled enemies.
+
 19 pre-built compendium packs with book references and page numbers:
 
 | Pack | Entries | Description |

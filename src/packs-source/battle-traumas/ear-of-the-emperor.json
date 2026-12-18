@@ -8,7 +8,7 @@
     "book": "Deathwatch Core Rulebook",
     "page": "279",
     "key": "ear-of-the-emperor",
-    "triggerType": "always",
+    "triggerType": "missionStart",
     "effectType": "custom",
     "modifier": 0,
     "modifierTarget": "",

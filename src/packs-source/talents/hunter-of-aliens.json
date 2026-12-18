@@ -19,8 +19,8 @@
         "type": "talent",
         "effectType": "characteristic",
         "valueAffected": "ws",
-        "targetClassification": "xenos",
-        "enabled": true
+        "enabled": true,
+        "targetClassification": "xenos"
       },
       {
         "_id": "hunteralien00002",
@@ -28,8 +28,8 @@
         "modifier": 2,
         "type": "talent",
         "effectType": "weapon-damage",
-        "targetClassification": "xenos",
-        "enabled": true
+        "enabled": true,
+        "targetClassification": "xenos"
       }
     ],
     "rankRequired": 1

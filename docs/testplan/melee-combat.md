@@ -267,6 +267,6 @@
 - Weapon qualities not applying to damage
 - Unarmed damage incorrect (missing SB)
 
-**Reference:** [.claude/docs/combat-system.md](../../.claude/docs/combat-system.md)
+**Reference:** [docs/developer/combat-system.md](../developer/combat-system.md)
 
 _Blessed melee protocols verified. The Emperor protects._ ⚙️

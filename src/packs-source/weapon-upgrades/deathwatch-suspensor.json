@@ -1,10 +1,11 @@
 {
+  "_id": "wupg000000000007",
   "name": "Deathwatch Suspensor",
   "type": "weapon-upgrade",
   "img": "systems/deathwatch/icons/generic/weapon-upgrade.webp",
   "system": {
     "book": "Deathwatch Core Rulebook",
-    "page": "157",
+    "page": "156",
     "key": "deathwatch-suspensor",
     "singleShotOnly": false,
     "req": 25,

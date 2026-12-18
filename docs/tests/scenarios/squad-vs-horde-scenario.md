@@ -184,15 +184,14 @@
 ### Step 9: Reduce Horde to Breaking Point
 
 **Player Actions:**
-1. Continue attacks until Ork Mob magnitude drops below 10
+1. Deal less than 25% of the Ork Mob's starting Magnitude in damage on each of two turns, with the combined loss reaching 25% or more. Advance to the Mob's next turn while it still has at least 25% Magnitude.
+2. On a single turn, deal at least 25% of its starting Magnitude in damage. Advance to the Mob's next turn.
+3. If the Mob holds, reduce it below 25% of starting Magnitude and advance to its next turn.
 
 **Expected Results:**
-- When magnitude drops to critical threshold (e.g., ≤10):
-  - System prompts for Horde Breaking test
-  - Horde rolls Willpower test (or morale test)
-  - If failed: Horde breaks and flees
-  - Token may be marked "Fleeing" or removed from combat
-- Chat message: "Ork Mob is breaking! Magnitude critically low."
+- Step 1 leaves the Mob without a pending test.
+- Step 2 prompts for one Willpower Test. Apply −10 if the Mob has less than 50% of its starting Magnitude.
+- A failed test or reaching Step 3 applies Broken. Chat gives the retreat distance and the Mob stays in initiative so the GM can move it.
 
 ---
 
@@ -302,7 +301,7 @@ After completing this scenario, verify:
 - ☐ Blast weapons generate multiple hits vs hordes (Blast value + bonus)
 - ☐ Flame weapons apply 1.5× damage multiplier vs hordes
 - ☐ Horde attacks deal multiple damage dice (magnitude ÷ 10)
-- ☐ Horde breaking triggers at low magnitude (<10)
+- ☐ Horde tests after a qualifying loss in one turn and automatically breaks below 25% remaining
 - ☐ GM can manually adjust cohesion (damage/restore)
 - ☐ Rally test restores cohesion (+Command DoS)
 - ☐ Solo Mode toggle works (red indicator, no squad benefits)

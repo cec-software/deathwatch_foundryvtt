@@ -10,7 +10,7 @@
     "quantity": 1,
     "req": 5,
     "renown": "",
-    "description": "<p>Krak grenades and missiles use concentrated explosives to punch holes in armoured targets such as vehicles or bunkers. The powerful detonations do not produce a blast effect however, making them impractical for use against most infantry or moving targets.</p><p><b>Damage:</b> 3d10+10 Explosive, Pen 8</p><p><b>Qualities:</b> Blast (1)</p><p><b>Used with:</b> Missile Launchers (Cyclone, Soundstrike, Armoursbane)</p>",
+    "description": "<p>Krak grenades and missiles use concentrated explosives to punch holes in armoured targets such as vehicles or bunkers. The powerful detonations do not produce a blast effect however, making them impractical for use against most infantry or moving targets.</p><p><b>Damage:</b> 3d10+10 Explosive, Pen 8</p><p><b>Qualities:</b> Blast (1)</p><p><b>Used with:</b> Missile Launchers (Cyclone, Soundstrike, Armoursbane)</p><p><b>Requisition:</b> A standard supply is included when a missile launcher is requisitioned. The listed 5 Requisition applies only to requests deemed excessive.</p>",
     "modifiers": [
       {
         "_id": "krak000000000001",

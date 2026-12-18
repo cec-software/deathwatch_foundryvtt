@@ -5,7 +5,7 @@
   "img": "systems/deathwatch/icons/weapons/tyranid-fleshborer.webp",
   "system": {
     "book": "Deathwatch Core Rulebook",
-    "page": "",
+    "page": "373",
     "class": "Basic",
     "dmg": "1d10+9",
     "dmgType": "Rending",
@@ -18,11 +18,7 @@
     "wt": 0,
     "req": 0,
     "renown": "",
-    "attachedQualities": [
-      { "id": "proven" },
-      { "id": "tearing" },
-      { "id": "living-ammunition" }
-    ],
+    "attachedQualities": [{ "id": "tearing" }, { "id": "living-ammunition" }],
     "description": "<p>A Fleshborer is a nest for razor-fanged borer beetles which it ejects towards enemies.</p>",
     "modifiers": []
   }

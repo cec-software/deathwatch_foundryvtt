@@ -400,8 +400,8 @@
 - Compendium items not copying correctly
 
 **Reference:** 
-- [.claude/docs/item-patterns.md](../../.claude/docs/item-patterns.md)
-- [.claude/docs/compendium.md](../../.claude/docs/compendium.md)
+- [docs/developer/item-patterns.md](../developer/item-patterns.md)
+- [docs/developer/compendium.md](../developer/compendium.md)
 - `src/module/documents/item.mjs`
 
 _Item protocols sanctified. The Omnissiah catalogs all sacred wargear._ ⚙️

@@ -242,6 +242,6 @@
 - Ammo not decrementing
 - Weapon qualities not applying
 
-**Reference:** [.claude/docs/combat-system.md](../../.claude/docs/combat-system.md)
+**Reference:** [docs/developer/combat-system.md](../developer/combat-system.md)
 
 _Blessed ranged combat protocols verified. Praise the Omnissiah._ ⚙️

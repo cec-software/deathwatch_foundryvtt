@@ -5,7 +5,7 @@
   "img": "systems/deathwatch/icons/weapons/tyranid-scything-talons.webp",
   "system": {
     "book": "Deathwatch Core Rulebook",
-    "page": "",
+    "page": "373",
     "class": "Melee",
     "dmg": "1d10+2",
     "dmgType": "Rending",

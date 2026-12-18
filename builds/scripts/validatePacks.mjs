@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { contentIdProblems } from './pack-document-ids.mjs';
 
 const PACKS_SOURCE = './src/packs-source';
 
@@ -55,6 +56,7 @@ function validateTalentIds() {
 function validateUniqueIds() {
   const idMap = new Map();
   const duplicates = [];
+  const sourceErrors = [];
   const packs = fs.readdirSync(PACKS_SOURCE).filter(f =>
     fs.statSync(path.join(PACKS_SOURCE, f)).isDirectory() && !f.startsWith('_')
   );
@@ -63,8 +65,9 @@ function validateUniqueIds() {
     const files = getAllJsonFiles(path.join(PACKS_SOURCE, pack));
     for (const filePath of files) {
       const doc = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-      if (!doc._id) continue;
       const relative = path.relative(PACKS_SOURCE, filePath);
+      sourceErrors.push(...contentIdProblems(pack, doc).map(problem => `${relative}: ${problem}`));
+      if (!doc._id) continue;
       if (idMap.has(doc._id)) {
         duplicates.push({ id: doc._id, file1: idMap.get(doc._id), file2: relative });
       } else {
@@ -72,6 +75,8 @@ function validateUniqueIds() {
       }
     }
   }
+
+  for (const error of sourceErrors) console.error(error);
 
   if (duplicates.length > 0) {
     console.error(`\n\x1b[31m========================================`);
@@ -86,6 +91,7 @@ function validateUniqueIds() {
     return false;
   }
 
+  if (sourceErrors.length) return false;
   console.log(`\u2705 Validated ${idMap.size} unique _id values across all packs`);
   return true;
 }

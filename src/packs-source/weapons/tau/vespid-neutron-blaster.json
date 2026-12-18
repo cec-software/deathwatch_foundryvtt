@@ -4,8 +4,8 @@
   "type": "weapon",
   "img": "systems/deathwatch/icons/weapons/vespid-neutron-blaster.webp",
   "system": {
-    "book": "Deathwatch Core Rulebook",
-    "page": "367",
+    "book": "Mark of the Xenos",
+    "page": "5",
     "class": "Basic",
     "dmg": "1d10+12",
     "dmgType": "Energy",

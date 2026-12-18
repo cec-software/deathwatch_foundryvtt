@@ -75,7 +75,7 @@
       "img": "systems/deathwatch/icons/talents/generic.webp",
       "system": {
         "book": "DeathWatch Core Rulebook",
-        "page": "116",
+        "page": "115",
         "prerequisite": "Weapon Skill 30",
         "benefit": "No penalty for being outnumbered",
         "description": "<p>The character's weapon seems to be everywhere at once, keeping many more opponents at bay in close combat than would seem possible. <b>Opponents fighting the character in hand-to-hand combat gain no bonuses for outnumbering him.</b></p>",
