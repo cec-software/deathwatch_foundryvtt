@@ -6,6 +6,7 @@ import { RollExecutor } from "../helpers/roll-executor.mjs";
 import { ItemHandlers } from "../helpers/ui/item-handlers.mjs";
 import { ChatMessageBuilder } from "../helpers/ui/chat-message-builder.mjs";
 import { ModeHelper } from "../helpers/mode-helper.mjs";
+import { Sanitizer } from "../helpers/sanitizer.mjs";
 import { CohesionPanel } from "../ui/cohesion-panel.mjs";
 import { CharacterDataPreparer } from "./shared/data-preparers/character-data-preparer.mjs";
 import { NPCDataPreparer } from "./shared/data-preparers/npc-data-preparer.mjs";
@@ -42,15 +43,16 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
     actions: {
       // Step 1: actor document handlers
       editImage: DeathwatchActorSheetV2._onEditImage,
-      // Step 2: show-item-in-chat handlers
-      showTalent: DeathwatchActorSheetV2._onShowItem,
-      showTrait: DeathwatchActorSheetV2._onShowItem,
-      showImplant: DeathwatchActorSheetV2._onShowItem,
-      showPsychicPower: DeathwatchActorSheetV2._onShowItem,
+      // Step 2: item details and abilities
+      showTalent: DeathwatchActorSheetV2._onViewItemDetails,
+      showTrait: DeathwatchActorSheetV2._onViewItemDetails,
+      showImplant: DeathwatchActorSheetV2._onViewItemDetails,
+      showCybernetic: DeathwatchActorSheetV2._onViewItemDetails,
+      showPsychicPower: DeathwatchActorSheetV2._onViewItemDetails,
       showHistory: DeathwatchActorSheetV2._onShowItem,
       showCritical: DeathwatchActorSheetV2._onShowItem,
       showDemeanour: DeathwatchActorSheetV2._onShowItem,
-      showSpecialAbility: DeathwatchActorSheetV2._onShowSpecialAbility,
+      showSpecialAbility: DeathwatchActorSheetV2._onViewItemDetails,
       usePsychicPower: DeathwatchActorSheetV2._onUsePsychicPower,
       activateSquadAbility: DeathwatchActorSheetV2._onActivateSquadAbility,
       // Step 3: item CRUD handlers
@@ -239,37 +241,48 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
     await fp.browse();
   }
 
-  /**
-   * Generic show-item-in-chat handler. Works for talents, traits, implants,
-   * psychic powers, armor histories, critical effects, and demeanours.
-   */
+  /** Post an item card to chat. */
   static _onShowItem(event, target) {
     const itemId = target.dataset.itemId || target.closest('[data-item-id]')?.dataset.itemId;
     const item = this.actor.items.get(itemId);
     if (item) ChatMessageBuilder.createItemCard(item, this.actor);
   }
 
-  /**
-   * Show special ability — posts mode activation message if applicable,
-   * otherwise falls back to generic item card.
-   */
-  static _onShowSpecialAbility(event, target) {
+  /** Open a read-only description for the user viewing the actor sheet. */
+  static async _onViewItemDetails(event, target) {
     const itemId = target.dataset.itemId || target.closest('[data-item-id]')?.dataset.itemId;
-    const ability = this.actor.items.get(itemId);
-    if (!ability) return;
+    const item = this.actor.items.get(itemId);
+    if (!item) return;
 
-    const sys = ability.system;
-    if (sys.effect && sys.modeRequirement) {
-      const msg = ModeHelper.buildAbilityActivationMessage(
-        this.actor.name, ability.name, sys.modeRequirement,
-        sys.effect, sys.improvements || [], this.actor.system.rank || 1
-      );
-      if (msg) {
-        ChatMessage.create({ content: msg, speaker: ChatMessage.getSpeaker({ actor: this.actor }) });
-        return;
-      }
-    }
-    ChatMessageBuilder.createItemCard(ability, this.actor);
+    const context = { editable: false, rollData: this.actor.getRollData() };
+    await EnrichmentHelper.enrichForContext(context, item);
+
+    const { prerequisite, benefit, effect, improvements, summary, book, page } = item.system;
+    const details = [
+      ['Prerequisite', prerequisite],
+      ['Benefit', benefit],
+      ['Summary', summary],
+      ['Effect', effect]
+    ].filter(([, value]) => value)
+      .map(([label, value]) => Sanitizer.html`<p><strong>${label}</strong> ${value}</p>`)
+      .join('');
+
+    const applicableImprovements = ModeHelper.getQualifyingImprovements(improvements, this.actor.system.rank || 1);
+    const improvementList = applicableImprovements.map(({ effect }) => Sanitizer.html`<li>${effect}</li>`).join('');
+    const source = [book, page && `p. ${page}`].filter(Boolean).join(', ');
+
+    return DialogV2.wait({
+      window: { title: item.name, resizable: true },
+      position: { width: 520 },
+      content: `<div class="deathwatch-item-details">
+        ${details}
+        ${context.enriched.description || (details ? '' : '<p>No description available.</p>')}
+        ${improvementList ? `<ul>${improvementList}</ul>` : ''}
+        ${source ? Sanitizer.html`<p><em>${source}</em></p>` : ''}
+      </div>`,
+      buttons: [{ action: 'close', label: 'Close' }],
+      rejectClose: false
+    });
   }
 
   /**

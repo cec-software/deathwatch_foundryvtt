@@ -193,3 +193,8 @@
 .deathwatch .modifier-dialog .dialog-button.cancel:hover {
   background: var(--dw-deathwatch-silver);
 }
+
+.deathwatch-item-details {
+  max-height: 65vh;
+  overflow: auto;
+}
