@@ -1,5 +1,6 @@
 import { Logger } from "../logger.mjs";
 import { CHARACTERISTIC_CONSTANTS } from "../constants/index.mjs";
+import { isLegacyBlindedModifier, isLegacyBlindTraitModifier } from "../../data/item/blind.mjs";
 
 /**
  * Collects and applies modifiers from various sources to actor characteristics, skills, and attributes.
@@ -43,7 +44,7 @@ export class ModifierCollector {
    * // ]
    */
   static collectAllModifiers(actor, itemsArray) {
-    const actorModifiers = actor.system.modifiers || [];
+    const actorModifiers = (actor.system.modifiers || []).filter(mod => !isLegacyBlindedModifier(mod));
     const itemModifiers = this.collectItemModifiers(itemsArray);
     const effectModifiers = this.collectActiveEffectModifiers(actor);
     return [...actorModifiers, ...itemModifiers, ...effectModifiers];
@@ -120,7 +121,7 @@ export class ModifierCollector {
       if (item.system.modifiers) {
         Logger.category('CHARACTER.MODIFIERS').debug(`  Found ${item.system.modifiers.length} modifiers on ${item.name}`);
         for (const mod of item.system.modifiers) {
-          if (mod.enabled !== false) {
+          if (mod.enabled !== false && !(item.type === 'trait' && isLegacyBlindTraitModifier(mod))) {
             modifiers.push({ ...mod, source: item.name, sourceItemType: item.type });
           }
         }

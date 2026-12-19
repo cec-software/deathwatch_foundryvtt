@@ -45,6 +45,16 @@ describe('resolveMeleeAttack', () => {
     global.game.packs = new Map([['deathwatch.weapon-qualities', mockPack]]);
   });
 
+  it('subtracts 30 WS once for an actor with both the trait and the status', async () => {
+    const actor = makeActor(50);
+    actor.items = [{ type: 'trait', system: { key: 'blind' } }];
+    actor.statuses = new Set(['blinded']);
+    const result = await MeleeCombatHelper.resolveMeleeAttack(actor, makeWeapon(), baseOptions({ hitValue: 30 }));
+
+    expect(result.targetNumber).toBe(20);
+    expect(result.hitsTotal).toBe(0);
+  });
+
   it('resolves a basic successful hit', async () => {
     const result = await MeleeCombatHelper.resolveMeleeAttack(makeActor(50), makeWeapon(), baseOptions({ hitValue: 30 }));
     expect(result.targetNumber).toBe(50);

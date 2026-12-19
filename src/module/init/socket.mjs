@@ -11,6 +11,7 @@ import { CombatHelper } from "../helpers/combat/combat.mjs";
 import { CombatRouter } from "../helpers/combat/combat-router.mjs";
 import { ForceChannel } from "../helpers/combat/force-channel.mjs";
 import { ErrorHandler } from "../helpers/error-handler.mjs";
+import { CHARACTERISTICS, CHARACTERISTIC_LABELS } from "../helpers/constants/characteristic-constants.mjs";
 
 /**
  * Handles socket communication for player-initiated world setting changes.
@@ -321,41 +322,27 @@ async function _handleSkillAction(actor, decoded) {
  * @param {Object} decoded - Decoded action { type, id }
  */
 async function _handleCharacteristicAction(actor, decoded) {
-  const charKey = decoded.id;
-  const charValue = actor.system.characteristics[charKey]?.total;
-
-  if (charValue === undefined) {
-    return; // Fail silently - characteristic not found
-  }
-
-  // Convert key to label (same as RollHandler line 143)
-  const label = _charKeyToLabel(charKey);
-
-  // Delegate to RollExecutor (same signature as RollHandler line 146)
-  await RollExecutor.showCharacteristicDialog(actor, charValue, label);
-}
-
-/**
- * Convert characteristic key to label
- * Same mapping as RollHandler line 209-220
- *
- * @param {string} key - Characteristic key (e.g., "weaponSkill")
- * @returns {string} Label (e.g., "Weapon Skill")
- */
-function _charKeyToLabel(key) {
-  const labels = {
-    weaponSkill: 'Weapon Skill',
-    ballisticSkill: 'Ballistic Skill',
-    strength: 'Strength',
-    toughness: 'Toughness',
-    agility: 'Agility',
-    intelligence: 'Intelligence',
-    perception: 'Perception',
-    willpower: 'Willpower',
-    fellowship: 'Fellowship',
+  const legacyKeys = {
+    weaponSkill: CHARACTERISTICS.WS,
+    ballisticSkill: CHARACTERISTICS.BS,
+    strength: CHARACTERISTICS.STR,
+    toughness: CHARACTERISTICS.TG,
+    agility: CHARACTERISTICS.AG,
+    intelligence: CHARACTERISTICS.INT,
+    perception: CHARACTERISTICS.PER,
+    willpower: CHARACTERISTICS.WIL,
+    fellowship: CHARACTERISTICS.FS
   };
+  const charKey = Object.hasOwn(legacyKeys, decoded.id) ? legacyKeys[decoded.id] : decoded.id;
+  if (!Object.hasOwn(CHARACTERISTIC_LABELS, charKey)) return;
+  const characteristics = actor.system.characteristics;
+  const characteristic = characteristics?.[charKey] ?? characteristics?.[decoded.id];
+  const value = characteristic?.value ?? characteristic?.total;
+  if (value === undefined) return;
 
-  return labels[key] || key;
+  await RollExecutor.showCharacteristicDialog(
+    actor, charKey, CHARACTERISTIC_LABELS[charKey], { ...characteristic, value }
+  );
 }
 
 /**

@@ -70,6 +70,37 @@ describe('RollExecutor', () => {
   });
 
   describe('executeCharacteristicRoll', () => {
+    it('marks a Ballistic Skill roll of 01 as an automatic failure when blinded', async () => {
+      mockActor.statuses = new Set(['blinded']);
+      mockRoll.total = 1;
+      const modifiers = { difficultyModifier: 30, additionalModifier: 30 };
+
+      const roll = await RollExecutor.executeCharacteristicRoll(mockActor, 70, 'Ballistic Skill', modifiers, 'bs');
+
+      expect(roll.options?.deathwatch?.automaticFailure).toBe('Blind');
+      expect(mockRoll.toMessage.mock.calls[0][0].flavor).toContain('FAILED! (Blind)');
+    });
+
+    it('applies exactly one Weapon Skill penalty when both Blind and Blinded apply', async () => {
+      mockActor.statuses = new Set(['blinded']);
+      mockActor.items = [{ type: 'trait', system: { key: 'blind' } }];
+      const modifiers = { difficultyModifier: 0, additionalModifier: 0 };
+
+      await RollExecutor.executeCharacteristicRoll(mockActor, 50, 'Weapon Skill', modifiers, 'ws');
+
+      expect(mockRoll.toMessage.mock.calls[0][0].flavor).toContain('Target: 20');
+    });
+
+    it('leaves a blinded actor’s Perception roll to the player', async () => {
+      mockActor.statuses = new Set(['blinded']);
+      const modifiers = { difficultyModifier: 0, additionalModifier: 0 };
+
+      await RollExecutor.executeCharacteristicRoll(mockActor, 50, 'Perception', modifiers, 'per');
+
+      expect(mockRoll.toMessage.mock.calls[0][0].flavor).toContain('Target: 50');
+      expect(mockRoll.toMessage.mock.calls[0][0].flavor).toContain('SUCCESS!');
+    });
+
     it('should execute a characteristic roll with given modifiers', async () => {
       const modifiers = { difficultyModifier: 0, additionalModifier: 10 };
 
@@ -113,6 +144,19 @@ describe('RollExecutor', () => {
   });
 
   describe('showCharacteristicDialog', () => {
+    it('carries the Weapon Skill key from the dialog to resolution', async () => {
+      mockActor.items = [{ type: 'trait', system: { key: 'blind' } }];
+      const dialog = foundry.applications.api.DialogV2;
+      await RollExecutor.showCharacteristicDialog(mockActor, 'ws', 'Weapon Skill', { value: 50 });
+      const config = dialog.wait.mock.calls[0][0];
+      const inputs = { '#difficulty-select': { value: 'challenging' }, '#modifier': { value: '' } };
+      const element = { querySelector: (selector) => inputs[selector] };
+
+      await config.buttons[0].callback(null, null, { element });
+
+      expect(mockRoll.toMessage.mock.calls[0][0].flavor).toContain('Target: 20');
+    });
+
     it('should show dialog and execute roll on confirmation', async () => {
       const characteristic = { value: 40, mod: 4 };
 

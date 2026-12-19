@@ -7,6 +7,7 @@ import { Sanitizer } from '../../helpers/sanitizer.mjs';
 import { SkillLoader } from '../../helpers/character/skill-loader.mjs';
 import { ModifierCollector } from '../../helpers/character/modifier-collector.mjs';
 import { isTouchedByTheFates } from '../item/touched-by-the-fates.mjs';
+import { isLegacyBlindedModifier } from '../item/blind.mjs';
 import { DamageCard } from '../../helpers/ui/damage-card.mjs';
 
 const { fields } = foundry.data;
@@ -17,6 +18,12 @@ const { fields } = foundry.data;
  * @extends {DeathwatchDataModel}
  */
 export default class DeathwatchActorBase extends DeathwatchDataModel {
+  static migrateData(source) {
+    if (Array.isArray(source?.modifiers) && source.modifiers.some(isLegacyBlindedModifier)) {
+      source.modifiers = source.modifiers.filter(modifier => !isLegacyBlindedModifier(modifier));
+    }
+    return super.migrateData(source);
+  }
 
   /**
    * Prepare base characteristics shared by all actor types.

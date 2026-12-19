@@ -83,26 +83,28 @@ describe('TAH Socket Handler', () => {
       );
     });
 
-    it('should handle characteristic test action', async () => {
+    it.each([
+      ['ws', { ws: { value: 45 } }],
+      ['weaponSkill', { weaponSkill: { total: 45 } }]
+    ])('passes the Weapon Skill key and value to the characteristic dialog for %s', async (key, characteristics) => {
       const mockActor = {
         id: 'actor123',
         name: 'Test Actor',
         system: {
-          characteristics: {
-            weaponSkill: { total: 45 }
-          }
+          characteristics
         }
       };
       global.game.actors.get.mockReturnValue(mockActor);
 
-      const data = { actorId: 'actor123', encodedValue: 'characteristic|weaponSkill' };
+      const data = { actorId: 'actor123', encodedValue: `characteristic|${key}` };
       await handleTAHSocketAction(data);
 
       expect(global.game.actors.get).toHaveBeenCalledWith('actor123');
       expect(showCharacteristicDialogSpy).toHaveBeenCalledWith(
         mockActor,
-        45,
-        'Weapon Skill'
+        'ws',
+        'Weapon Skill',
+        expect.objectContaining({ value: 45 })
       );
     });
 

@@ -1,12 +1,11 @@
+import { BLINDED_STATUS_ID } from '../data/item/blind.mjs';
+
 export const DW_STATUS_EFFECTS = [
   {
-    id: "blinded",
+    id: BLINDED_STATUS_ID,
     name: "Blinded",
     img: "icons/svg/blind.svg",
-    description: "Auto-fail vision and BS tests. -30 to WS tests. -30 to tests relying on sight.",
-    modifiers: [
-      { name: "Blinded Penalty", modifier: -30, effectType: "characteristic", valueAffected: "ws" }
-    ]
+    description: "Automatically fails BS tests and tests that require sight. -30 to WS tests and most tests where sight would help."
   },
   {
     id: "blood-loss",

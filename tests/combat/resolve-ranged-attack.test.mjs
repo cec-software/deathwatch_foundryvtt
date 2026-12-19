@@ -63,6 +63,18 @@ describe('resolveRangedAttack', () => {
     setupQualityPack([]);
   });
 
+  it('scores no hits with Blind even on 01 against a high target number', async () => {
+    const actor = makeActor(85);
+    actor.items = [{ type: 'trait', system: { key: 'blind' } }];
+    const result = await RangedCombatHelper.resolveRangedAttack(actor, makeWeapon(), baseOptions({
+      hitValue: 1, aim: 20, rangeMod: 30
+    }));
+
+    expect(result.hitsTotal).toBe(0);
+    expect(result.hitsParts.join(' ')).toContain('Automatic failure');
+    expect(result.ammoExpended).toBe(1);
+  });
+
   it('resolves a basic successful single shot', async () => {
     const result = await RangedCombatHelper.resolveRangedAttack(makeActor(40), makeWeapon(), baseOptions({ hitValue: 25 }));
     expect(result.targetNumber).toBe(40);

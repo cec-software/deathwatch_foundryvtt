@@ -72,6 +72,7 @@ export class CharacteristicRoller {
    * @param {boolean} [options.useCybernetic=false] - If true and cybernetic available, use cybernetic value
    * @param {boolean} [options.useNatural=false] - If true, force use of natural characteristic (ignore cybernetics)
    * @returns {Promise<Roll|null>} The rolled result, or null if canceled/failed
+   *         On automatic failure, `roll.options.deathwatch.automaticFailure` gives the reason.
    *
    * @example
    * // Basic roll with dialog
@@ -163,7 +164,7 @@ export class CharacteristicRoller {
       }
 
       const modifiers = { difficultyModifier, additionalModifier: modifier };
-      return RollExecutor.executeCharacteristicRoll(actor, selectedValue, selectedLabel, modifiers);
+      return RollExecutor.executeCharacteristicRoll(actor, selectedValue, selectedLabel, modifiers, charKey);
     }
 
     // Show dialog with pre-filled modifiers

@@ -326,6 +326,16 @@ describe('CombatHelper', () => {
       expect(mockWeapon.update).toHaveBeenCalledWith({ 'system.jammed': false });
     });
 
+    it('fails the Ballistic Skill check when a blinded actor tries to clear a jam', async () => {
+      mockActor.statuses = new Set(['blinded']);
+      mockRoll.total = 1;
+
+      await CombatHelper.clearJam(mockActor, mockWeapon);
+
+      expect(mockWeapon.update).not.toHaveBeenCalled();
+      expect(mockRoll.toMessage.mock.calls[0][0].flavor).toContain('Automatic failure: Blind');
+    });
+
     it.each([19, 249])('keeps the loaded supply with %i rounds on successful clear', async (remaining) => {
       const mockAmmo = { system: { capacity: { value: remaining } }, update: jest.fn() };
       mockActor.items.get.mockReturnValue(mockAmmo);

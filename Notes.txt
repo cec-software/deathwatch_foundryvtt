@@ -7,7 +7,6 @@ Damage and Criticals
 Skills:
 
 Traits
-    TODO: Enforce Blind at test resolution. Automatically fail Ballistic Skill and vision-based tests, impose −30 on Weapon Skill and other applicable tests, and account for the existing −100 BS and −30 WS modifiers when migrating actor copies so penalties are not applied twice (Core Rulebook p. 130).
     TODO: Suppress Fieldcraft and Unnatural Perception for Kroot with armour above 3 AP. Test 3 AP and 4 AP, changing equipped armour, and existing Kroot actor copies. Preserve the three +10 Fieldcraft skill bonuses when eligible (Mark of the Xenos p. 15).
 
 Talents:
