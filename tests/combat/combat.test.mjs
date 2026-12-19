@@ -326,24 +326,50 @@ describe('CombatHelper', () => {
       expect(mockWeapon.update).toHaveBeenCalledWith({ 'system.jammed': false });
     });
 
-    it('removes loaded ammo on successful clear', async () => {
-      const mockAmmo = { update: jest.fn() };
+    it.each([19, 249])('keeps the loaded supply with %i rounds on successful clear', async (remaining) => {
+      const mockAmmo = { system: { capacity: { value: remaining } }, update: jest.fn() };
       mockActor.items.get.mockReturnValue(mockAmmo);
 
       await CombatHelper.clearJam(mockActor, mockWeapon);
 
-      expect(mockAmmo.update).toHaveBeenCalledWith({ 'system.capacity.value': 0 });
-      expect(mockWeapon.update).toHaveBeenCalledWith({ 'system.loadedAmmo': null });
+      expect(mockAmmo.update).not.toHaveBeenCalled();
+      expect(mockWeapon.update.mock.calls).toEqual([[{ 'system.jammed': false }]]);
     });
 
     it('does not clear jam on failed roll', async () => {
       mockRoll.total = 50;
       await CombatHelper.clearJam(mockActor, mockWeapon);
 
-      expect(mockWeapon.update).not.toHaveBeenCalledWith({ 'system.jammed': false });
+      expect(mockWeapon.update).not.toHaveBeenCalled();
+      expect(mockActor.items.get).not.toHaveBeenCalled();
     });
 
-    it('empties only the magazine that jammed after switching to another', async () => {
+    it('allows a failed unjam to be retried in the next tracked combat round', async () => {
+      const previousCombat = game.combat;
+      game.combat = { id: 'encounter', started: true, round: 2, combatants: [{ actor: mockActor }] };
+      const flags = {};
+      mockWeapon.getFlag = jest.fn((_scope, key) => flags[key]);
+      mockWeapon.setFlag = jest.fn(async (_scope, key, value) => { flags[key] = value; });
+      try {
+        mockRoll.total = 50;
+        await CombatHelper.clearJam(mockActor, mockWeapon);
+        mockRoll.total = 30;
+        await CombatHelper.clearJam(mockActor, mockWeapon);
+        expect(global.Roll).toHaveBeenCalledTimes(1);
+        expect(mockWeapon.update).not.toHaveBeenCalled();
+
+        game.combat.round = 3;
+        await CombatHelper.clearJam(mockActor, mockWeapon);
+        expect(global.Roll).toHaveBeenCalledTimes(2);
+        expect(mockWeapon.update).toHaveBeenCalledWith({
+          'system.jammed': false, 'flags.deathwatch.-=failedClearJamRound': null
+        });
+      } finally {
+        game.combat = previousCombat;
+      }
+    });
+
+    it('preserves both magazines after switching the Fire Selector', async () => {
       const kraken = { update: jest.fn() };
       const standard = { update: jest.fn() };
       mockActor.items = new Map([['kraken', kraken], ['standard', standard]]);
@@ -353,9 +379,42 @@ describe('CombatHelper', () => {
 
       await CombatHelper.clearJam(mockActor, mockWeapon);
 
-      expect(kraken.update).toHaveBeenCalledWith({ 'system.capacity.value': 0 });
+      expect(kraken.update).not.toHaveBeenCalled();
       expect(standard.update).not.toHaveBeenCalled();
       expect(mockWeapon.update).toHaveBeenCalledWith({ 'system.jammed': false, 'system.jammedAmmoId': null });
+    });
+
+    it.each([
+      [20, 250, '2 Degrees of Success', 'Recovered 1 round or charge'],
+      [45, 249, '0 Degrees of Failure', 'Ammo unchanged'],
+      [50, 248, '1 Degree of Failure', 'Lost 1 round or charge'],
+      [60, 247, '2 Degrees of Failure', 'Lost 2 rounds or charges'],
+      [70, 244, '3 Degrees of Failure', 'Lost 5 rounds or charges']
+    ])('applies the Unjam result for a roll of %i against 40 to the original backpack', async (total, remaining, degrees, detail) => {
+      mockRoll.total = total;
+      mockWeapon.id = 'weapon';
+      mockWeapon.system.jammedAmmoId = 'original';
+      mockWeapon.getFlag = jest.fn((_scope, key) => key === 'jammedBurstSize' ? 5 : undefined);
+      mockActor.items.get.mockReturnValue({
+        id: 'original', type: 'ammunition', name: 'Backpack', system: { capacity: { value: 249, max: 250 } }
+      });
+      mockActor.updateEmbeddedDocuments = jest.fn();
+
+      await CombatHelper.clearJam(mockActor, mockWeapon);
+
+      expect(mockActor.items.get).toHaveBeenCalledWith('original');
+      if (remaining === 249) {
+        expect(mockActor.updateEmbeddedDocuments).not.toHaveBeenCalled();
+      } else {
+        expect(mockActor.updateEmbeddedDocuments).toHaveBeenCalledWith('Item', expect.arrayContaining([
+          { _id: 'original', 'system.capacity.value': remaining }
+        ]));
+      }
+      expect(mockRoll.toMessage).toHaveBeenCalledWith(expect.objectContaining({
+        flavor: expect.stringContaining(degrees)
+      }));
+      expect(mockRoll.toMessage.mock.calls[0][0].flavor).toContain(detail);
+      expect(mockRoll.toMessage.mock.calls[0][0].flavor).toContain('Full Action');
     });
 
     it('creates chat message with result', async () => {

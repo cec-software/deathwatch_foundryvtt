@@ -334,7 +334,13 @@ export class RangedCombatHelper {
       ? hitValue >= selectorAttack.detonationThreshold
       : RangedCombatHelper.checkPrematureDetonation(weapon, actor, hitValue).detonates;
 
-    let hitsTotal = CombatDialogHelper.calculateHits(hitValue, targetNumber, maxHits, autoFire, isScatter, isPointBlank, isStorm, isTwinLinked);
+    const isHorde = actor.type === 'horde';
+    const isThrown = weapon.system.class?.toLowerCase() === 'thrown';
+    const jamThreshold = CombatDialogHelper.determineJamThreshold(autoFire, isUnreliable);
+    const isJammed = !isHorde && !isThrown && !hasLivingAmmo && hitValue >= jamThreshold;
+    let hitsTotal = isJammed ? 0 : CombatDialogHelper.calculateHits(
+      hitValue, targetNumber, maxHits, autoFire, isScatter, isPointBlank, isStorm, isTwinLinked
+    );
 
     if (targetActor && hitsTotal > 0) {
       console.log('[RangedCombat] Target actor type:', targetActor.type);
@@ -369,10 +375,6 @@ export class RangedCombatHelper {
       console.log('[RangedCombat] Hits after calculateHitsReceived:', hitsTotal);
     }
 
-    const isHorde = actor.type === 'horde';
-    const isThrown = weapon.system.class?.toLowerCase() === 'thrown';
-    const jamThreshold = CombatDialogHelper.determineJamThreshold(autoFire, isUnreliable);
-    const isJammed = !isHorde && !isThrown && !hasLivingAmmo && hitValue >= jamThreshold;
     const isOverheated = hasOverheats && hitValue >= 91;
     const ammoExpended = RangedCombatHelper.calculateAmmoExpenditure(roundsFired, isStorm, isTwinLinked);
 
@@ -383,12 +385,12 @@ export class RangedCombatHelper {
 
     // Build hits breakdown array
     const hitsParts = [];
-    const degreesOfSuccess = CombatDialogHelper.calculateDegreesOfSuccess(hitValue, targetNumber);
+    const degreesOfSuccess = isJammed ? 0 : CombatDialogHelper.calculateDegreesOfSuccess(hitValue, targetNumber);
     const isHordeTarget = targetActor && targetActor.type === 'horde';
     hitsParts.push(`Degrees of Success: ${degreesOfSuccess}`);
 
     // For multi-shot attacks, show RoF details
-    if (roundsFired > 1) {
+    if (roundsFired > 1 && !isJammed) {
       const rateLabel = autoFire === RATE_OF_FIRE_MODIFIERS.FULL_AUTO ? 'Full Auto' :
                         autoFire === RATE_OF_FIRE_MODIFIERS.SEMI_AUTO ? 'Semi-Auto' : 'Single';
       hitsParts.push(`Rate of Fire: ${roundsFired} rounds (${rateLabel})`);
@@ -781,11 +783,6 @@ export class RangedCombatHelper {
               }
               const rofOption = autoFire === RATE_OF_FIRE_MODIFIERS.FULL_AUTO ? 2 :
                 autoFire === RATE_OF_FIRE_MODIFIERS.SEMI_AUTO ? 1 : 0;
-              const currentValidation = CombatDialogHelper.validateWeaponForAttack(weapon, actor);
-              if (!currentValidation.valid) {
-                ui.notifications.warn(currentValidation.message);
-                return;
-              }
               const modeValidation = CombatDialogHelper.validateRofOption(rofOption, weapon, actor);
               if (!modeValidation.valid) {
                 ui.notifications.warn(modeValidation.message);
@@ -798,6 +795,12 @@ export class RangedCombatHelper {
               }
               selectorAttack = captureSelectorAttack(actor, weapon, currentSelector.activeAmmoId, autoFire, rofParts);
             }
+            const currentValidation = CombatDialogHelper.validateWeaponForAttack(weapon, actor);
+            if (!currentValidation.valid) {
+              ui.notifications.warn(currentValidation.message);
+              return;
+            }
+            const ammoId = selectorAttack?.ammoId ?? weapon.system.loadedAmmo;
             const hitRoll = await new Roll('1d100').evaluate();
             const hitValue = hitRoll.total;
 
@@ -811,7 +814,7 @@ export class RangedCombatHelper {
             });
 
             await this._finalizeAttack(actor, weapon, hitRoll, result, {
-              attackerToken, targetToken, aim, autoFire, rangeLabel, hasAmmoManagement, selectorAttack,
+              attackerToken, targetToken, aim, autoFire, rangeLabel, hasAmmoManagement, selectorAttack, ammoId,
               calledShotLocation: calledShot !== 0 ? el.querySelector('#calledShotLocation').value : null
             });
             attackResult = result;
@@ -881,6 +884,7 @@ export class RangedCombatHelper {
     const selectorAttack = selector.enabled
       ? captureSelectorAttack(actor, weapon, selector.activeAmmoId, autoFire, rofParts)
       : undefined;
+    const ammoId = selectorAttack?.ammoId ?? weapon.system.loadedAmmo;
     const hitRoll = await new Roll('1d100').evaluate();
     const hitValue = hitRoll.total;
 
@@ -895,13 +899,13 @@ export class RangedCombatHelper {
     });
 
     await this._finalizeAttack(actor, weapon, hitRoll, result, {
-      attackerToken, targetToken, aim, autoFire, rangeLabel, hasAmmoManagement, selectorAttack,
+      attackerToken, targetToken, aim, autoFire, rangeLabel, hasAmmoManagement, selectorAttack, ammoId,
       calledShotLocation: calledShot !== 0 ? options.calledShotLocation : null
     });
   }
 
   static async _finalizeAttack(actor, weapon, hitRoll, result, {
-    attackerToken, targetToken, aim, autoFire, rangeLabel, hasAmmoManagement, calledShotLocation, selectorAttack
+    attackerToken, targetToken, aim, autoFire, rangeLabel, hasAmmoManagement, calledShotLocation, selectorAttack, ammoId
   }) {
     const targetActor = targetToken?.actor;
     let { hitsTotal, isJammed } = result;
@@ -940,11 +944,17 @@ export class RangedCombatHelper {
       isJammed = reliableRoll.total === 10;
     }
 
-    // Apply jam state
+    // An actual jam expends only the chambered round, even on a burst.
+    const spent = await CombatHelper.deductAmmo(
+      actor, weapon, isJammed ? 1 : ammoExpended, hasAmmoManagement, ammoId ?? null
+    );
+
     if (isJammed || hasPrematureDetonation) {
-      await weapon.update(selectorAttack
-        ? { "system.jammed": true, "system.jammedAmmoId": selectorAttack.ammoId }
-        : { "system.jammed": true });
+      await weapon.update({
+        'system.jammed': true,
+        'system.jammedAmmoId': ammoId ?? null,
+        'flags.deathwatch.jammedBurstSize': isJammed && spent.success ? result.roundsFired : null
+      });
     }
 
     // Premature detonation side effects
@@ -996,13 +1006,6 @@ export class RangedCombatHelper {
     const isThrown = weaponClass === 'thrown';
     if (isThrown && hitsTotal === 0 && !isJammed && !hasPrematureDetonation) {
       await RangedCombatHelper.rollScatter(actor, weapon);
-    }
-
-    // Deduct ammo
-    if (selectorAttack) {
-      await CombatHelper.deductAmmo(actor, weapon, ammoExpended, hasAmmoManagement, selectorAttack.ammoId);
-    } else {
-      await CombatHelper.deductAmmo(actor, weapon, ammoExpended, hasAmmoManagement);
     }
   }
 }

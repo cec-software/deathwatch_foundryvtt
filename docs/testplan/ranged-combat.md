@@ -195,12 +195,18 @@
 ### RC-12: Jamming (Optional)
 **Goal:** Verify weapon jam on attack roll of 96-00
 
-1. Attack until natural 96+ rolled
+1. Load a magazine or backpack supply and note its remaining ammo.
+2. Attack until a natural 96+ is rolled. Repeat with a burst-capable weapon.
+3. Attempt to unjam the weapon in tracked combat.
 
 **Expected:**
 - "Weapon Jammed!" message
 - Attack fails regardless of target number
-- Requires Unjam action (Tech-Use test)
+- The jam costs one round or charge, even on a burst.
+- Unjam takes a Full Action and a Ballistic Skill Test. Success reseats the feed and preserves the remaining ammo.
+- Two or more degrees of success recover the round lost when the weapon jammed.
+- Failure leaves the weapon jammed until a retry next round. Check the extra ammo loss at one degree of failure and at three degrees of failure. Three or more degrees cost the selected burst.
+- Chat shows the Full Action, degree count, and ammunition change.
 
 **Pass/Fail:** ____
 

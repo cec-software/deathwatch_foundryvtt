@@ -379,9 +379,15 @@ export class CombatDialogHelper {
     return bs + bsAdv;
   }
 
-  static buildClearJamFlavor(weaponName, targetNumber, success) {
+  static buildClearJamFlavor(weaponName, targetNumber, success, degrees = 0, ammoChange = 0, ammoName) {
     const safeWeaponName = Sanitizer.escape(weaponName);
-    return `<strong>Clear Jam: ${safeWeaponName}</strong><br>Target: ${targetNumber}<br><strong style="color: ${success ? 'green' : 'red'};">${success ? 'SUCCESS - Jam Cleared!' : 'FAILED - Still Jammed'}</strong>${success ? '<br><em>Ammo lost, weapon needs reloading</em>' : ''}`;
+    const outcome = success ? 'Success' : 'Failure';
+    const degreeText = `${degrees} Degree${degrees === 1 ? '' : 's'} of ${outcome}`;
+    const amount = Math.abs(ammoChange);
+    const ammoText = ammoChange
+      ? `${ammoChange > 0 ? 'Recovered' : 'Lost'} ${amount} ${amount === 1 ? 'round or charge' : 'rounds or charges'} (${Sanitizer.escape(ammoName)})`
+      : 'Ammo unchanged';
+    return `<strong>Clear Jam: ${safeWeaponName}</strong><br>Full Action · Target: ${targetNumber}<br><strong style="color: ${success ? 'green' : 'red'};">${success ? 'SUCCESS - Jam Cleared!' : 'FAILED - Still Jammed'}</strong> · ${degreeText}<br>${ammoText}${success ? '' : '<br><em>Retry next round.</em>'}`;
   }
 
   /**
