@@ -32,6 +32,7 @@ export class ModifierCollector {
    * @property {string} return[].valueAffected - The characteristic/skill/etc being modified
    * @property {boolean} return[].enabled - Whether modifier is active
    * @property {string} return[].source - Item/trait/chapter that provides the modifier
+   * @property {string} [return[].sourceItemType] - Document type of the item that provides the modifier
    * @example
    * const itemsArray = Array.from(actor.items.values());
    * const mods = ModifierCollector.collectAllModifiers(actor, itemsArray);
@@ -120,7 +121,7 @@ export class ModifierCollector {
         Logger.category('CHARACTER.MODIFIERS').debug(`  Found ${item.system.modifiers.length} modifiers on ${item.name}`);
         for (const mod of item.system.modifiers) {
           if (mod.enabled !== false) {
-            modifiers.push({ ...mod, source: item.name });
+            modifiers.push({ ...mod, source: item.name, sourceItemType: item.type });
           }
         }
       }
@@ -160,7 +161,7 @@ export class ModifierCollector {
         for (const mod of history.system.modifiers) {
           Logger.category('CHARACTER.MODIFIERS').debug(`      Modifier: ${mod.name}, ${mod.modifier}, ${mod.effectType}, ${mod.valueAffected}`);
           if (mod.enabled !== false) {
-            modifiers.push({ ...mod, source: `${history.name} (${armor.name})` });
+            modifiers.push({ ...mod, source: `${history.name} (${armor.name})`, sourceItemType: history.type });
           }
         }
       }
@@ -549,8 +550,9 @@ export class ModifierCollector {
    *
    * Common armor modifiers:
    * - Armor history bonuses (e.g., +2 from Blessed History)
-   * - Trait bonuses (e.g., +4 from Machine trait)
    * - Temporary effects (e.g., +2 from Force Barrier)
+   *
+   * Trait bonuses contribute to the actor's natural armor.
    *
    * Each armor piece stores its base value and recomputes the total on each
    * prepareDerivedData call.
@@ -560,12 +562,18 @@ export class ModifierCollector {
    * @modifies {items} Updates armor item system.head, system.body, etc.
    * @example
    * ModifierCollector.applyArmorModifiers(itemsArray, modifiers);
-   * // Power Armor with base 8 and +4 from Machine trait:
-   * // armor.system.body = 12 (base 8 + modifier 4)
+   * // Power Armor with base 8 and a +2 armor history:
+   * // armor.system.body = 10
    */
   static applyArmorModifiers(items, modifiers) {
     // Handle both Map (backward compatibility) and Array (from prepareDerivedData optimization)
     const itemsArray = items instanceof Map ? Array.from(items.values()) : items;
+    let armorBonus = 0;
+    for (const mod of modifiers) {
+      if (mod.enabled !== false && mod.effectType === 'armor' && mod.sourceItemType !== 'trait') {
+        armorBonus += parseInt(mod.modifier) || 0;
+      }
+    }
 
     for (const item of itemsArray) {
       if (item?.type === 'armor' && item.system.equipped) {
@@ -576,16 +584,7 @@ export class ModifierCollector {
             if (item.system[`${location}_base`] === undefined) {
               item.system[`${location}_base`] = item.system[location];
             }
-            const base = item.system[`${location}_base`];
-            let total = base;
-
-            for (const mod of modifiers) {
-              if (mod.enabled !== false && mod.effectType === 'armor') {
-                total += parseInt(mod.modifier) || 0;
-              }
-            }
-
-            item.system[location] = total;
+            item.system[location] = item.system[`${location}_base`] + armorBonus;
           }
         }
       }
@@ -595,20 +594,13 @@ export class ModifierCollector {
   /**
    * Calculate total natural armor value from trait-sourced armor modifiers.
    * @param {Array} modifiers - All collected modifiers
-   * @param {Array|Map} items - Array of actor's items, or Map for backward compatibility
    * @returns {number} Total natural armor bonus from traits
    */
-  static calculateNaturalArmor(modifiers, items) {
-    // Handle both Map (backward compatibility) and Array (from prepareDerivedData optimization)
-    const itemsArray = items instanceof Map ? Array.from(items.values()) : items;
-
+  static calculateNaturalArmor(modifiers) {
     let total = 0;
     for (const mod of modifiers) {
-      if (mod.enabled !== false && mod.effectType === 'armor') {
-        const sourceItem = itemsArray.find(i => i.name === mod.source);
-        if (sourceItem && sourceItem.type === 'trait') {
-          total += parseInt(mod.modifier) || 0;
-        }
+      if (mod.enabled !== false && mod.effectType === 'armor' && mod.sourceItemType === 'trait') {
+        total += parseInt(mod.modifier) || 0;
       }
     }
     return total;

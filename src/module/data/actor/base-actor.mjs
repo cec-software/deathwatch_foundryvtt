@@ -55,7 +55,7 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
 
     // Apply armor modifiers
     ModifierCollector.applyArmorModifiers(itemsArray, allModifiers);
-    this.naturalArmorValue = ModifierCollector.calculateNaturalArmor(allModifiers, itemsArray);
+    this.naturalArmorValue = ModifierCollector.calculateNaturalArmor(allModifiers);
 
     // Apply weapon own modifiers (after characteristics computed)
     for (const item of itemsArray) {

@@ -7,7 +7,7 @@ describe('ModifierCollector - Armor Modifiers', () => {
   });
 
   describe('applyArmorModifiers', () => {
-    it('applies armor modifiers to all equipped armor regardless of source', () => {
+    it('applies non-trait armor modifiers to all equipped locations', () => {
       const items = [
         {
           name: 'Power Armor',

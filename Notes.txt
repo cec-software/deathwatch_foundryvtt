@@ -1,14 +1,8 @@
 System:
 Mental State:
     TODO: still need to test the form out in combat.
-Damage and Criticals
-    Enemies using the full injury rules take Critical Damage just like PCs. If the GM uses the optional Sudden Death rule for minor enemies, their first point of Critical Damage kills them. Deathwatch Core Rulebook, p. 250
-    Need to potentially support "Sudden Deth rule for minor enemies (no criticals)
-    Hordes and Critical \ RF 
-        Hordes don’t take Critical Damage, Adept. They track Magnitude instead of Wounds. Each hit that deals at least 1 Damage after Armour and Toughness normally removes 1 Magnitude. Deathwatch Core Rulebook, p. 359
-        Righteous Fury can still help. Its bonus Damage can turn a hit that would have been fully absorbed into one that removes 1 Magnitude. If the hit already got through, the extra Damage from Righteous Fury doesn’t remove any additional Magnitude. Deathwatch Living Errata v1.1, p. 5)
 
-    10 or more total Critical Damage is lethal on every standard Critical Effects table. Some results kill earlier. Critical Damage is one running total across the whole body. If you already have 6 Critical Damage from an arm hit and then take 4 more from a leg hit, you use the 10+ row on the leg table for that latest hit’s damage type. Deathwatch Core Rulebook, pp. 250–259
+Damage and Criticals
 
 Skills:
 
@@ -110,8 +104,6 @@ Kestrel-9 Notes
 
 
 Can we account for gang up?
-Sometimes skills from the HUD show as NaN
-Righteous Fury should not be rolling on hordes
 Clicking on Force Channel he ccould not do it.
 Need to build an adventure for use with cohesion
 
