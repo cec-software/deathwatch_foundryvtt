@@ -5,6 +5,8 @@ import { Sanitizer } from "../helpers/sanitizer.mjs";
 import { AnimationHook } from "../hooks/animation-hook.mjs";
 import { registerTemplateCleanupHook } from "./template-cleanup.mjs";
 import { handleAmmunitionLoadUpdate } from "../sheets/shared/handlers/ammunition-handlers.mjs";
+import { ErrorHandler } from "../helpers/error-handler.mjs";
+import { FoundryAdapter } from "../helpers/foundry-adapter.mjs";
 
 /**
  * Registers all runtime hooks for the Deathwatch system.
@@ -89,11 +91,39 @@ export class InitHooks {
    * Register hooks for Active Effects
    */
   static _registerActiveEffectHooks() {
+    // Foundry recalculates the current turn when combatants are deleted.
+    let pendingRemovals = Promise.resolve();
+    const removeDeadCombatants = ErrorHandler.wrap(async ({ actorUuid, defeatedStatus }) => {
+      for (const combat of game.combats) {
+        if (!combat.started) continue;
+
+        const ids = combat.combatants
+          .filter(({ actor }) => actor?.uuid === actorUuid && actor.statuses.has(defeatedStatus))
+          .map(combatant => combatant.id);
+        if (ids.length) await FoundryAdapter.deleteEmbeddedDocuments(combat, 'Combatant', ids);
+      }
+    }, 'Remove dead combatants');
+
+    const queueDeadCombatantRemoval = effect => {
+      const actor = effect.parent;
+      const defeatedStatus = CONFIG.specialStatusEffects.DEFEATED;
+      if (!FoundryAdapter.getUser().isActiveGM || actor?.documentName !== 'Actor'
+        || !effect.active || !effect.statuses.has(defeatedStatus)) return;
+
+      pendingRemovals = pendingRemovals.then(() => removeDeadCombatants({ actorUuid: actor.uuid, defeatedStatus }));
+      return pendingRemovals;
+    };
+
     // Re-render actor sheets when Active Effects change to keep checkboxes in sync
     Hooks.on('createActiveEffect', (effect, options, userId) => {
       if (effect.parent?.documentName === 'Actor') {
         effect.parent.sheet?.render(false);
       }
+      return queueDeadCombatantRemoval(effect);
+    });
+
+    Hooks.on('updateActiveEffect', (effect, changes) => {
+      if (changes.disabled === false || 'statuses' in changes) return queueDeadCombatantRemoval(effect);
     });
 
     Hooks.on('deleteActiveEffect', (effect, options, userId) => {

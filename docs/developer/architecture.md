@@ -149,6 +149,7 @@ See the [HUD guide](../token-action-hud-guide.md) and [roll parity tests](../../
 - **Status effects**: Custom status effect list in `src/module/helpers/status-effects.mjs` (includes On Fire, Stunned, Prone, etc.)
 - **Enemy auto-folder**: Newly created Enemy/Horde actors are automatically moved to an "Enemies" folder
 - **Skip Defeated**: The ready hook sets this default when the GM has no existing value
+- **Dead combatants**. Applying or enabling the Dead status during an encounter removes the affected combatant from initiative. To return a revived token to initiative, clear Dead and add the token back to combat.
 
 ---
 
