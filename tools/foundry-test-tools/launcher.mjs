@@ -1,8 +1,9 @@
 import { runScenario } from './fixtures.mjs';
 import flamerVsOrks from './scenarios/flamer-vs-orks.mjs';
 import righteousFury from './scenarios/righteous-fury.mjs';
+import jammingAndUnjam from './scenarios/jamming-and-unjam.mjs';
 
-const scenarios = new Map([flamerVsOrks, righteousFury].map(scenario => [scenario.id, scenario]));
+const scenarios = new Map([flamerVsOrks, righteousFury, jammingAndUnjam].map(scenario => [scenario.id, scenario]));
 let running = false;
 
 export async function openLauncher() {

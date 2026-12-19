@@ -369,10 +369,13 @@ export class CombatHelper {
     const burstSize = weapon.getFlag?.('deathwatch', 'jammedBurstSize');
     const ammoId = weapon.system.jammedAmmoId;
     const ammo = burstSize > 0 && ammoId ? actor.items.get(ammoId) : null;
+    const jamLoss = success && degrees < UNJAM_RECOVERY_DEGREES && burstSize > 0 ? 1 : 0;
     let ammoChange = 0;
     if (ammo?.type === 'ammunition') {
       const { value, max } = ammo.system.capacity;
-      if (success && degrees >= UNJAM_RECOVERY_DEGREES && value < max) {
+      if (jamLoss) {
+        ammoChange = -Math.min(value, burstSize - jamLoss);
+      } else if (success && degrees >= UNJAM_RECOVERY_DEGREES && value < max) {
         ammoChange = 1;
       } else if (!success) {
         const loss = degrees >= UNJAM_BURST_LOSS_DEGREES ? burstSize : Math.min(degrees, burstSize);
@@ -403,7 +406,9 @@ export class CombatHelper {
       FoundryAdapter.showNotification('warn', `Failed to clear jam on ${safeWeaponName}.`);
     }
 
-    const flavor = CombatDialogHelper.buildClearJamFlavor(weapon.name, targetNumber, success, degrees, ammoChange, ammo?.name);
+    const flavor = CombatDialogHelper.buildClearJamFlavor(weapon.name, targetNumber, success, {
+      degrees, ammoChange, ammoName: ammo?.name, jamLoss
+    });
     const speaker = FoundryAdapter.getChatSpeaker(actor);
     await FoundryAdapter.sendRollToChat(roll, { speaker, flavor });
   }

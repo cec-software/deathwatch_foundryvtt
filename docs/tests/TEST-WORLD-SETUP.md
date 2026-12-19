@@ -326,14 +326,14 @@ Use a local Deathwatch build from the same checkout as the test add-on. The scri
 1. From the repository, run `npm run test-tools:install` using the existing `LOCAL_DIR` in `env/local.env`. This installs the separate add-on under Foundry's `Data/modules/deathwatch-test-tools/`.
 2. Restart Foundry after the first install. In your Deathwatch test world, sign in as GM and enable **Deathwatch Test Tools** under **Game Settings ? Manage Modules**.
 3. Create or edit a hotbar macro named **Automated Test Setup** with type **Script**. Paste the [launcher command](../example-macros/automated-test-setup.js) and save it.
-4. Run the launcher and select **Flamer vs. Orks** or **Righteous Fury**. Choose **Load** to open the scenario. Use one GM client when setting up fixtures or running checks.
+4. Run the launcher and select **Flamer vs. Orks**, **Righteous Fury**, or **Jamming and Unjam**. Choose **Load** to open the scenario. Use one GM client when setting up fixtures or running checks.
 
 After updating the test tools, rerun the install command and reload the world. The hotbar command works with every installed scenario. The add-on lives under `tools/foundry-test-tools/` and is excluded from the published Deathwatch system.
 
 | Action | Result |
 | --- | --- |
 | **Load** | Creates the scenario on first use. On later runs, opens the existing scene with its current state. |
-| **Reset** | After confirmation, replaces the generated scene and actors. The new scene starts without any conditions, templates, or encounters. The Marine has 6 fuel again. |
+| **Reset** | After confirmation, replaces the generated scene and actors, restores starting ammunition, and starts with no conditions, templates, or encounters. |
 | **Remove** | After confirmation, deletes the selected scenario?s scene, its contents and encounters, and its fixture actors. |
 | **Run Checks** | Runs the selected scenario?s scripted assertions where available. |
 
@@ -351,7 +351,23 @@ Keep any documents you wish to retain outside the generated scene. Reset and Rem
 
 Select **Righteous Fury**, choose **Load**, then choose **Run Checks** as the active GM. The scenario uses a player character as the attacker. If you already loaded an earlier version with an NPC attacker, choose **Reset** to replace it. A scripted five-hit burst uses the production weapon damage workflow. The check expects one private card with five damage actions, totals of 37, 15, 22, 28, and 14, and eleven saved rolls. It attempts to apply the first hit concurrently and again after completion, then checks that the target took exactly 37 wounds and the row reads **Applied**.
 
-The card and wounds are left in the test world for inspection. Use **Reset** before rerunning. Use a second client for manual player-to-GM routing checks. Other combat test scenarios use the manual setup above.
+The card and wounds are left in the test world for inspection. Use **Reset** before rerunning. Use a second client for manual player-to-GM routing checks.
+
+### Jamming and Unjam
+
+Select **Jamming and Unjam**, then **Load**. The scene contains a linked Marine PC with Ballistic Skill 50 and a linked target. All three weapons start equipped and loaded with the Unreliable quality.
+
+| Weapon | Starting feed | Attack modes |
+| --- | --- | --- |
+| Godwyn Bolter (Magazine) | 28 standard rounds | Single, semi-auto (3) |
+| Godwyn Bolter (Fire Selector) | 28 standard rounds active, with 12 Kraken rounds in the second slot | Single, semi-auto (3) |
+| Heavy Bolter (Backpack) | 250 rounds | Full auto (6) |
+
+1. Choose **Run Checks** before firing to verify the loadout and ammo links. Attack and Unjam use normal dice rolls.
+2. Select the Marine, target the dummy, and attack. Record the ammo count before each roll. Unreliable weapons jam on an unmodified 91+ in every firing mode. The jam removes one round and scores zero hits.
+3. Start an encounter with the Marine to test retry timing. Use **Unjam** and inspect chat for the Full Action, Ballistic Skill test result, degree count, and ammo change. With a target of 50, a roll of 30 or less recovers the one lost round. A roll of 31–50 costs the selected shot or burst in total, including the round lost when the weapon jammed. A roll of 60–69 loses one more round, and 80+ loses the selected burst, up to the ammo remaining. A failed test blocks another attempt until the next round.
+4. On a Fire Selector jam, switch to Kraken before unjamming. Check that any refund or additional loss applies to the original magazine. On a Heavy Bolter jam, check that a severe failed Unjam costs at most six more rounds from the backpack.
+5. Use **Reset** to restore the starting loadout before repeating. **Load** reopens the current fixtures with their existing state.
 
 ### Add a scenario
 

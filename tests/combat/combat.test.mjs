@@ -386,15 +386,18 @@ describe('CombatHelper', () => {
 
     it.each([
       [20, 250, '2 Degrees of Success', 'Recovered 1 round or charge'],
+      [30, 245, '1 Degree of Success', 'Lost 5 rounds or charges'],
+      [40, 245, '0 Degrees of Success', 'Lost 5 rounds or charges'],
+      [40, 249, '0 Degrees of Success', 'Lost 1 round or charge', 1],
       [45, 249, '0 Degrees of Failure', 'Ammo unchanged'],
       [50, 248, '1 Degree of Failure', 'Lost 1 round or charge'],
       [60, 247, '2 Degrees of Failure', 'Lost 2 rounds or charges'],
       [70, 244, '3 Degrees of Failure', 'Lost 5 rounds or charges']
-    ])('applies the Unjam result for a roll of %i against 40 to the original backpack', async (total, remaining, degrees, detail) => {
+    ])('applies the Unjam result for a roll of %i against 40 (ammo remaining: %i)', async (total, remaining, degrees, detail, burstSize = 5) => {
       mockRoll.total = total;
       mockWeapon.id = 'weapon';
       mockWeapon.system.jammedAmmoId = 'original';
-      mockWeapon.getFlag = jest.fn((_scope, key) => key === 'jammedBurstSize' ? 5 : undefined);
+      mockWeapon.getFlag = jest.fn((_scope, key) => key === 'jammedBurstSize' ? burstSize : undefined);
       mockActor.items.get.mockReturnValue({
         id: 'original', type: 'ammunition', name: 'Backpack', system: { capacity: { value: 249, max: 250 } }
       });
