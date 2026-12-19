@@ -1,5 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { jest } from '@jest/globals';
+import DeathwatchNPC from '../../src/module/data/actor/npc.mjs';
 import { ModifierCollector } from '../../src/module/helpers/character/modifier-collector.mjs';
+
+function loadTrait(key) {
+  return JSON.parse(readFileSync(new URL(`../../src/packs-source/traits/${key}.json`, import.meta.url), 'utf8'));
+}
 
 describe('ModifierCollector - applyMovementModifiers', () => {
   beforeEach(() => {
@@ -138,7 +144,7 @@ describe('ModifierCollector - applyMovementModifiers', () => {
       expect(movement.run).toBe(60);
     });
 
-    it('applies multiplier before additive movement modifiers', () => {
+    it('applies Unnatural Speed after other adjustments to the movement bonus', () => {
       const movement = {};
       const modifiers = [
         { name: 'Unnatural Speed', modifier: '2', effectType: 'movement-multiplier', enabled: true, source: 'Trait' },
@@ -147,11 +153,11 @@ describe('ModifierCollector - applyMovementModifiers', () => {
 
       ModifierCollector.applyMovementModifiers(movement, 4, modifiers);
 
-      // AG 4 * 2 = 8, + 1 = 9
-      expect(movement.half).toBe(9);
-      expect(movement.full).toBe(18);
-      expect(movement.charge).toBe(27);
-      expect(movement.run).toBe(54);
+      expect(movement).toMatchObject({ half: 10, full: 20, charge: 30, run: 60 });
+      expect(movement.modifiers).toEqual([
+        { name: 'Giant Among Men', value: 1, source: 'Power Armor' },
+        { name: 'Unnatural Speed', value: 5, source: 'Trait', display: 'x2' }
+      ]);
     });
 
     it('ignores disabled movement-multiplier modifiers', () => {
@@ -191,6 +197,27 @@ describe('ModifierCollector - applyMovementModifiers', () => {
       ModifierCollector.applyMovementModifiers(movement, 5, modifiers);
 
       expect(movement.half).toBe(5);
+    });
+  });
+
+  describe('movement derived from Size and speed traits', () => {
+    it.each([
+      ['Hulking with Unnatural Speed', ['unnatural-speed', 'size-hulking'], [10, 20, 30, 60]],
+      ['Scrawny with Unnatural Speed', ['size-scrawny', 'unnatural-speed'], [6, 12, 18, 36]],
+      ['Hulking with Quadruped', ['quadruped', 'size-hulking'], [10, 20, 30, 60]],
+      ['Hulking with both speed traits', ['unnatural-speed', 'size-hulking', 'quadruped'], [20, 40, 60, 120]]
+    ])('%s', (_description, traitKeys, expectedRates) => {
+      const npc = new DeathwatchNPC();
+      npc.characteristics = { ag: { value: 40, base: 40 } };
+      npc.wounds = { value: 0, base: 10, max: 10 };
+      npc.fatigue = { value: 0 };
+      npc.parent = { system: npc, items: traitKeys.map(loadTrait) };
+
+      npc.prepareDerivedData();
+
+      const { half, full, charge, run } = npc.movement;
+      expect([half, full, charge, run]).toEqual(expectedRates);
+      expect(npc.characteristics.ag.mod).toBe(4);
     });
   });
 

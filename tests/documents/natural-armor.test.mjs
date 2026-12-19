@@ -1,5 +1,7 @@
 import { jest } from '@jest/globals';
 import DeathwatchActorBase from '../../src/module/data/actor/base-actor.mjs';
+import DeathwatchNPC from '../../src/module/data/actor/npc.mjs';
+import { FoundryAdapter } from '../../src/module/helpers/foundry-adapter.mjs';
 
 describe('DeathwatchActorBase - Natural Armor', () => {
   let actorBase;
@@ -22,6 +24,8 @@ describe('DeathwatchActorBase - Natural Armor', () => {
   beforeEach(() => {
     jest.clearAllMocks();
   });
+
+  afterEach(() => jest.restoreAllMocks());
 
   describe('getArmorValue', () => {
     it('returns natural armor when no equipped armor item exists', () => {
@@ -115,10 +119,9 @@ describe('DeathwatchActorBase - Natural Armor', () => {
       actorBase.parent.name = 'Test Actor';
 
       // Mock FoundryAdapter methods used by receiveDamage
-      const { FoundryAdapter } = await import('../../src/module/helpers/foundry-adapter.mjs');
-      FoundryAdapter.updateDocument = jest.fn();
-      FoundryAdapter.createChatMessage = jest.fn();
-      FoundryAdapter.showNotification = jest.fn();
+      jest.spyOn(FoundryAdapter, 'updateDocument').mockResolvedValue(undefined);
+      jest.spyOn(FoundryAdapter, 'createChatMessage').mockResolvedValue(undefined);
+      jest.spyOn(FoundryAdapter, 'showNotification').mockImplementation(() => {});
 
       // With ignoresNaturalArmour: damage 20, pen 0, armor 11 (8+3), natural 3
       // Effective armor = 11 - 3 = 8, TB = 3, wounds = 20 - 8 - 3 = 9
@@ -132,5 +135,91 @@ describe('DeathwatchActorBase - Natural Armor', () => {
         { "system.wounds.value": 9 }
       );
     });
+  });
+});
+
+describe('Trait armour through actor preparation and damage', () => {
+  function createNpc(items) {
+    const npc = new DeathwatchNPC();
+    npc.characteristics = { tg: { value: 30, base: 30 } };
+    npc.wounds = { value: 0, base: 30, max: 30 };
+    npc.fatigue = { value: 0 };
+    npc.parent = { id: 'npc', name: 'Target', items, system: npc };
+    npc.prepareDerivedData();
+    return npc;
+  }
+
+  function armorModifier(modifier) {
+    return { effectType: 'armor', modifier, enabled: true };
+  }
+
+  function armorTrait(name, modifier) {
+    return { name, type: 'trait', system: { modifiers: [armorModifier(modifier)] } };
+  }
+
+  beforeEach(() => {
+    jest.spyOn(FoundryAdapter, 'updateDocument').mockImplementation(async (actor, changes) => {
+      actor.system.wounds.value = changes['system.wounds.value'];
+    });
+    jest.spyOn(FoundryAdapter, 'createChatMessage').mockResolvedValue(undefined);
+    jest.spyOn(FoundryAdapter, 'showNotification').mockImplementation(() => {});
+  });
+
+  afterEach(() => jest.restoreAllMocks());
+
+  it.each([
+    ['Armour Plating', 2, true, 'Body', false, 7],
+    ['Armour Plating', 2, true, 'Body', true, 9],
+    ['Machine (4)', 4, true, 'Head', false, 7],
+    ['Machine (4)', 4, true, 'Head', true, 11],
+    ['Natural Armour (3)', 3, true, 'Left Arm', false, 14],
+    ['Natural Armour (3)', 3, true, 'Left Arm', true, 17],
+    ['Armour Plating', 2, false, 'Body', false, 15],
+    ['Armour Plating', 2, false, 'Body', true, 17],
+    ['Machine (4)', 4, false, 'Head', false, 13],
+    ['Machine (4)', 4, false, 'Head', true, 17],
+    ['Natural Armour (3)', 3, false, 'Left Arm', false, 14],
+    ['Natural Armour (3)', 3, false, 'Left Arm', true, 17]
+  ])('%s, trait AP %i, armour equipped %s, %s hit, bypass %s: %i wounds',
+    async (name, traitAP, equipped, location, ignoresNaturalArmour, expectedWounds) => {
+      const suit = {
+        name: 'Carapace',
+        type: 'armor',
+        system: { equipped, body: 8, head: 6, left_arm: 0 }
+      };
+      const npc = createNpc([suit, armorTrait(name, traitAP)]);
+
+      // 20 damage against Toughness Bonus 3 and the armour at the struck location.
+      await npc.receiveDamage({ damage: 20, penetration: 0, location, ignoresNaturalArmour });
+
+      expect(npc.wounds.value).toBe(expectedWounds);
+    }
+  );
+
+  it('keeps equipment and history AP when an attack bypasses a same-named trait', async () => {
+    const trait = armorTrait('Armour Plating', 2);
+    const suit = {
+      name: trait.name,
+      type: 'armor',
+      system: {
+        equipped: true, body: 8, modifiers: [armorModifier(1)], attachedHistories: ['history']
+      }
+    };
+    const history = {
+      id: 'history',
+      name: 'Reinforced',
+      type: 'armor-history',
+      system: { modifiers: [armorModifier(2)] }
+    };
+    const npc = createNpc([trait, suit, history]);
+    npc.prepareDerivedData();
+
+    await npc.receiveDamage({
+      damage: 20, penetration: 2, location: 'Body', ignoresNaturalArmour: true
+    });
+
+    // Worn AP is 11 (8 + 1 + 2), of which 9 remains after penetration.
+    expect(npc.wounds.value).toBe(8);
+    expect(npc.getArmorValue('Body')).toBe(13);
   });
 });

@@ -1,5 +1,7 @@
 import { jest } from '@jest/globals';
 import { ActorConditionsMixin } from '../../src/module/documents/actor-conditions.mjs';
+import { getBlindTestEffect } from '../../src/module/data/item/blind.mjs';
+import { DW_STATUS_EFFECTS } from '../../src/module/helpers/status-effects.mjs';
 
 class MockActor {
   constructor() {
@@ -87,9 +89,7 @@ describe('ActorConditionsMixin', () => {
       { id: 'prone', name: 'Prone', img: 'icons/svg/falling.svg', modifiers: [
         { name: 'Prone Penalty', modifier: -20, effectType: 'characteristic', valueAffected: 'ws' }
       ]},
-      { id: 'blinded', name: 'Blinded', img: 'icons/svg/blind.svg', modifiers: [
-        { name: 'Blinded Penalty', modifier: -30, effectType: 'characteristic', valueAffected: 'ws' }
-      ]},
+      DW_STATUS_EFFECTS.find(effect => effect.id === 'blinded'),
       { id: 'grappled', name: 'Grappled', img: 'icons/svg/net.svg', modifiers: [
         { name: 'Grappled Penalty', modifier: -20, effectType: 'characteristic', valueAffected: 'ws' },
         { name: 'Grappled Penalty', modifier: -20, effectType: 'characteristic', valueAffected: 'bs' }
@@ -205,6 +205,8 @@ describe('ActorConditionsMixin', () => {
     it('enables condition when not set', async () => {
       await actor.toggleStatusEffect('blinded');
       expect(actor.hasCondition('blinded')).toBe(true);
+      expect(actor.system.modifiers).toEqual([]);
+      expect(getBlindTestEffect(actor, 'ws')?.modifier).toBe(-30);
     });
 
     it('disables condition when already set', async () => {
@@ -216,6 +218,7 @@ describe('ActorConditionsMixin', () => {
       await actor.toggleStatusEffect('blinded');
       expect(actor.effects.length).toBe(0);
       expect(actor.hasCondition('blinded')).toBe(false);
+      expect(getBlindTestEffect(actor, 'ws')).toBeNull();
     });
   });
 

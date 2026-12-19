@@ -1,102 +1,71 @@
-import { jest } from '@jest/globals';
 import { ModifierCollector } from '../../src/module/helpers/character/modifier-collector.mjs';
 
 describe('ModifierCollector - Natural Armor', () => {
-  beforeEach(() => {
-    jest.clearAllMocks();
-  });
-
   describe('calculateNaturalArmor', () => {
     it('returns 0 when no armor modifiers from traits exist', () => {
       const modifiers = [
-        { name: 'Enhancement', modifier: 2, effectType: 'armor', source: 'Power Armor', enabled: true }
-      ];
-      const items = [
-        { name: 'Power Armor', type: 'armor', system: { equipped: true } }
+        { modifier: 2, effectType: 'armor', sourceItemType: 'armor', enabled: true }
       ];
 
-      const result = ModifierCollector.calculateNaturalArmor(modifiers, items);
-      expect(result).toBe(0);
+      expect(ModifierCollector.calculateNaturalArmor(modifiers)).toBe(0);
     });
 
     it('returns natural armor value from trait-sourced armor modifiers', () => {
       const modifiers = [
-        { name: 'Natural Armour', modifier: 2, effectType: 'armor', source: 'Natural Armour (2)', enabled: true }
-      ];
-      const items = [
-        { name: 'Natural Armour (2)', type: 'trait', system: { modifiers: [] } }
+        { modifier: 2, effectType: 'armor', sourceItemType: 'trait', enabled: true }
       ];
 
-      const result = ModifierCollector.calculateNaturalArmor(modifiers, items);
-      expect(result).toBe(2);
+      expect(ModifierCollector.calculateNaturalArmor(modifiers)).toBe(2);
     });
 
     it('sums multiple trait-sourced armor modifiers', () => {
       const modifiers = [
-        { name: 'Natural Armour', modifier: 2, effectType: 'armor', source: 'Natural Armour (2)', enabled: true },
-        { name: 'Thick Hide', modifier: 3, effectType: 'armor', source: 'Thick Hide', enabled: true }
-      ];
-      const items = [
-        { name: 'Natural Armour (2)', type: 'trait', system: {} },
-        { name: 'Thick Hide', type: 'trait', system: {} }
+        { modifier: 2, effectType: 'armor', sourceItemType: 'trait', enabled: true },
+        { modifier: 3, effectType: 'armor', sourceItemType: 'trait', enabled: true }
       ];
 
-      const result = ModifierCollector.calculateNaturalArmor(modifiers, items);
-      expect(result).toBe(5);
+      expect(ModifierCollector.calculateNaturalArmor(modifiers)).toBe(5);
     });
 
     it('ignores disabled modifiers', () => {
       const modifiers = [
-        { name: 'Natural Armour', modifier: 2, effectType: 'armor', source: 'Natural Armour (2)', enabled: false }
-      ];
-      const items = [
-        { name: 'Natural Armour (2)', type: 'trait', system: {} }
+        { modifier: 2, effectType: 'armor', sourceItemType: 'trait', enabled: false }
       ];
 
-      const result = ModifierCollector.calculateNaturalArmor(modifiers, items);
-      expect(result).toBe(0);
+      expect(ModifierCollector.calculateNaturalArmor(modifiers)).toBe(0);
     });
 
     it('ignores armor modifiers from non-trait sources', () => {
       const modifiers = [
-        { name: 'Natural Armour', modifier: 2, effectType: 'armor', source: 'Natural Armour (2)', enabled: true },
-        { name: 'Armor Bonus', modifier: 3, effectType: 'armor', source: 'Power Armor', enabled: true }
-      ];
-      const items = [
-        { name: 'Natural Armour (2)', type: 'trait', system: {} },
-        { name: 'Power Armor', type: 'armor', system: { equipped: true } }
+        { modifier: 2, effectType: 'armor', sourceItemType: 'trait', enabled: true },
+        { modifier: 3, effectType: 'armor', sourceItemType: 'armor', enabled: true },
+        { modifier: 1, effectType: 'armor', enabled: true }
       ];
 
-      const result = ModifierCollector.calculateNaturalArmor(modifiers, items);
-      expect(result).toBe(2);
+      expect(ModifierCollector.calculateNaturalArmor(modifiers)).toBe(2);
     });
 
-    it('ignores non-armor effectType modifiers from traits', () => {
+    it('ignores non-armor modifiers from traits', () => {
       const modifiers = [
-        { name: 'Strength Bonus', modifier: 5, effectType: 'characteristic', valueAffected: 'str', source: 'Some Trait', enabled: true }
-      ];
-      const items = [
-        { name: 'Some Trait', type: 'trait', system: {} }
+        { modifier: 5, effectType: 'characteristic', valueAffected: 'str', sourceItemType: 'trait', enabled: true }
       ];
 
-      const result = ModifierCollector.calculateNaturalArmor(modifiers, items);
-      expect(result).toBe(0);
+      expect(ModifierCollector.calculateNaturalArmor(modifiers)).toBe(0);
     });
 
-    it('handles empty modifiers array', () => {
-      const result = ModifierCollector.calculateNaturalArmor([], []);
-      expect(result).toBe(0);
+    it('handles an empty modifier array', () => {
+      expect(ModifierCollector.calculateNaturalArmor([])).toBe(0);
     });
 
-    it('works with Map of items', () => {
-      const modifiers = [
-        { name: 'Natural Armour', modifier: 2, effectType: 'armor', source: 'Natural Armour (2)', enabled: true }
-      ];
-      const itemsMap = new Map();
-      itemsMap.set('trait1', { name: 'Natural Armour (2)', type: 'trait', system: {} });
+    it('uses trait modifiers collected from a Map of items', () => {
+      const items = new Map([['trait1', {
+        name: 'Natural Armour (2)',
+        type: 'trait',
+        system: { modifiers: [{ modifier: '2', effectType: 'armor' }] }
+      }]]);
+      const modifiers = ModifierCollector.collectItemModifiers(items);
 
-      const result = ModifierCollector.calculateNaturalArmor(modifiers, itemsMap);
-      expect(result).toBe(2);
+      expect(ModifierCollector.calculateNaturalArmor(modifiers)).toBe(2);
     });
   });
 });

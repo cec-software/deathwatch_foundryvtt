@@ -17,6 +17,8 @@ import { ModifierCollector } from "../character/modifier-collector.mjs";
 import { flameAttack } from "../../macros/flame-attack.mjs";
 import { getActorFireSelectorState } from './fire-selector.mjs';
 import { describeAmmoMismatch, getAmmoCompatibility } from './ammo-compatibility.mjs';
+import { CHARACTERISTICS } from '../constants/characteristic-constants.mjs';
+import { getBlindTestEffect } from '../../data/item/blind.mjs';
 
 const UNJAM_RECOVERY_DEGREES = 2;
 const UNJAM_BURST_LOSS_DEGREES = 3;
@@ -364,8 +366,9 @@ export class CombatHelper {
     const bsAdv = (advances.simple ? 5 : 0) + (advances.intermediate ? 5 : 0) + (advances.trained ? 5 : 0) + (advances.expert ? 5 : 0);
     const targetNumber = CombatDialogHelper.calculateClearJamTarget(bs, bsAdv);
     const roll = await FoundryAdapter.evaluateRoll('1d100');
-    const success = roll.total <= targetNumber;
-    const degrees = Math.floor(Math.abs(targetNumber - roll.total) / ROLL_CONSTANTS.DEGREES_DIVISOR);
+    const automaticFailure = getBlindTestEffect(actor, CHARACTERISTICS.BS)?.automaticFailure;
+    const success = !automaticFailure && roll.total <= targetNumber;
+    const degrees = automaticFailure ? 0 : Math.floor(Math.abs(targetNumber - roll.total) / ROLL_CONSTANTS.DEGREES_DIVISOR);
     const burstSize = weapon.getFlag?.('deathwatch', 'jammedBurstSize');
     const ammoId = weapon.system.jammedAmmoId;
     const ammo = burstSize > 0 && ammoId ? actor.items.get(ammoId) : null;
@@ -410,7 +413,9 @@ export class CombatHelper {
       degrees, ammoChange, ammoName: ammo?.name, jamLoss
     });
     const speaker = FoundryAdapter.getChatSpeaker(actor);
-    await FoundryAdapter.sendRollToChat(roll, { speaker, flavor });
+    await FoundryAdapter.sendRollToChat(roll, {
+      speaker, flavor: automaticFailure ? `${flavor}<br>Automatic failure: ${automaticFailure}` : flavor
+    });
   }
 
   /**

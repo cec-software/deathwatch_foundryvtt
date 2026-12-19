@@ -6,6 +6,8 @@ import { WeaponUpgradeHelper } from "./weapon-upgrade-helper.mjs";
 import { WeaponModifierCollector } from "./weapon-modifier-collector.mjs";
 import { Sanitizer } from "../sanitizer.mjs";
 import { getActorFireSelectorState } from './fire-selector.mjs';
+import { CHARACTERISTICS } from '../constants/characteristic-constants.mjs';
+import { getBlindTestEffect } from '../../data/item/blind.mjs';
 
 function captureSelectorAttack(actor, weapon, ammoId, autoFire, rofParts) {
   const isSingleShot = CombatDialogHelper.determineRoundsFired(autoFire, rofParts) === 1;
@@ -291,6 +293,7 @@ export class RangedCombatHelper {
     } = options;
 
     const bs = actor.system.characteristics.bs.value || 0;
+    const automaticFailure = getBlindTestEffect(actor, CHARACTERISTICS.BS)?.automaticFailure;
     const roundsFired = CombatDialogHelper.determineRoundsFired(autoFire, rofParts);
 
     const isAccurate = await WeaponQualityHelper.hasQuality(weapon, 'accurate');
@@ -338,7 +341,7 @@ export class RangedCombatHelper {
     const isThrown = weapon.system.class?.toLowerCase() === 'thrown';
     const jamThreshold = CombatDialogHelper.determineJamThreshold(autoFire, isUnreliable);
     const isJammed = !isHorde && !isThrown && !hasLivingAmmo && hitValue >= jamThreshold;
-    let hitsTotal = isJammed ? 0 : CombatDialogHelper.calculateHits(
+    let hitsTotal = isJammed || automaticFailure ? 0 : CombatDialogHelper.calculateHits(
       hitValue, targetNumber, maxHits, autoFire, isScatter, isPointBlank, isStorm, isTwinLinked
     );
 
@@ -385,9 +388,9 @@ export class RangedCombatHelper {
 
     // Build hits breakdown array
     const hitsParts = [];
-    const degreesOfSuccess = isJammed ? 0 : CombatDialogHelper.calculateDegreesOfSuccess(hitValue, targetNumber);
+    const degreesOfSuccess = isJammed || automaticFailure ? 0 : CombatDialogHelper.calculateDegreesOfSuccess(hitValue, targetNumber);
     const isHordeTarget = targetActor && targetActor.type === 'horde';
-    hitsParts.push(`Degrees of Success: ${degreesOfSuccess}`);
+    hitsParts.push(automaticFailure ? `Automatic failure: ${automaticFailure}` : `Degrees of Success: ${degreesOfSuccess}`);
 
     // For multi-shot attacks, show RoF details
     if (roundsFired > 1 && !isJammed) {

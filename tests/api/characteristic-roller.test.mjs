@@ -125,6 +125,22 @@ describe('CharacteristicRoller', () => {
       expect(result).toBe(mockRoll);
     });
 
+    it('automatically fails a direct Ballistic Skill check for the legacy Blind trait', async () => {
+      mockActor.items = [{
+        type: 'trait',
+        name: 'Renamed trait',
+        system: { modifiers: [{
+          _id: 'blind-bs-penalty', modifier: -100, effectType: 'characteristic', valueAffected: 'bs'
+        }] }
+      }];
+      mockRoll.total = 1;
+
+      const roll = await CharacteristicRoller.rollCharacteristic('actor123', 'bs', { skipDialog: true });
+
+      expect(roll.options?.deathwatch?.automaticFailure).toBe('Blind');
+      expect(mockRoll.toMessage.mock.calls[0][0].flavor).toContain('FAILED! (Blind)');
+    });
+
     it('should apply modifiers correctly', async () => {
       const result = await CharacteristicRoller.rollCharacteristic('actor123', 'ag', {
         modifier: 10,

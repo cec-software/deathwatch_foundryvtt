@@ -4,6 +4,8 @@ import { CombatDialogHelper } from "./combat-dialog.mjs";
 import { WeaponQualityHelper } from "./weapon-quality-helper.mjs";
 import { Sanitizer } from "../sanitizer.mjs";
 import { ModifierCollector } from "../character/modifier-collector.mjs";
+import { CHARACTERISTICS } from '../constants/characteristic-constants.mjs';
+import { getBlindTestEffect } from '../../data/item/blind.mjs';
 
 /**
  * Melee combat helper for Weapon Skill tests and close combat attacks.
@@ -163,12 +165,13 @@ export class MeleeCombatHelper {
         .reduce((total, mod) => total + (Number(mod.modifier) || 0), 0)
       : 0;
     const ws = (actor.system.characteristics.ws.value || 0) + targetWeaponSkillBonus;
+    const blindPenalty = getBlindTestEffect(actor, CHARACTERISTICS.WS)?.modifier ?? 0;
     const isDefensive = weapon.system?.attachedQualities?.some(
       q => (typeof q === 'string' ? q : q.id) === 'defensive'
     ) || false;
 
     const { targetNumber, defensivePenalty } = MeleeCombatHelper.buildMeleeModifiers({
-      ws, aim, allOut, charge, calledShot, runningTarget, miscModifier, sizeModifier, isDefensive
+      ws: ws + blindPenalty, aim, allOut, charge, calledShot, runningTarget, miscModifier, sizeModifier, isDefensive
     });
 
     const success = hitValue <= targetNumber;
@@ -186,6 +189,7 @@ export class MeleeCombatHelper {
     const modifierParts = MeleeCombatHelper.buildMeleeModifierParts({
       ws, aim, allOut, charge, calledShot, runningTarget, miscModifier, defensivePenalty, sizeModifier, sizeLabel
     });
+    if (blindPenalty) modifierParts.push(`${blindPenalty} Blind`);
 
     // Build hits breakdown array
     const hitsParts = [];

@@ -1,6 +1,7 @@
 import { RollDialogBuilder } from "./ui/roll-dialog-builder.mjs";
 import { ChatMessageBuilder } from "./ui/chat-message-builder.mjs";
 import { CyberneticHelper } from "./cybernetic-helper.mjs";
+import { getBlindTestEffect } from "../data/item/blind.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 
@@ -42,16 +43,23 @@ export class RollExecutor {
    * @param {number} characteristicValue - Characteristic value to roll against
    * @param {string} label - Characteristic label for display
    * @param {Object} modifiers - Modifier object with difficultyModifier and additionalModifier
+   * @param {string} [charKey] - Characteristic key used to resolve test-specific effects
    * @returns {Promise<Roll>} The evaluated roll
    */
-  static async executeCharacteristicRoll(actor, characteristicValue, label, modifiers) {
-    const targetNum = characteristicValue + modifiers.difficultyModifier + modifiers.additionalModifier;
+  static async executeCharacteristicRoll(actor, characteristicValue, label, modifiers, charKey) {
+    const blind = getBlindTestEffect(actor, charKey);
+    const targetNum = characteristicValue + modifiers.difficultyModifier + modifiers.additionalModifier + (blind?.modifier ?? 0);
     const roll = new Roll('1d100', actor.getRollData());
     await roll.evaluate();
 
     const flavorLabel = `[Characteristic] ${label}`;
     const modifierParts = RollDialogBuilder.buildModifierParts(characteristicValue, label, modifiers);
-    const flavor = RollDialogBuilder.buildResultFlavor(flavorLabel, targetNum, roll, modifierParts);
+    if (blind?.modifier) modifierParts.push(`${blind.modifier} Blind`);
+    if (blind?.automaticFailure) {
+      roll.options ??= {};
+      roll.options.deathwatch = { automaticFailure: blind.automaticFailure };
+    }
+    const flavor = RollDialogBuilder.buildResultFlavor(flavorLabel, targetNum, roll, modifierParts, blind?.automaticFailure);
 
     ChatMessageBuilder.createRollMessage(roll, actor, flavor);
 
@@ -151,7 +159,7 @@ export class RollExecutor {
               }
             }
 
-            return this.executeCharacteristicRoll(actor, selectedValue, selectedLabel, modifiers);
+            return this.executeCharacteristicRoll(actor, selectedValue, selectedLabel, modifiers, charKey);
           }
         },
         {
