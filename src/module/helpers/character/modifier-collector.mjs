@@ -1,5 +1,5 @@
 import { Logger } from "../logger.mjs";
-import { CHARACTERISTIC_CONSTANTS } from "../constants/index.mjs";
+import { ARMOR_FIELDS_BY_HIT_LOCATION, CHARACTERISTIC_CONSTANTS } from "../constants/index.mjs";
 import { isLegacyBlindedModifier, isLegacyBlindTraitModifier } from "../../data/item/blind.mjs";
 
 /**
@@ -34,6 +34,7 @@ export class ModifierCollector {
    * @property {boolean} return[].enabled - Whether modifier is active
    * @property {string} return[].source - Item/trait/chapter that provides the modifier
    * @property {string} [return[].sourceItemType] - Document type of the item that provides the modifier
+   * @property {string} [return[].sourceItemId] - ID of the embedded item that provides the modifier
    * @example
    * const itemsArray = Array.from(actor.items.values());
    * const mods = ModifierCollector.collectAllModifiers(actor, itemsArray);
@@ -122,7 +123,7 @@ export class ModifierCollector {
         Logger.category('CHARACTER.MODIFIERS').debug(`  Found ${item.system.modifiers.length} modifiers on ${item.name}`);
         for (const mod of item.system.modifiers) {
           if (mod.enabled !== false && !(item.type === 'trait' && isLegacyBlindTraitModifier(mod))) {
-            modifiers.push({ ...mod, source: item.name, sourceItemType: item.type });
+            modifiers.push({ ...mod, source: item.name, sourceItemType: item.type, sourceItemId: item.id ?? item._id });
           }
         }
       }
@@ -575,7 +576,7 @@ export class ModifierCollector {
 
     for (const item of itemsArray) {
       if (item?.type === 'armor' && item.system.equipped) {
-        const locations = ['head', 'body', 'left_arm', 'right_arm', 'left_leg', 'right_leg'];
+        const locations = Object.values(ARMOR_FIELDS_BY_HIT_LOCATION);
 
         for (const location of locations) {
           if (item.system[location] !== undefined) {

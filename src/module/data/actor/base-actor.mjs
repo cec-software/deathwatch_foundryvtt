@@ -6,6 +6,8 @@ import { Validation } from '../../helpers/validation.mjs';
 import { Sanitizer } from '../../helpers/sanitizer.mjs';
 import { SkillLoader } from '../../helpers/character/skill-loader.mjs';
 import { ModifierCollector } from '../../helpers/character/modifier-collector.mjs';
+import { applyKrootArmourRestriction } from '../../helpers/character/kroot-armour.mjs';
+import { ARMOR_FIELDS_BY_HIT_LOCATION } from '../../helpers/constants/combat-constants.mjs';
 import { isTouchedByTheFates } from '../item/touched-by-the-fates.mjs';
 import { isLegacyBlindedModifier } from '../item/blind.mjs';
 import { DamageCard } from '../../helpers/ui/damage-card.mjs';
@@ -45,7 +47,11 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
     const itemsArray = this._getItemsArray();
 
     // Collect all modifiers from items, talents, traits, etc.
-    const allModifiers = ModifierCollector.collectAllModifiers(actor, itemsArray);
+    const collectedModifiers = ModifierCollector.collectAllModifiers(actor, itemsArray);
+
+    // Kroot trait eligibility uses current worn AP after armor modifiers.
+    ModifierCollector.applyArmorModifiers(itemsArray, collectedModifiers);
+    const allModifiers = applyKrootArmourRestriction(itemsArray, collectedModifiers, this.gearArmor);
 
     // Apply characteristic modifiers
     ModifierCollector.applyCharacteristicModifiers(this.characteristics, allModifiers);
@@ -60,8 +66,6 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
     ModifierCollector.applyWoundModifiers(this.wounds, allModifiers);
     ModifierCollector.applyFatigueModifiers(this.fatigue, this.characteristics?.tg?.mod || 0);
 
-    // Apply armor modifiers
-    ModifierCollector.applyArmorModifiers(itemsArray, allModifiers);
     this.naturalArmorValue = ModifierCollector.calculateNaturalArmor(allModifiers);
 
     // Apply weapon own modifiers (after characteristics computed)
@@ -189,12 +193,7 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
 
     if (!equippedArmor) return naturalArmor;
 
-    const locationMap = {
-      "Head": "head", "Body": "body",
-      "Right Arm": "right_arm", "Left Arm": "left_arm",
-      "Right Leg": "right_leg", "Left Leg": "left_leg"
-    };
-    const armorField = locationMap[location];
+    const armorField = ARMOR_FIELDS_BY_HIT_LOCATION[location];
     const itemArmor = armorField ? (equippedArmor.system[armorField] || 0) : 0;
     return itemArmor + naturalArmor;
   }

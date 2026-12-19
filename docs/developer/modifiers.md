@@ -45,7 +45,7 @@ Modifier-bearing documents store entries in `system.modifiers`. The numeric valu
 1. **ModifierCollector** (`src/module/helpers/character/modifier-collector.mjs`)
    - For actor-level modifiers (characteristics, skills, wounds, armor, movement, psy rating)
    - Collected once per `prepareDerivedData()` call
-   - Sources: actor.system.modifiers, item modifiers (always-active), active effects
+   - Sources: actor.system.modifiers, modifiers from active items, and active effects
 
 2. **WeaponModifierCollector** (`src/module/helpers/combat/weapon-modifier-collector.mjs`)
    - For weapon-specific modifiers (damage, penetration, range, righteous fury, etc.)
@@ -53,6 +53,8 @@ Modifier-bearing documents store entries in `system.modifiers`. The numeric valu
    - Sources: weapon.system.modifiers, attached upgrades, loaded ammunition
 
 Actor preparation passes an item array to the actor modifier collector. The weapon modifier collector resolves references using `actor.items.get(id)`.
+
+Kroot Physiology suppresses Fieldcraft and Unnatural Perception during actor preparation when worn armour provides more than 3 AP. Individual actors use the highest equipped location AP after armour modifiers. Hordes use `gearArmor`. Natural armour contributes to damage mitigation separately. Older copies of the relevant traits are recognized through their compendium source or original embedded item ID.
 
 ---
 

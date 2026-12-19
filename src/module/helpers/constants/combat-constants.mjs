@@ -34,6 +34,15 @@ export const HIT_LOCATIONS = [
   "Head", "Right Arm", "Left Arm", "Body", "Right Leg", "Left Leg"
 ];
 
+export const ARMOR_FIELDS_BY_HIT_LOCATION = {
+  Head: 'head',
+  Body: 'body',
+  'Right Arm': 'right_arm',
+  'Left Arm': 'left_arm',
+  'Right Leg': 'right_leg',
+  'Left Leg': 'left_leg'
+};
+
 // Range Modifiers (Deathwatch Core p. 252)
 export const RANGE_MODIFIERS = {
   POINT_BLANK: 30,  // <= 2m
