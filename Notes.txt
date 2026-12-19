@@ -109,8 +109,6 @@ Powers:
 Kestrel-9 Notes
 
 
-Need to find a script\macro to set vision for all tokens
-Clicking on talents and other things on the sheet shows them in the chat.  (View description vs acting on it.)
 Can we account for gang up?
 Dead enemies stay in combat tracker?  getting to 
 Sometimes skills from the HUD show as NaN
