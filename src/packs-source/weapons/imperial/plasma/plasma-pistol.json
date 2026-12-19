@@ -20,6 +20,7 @@
     "renown": "Respected",
     "attachedQualities": [{ "id": "volatile" }],
     "description": "<p>Few pistols are deadlier than the plasma pistol, and many ranking Adeptus Astartes find them worth the trouble of acquiring and the risk of using for their sheer efficiency in eliminating foes at close range.</p>",
-    "modifiers": []
+    "modifiers": [],
+    "ammoFamily": "plasma"
   }
 }

@@ -10,6 +10,7 @@
     "quantity": 1,
     "req": 0,
     "renown": "",
-    "description": "<p>A supply of grenades carried by the Battle-Brother. Each grenade weapon draws from this shared pool when thrown. Adjust the capacity to match the number of grenades carried.</p>"
+    "description": "<p>A supply of grenades carried by the Battle-Brother. Each grenade weapon draws from this shared pool when thrown. Adjust the capacity to match the number of grenades carried.</p>",
+    "ammoFamilies": ["grenade", "grenade-launcher"]
   }
 }

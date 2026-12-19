@@ -20,6 +20,7 @@
     "renown": "Respected",
     "attachedQualities": [{ "id": "volatile" }],
     "description": "<p>The most common model of this uncommon technology, plasma guns are often deployed in situations where raw takedown power is required against highly resilient or armoured enemies</p>",
-    "modifiers": []
+    "modifiers": [],
+    "ammoFamily": "plasma"
   }
 }

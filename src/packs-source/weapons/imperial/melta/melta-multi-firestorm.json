@@ -24,6 +24,7 @@
       { "id": "volatile" }
     ],
     "description": "<p></p>",
-    "modifiers": []
+    "modifiers": [],
+    "ammoFamily": "melta"
   }
 }

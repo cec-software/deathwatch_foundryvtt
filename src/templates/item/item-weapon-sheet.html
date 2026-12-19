@@ -99,6 +99,15 @@
                     <input type="text" name="system.clip" value="{{system.clip}}" />
                 </div>
                 <div class="resource">
+                    <label class="resource-label" for="ammo-family-{{item.uuid}}">Ammo Family</label>
+                    <select id="ammo-family-{{item.uuid}}" name="system.ammoFamily" {{#unless editable}}disabled{{/unless}}>
+                        {{selectOptions ammoFamilyOptions selected=system.ammoFamily blank="Unconfigured"}}
+                    </select>
+                    {{#if canCreateAmmoFamily}}
+                    <button type="button" data-action="createAmmoFamily">Create family</button>
+                    {{/if}}
+                </div>
+                <div class="resource">
                     <label class="resource-label">Reload</label>
                     <input type="text" name="system.reload" value="{{system.reload}}" />
                 </div>

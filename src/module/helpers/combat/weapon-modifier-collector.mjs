@@ -1,4 +1,5 @@
 import { getActorFireSelectorState } from './fire-selector.mjs';
+import { getAmmoCompatibility } from './ammo-compatibility.mjs';
 
 /**
  * WeaponModifierCollector
@@ -68,7 +69,7 @@ export class WeaponModifierCollector {
       const selector = getActorFireSelectorState(weapon, actor);
       const ammoId = selector.enabled ? selector.activeAmmoId : this._extractId(weapon.system.loadedAmmo);
       const ammo = actor.items.get(ammoId);
-      if (ammo?.system?.modifiers) {
+      if (ammo?.system?.modifiers && getAmmoCompatibility(weapon, ammo) !== 'incompatible') {
         this._collectFromSource(ammo.system.modifiers, modifiers, context, ammo.name);
       }
     }

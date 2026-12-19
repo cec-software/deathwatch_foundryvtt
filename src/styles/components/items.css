@@ -354,6 +354,16 @@
   color: var(--dw-color-text-primary);
 }
 
+.deathwatch.sheet.item :is(select[name="system.ammoFamily"], multi-select[name="system.ammoFamilies"] select) {
+  color-scheme: dark;
+}
+
+.deathwatch.sheet.item :is(select[name="system.ammoFamily"], multi-select[name="system.ammoFamilies"] select),
+.deathwatch.sheet.item :is(select[name="system.ammoFamily"], multi-select[name="system.ammoFamilies"] select) option {
+  background-color: var(--dw-color-bg-primary);
+  color: var(--dw-color-text-primary);
+}
+
 .deathwatch .ammo-inline img {
   flex: 0 0 18px;
   border: none;

@@ -1,4 +1,5 @@
 import { FIRE_SELECTOR_KEY, getFireSelectorState } from '../../../helpers/combat/fire-selector.mjs';
+import { describeAmmoMismatch, getAmmoCompatibility } from '../../../helpers/combat/ammo-compatibility.mjs';
 
 const pending = new WeakMap();
 const loadRequests = new Map();
@@ -117,6 +118,11 @@ function installAsGM(actor, weaponId, ammoId, requester, requestId) {
       return fail(`${weapon.name} already has ammunition loaded.`);
     }
     if (ammo?.type !== 'ammunition') return fail('Ammunition must be in your inventory to load it.');
+    const compatibility = getAmmoCompatibility(weapon, ammo);
+    if (compatibility === 'unconfigured') {
+      return fail('Set Ammo Family on the weapon and Fits on the ammunition before loading.');
+    }
+    if (compatibility === 'incompatible') return fail(describeAmmoMismatch(weapon, ammo));
     if (state.enabled && (weapon.system.class?.toLowerCase() === 'thrown'
       || ['', '-', '—'].includes(weapon.system.clip?.trim() ?? ''))) {
       return fail('Fire Selector requires a clip-fed weapon.');
@@ -143,6 +149,10 @@ export function selectMagazine(actor, weapon, ammoId) {
   return serialize(actor, async () => {
     const { enabled, magazineIds } = getFireSelectorState(weapon, actor.items);
     if (!enabled || !magazineIds.includes(ammoId)) return false;
+    const ammo = actor.items.get(ammoId);
+    if (getAmmoCompatibility(weapon, ammo) === 'incompatible') {
+      return warn(describeAmmoMismatch(weapon, ammo));
+    }
     if (weapon.system.fireSelectorAmmoIds?.length) {
       await weapon.update({ 'system.loadedAmmo': ammoId });
     } else {

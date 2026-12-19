@@ -28,6 +28,7 @@
         "effectType": "weapon-range",
         "enabled": true
       }
-    ]
+    ],
+    "ammoFamilies": ["bolt"]
   }
 }

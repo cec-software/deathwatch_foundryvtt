@@ -16,6 +16,7 @@ import { WeaponModifierCollector } from "./weapon-modifier-collector.mjs";
 import { ModifierCollector } from "../character/modifier-collector.mjs";
 import { flameAttack } from "../../macros/flame-attack.mjs";
 import { getActorFireSelectorState } from './fire-selector.mjs';
+import { describeAmmoMismatch, getAmmoCompatibility } from './ammo-compatibility.mjs';
 
 /**
  * Main combat helper providing attack resolution, damage application, and combat utilities.
@@ -869,6 +870,11 @@ export class CombatHelper {
       if (selector.enabled) {
         const validation = CombatDialogHelper.validateWeaponForAttack(weapon, actor);
         if (!validation.valid) return ui.notifications.warn(validation.message);
+      } else if (weapon.system.loadedAmmo) {
+        const ammo = actor.items.get(weapon.system.loadedAmmo);
+        if (getAmmoCompatibility(weapon, ammo) === 'incompatible') {
+          return ui.notifications.warn(describeAmmoMismatch(weapon, ammo));
+        }
       }
       const dmg = weapon.system.effectiveDamage || weapon.system.dmg;
       if (!dmg) {

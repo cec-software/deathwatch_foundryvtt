@@ -19,6 +19,7 @@
     "req": 35,
     "renown": "Famed",
     "description": "<p>The Infernus pistol represents specialised and ancient technology, almost impossible for even the Adeptus Astartes to recreate. Mere handfuls exist in any sector, and they are found only in the hands of Battle-Brothers who have proven themselves worthy of such a profoundly rare weapon. This is a favoured weapon of the Blood Angels Chapter.</p>",
-    "modifiers": []
+    "modifiers": [],
+    "ammoFamily": "melta"
   }
 }

@@ -20,6 +20,7 @@
     "renown": "Respected",
     "attachedQualities": [{ "id": "proven", "value": "3" }],
     "description": "<p>Las technology is generally of little interest to the Adeptus Astartes, who have access to more powerful weapons and do not answer to the Departmento Munitorum for their ammunition costs. The Lascannon is the exception. These guns use huge power packs that provide enough energy to punch holes in the thickest armour even at extreme ranges. Lascannons require separate power packs, which the Space Marines usually affix to their backpack generators.</p>",
-    "modifiers": []
+    "modifiers": [],
+    "ammoFamily": "las"
   }
 }

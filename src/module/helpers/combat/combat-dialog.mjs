@@ -1,6 +1,7 @@
 import { AIM_MODIFIERS, RATE_OF_FIRE_MODIFIERS, COMBAT_PENALTIES, SIZE_HIT_MODIFIERS, ROLL_CONSTANTS } from "../constants/index.mjs";
 import { Sanitizer } from "../sanitizer.mjs";
 import { getActorFireSelectorState } from './fire-selector.mjs';
+import { describeAmmoMismatch, getAmmoCompatibility } from './ammo-compatibility.mjs';
 
 export class CombatDialogHelper {
 
@@ -208,6 +209,9 @@ export class CombatDialogHelper {
           return { valid: false, message: `${safeWeaponName} ${reason}!` };
         }
         const loadedAmmo = actor.items.get(ammoId);
+        if (getAmmoCompatibility(weapon, loadedAmmo) === 'incompatible') {
+          return { valid: false, message: describeAmmoMismatch(weapon, loadedAmmo) };
+        }
         if (!(loadedAmmo?.system.capacity?.value > 0)) {
           return { valid: false, message: `${safeWeaponName} is out of ammunition!` };
         }

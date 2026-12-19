@@ -14,6 +14,8 @@ Use an embedded item ID when referring to one concrete instance owned by an acto
 
 Use a source UUID or recorded Foundry provenance when tracking a copy back to its source. The [compendium updater](migration-system.md) uses that relationship to review changes to imported copies. Keep source IDs stable in the pack.
 
+For ammunition compatibility, weapons store a single `system.ammoFamily` key and ammunition stores the list `system.ammoFamilies`. Built-in labels and the world setting for custom labels are in the [compatibility helper](../../src/module/helpers/combat/ammo-compatibility.mjs). These keys are shared by all compatible weapon models. `loadedAmmo` still identifies one inventory item. The load handler requires a family match when installing ammunition. For installed ammunition, combat and Fire Selector block a known mismatch and tolerate missing assignments during compendium review.
+
 - [Base item DataModel](../../src/module/data/item/base-item.mjs)
 - [Weapon quality DataModel](../../src/module/data/item/weapon-quality.mjs) and [quality lookup](../../src/module/helpers/combat/weapon-quality-helper.mjs)
 - [Weapon upgrade lookup](../../src/module/helpers/combat/weapon-upgrade-helper.mjs) and [weapon modifier collection](../../src/module/helpers/combat/weapon-modifier-collector.mjs)

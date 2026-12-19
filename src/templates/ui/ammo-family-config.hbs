@@ -1,0 +1,81 @@
+<section class="standard-form scrollable">
+  {{#if canView}}
+    <fieldset>
+      <legend>Custom families</legend>
+      {{#if canEdit}}
+        <div class="form-group">
+          <label for="deathwatch-ammo-family-name">Family name</label>
+          <div class="form-fields">
+            <input id="deathwatch-ammo-family-name" name="familyName" type="text" placeholder="New family name">
+            <button type="submit"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      {{else}}
+        <p class="hint">The active GM can edit custom families.</p>
+      {{/if}}
+      {{#if custom.length}}
+        <table>
+          <thead><tr><th>Family</th><th>Assigned items</th>{{#if canEdit}}<th>Actions</th>{{/if}}</tr></thead>
+          <tbody>
+            {{#each custom}}
+              <tr>
+                <th scope="row">{{label}}</th>
+                <td>
+                  {{#if references.length}}
+                    <details>
+                      <summary>{{references.length}}</summary>
+                      <ul>
+                        {{#each references}}
+                          <li>{{name}} · {{location}}</li>
+                        {{/each}}
+                      </ul>
+                    </details>
+                  {{else}}0{{/if}}
+                </td>
+                {{#if ../canEdit}}
+                  <td>
+                    <button type="button" data-action="renameFamily" data-family-key="{{key}}" aria-label="Rename {{label}}" title="Rename">
+                      <i class="fa-solid fa-pen"></i>
+                    </button>
+                    <button type="button" data-action="deleteFamily" data-family-key="{{key}}" aria-label="Delete {{label}}"
+                      {{#if references.length}}disabled title="Reassign the items using this family first"{{else}}title="Delete"{{/if}}>
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </td>
+                {{/if}}
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      {{else}}
+        <p class="hint">No custom ammo families.</p>
+      {{/if}}
+    </fieldset>
+    <fieldset>
+      <legend>Built-in families</legend>
+      <ul>
+        {{#each builtIn}}
+          <li>
+            {{#if references.length}}
+              <details>
+                <summary>{{label}} ({{references.length}})</summary>
+                <ul>
+                  {{#each references}}
+                    <li>{{name}} · {{location}}</li>
+                  {{/each}}
+                </ul>
+              </details>
+            {{else}}
+              {{label}}
+            {{/if}}
+          </li>
+        {{/each}}
+      </ul>
+    </fieldset>
+    <footer class="form-footer">
+      <button type="button" data-action="refresh"><i class="fa-solid fa-arrows-rotate"></i> Refresh assignments</button>
+    </footer>
+  {{else}}
+    <p class="hint">A GM must open Ammo Families.</p>
+  {{/if}}
+</section>

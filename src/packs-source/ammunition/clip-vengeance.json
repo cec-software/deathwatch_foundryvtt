@@ -36,6 +36,7 @@
         "effectType": "premature-detonation",
         "enabled": true
       }
-    ]
+    ],
+    "ammoFamilies": ["bolt"]
   }
 }

@@ -3,6 +3,8 @@ import { CategoryLoggingConfig } from '../ui/category-logging-config.mjs';
 import { TAHSkillSelector, DEFAULT_TAH_SKILLS } from '../token-action-hud/skill-selector.mjs';
 import { ContentMigrationApp } from '../ui/content-migration-app.mjs';
 import { LAST_REVIEWED_SETTING } from '../migrations/content-runner.mjs';
+import { CUSTOM_AMMO_FAMILIES_SETTING } from '../helpers/combat/ammo-compatibility.mjs';
+import { AmmoFamilyConfig } from '../ui/ammo-family-config.mjs';
 
 /**
  * Registers all world and client settings for the Deathwatch system.
@@ -12,6 +14,16 @@ export class SettingsRegistrar {
    * Register all system settings
    */
   static register() {
+    game.settings.register('deathwatch', CUSTOM_AMMO_FAMILIES_SETTING, {
+      scope: 'world', config: false, type: Object, default: {}
+    });
+    game.settings.registerMenu('deathwatch', 'ammoFamilies', {
+      name: 'Ammo Families',
+      label: 'Manage Ammo Families',
+      icon: 'fas fa-list',
+      type: AmmoFamilyConfig,
+      restricted: true
+    });
     game.settings.register('deathwatch', LAST_REVIEWED_SETTING, {
       scope: 'world', config: false, type: String, default: ''
     });

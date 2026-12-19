@@ -23,6 +23,7 @@
       { "id": "tearing" }
     ],
     "description": "<p>An assault cannon is a massive, brutal weapon with a ring of rotating barrels that spray explosive shells at terrifying speed and velocity. This weapon’s incredible firepower can shred troops or vehicles even more efficiently than a heavy bolter, although its size and weight somewhat preclude manportability. The Adeptus Astartes circumvent that limitation by commonly employing them on Terminators.</p>",
-    "modifiers": []
+    "modifiers": [],
+    "ammoFamily": "assault-cannon"
   }
 }
