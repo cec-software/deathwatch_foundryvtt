@@ -33,6 +33,24 @@ Open **Game Settings → Configure Settings → Deathwatch → Manage Ammo Famil
 
 For existing compendium copies, use [Compendium Item Updates](../developer/migration-system.md) to apply the family assignments. The review preserves loaded items and remaining rounds. Previously installed, unclassified loads can still be used during the update. Once both items have a family, a mismatch blocks attacks and suppresses the ammunition's modifiers. Unload the item or correct its family to resolve a mismatch.
 
+## Weapon Jams and Unjam
+
+A ranged weapon normally jams on a natural **96–100** for a single shot or **94–100** for semi-auto and full-auto bursts. **Unreliable** weapons jam on **91–100** in any mode. When a **Reliable** weapon would jam, it jams only if a follow-up d10 rolls a 10. A jammed attack scores zero hits and immediately spends one round or charge if the weapon tracks ammo.
+
+Choose **Unjam** on the jammed weapon and make a **Ballistic Skill Test**. The attempt costs a **Full Action**, which the table tracks. Success clears the jam and reseats the feed as part of that action. Failure leaves the weapon jammed. In tracked combat, you can retry starting next round. Chat shows the action, result, degrees, and ammo loss or recovery.
+
+The ammo outcomes apply when the jam recorded a round or charge spent.
+
+| Unjam result | Ammunition |
+| --- | --- |
+| 2+ degrees of success | Recover the one round or charge spent when the weapon jammed, up to the supply's capacity. |
+| 0–1 degrees of success | Lose the selected shot or burst in total, counting the round or charge already spent when the weapon jammed. |
+| 0 degrees of failure | No additional loss. |
+| 1–2 degrees of failure | Lose one additional round or charge per degree, capped at the shot or burst size. |
+| 3+ degrees of failure | Lose the full selected burst in addition to the round or charge spent at the jam. For a single shot, lose one additional round or charge. |
+
+Unjam applies ammo changes to the original feed, including a backpack supply or the magazine that jammed before you switched the Fire Selector. Losses are limited to the ammo available. For example, a five-round burst jam leaves a full 250-round backpack at 249. Clearing it with one degree of success leaves 245. If the first Unjam attempt instead fails with three degrees of failure, the pack drops to 244 and the weapon stays jammed.
+
 ## Cover
 
 The GM decides whether cover protects the target from the shooter's angle and how many Armour Points (AP) it provides to each protected location. Foundry walls and scenery serve as visual references for that ruling.
