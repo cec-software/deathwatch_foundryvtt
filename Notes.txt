@@ -7,7 +7,6 @@ Damage and Criticals
 Skills:
 
 Traits
-    TODO: Suppress Fieldcraft and Unnatural Perception for Kroot with armour above 3 AP. Test 3 AP and 4 AP, changing equipped armour, and existing Kroot actor copies. Preserve the three +10 Fieldcraft skill bonuses when eligible (Mark of the Xenos p. 15).
 
 Talents:
     TODO: Scope weapon damage modifiers to attack type. Crushing Blow gives +2 melee damage and Mighty Shot gives +2 ranged damage. Add an attack type restriction and test both talents with melee and ranged attacks, including actors with both talents.
