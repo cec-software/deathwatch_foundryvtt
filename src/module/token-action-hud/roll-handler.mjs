@@ -6,6 +6,8 @@
  */
 
 import { RollExecutor } from '../helpers/roll-executor.mjs';
+import { SkillHelper } from '../helpers/character/skill-helper.mjs';
+import { DWConfig } from '../helpers/config.mjs';
 import { CombatHelper } from '../helpers/combat/combat.mjs';
 import { CombatRouter } from '../helpers/combat/combat-router.mjs';
 import { PsychicCombatHelper } from '../helpers/combat/psychic-combat.mjs';
@@ -128,19 +130,14 @@ export function createRollHandler(BaseRollHandler, rollExecutor = RollExecutor, 
      * @private
      */
     async _handleSkillAction(skillKey) {
-      // Handle both object format (actual system) and array format (tests)
-      let skill;
-      if (Array.isArray(this.actor.system.skills)) {
-        skill = this.actor.system.skills.find(s => s.key === skillKey);
-      } else {
-        skill = this.actor.system.skills?.[skillKey];
-      }
-
+      const { skills, characteristics } = this.actor.system;
+      const isLegacy = Array.isArray(skills);
+      const skill = isLegacy ? skills.find(s => s.key === skillKey) : skills?.[skillKey];
       if (!skill) return;
 
-      // Use label or name depending on which exists
-      const skillName = skill.label || skill.name || skillKey;
-      await rollExecutor.showSkillDialog(this.actor, skill, skillName, skill.total || 0);
+      const label = skill.label || skill.name || DWConfig.Skills[skillKey] || skillKey;
+      const total = isLegacy ? skill.total || 0 : SkillHelper.calculateSkillTarget(skill, characteristics);
+      await rollExecutor.showSkillDialog(this.actor, skill, label, total);
     }
 
     /**
@@ -283,8 +280,9 @@ export function initializeRollHandler(coreModule) {
         return;
       }
 
-      // Delegate to existing method
-      await RollExecutor.showSkillDialog(this.actor, skill, skill.label, skill.total);
+      const label = skill.label || DWConfig.Skills[skillKey] || skillKey;
+      const total = SkillHelper.calculateSkillTarget(skill, this.actor.system.characteristics);
+      await RollExecutor.showSkillDialog(this.actor, skill, label, total);
     }
 
     /**

@@ -111,9 +111,7 @@ Kestrel-9 Notes
 
 Can we account for gang up?
 Sometimes skills from the HUD show as NaN
-You can place grenades in bolt pistols?
 Righteous Fury should not be rolling on hordes
-Unjamming and backpack ammo
 Clicking on Force Channel he ccould not do it.
 Need to build an adventure for use with cohesion
 

@@ -5,6 +5,8 @@ import { FoundryAdapter } from "../helpers/foundry-adapter.mjs";
 import { FireHelper } from "../helpers/combat/fire-helper.mjs";
 import { Logger } from "../helpers/logger.mjs";
 import { RollExecutor } from "../helpers/roll-executor.mjs";
+import { SkillHelper } from "../helpers/character/skill-helper.mjs";
+import { DWConfig } from "../helpers/config.mjs";
 import { CombatHelper } from "../helpers/combat/combat.mjs";
 import { CombatRouter } from "../helpers/combat/combat-router.mjs";
 import { ForceChannel } from "../helpers/combat/force-channel.mjs";
@@ -298,14 +300,17 @@ async function _handleWeaponAction(actor, decoded) {
  */
 async function _handleSkillAction(actor, decoded) {
   const skillKey = decoded.id;
-  const skill = actor.system.skills?.find(s => s.key === skillKey);
+  const { skills, characteristics } = actor.system;
+  const isLegacy = Array.isArray(skills);
+  const skill = isLegacy ? skills.find(s => s.key === skillKey) : skills?.[skillKey];
 
   if (!skill) {
     return; // Fail silently - skill not found
   }
 
-  // Delegate to RollExecutor (same signature as RollHandler line 126)
-  await RollExecutor.showSkillDialog(actor, skill, skill.label, skill.total);
+  const label = skill.label || DWConfig.Skills[skillKey] || skillKey;
+  const total = isLegacy ? skill.total : SkillHelper.calculateSkillTarget(skill, characteristics);
+  await RollExecutor.showSkillDialog(actor, skill, label, total);
 }
 
 /**
