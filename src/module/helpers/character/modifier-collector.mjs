@@ -471,15 +471,15 @@ export class ModifierCollector {
    *
    * Calculates movement rates based on:
    * 1. Base movement = AG Bonus
-   * 2. Movement multipliers (e.g., Unnatural Speed x2)
-   * 3. Flat movement modifiers (e.g., +2 from Sprint talent)
+   * 2. Flat adjustments to the movement bonus (e.g., +1 from Size (Hulking))
+   * 3. Movement multipliers (e.g., Quadruped and Unnatural Speed)
    * 4. Movement restrictions (e.g., Terminator Armor cannot Run)
    *
    * Standard movement rates:
-   * - Half Action: AG Bonus
-   * - Full Action: AG Bonus × 2
-   * - Charge: AG Bonus × 3
-   * - Run: AG Bonus × 6
+   * - Half Action: adjusted movement bonus
+   * - Full Action: adjusted movement bonus × 2
+   * - Charge: adjusted movement bonus × 3
+   * - Run: adjusted movement bonus × 6
    *
    * Movement restrictions set specific rates to "N/A" (e.g., Terminator Armor
    * cannot Run, so movement.run = "N/A").
@@ -500,19 +500,7 @@ export class ModifierCollector {
   static applyMovementModifiers(movement, agBonus, modifiers) {
     if (!movement) return;
 
-    // Apply movement-multiplier first (e.g., Unnatural Speed doubles AG Bonus)
-    let effectiveAgBonus = agBonus;
     const appliedMods = [];
-
-    for (const mod of modifiers) {
-      if (mod.enabled !== false && mod.effectType === 'movement-multiplier') {
-        const multiplier = parseInt(mod.modifier) || 1;
-        const added = agBonus * (multiplier - 1);
-        effectiveAgBonus += added;
-        appliedMods.push({ name: mod.name, value: added, source: mod.source, display: `x${multiplier}` });
-      }
-    }
-
     let bonus = 0;
 
     for (const mod of modifiers) {
@@ -523,11 +511,20 @@ export class ModifierCollector {
       }
     }
 
-    const base = effectiveAgBonus + bonus;
-    movement.half = base;
-    movement.full = base * 2;
-    movement.charge = base * 3;
-    movement.run = base * 6;
+    let movementBonus = agBonus + bonus;
+    for (const mod of modifiers) {
+      if (mod.enabled !== false && mod.effectType === 'movement-multiplier') {
+        const multiplier = parseInt(mod.modifier) || 1;
+        const added = movementBonus * (multiplier - 1);
+        movementBonus += added;
+        appliedMods.push({ name: mod.name, value: added, source: mod.source, display: `x${multiplier}` });
+      }
+    }
+
+    movement.half = movementBonus;
+    movement.full = movementBonus * 2;
+    movement.charge = movementBonus * 3;
+    movement.run = movementBonus * 6;
     movement.bonus = bonus;
     movement.modifiers = appliedMods;
 

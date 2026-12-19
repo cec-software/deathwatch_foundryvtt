@@ -30,7 +30,8 @@ Modifier-bearing documents store entries in `system.modifiers`. The numeric valu
 - `wounds` — Max wounds adjustment
 - `armor` — Armor bonus (all locations or specific location)
 - `psy-rating` — Psy Rating modifier
-- `movement` — Half/Full/Charge/Run movement modifier
+- `movement` — Flat adjustment to the Agility Bonus used for movement, including Size
+- `movement-multiplier` — Multiplies the adjusted movement bonus. Multipliers such as Quadruped and Unnatural Speed compound before Half, Full, Charge, and Run are calculated.
 - `movement-restriction` — Sets max movement type (e.g., "half" restricts to Half Action moves)
 - `psychic-test` — Modifier to Focus Power tests
 - `no-perils` — Suppresses Perils of the Warp (e.g., Psychic Hood)
