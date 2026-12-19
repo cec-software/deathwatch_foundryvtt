@@ -3,6 +3,7 @@ import { DWConfig } from "../helpers/config.mjs";
 import { CombatHelper } from "../helpers/combat/combat.mjs";
 import { ModifierHelper } from "../helpers/character/modifiers.mjs";
 import { RollExecutor } from "../helpers/roll-executor.mjs";
+import { SkillHelper } from "../helpers/character/skill-helper.mjs";
 import { ItemHandlers } from "../helpers/ui/item-handlers.mjs";
 import { ChatMessageBuilder } from "../helpers/ui/chat-message-builder.mjs";
 import { ModeHelper } from "../helpers/mode-helper.mjs";
@@ -411,11 +412,7 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
       return;
     }
 
-    const characteristic = this.actor.system.characteristics[skill.characteristic];
-    const baseCharValue = characteristic ? characteristic.value : 0;
-    const effectiveChar = skill.trained ? baseCharValue : Math.floor(baseCharValue / 2);
-    const skillBonus = skill.expert ? 20 : (skill.mastered ? 10 : 0);
-    const skillTotal = effectiveChar + skillBonus + (skill.modifier || 0) + (skill.modifierTotal || 0);
+    const skillTotal = SkillHelper.calculateSkillTarget(skill, this.actor.system.characteristics);
 
     return RollExecutor.showSkillDialog(this.actor, skill, label, skillTotal);
   }

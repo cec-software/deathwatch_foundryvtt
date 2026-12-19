@@ -3,7 +3,7 @@
  */
 export class SkillHelper {
   /**
-   * Calculate skill total for display.
+   * Calculate the skill total before collected skill modifiers.
    * @param {Object} skill - The skill object
    * @param {Object} characteristics - The actor's characteristics
    * @returns {number} The calculated skill total
@@ -14,6 +14,16 @@ export class SkillHelper {
     const effectiveChar = skill.trained ? baseCharValue : Math.floor(baseCharValue / 2);
     const skillBonus = skill.expert ? 20 : (skill.mastered ? 10 : 0);
 
-    return effectiveChar + skillBonus + skill.modifier;
+    return effectiveChar + skillBonus + (skill.modifier || 0);
+  }
+
+  /**
+   * Calculate the skill target before situational roll modifiers.
+   * @param {Object} skill - The actor's prepared skill
+   * @param {Object} characteristics - The actor's characteristics
+   * @returns {number} The skill target including collected skill modifiers
+   */
+  static calculateSkillTarget(skill, characteristics) {
+    return this.calculateSkillTotal(skill, characteristics) + (skill.modifierTotal || 0);
   }
 }

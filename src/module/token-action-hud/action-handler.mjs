@@ -12,6 +12,7 @@ import {
   CHARACTERISTIC_LABELS
 } from "../helpers/constants/characteristic-constants.mjs";
 import { getActorFireSelectorState } from '../helpers/combat/fire-selector.mjs';
+import { SkillHelper } from '../helpers/character/skill-helper.mjs';
 
 function getSelectorAmmoDisplay(actor, weapon) {
   const state = getActorFireSelectorState(weapon, actor);
@@ -595,19 +596,7 @@ export function initializeActionHandler(coreModule) {
         .map(([key, skill]) => {
           // Get label from config
           const label = game.deathwatch.config.Skills[key] || key;
-          // Calculate total using system's skill helper
-          const characteristic =
-            actor.system.characteristics[skill.characteristic];
-          const baseCharValue = characteristic ? characteristic.value : 0;
-          const effectiveChar = skill.trained
-            ? baseCharValue
-            : Math.floor(baseCharValue / 2);
-          const skillBonus = skill.expert ? 20 : skill.mastered ? 10 : 0;
-          const total =
-            effectiveChar +
-            skillBonus +
-            (skill.modifier || 0) +
-            (skill.modifierTotal || 0);
+          const total = SkillHelper.calculateSkillTarget(skill, actor.system.characteristics);
 
           return { key, label, total };
         });
@@ -643,19 +632,7 @@ export function initializeActionHandler(coreModule) {
         .map(([key, skill]) => {
           // Get label from config
           const label = game.deathwatch.config.Skills[key] || key;
-          // Calculate total using system's skill helper
-          const characteristic =
-            actor.system.characteristics[skill.characteristic];
-          const baseCharValue = characteristic ? characteristic.value : 0;
-          const effectiveChar = skill.trained
-            ? baseCharValue
-            : Math.floor(baseCharValue / 2);
-          const skillBonus = skill.expert ? 20 : skill.mastered ? 10 : 0;
-          const total =
-            effectiveChar +
-            skillBonus +
-            (skill.modifier || 0) +
-            (skill.modifierTotal || 0);
+          const total = SkillHelper.calculateSkillTarget(skill, actor.system.characteristics);
 
           return { key, label, total };
         });

@@ -1,5 +1,60 @@
 import { jest } from '@jest/globals';
 
+describe('Token Action HUD skill roll', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  test.each(['direct', 'GM-routed'])('%s HUD roll posts the calculated Awareness target', async (route) => {
+    const hud = await import('../../src/module/token-action-hud/roll-handler.mjs');
+    const { SkillLoader } = await import('../../src/module/helpers/character/skill-loader.mjs');
+    hud.initializeRollHandler({ api: { RollHandler: class {} } });
+    const handler = new hud.RollHandler();
+    const skills = SkillLoader.loadSkills({ awareness: { trained: true, mastered: true, modifier: 3 } });
+    skills.awareness.modifierTotal = 5;
+    const actor = {
+      id: 'test-marine',
+      system: { skills, characteristics: { per: { value: 42 } } },
+      testUserPermission: () => true,
+      getRollData: () => ({})
+    };
+    handler.actor = actor;
+
+    jest.spyOn(foundry.applications.api.DialogV2, 'wait').mockImplementation(({ buttons }) =>
+      buttons[0].callback(null, null, {
+        element: {
+          querySelector: selector => ({ value: selector === '#difficulty-select' ? 'challenging' : '' })
+        }
+      })
+    );
+    const toMessage = jest.fn();
+    jest.spyOn(globalThis, 'Roll').mockImplementation(() => ({
+      total: 30,
+      evaluate: async () => {},
+      toMessage
+    }));
+
+    if (route === 'direct') {
+      await handler.handleActionClick(null, 'skill|awareness');
+    } else {
+      const { handleTAHSocketAction } = await import('../../src/module/init/socket.mjs');
+      const originalGame = globalThis.game;
+      try {
+        globalThis.game = {
+          ...originalGame,
+          user: { isGM: true },
+          actors: new Map([[actor.id, actor]])
+        };
+        await handleTAHSocketAction({ actorId: actor.id, encodedValue: 'skill|awareness' });
+      } finally {
+        globalThis.game = originalGame;
+      }
+    }
+
+    expect(toMessage).toHaveBeenCalledWith(expect.objectContaining({
+      flavor: expect.stringContaining('[Skill] Awareness - Target: 60')
+    }));
+  });
+});
+
 describe('RollHandler', () => {
   let RollHandler;
   let mockToken;
