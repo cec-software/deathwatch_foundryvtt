@@ -19,6 +19,7 @@
     "req": 1,
     "renown": "",
     "description": "<p>Krak grenades and missiles use concentrated explosives to punch holes in armoured targets such as vehicles or bunkers. The powerful detonations do not produce a blast effect however, making them impractical for use against most infantry or moving targets.</p>",
-    "modifiers": []
+    "modifiers": [],
+    "ammoFamily": "grenade"
   }
 }

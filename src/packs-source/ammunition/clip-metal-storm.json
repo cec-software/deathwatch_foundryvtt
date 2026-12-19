@@ -36,6 +36,7 @@
         "effectType": "weapon-blast",
         "enabled": true
       }
-    ]
+    ],
+    "ammoFamilies": ["bolt"]
   }
 }

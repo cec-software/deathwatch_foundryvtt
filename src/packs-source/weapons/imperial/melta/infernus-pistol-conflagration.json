@@ -19,6 +19,7 @@
     "req": 35,
     "renown": "Distinguished",
     "description": "<p>These powerful weapons are the pistol-sized siblings of the conflagration meltaguns. Like their larger siblings, these weapons trade increased power usage for higher penetration and damage yield. These weapons are favorite of many Space Marines of the Salamanders Chapter seconded to the Deathwatch.</p>",
-    "modifiers": []
+    "modifiers": [],
+    "ammoFamily": "melta"
   }
 }

@@ -35,6 +35,15 @@
         <div class="tab attributes" data-group="primary" data-tab="attributes">
             <div class="grid grid-2col">
                 <div class="resource">
+                    <label class="resource-label" for="ammo-fits-{{item.uuid}}">Fits</label>
+                    <multi-select id="ammo-fits-{{item.uuid}}" name="system.ammoFamilies" {{#unless editable}}disabled{{/unless}}>
+                        {{selectOptions ammoFamilyOptions selected=system.ammoFamilies}}
+                    </multi-select>
+                    {{#if canCreateAmmoFamily}}
+                    <button type="button" data-action="createAmmoFamily">Create family</button>
+                    {{/if}}
+                </div>
+                <div class="resource">
                     <label class="resource-label">Capacity (Max)</label>
                     <input type="number" name="system.capacity.max" value="{{system.capacity.max}}" data-dtype="Number" />
                 </div>

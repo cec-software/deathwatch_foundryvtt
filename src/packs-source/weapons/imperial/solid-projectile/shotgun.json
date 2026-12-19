@@ -20,6 +20,7 @@
     "renown": "",
     "attachedQualities": [{ "id": "reliable" }, { "id": "scatter" }],
     "description": "<p>Astartes combat shotgun.</p>",
-    "modifiers": []
+    "modifiers": [],
+    "ammoFamily": "shotgun"
   }
 }

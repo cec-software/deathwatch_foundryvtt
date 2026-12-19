@@ -3,6 +3,7 @@ import { DeathwatchItemSheetV2 } from '../../src/module/sheets/item-sheet-v2.mjs
 import { MODIFIER_TYPES } from '../../src/module/helpers/constants/modifier-constants.mjs';
 import DeathwatchWeapon from '../../src/module/data/item/weapon.mjs';
 import { WeaponQualityHelper } from '../../src/module/helpers/combat/weapon-quality-helper.mjs';
+import { CUSTOM_AMMO_FAMILIES_SETTING } from '../../src/module/helpers/combat/ammo-compatibility.mjs';
 
 describe('DeathwatchItemSheetV2', () => {
   let sheet;
@@ -33,6 +34,36 @@ describe('DeathwatchItemSheetV2', () => {
     sheet = Object.create(DeathwatchItemSheetV2.prototype);
     sheet.item = mockItem;
     sheet.document = mockItem;
+  });
+
+  it('creates a shared family from the weapon sheet and reuses it on the ammo sheet', async () => {
+    let customFamilies = {};
+    const activeGM = game.user.isActiveGM;
+    game.user.isActiveGM = true;
+    Object.defineProperty(sheet, 'isEditable', { value: true });
+    const dialog = jest.spyOn(foundry.applications.api.DialogV2, 'prompt').mockResolvedValue('Grav Cell');
+    const getSetting = game.settings.get.getMockImplementation();
+    const setSetting = game.settings.set.getMockImplementation();
+    game.settings.get.mockImplementation(() => customFamilies);
+    game.settings.set.mockImplementation(async (_scope, _key, value) => { customFamilies = value; });
+    try {
+      const createFamily = DeathwatchItemSheetV2.DEFAULT_OPTIONS.actions.createAmmoFamily;
+      await createFamily.call(sheet);
+      const [key] = Object.keys(customFamilies);
+      expect(game.settings.set).toHaveBeenCalledWith('deathwatch', CUSTOM_AMMO_FAMILIES_SETTING, { [key]: 'Grav Cell' });
+      expect(mockItem.update).toHaveBeenCalledWith({ 'system.ammoFamily': key });
+
+      mockItem.type = 'ammunition';
+      mockItem.system.ammoFamilies = ['bolt'];
+      await createFamily.call(sheet);
+      expect(mockItem.update).toHaveBeenLastCalledWith({ 'system.ammoFamilies': ['bolt', key] });
+      expect(game.settings.set).toHaveBeenCalledTimes(1);
+    } finally {
+      game.user.isActiveGM = activeGM;
+      dialog.mockRestore();
+      game.settings.get.mockImplementation(getSetting);
+      game.settings.set.mockImplementation(setSetting);
+    }
   });
 
   describe('_onModifierCreate', () => {

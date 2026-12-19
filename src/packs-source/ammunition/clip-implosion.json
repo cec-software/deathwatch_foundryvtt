@@ -21,6 +21,7 @@
         "valueAffected": "ag",
         "enabled": true
       }
-    ]
+    ],
+    "ammoFamilies": ["bolt"]
   }
 }

@@ -37,6 +37,7 @@
         "enabled": true
       }
     ],
+    "ammoFamilies": ["astartes-missile"],
     "wt": 2
   }
 }

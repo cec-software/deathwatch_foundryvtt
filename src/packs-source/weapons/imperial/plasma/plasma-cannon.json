@@ -23,6 +23,7 @@
       { "id": "volatile" }
     ],
     "description": "<p>The largest portable plasma weapon is the plasma cannon or heavy plasma gun, which is also seen in service on some Adeptus Astartes transports. Rather than using attached flasks, the wielder wears a large fuel canister that attaches to his backpack unit. This weapon has a much greater range and ammunition supply, and its violent discharges hurtle like miniature suns from its barrel, impacting a large area. It can also fire on Maximal mode which exhausts even more fuel but provides an even larger blast of heat on impact, creating a fireball capable of destroying heavily armoured targets.</p>",
-    "modifiers": []
+    "modifiers": [],
+    "ammoFamily": "plasma"
   }
 }

@@ -6,6 +6,8 @@ import { EnrichmentHelper } from "./shared/utils/enrichment-helper.mjs";
 import { TemplateCompiler } from "./shared/utils/template-compiler.mjs";
 import { isWorldContentSource } from '../migrations/content-sources.mjs';
 import { ContentMigrationApp } from '../ui/content-migration-app.mjs';
+import { createAmmoFamily, getAmmoFamilies } from '../helpers/combat/ammo-compatibility.mjs';
+import { ErrorHandler } from '../helpers/error-handler.mjs';
 
 const { HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
@@ -33,7 +35,8 @@ export class DeathwatchItemSheetV2 extends HandlebarsApplicationMixin(
       removeHistory: DeathwatchItemSheetV2._onHistoryRemove,
       removeQuality: DeathwatchItemSheetV2._onQualityRemove,
       toggleBadgeDropdown: DeathwatchItemSheetV2._onToggleBadgeDropdown,
-      updateActorCopies: DeathwatchItemSheetV2._onUpdateActorCopies
+      updateActorCopies: DeathwatchItemSheetV2._onUpdateActorCopies,
+      createAmmoFamily: ErrorHandler.wrap(DeathwatchItemSheetV2._onCreateAmmoFamily, 'Create ammunition family')
     }
   };
 
@@ -127,6 +130,18 @@ export class DeathwatchItemSheetV2 extends HandlebarsApplicationMixin(
     }
     if (itemData.type === 'weapon') {
       this._prepareWeaponData(context, actor);
+    }
+    if (itemData.type === 'weapon' || itemData.type === 'ammunition') {
+      const selected = itemData.type === 'weapon' ? [itemData.system.ammoFamily] : itemData.system.ammoFamilies;
+      const families = getAmmoFamilies();
+      // Preserve selections on items imported from a world with different custom families.
+      for (const key of selected ?? []) {
+        if (key && !Object.hasOwn(families, key)) families[key] = key;
+      }
+      context.ammoFamilyOptions = Object.entries(families)
+        .sort(([, left], [, right]) => left.localeCompare(right))
+        .map(([value, label]) => ({ value, label }));
+      context.canCreateAmmoFamily = this.isEditable && game.user.isActiveGM;
     }
 
     // Special ability context preparation
@@ -256,6 +271,26 @@ export class DeathwatchItemSheetV2 extends HandlebarsApplicationMixin(
       default:
         return MODIFIER_TYPES.CIRCUMSTANCE;
     }
+  }
+
+  static async _onCreateAmmoFamily() {
+    if (!this.isEditable || !game.user.isActiveGM) return;
+    const name = await DialogV2.prompt({
+      window: { title: 'Create ammunition family' },
+      content: '<label>Family name <input name="familyName" type="text" required autofocus></label>',
+      rejectClose: false,
+      ok: { label: 'Create', callback: (_event, button) => button.form.elements.familyName.value.trim() }
+    });
+    if (!name) return;
+
+    const key = await createAmmoFamily(name);
+    if (this.item.type === 'weapon') {
+      await this.item.update({ 'system.ammoFamily': key });
+    } else {
+      const families = this.item.system.ammoFamilies;
+      await this.item.update({ 'system.ammoFamilies': [...new Set([...families, key])] });
+    }
+    this.render();
   }
 
   static async _onModifierCreate(event, target) {

@@ -54,6 +54,7 @@
         "effectType": "ignores-natural-armour",
         "enabled": true
       }
-    ]
+    ],
+    "ammoFamilies": ["bolt"]
   }
 }

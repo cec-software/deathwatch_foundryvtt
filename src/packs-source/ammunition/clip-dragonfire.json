@@ -20,6 +20,7 @@
         "effectType": "weapon-damage",
         "enabled": true
       }
-    ]
+    ],
+    "ammoFamilies": ["bolt"]
   }
 }

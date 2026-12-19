@@ -23,6 +23,16 @@
 - **[Righteous Fury](#righteous-fury-and-damage-cards)**: Included in the damage total for each hit
 - **Initiative**: 1d10 + Agility Bonus + Initiative Bonus
 
+## Ammunition Compatibility
+
+In the weapon sheet's **Attributes** tab, choose one **Ammo Family**. In the ammunition sheet's **Attributes** tab, select one or more **Fits** families. A new load requires a match. This applies to regular loads and Fire Selector magazines. The existing Grenades supply can still be used by thrown grenade weapons.
+
+The active GM can choose **Create family** beside either field. The new family is selected on that item and becomes available in both fields across the world. To set up a custom weapon and its ammunition, create the family once and select it on the other item.
+
+Open **Game Settings → Configure Settings → Deathwatch → Manage Ammo Families** to see the built-in and custom families and their assigned world items. The active GM can create or rename custom families there. Renaming preserves all assignments. To delete a custom family, reassign the items listed for it, then select **Refresh assignments** before deleting the family.
+
+For existing compendium copies, use [Compendium Item Updates](../developer/migration-system.md) to apply the family assignments. The review preserves loaded items and remaining rounds. Previously installed, unclassified loads can still be used during the update. Once both items have a family, a mismatch blocks attacks and suppresses the ammunition's modifiers. Unload the item or correct its family to resolve a mismatch.
+
 ## Cover
 
 The GM decides whether cover protects the target from the shooter's angle and how many Armour Points (AP) it provides to each protected location. Foundry walls and scenery serve as visual references for that ruling.

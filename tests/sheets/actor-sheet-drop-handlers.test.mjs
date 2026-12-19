@@ -129,9 +129,9 @@ describe('DeathwatchActorSheetV2 - Drop Handlers', () => {
       game.users = { activeGM: game.user };
       mockActor.id = 'actor1';
       weapon = mockActor.items.get('weapon123');
-      weapon.system = { class: 'Basic', clip: '28', attachedUpgrades: [{ id: 'selector' }], loadedAmmo: 'standard' };
+      weapon.system = { class: 'Basic', clip: '28', ammoFamily: 'bolt', attachedUpgrades: [{ id: 'selector' }], loadedAmmo: 'standard' };
       mockActor.items.set('selector', { _id: 'selector', type: 'weapon-upgrade', system: { key: 'fire-selector' } });
-      ordinary = { _id: 'ordinary', name: 'Bolt pistol', type: 'weapon', system: { clip: '12' }, update: jest.fn() };
+      ordinary = { _id: 'ordinary', name: 'Bolt pistol', type: 'weapon', system: { clip: '12', ammoFamily: 'bolt' }, update: jest.fn() };
       mockActor.items.set(ordinary._id, ordinary);
       for (const gun of [weapon, ordinary]) {
         gun.update.mockImplementation(async changes => {
@@ -139,7 +139,10 @@ describe('DeathwatchActorSheetV2 - Drop Handlers', () => {
         });
       }
       ammo = Object.fromEntries(['standard', 'kraken', 'hellfire', 'spare'].map(id => {
-        const item = { id, _id: id, name: id, type: 'ammunition', parent: mockActor, system: { capacity: { value: 8 } } };
+        const item = {
+          id, _id: id, name: id, type: 'ammunition', parent: mockActor,
+          system: { capacity: { value: 8 }, ammoFamilies: ['bolt'] }
+        };
         mockActor.items.set(id, item);
         return [id, item];
       }));

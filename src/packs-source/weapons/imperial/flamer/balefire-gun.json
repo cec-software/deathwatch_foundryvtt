@@ -20,6 +20,7 @@
     "renown": "Respected",
     "attachedQualities": [{ "id": "flame" }, { "id": "toxic" }],
     "description": "<p>Brutally effective against Orks and other xenos with natural regeneration, this flamer uses highly refined promethium fuel mixed with a number of radioactive compounds to both burn and irradiate foes. Only rarely deployed due to the collateral environmental damage it causes, balefire guns are used solely by the Deathwatch to cleanse particularly resilient xenos. They are particularly effective in controlling and eradicating Ork infestations.</p>",
-    "modifiers": []
+    "modifiers": [],
+    "ammoFamily": "flame"
   }
 }

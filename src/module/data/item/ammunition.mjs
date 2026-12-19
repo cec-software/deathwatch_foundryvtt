@@ -14,6 +14,7 @@ export default class DeathwatchAmmunition extends DeathwatchItemBase {
       ...DeathwatchItemBase.requisitionTemplate()
     });
     schema.quantity = new fields.NumberField({ initial: 1, min: 0, integer: true });
+    schema.ammoFamilies = new fields.ArrayField(new fields.StringField({ blank: false }), { initial: [] });
     return schema;
   }
 }

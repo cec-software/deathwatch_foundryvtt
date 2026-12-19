@@ -21,6 +21,7 @@
         "qualityException": "stalker-pattern",
         "enabled": true
       }
-    ]
+    ],
+    "ammoFamilies": ["bolt"]
   }
 }

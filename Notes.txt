@@ -110,7 +110,6 @@ Kestrel-9 Notes
 
 
 Can we account for gang up?
-Dead enemies stay in combat tracker?  getting to 
 Sometimes skills from the HUD show as NaN
 You can place grenades in bolt pistols?
 Righteous Fury should not be rolling on hordes

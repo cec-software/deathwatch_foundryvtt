@@ -26,6 +26,7 @@ export default class DeathwatchWeapon extends DeathwatchItemBase {
     schema.reload = new fields.StringField({ initial: "", blank: true });
     schema.jammed = new fields.BooleanField({ initial: false });
     schema.loadedAmmo = new fields.StringField({ initial: null, nullable: true });
+    schema.ammoFamily = new fields.StringField({ initial: '', blank: true });
     schema.fireSelectorAmmoIds = new fields.ArrayField(new fields.StringField(), { initial: [] });
     schema.jammedAmmoId = new fields.StringField({ initial: null, nullable: true });
     schema.attachedQualities = new fields.ArrayField(new fields.ObjectField(), { initial: [] });
