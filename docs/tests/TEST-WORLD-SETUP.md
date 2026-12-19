@@ -319,22 +319,27 @@ After setup (or after reset), verify:
 
 ---
 
-## Automated Setup for Flamer vs. Orks
+## Automated Test Setup
 
-1. Sign in as GM in a Deathwatch test world. Use one GM client to run the setup macro.
-2. Create a hotbar macro named **Automated Test Setup** and set its type to **Script**.
-3. Paste the entire [Automated Test Setup script](../example-macros/automated-test-setup.js) into the command field and save it.
-4. Run the macro and choose **Load**. It opens a test scene with a Marine, a loaded Astartes Flamer, two Ork Boyz to the east, and a third Ork outside the intended cone.
+Use a local Deathwatch build from the same checkout as the test add-on. The scripted checks exercise the installed system's combat workflow.
+
+1. From the repository, run `npm run test-tools:install` using the existing `LOCAL_DIR` in `env/local.env`. This installs the separate add-on under Foundry's `Data/modules/deathwatch-test-tools/`.
+2. Restart Foundry after the first install. In your Deathwatch test world, sign in as GM and enable **Deathwatch Test Tools** under **Game Settings ? Manage Modules**.
+3. Create or edit a hotbar macro named **Automated Test Setup** with type **Script**. Paste the [launcher command](../example-macros/automated-test-setup.js) and save it.
+4. Run the launcher and select **Flamer vs. Orks** or **Righteous Fury**. Choose **Load** to open the scenario. Use one GM client when setting up fixtures or running checks.
+
+After updating the test tools, rerun the install command and reload the world. The hotbar command works with every installed scenario. The add-on lives under `tools/foundry-test-tools/` and is excluded from the published Deathwatch system.
 
 | Action | Result |
 | --- | --- |
 | **Load** | Creates the scenario on first use. On later runs, opens the existing scene with its current state. |
 | **Reset** | After confirmation, replaces the generated scene and actors. The new scene starts without any conditions, templates, or encounters. The Marine has 6 fuel again. |
-| **Remove** | After confirmation, deletes the generated scene, its contents and encounters, and its fixture actors. |
+| **Remove** | After confirmation, deletes the selected scenario?s scene, its contents and encounters, and its fixture actors. |
+| **Run Checks** | Runs the selected scenario?s scripted assertions where available. |
 
 Keep any documents you wish to retain outside the generated scene. Reset and Remove use document flags, so they preserve unrelated scenes and actors with similar names. They stop if another scene or encounter references the fixtures. Chat history and world settings remain available between runs. Deathwatch's normal actor creation may create its shared **Enemies** folder.
 
-### Verify the scenario
+### Flamer vs. Orks
 
 1. Load once, reload the browser, then Load again. Check that Foundry reopens the same scene and still shows one Marine and three Orks.
 2. Select the Marine, target the nearer Ork, and place **Flamer Template** from the Macros compendium. Check that the two Orks to the east are inside the cone and the control is outside.
@@ -342,9 +347,15 @@ Keep any documents you wish to retain outside the generated scene. Reset and Rem
 4. Move one of the Orks, apply a condition, and start a test encounter. Run **Reset** and check the original positions, clear conditions, full fuel, and empty encounter state. Run **Remove** and confirm only the generated scenario is gone.
 5. If a player role can execute script macros in the test world, confirm the macro rejects that role before offering any setup action.
 
-Live verification on **Foundry v14.371** covered Load, reopening after a browser reload, the flame attack workflow, Reset, Remove, and rejection in a player session. Live verification on v13 and timing against manual setup in an empty world are pending.
+### Righteous Fury
 
-To evaluate setup cost, time the first Load from an empty test world after macro installation and a Reset from a used scene. The other test scenarios use the manual setup above.
+Select **Righteous Fury**, choose **Load**, then choose **Run Checks** as the active GM. The scenario uses a player character as the attacker. If you already loaded an earlier version with an NPC attacker, choose **Reset** to replace it. A scripted five-hit burst uses the production weapon damage workflow. The check expects one private card with five damage actions, totals of 37, 15, 22, 28, and 14, and eleven saved rolls. It attempts to apply the first hit concurrently and again after completion, then checks that the target took exactly 37 wounds and the row reads **Applied**.
+
+The card and wounds are left in the test world for inspection. Use **Reset** before rerunning. Use a second client for manual player-to-GM routing checks. Other combat test scenarios use the manual setup above.
+
+### Add a scenario
+
+Add a module named after its kebab-case ID under `tools/foundry-test-tools/scenarios/` and register it in `launcher.mjs`. Each scenario defines its title, scene name, fixture roles and positions, and how to create its actors. A scenario may supply `loadSources` for compendium inputs and `check` for scripted assertions. The runner owns scene placement, fixture flags, and cleanup.
 
 ---
 

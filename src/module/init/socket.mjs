@@ -76,7 +76,7 @@ export class SocketHandler {
         const token = data.tokenUuid ? await fromUuid(data.tokenUuid) : undefined;
         const actor = data.tokenUuid ? token?.actor : game.actors.get(data.actorId);
         if (actor && actor.type === 'horde') {
-          await actor.system.receiveBatchDamage(data.hits, token, data.combatId);
+          await actor.system.receiveBatchDamage(data.hits, token, data.combatId, data.chat);
         }
       }
 

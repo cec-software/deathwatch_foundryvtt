@@ -1,11 +1,20 @@
 import { FIRE_SELECTOR_KEY } from '../helpers/combat/fire-selector.mjs';
 import { detachUpgrade, pruneDeletedMagazine } from '../sheets/shared/handlers/ammunition-handlers.mjs';
+import { hasTouchedByTheFatesSource, TOUCHED_BY_THE_FATES } from '../data/item/touched-by-the-fates.mjs';
 
 /**
  * Extend the basic Item with some very simple modifications.
  * @extends {Item}
  */
 export class DeathwatchItem extends Item {
+  static migrateData(source, options) {
+    if (source.type === 'trait' && !source.system?.key && hasTouchedByTheFatesSource(source)) {
+      source.system ??= {};
+      source.system.key = TOUCHED_BY_THE_FATES;
+    }
+    return super.migrateData(source, options);
+  }
+
   static async _onDeleteOperation(documents, operation, user) {
     await super._onDeleteOperation(documents, operation, user);
     if (user.id !== game.user.id) return;

@@ -10,7 +10,9 @@ The damage roll builds the formula and applies relevant qualities and modifiers.
 
 ## Righteous Fury
 
-Eligible damage rolls can trigger Fury at the applicable die threshold (normally a natural 10, with a 5 on a d5 also qualifying). Confirmation rolls `1d100` against the attack target number and succeeds at or below it. Volatile and Deathwatch Training against xenos auto-confirm. Confirmed Fury adds 1d10 damage, and qualifying bonus rolls can continue the chain. See [RighteousFuryHelper](../../src/module/helpers/combat/righteous-fury-helper.mjs).
+Eligible actors can trigger one Fury chain per hit. Use the raw damage dice to detect qualifying results (normally a natural 10, a 9 or 10 with Hellfire, or a natural 5 on Foundry's d5). Confirm once against the recorded attack target number. Volatile and Deathwatch Training against xenos automatically confirm weapon Fury. Roll plain bonus d10s until the first result below 10 and add every bonus die to the hit before mitigation. See [RighteousFuryHelper](../../src/module/helpers/combat/righteous-fury-helper.mjs).
+
+Weapon and psychic damage keep evaluated rolls on a single chat message with the hit breakdown. Individual hits store their damage inputs and application state in message flags. The active GM processes apply requests using the original token. GM requests carry only the message ID and hit index, and Foundry supplies the sender identity through the chat document creation hook. With no active GM, the card author must also own the target. The persisted claim protects against repeat application when a connection drops during an update. See [DamageCard](../../src/module/helpers/ui/damage-card.mjs) and [DamageCardActions](../../src/module/chat/damage-card-actions.mjs).
 
 ## Hordes
 
@@ -27,6 +29,8 @@ The Focus Power Test uses Willpower and selected bonuses (including up to five t
 | Push | Base + 3 | Phenomena on every roll, plus Fatigue on doubles |
 
 Phenomena can lead to Perils. Tyranid psykers take 1d10 Energy backlash that ignores armor and Toughness when Phenomena would occur. See [PsychicCombatHelper](../../src/module/helpers/combat/psychic-combat.mjs).
+
+Opposed powers record the casting inputs and original target on the Focus Power card. Damage waits for the original opposition to resolve. A Fury check rerolls Focus Power at the recorded target number and, for opposed powers, also rerolls the defender using the recorded Willpower and GM adjustment. Fury confirmation skips Warp effects and uses the shared audience of the original tests.
 
 ### Force Weapons
 

@@ -1,6 +1,7 @@
 import { COHESION, CHARACTERISTIC_CONSTANTS } from "./constants/index.mjs";
 import { Sanitizer } from './sanitizer.mjs';
 import { FoundryAdapter } from './foundry-adapter.mjs';
+import { DamageCard } from './ui/damage-card.mjs';
 
 /**
  * Static helper class for Kill-team Cohesion calculations.
@@ -124,7 +125,7 @@ export class CohesionHelper {
    * Non-pure — uses Foundry API.
    * @param {string} reason - Description of what caused the damage
    */
-  static async handleCohesionDamage(reason = 'A devastating attack threatens Kill-team cohesion.') {
+  static async handleCohesionDamage(reason = 'A devastating attack threatens Kill-team cohesion.', visibility) {
     const cohesion = FoundryAdapter.getSetting('deathwatch', 'cohesion');
     const alreadyDamaged = FoundryAdapter.getSetting('deathwatch', 'cohesionDamageThisRound');
     if (cohesion.value <= 0) return;
@@ -146,7 +147,8 @@ export class CohesionHelper {
       </button>
     </div>`;
     const speaker = FoundryAdapter.getChatSpeaker();
-    await FoundryAdapter.createChatMessage({ content, speaker });
+    if (visibility) await DamageCard.post({ content, speaker }, visibility);
+    else await FoundryAdapter.createChatMessage({ content, speaker });
   }
 
   /**

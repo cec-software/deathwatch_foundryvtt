@@ -1,16 +1,7 @@
-import { readFile } from 'node:fs/promises';
 import { jest } from '@jest/globals';
+import { openLauncher } from '../../tools/foundry-test-tools/launcher.mjs';
 
-const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-const macroPath = new URL('../../docs/example-macros/automated-test-setup.js', import.meta.url);
 const scenarioId = 'flamer-vs-orks';
-
-let execute;
-
-beforeAll(async () => {
-  execute = new AsyncFunction('game', 'foundry', 'ui', 'fromUuid', 'Actor', 'Scene', 'CONST',
-    await readFile(macroPath, 'utf8'));
-});
 
 function createWorld() {
   let lastId = 0;
@@ -91,10 +82,25 @@ function createWorld() {
       toObject: () => structuredClone(source)
     };
   });
-  const run = action => {
-    wait.mockImplementationOnce(async options => options.buttons.find(button => button.action === action).action);
-    return execute(game, { applications: { api: { DialogV2: { confirm, wait } } } }, { notifications },
-      fromUuid, Actor, Scene, { GRID_TYPES: { SQUARE: 1 } });
+  const run = async (action, selectedScenario = scenarioId) => {
+    wait.mockImplementationOnce(async options => ({
+      action: options.buttons.find(button => button.action === action).action,
+      scenarioId: selectedScenario
+    }));
+    const bindings = {
+      game, foundry: { applications: { api: { DialogV2: { confirm, wait } } } },
+      ui: { notifications }, fromUuid, Actor, Scene, CONST: { GRID_TYPES: { SQUARE: 1 } }
+    };
+    const previous = Object.getOwnPropertyDescriptors(globalThis);
+    Object.assign(globalThis, bindings);
+    try {
+      await openLauncher();
+    } finally {
+      for (const key of Object.keys(bindings)) {
+        if (previous[key]) Object.defineProperty(globalThis, key, previous[key]);
+        else delete globalThis[key];
+      }
+    }
   };
   const addCombat = (scene, combatants = []) => {
     const combat = createDocument(game.combats, { name: 'Encounter', combatants });
@@ -251,4 +257,41 @@ test('keeps a second macro invocation from dispatching while the first is pendin
   expect(world.wait).toHaveBeenCalledTimes(1);
   expect(world.game.scenes.size).toBe(1);
   expect(world.game.actors.size).toBe(4);
+});
+
+test('the launcher loads Righteous Fury alongside Flamer vs. Orks and removes only the selected scenario', async () => {
+  const world = createWorld();
+  await world.run('load');
+  await world.run('load', 'righteous-fury');
+  expect([...world.game.scenes.values()].map(scene => scene.getFlag('deathwatch', 'testScenario').id))
+    .toEqual(['flamer-vs-orks', 'righteous-fury']);
+  expect(world.game.actors.size).toBe(6);
+  await world.run('remove', 'righteous-fury');
+  expect([...world.game.scenes.values()].map(scene => scene.getFlag('deathwatch', 'testScenario').id))
+    .toEqual(['flamer-vs-orks']);
+  expect(world.game.actors.size).toBe(4);
+});
+
+test('Run Checks requires loaded fixtures for the selected scenario', async () => {
+  const world = createWorld();
+  await world.run('load');
+  world.writes.length = 0;
+  await world.run('check', 'righteous-fury');
+  expect(world.notifications.warn).toHaveBeenCalledWith(expect.stringContaining('Load or Reset'));
+  expect(world.writes).toEqual([]);
+});
+
+test('Righteous Fury uses a PC and Reset replaces a legacy NPC attacker', async () => {
+  const world = createWorld();
+  const attacker = () => [...world.game.actors.values()].find(actor =>
+    actor.getFlag('deathwatch', 'testScenario')?.role === 'attacker');
+  await world.run('load', 'righteous-fury');
+  const legacy = attacker();
+  expect(legacy.type).toBe('character');
+  legacy.type = 'npc';
+  await world.run('check', 'righteous-fury');
+  expect(world.notifications.error).toHaveBeenCalledWith(expect.stringContaining('Reset Righteous Fury'));
+  await world.run('reset', 'righteous-fury');
+  expect(attacker()).toMatchObject({ type: 'character' });
+  expect(legacy.delete).toHaveBeenCalledTimes(1);
 });
