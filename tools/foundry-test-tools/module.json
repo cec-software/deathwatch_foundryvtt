@@ -1,0 +1,9 @@
+{
+  "id": "deathwatch-test-tools",
+  "title": "Deathwatch Test Tools",
+  "description": "Scenario setup and automated checks for Deathwatch test worlds.",
+  "version": "0.1.0",
+  "compatibility": { "minimum": "13", "verified": "14", "maximum": "14" },
+  "relationships": { "systems": [{ "id": "deathwatch", "type": "system" }] },
+  "esmodules": ["main.mjs"]
+}

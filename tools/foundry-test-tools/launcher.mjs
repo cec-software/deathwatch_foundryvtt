@@ -1,0 +1,34 @@
+import { runScenario } from './fixtures.mjs';
+import flamerVsOrks from './scenarios/flamer-vs-orks.mjs';
+import righteousFury from './scenarios/righteous-fury.mjs';
+
+const scenarios = new Map([flamerVsOrks, righteousFury].map(scenario => [scenario.id, scenario]));
+let running = false;
+
+export async function openLauncher() {
+  if (game.system.id !== 'deathwatch' || !game.user.isGM) {
+    return ui.notifications.warn('Run Automated Test Setup as a GM in a Deathwatch world.');
+  }
+  if (running) return;
+  running = true;
+  try {
+    const options = [...scenarios.values()].map(({ id, title }) => `<option value="${id}">${title}</option>`).join('');
+    const buttons = [['load', 'Load'], ['reset', 'Reset'], ['remove', 'Remove'], ['check', 'Run Checks']];
+    const result = await foundry.applications.api.DialogV2.wait({
+      window: { title: 'Automated Test Setup' },
+      content: `<div class="form-group"><label for="dw-test-scenario">Scenario</label>
+        <select id="dw-test-scenario">${options}</select></div>`,
+      buttons: buttons.map(([action, label]) => ({ action, label, default: action === 'load',
+        callback: (_event, _button, dialog) => ({ action, scenarioId: dialog.element.querySelector('#dw-test-scenario').value })
+      })),
+      rejectClose: false
+    });
+    const scenario = scenarios.get(result?.scenarioId);
+    if (scenario) await runScenario(scenario, result.action);
+  } catch (error) {
+    ui.notifications.error(`Automated Test Setup: ${error.message}`);
+  } finally {
+    running = false;
+  }
+}
+
