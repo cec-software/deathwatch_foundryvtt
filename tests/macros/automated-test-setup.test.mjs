@@ -1,5 +1,7 @@
 import { jest } from '@jest/globals';
+import { readFileSync } from 'node:fs';
 import { openLauncher } from '../../tools/foundry-test-tools/launcher.mjs';
+import { CombatDialogHelper } from '../../src/module/helpers/combat/combat-dialog.mjs';
 
 const scenarioId = 'flamer-vs-orks';
 
@@ -26,7 +28,7 @@ function createWorld() {
     });
     doc.update = jest.fn(async changes => {
       writes.push(['update', doc.id]);
-      doc.system.loadedAmmo = changes['system.loadedAmmo'];
+      for (const [path, value] of Object.entries(changes)) doc.system[path.slice('system.'.length)] = value;
       return doc;
     });
     if (collection) {
@@ -279,6 +281,54 @@ test('Run Checks requires loaded fixtures for the selected scenario', async () =
   await world.run('check', 'righteous-fury');
   expect(world.notifications.warn).toHaveBeenCalledWith(expect.stringContaining('Load or Reset'));
   expect(world.writes).toEqual([]);
+});
+
+test('Jamming and Unjam creates and resets a PC with three ready-to-fire bolt feeds', async () => {
+  const world = createWorld();
+  for (const [pack, file] of [
+    ['weapons', 'imperial/bolt/bolter-godwyn'],
+    ['weapons', 'imperial/bolt/bolter-heavy'],
+    ['ammunition', 'clip-bolter'],
+    ['ammunition', 'clip-kraken'],
+    ['ammunition', 'clip-backpack-bolt'],
+    ['weapon-upgrades', 'fire-selector']
+  ]) {
+    const source = JSON.parse(readFileSync(new URL(`../../src/packs-source/${pack}/${file}.json`, import.meta.url)));
+    world.sources.set(`Compendium.deathwatch.${pack}.Item.${source._id}`, source);
+  }
+  const id = 'jamming-and-unjam';
+  await world.run('load', id);
+  const getMarine = () => [...world.game.actors.values()].find(actor => actor.type === 'character');
+  const marine = getMarine();
+  expect(marine.system.characteristics.bs.base).toBe(50);
+  const weapons = [...marine.items.values()].filter(item => item.type === 'weapon');
+  const [magazine, selector, backpack] = weapons;
+  expect(weapons.map(weapon => marine.items.get(weapon.system.loadedAmmo)?.system.capacity.value)).toEqual([28, 28, 250]);
+  expect(new Set(weapons.map(weapon => weapon.system.loadedAmmo)).size).toBe(3);
+  for (const weapon of weapons) {
+    expect(weapon.system.equipped).toBe(true);
+    expect(weapon.system.attachedQualities.map(({ id }) => id)).toEqual(['tearing', 'unreliable']);
+    expect(CombatDialogHelper.validateWeaponForAttack(weapon, marine)).toEqual({ valid: true });
+  }
+  expect(CombatDialogHelper.validateRofOption(2, backpack, marine)).toEqual({ valid: true });
+  expect(selector.system.fireSelectorAmmoIds.map(ammoId => marine.items.get(ammoId).name)).toEqual([
+    'Bolter Rounds', 'Kraken Rounds'
+  ]);
+  const [scene] = world.game.scenes.values();
+  expect(scene.tokens.size).toBe(2);
+  await world.run('check', id);
+  expect(world.notifications.info).toHaveBeenCalledWith(expect.stringContaining('Jamming and Unjam passed'), { permanent: true });
+  expect(world.notifications.error).not.toHaveBeenCalled();
+
+  marine.items.get(magazine.system.loadedAmmo).system.capacity.value = 0;
+  await world.run('load', id);
+  expect(getMarine()).toBe(marine);
+  await world.run('reset', id);
+  const resetMarine = getMarine();
+  const resetWeapon = [...resetMarine.items.values()].find(item => item.name === magazine.name);
+  expect(resetMarine).not.toBe(marine);
+  expect(resetMarine.items.get(resetWeapon.system.loadedAmmo).system.capacity.value).toBe(28);
+  expect(resetWeapon.system.attachedQualities).toContainEqual({ id: 'unreliable' });
 });
 
 test('Righteous Fury uses a PC and Reset replaces a legacy NPC attacker', async () => {

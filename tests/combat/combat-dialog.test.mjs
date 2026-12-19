@@ -744,7 +744,7 @@ describe('buildClearJamFlavor', () => {
     expect(msg).toContain('Clear Jam: Bolter');
     expect(msg).toContain('Target: 50');
     expect(msg).toContain('SUCCESS - Jam Cleared!');
-    expect(msg).toContain('Ammo lost');
+    expect(msg).toContain('Full Action');
   });
 
   it('builds failure message', () => {
@@ -752,6 +752,6 @@ describe('buildClearJamFlavor', () => {
     expect(msg).toContain('Clear Jam: Bolter');
     expect(msg).toContain('Target: 50');
     expect(msg).toContain('FAILED - Still Jammed');
-    expect(msg).not.toContain('Ammo lost');
+    expect(msg).toContain('Retry next round.');
   });
 });

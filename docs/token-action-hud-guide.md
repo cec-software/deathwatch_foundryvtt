@@ -74,14 +74,13 @@ When you click a weapon action:
 **Range and Quality Modifiers:**
 
 - The system automatically applies range modifiers, weapon qualities, and aiming bonuses
-- Jammed weapons show a warning and won't fire until Un-Jammed or Reloaded
+- Jammed weapons show a warning and require Un-Jam before firing again.
 
 ### Reload / Un-Jam
 
-- **Reload** — Full action to reload weapon (clears jammed state and restores ammo)
-- **Un-Jam** — Tech-Use test to clear jam without reloading (keeps remaining ammo)
-
-Both actions are available in combat and respect action economy rules.
+- **Un-Jam** — Spend a Full Action and pass a Ballistic Skill Test to clear the jam and reseat the feed. The jam costs one round or charge when it occurs. With zero or one degree of success, lose the selected shot or burst in total, counting the round already lost. With two or more degrees of success, recover the chambered round or charge in the original supply.
+- On failure, retry next round. Each degree of failure costs an additional round or charge, up to the size of the selected burst. Three or more degrees cost the full selected burst. For a single shot, the limit is one round or charge. These limits also apply to backpack supplies.
+- Chat shows the Full Action, result, degrees, and ammunition change. Track the action cost at the table.
 
 ### Extinguish
 

@@ -127,6 +127,36 @@ describe('Ranged Combat with Preset Options', () => {
   });
 
   it.each([
+    ['magazine', 20],
+    ['backpack', 250]
+  ])('loses one round from a %s on a full-auto jam, even at a high attack target', async (_supply, capacity) => {
+    const actor = makeActor(80);
+    const ammo = { system: { capacity: { value: capacity } }, update: jest.fn() };
+    actor.items.get.mockReturnValue(ammo);
+    actor.sheet = { render: jest.fn() };
+    const weapon = makeWeapon({ loadedAmmo: 'ammo' });
+    weapon.update = jest.fn();
+    const chat = jest.spyOn(CombatHelper, 'createAttackChatMessage').mockResolvedValue();
+    const tokens = jest.spyOn(CombatHelper, 'getAttackTokens').mockReturnValue({});
+    const originalRoll = global.Roll;
+    global.Roll = jest.fn(() => ({ evaluate: async () => ({ total: 96 }) }));
+
+    try {
+      await RangedCombatHelper.attackDialog(actor, weapon, { skipDialog: true, rof: 2 });
+
+      expect(weapon.update).toHaveBeenCalledWith({
+        'system.jammed': true, 'system.jammedAmmoId': 'ammo', 'flags.deathwatch.jammedBurstSize': 6
+      });
+      expect(ammo.update.mock.calls).toEqual([[{ 'system.capacity.value': capacity - 1 }]]);
+      expect(chat.mock.calls[0][5].attackResult.hits).toBe(0);
+    } finally {
+      global.Roll = originalRoll;
+      chat.mockRestore();
+      tokens.mockRestore();
+    }
+  });
+
+  it.each([
     ['successful attack', false, false],
     ['jam and premature detonation', true, true]
   ])('finalizes a %s once through either entry point', async (_label, isJammed, hasPrematureDetonation) => {

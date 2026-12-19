@@ -1,4 +1,4 @@
-import { EFFECT_TYPES, RANGE_MODIFIERS, HIT_LOCATIONS, HIT_LOCATION_RANGES } from "../constants/index.mjs";
+import { EFFECT_TYPES, RANGE_MODIFIERS, HIT_LOCATIONS, HIT_LOCATION_RANGES, ROLL_CONSTANTS } from "../constants/index.mjs";
 import { CombatDialogHelper } from "./combat-dialog.mjs";
 import { CanvasHelper, FoundryAdapter } from "../foundry-adapter.mjs";
 import { ChatMessageBuilder } from "../ui/chat-message-builder.mjs";
@@ -17,6 +17,9 @@ import { ModifierCollector } from "../character/modifier-collector.mjs";
 import { flameAttack } from "../../macros/flame-attack.mjs";
 import { getActorFireSelectorState } from './fire-selector.mjs';
 import { describeAmmoMismatch, getAmmoCompatibility } from './ammo-compatibility.mjs';
+
+const UNJAM_RECOVERY_DEGREES = 2;
+const UNJAM_BURST_LOSS_DEGREES = 3;
 
 /**
  * Main combat helper providing attack resolution, damage application, and combat utilities.
@@ -333,8 +336,8 @@ export class CombatHelper {
   }
 
   /**
-   * Clear a jammed weapon. Requires a BS test (Deathwatch Core p. 257).
-   * On success, weapon is cleared but needs reloading.
+   * Clear a jammed weapon and reseat its feed. Requires a Full Action and
+   * a Ballistic Skill test (Deathwatch Core p. 249).
    * @param {Actor} actor - Actor clearing the jam
    * @param {Item} weapon - Jammed weapon item
    */
@@ -345,39 +348,67 @@ export class CombatHelper {
       return;
     }
 
+    const safeWeaponName = Sanitizer.escape(weapon.name);
+    const combat = game.combat;
+    const retryRound = combat?.started && combat.combatants.some(combatant => combatant.actor === actor)
+      ? `${combat.id}:${combat.round}`
+      : null;
+    const failedInRound = weapon.getFlag?.('deathwatch', 'failedClearJamRound');
+    if (retryRound && retryRound === failedInRound) {
+      FoundryAdapter.showNotification('warn', `Wait until next round to clear the jam on ${safeWeaponName}.`);
+      return;
+    }
+
     const bs = actor.system.characteristics.bs.value || 0;
     const advances = actor.system.characteristics.bs.advances || {};
     const bsAdv = (advances.simple ? 5 : 0) + (advances.intermediate ? 5 : 0) + (advances.trained ? 5 : 0) + (advances.expert ? 5 : 0);
     const targetNumber = CombatDialogHelper.calculateClearJamTarget(bs, bsAdv);
-    const jammedAmmoId = weapon.system.jammedAmmoId;
-
     const roll = await FoundryAdapter.evaluateRoll('1d100');
     const success = roll.total <= targetNumber;
+    const degrees = Math.floor(Math.abs(targetNumber - roll.total) / ROLL_CONSTANTS.DEGREES_DIVISOR);
+    const burstSize = weapon.getFlag?.('deathwatch', 'jammedBurstSize');
+    const ammoId = weapon.system.jammedAmmoId;
+    const ammo = burstSize > 0 && ammoId ? actor.items.get(ammoId) : null;
+    const jamLoss = success && degrees < UNJAM_RECOVERY_DEGREES && burstSize > 0 ? 1 : 0;
+    let ammoChange = 0;
+    if (ammo?.type === 'ammunition') {
+      const { value, max } = ammo.system.capacity;
+      if (jamLoss) {
+        ammoChange = -Math.min(value, burstSize - jamLoss);
+      } else if (success && degrees >= UNJAM_RECOVERY_DEGREES && value < max) {
+        ammoChange = 1;
+      } else if (!success) {
+        const loss = degrees >= UNJAM_BURST_LOSS_DEGREES ? burstSize : Math.min(degrees, burstSize);
+        ammoChange = -Math.min(value, loss);
+      }
+    }
 
+    const update = {};
     if (success) {
-      const ammoId = jammedAmmoId ?? weapon.system.loadedAmmo;
-      const loadedAmmo = ammoId ? actor.items.get(ammoId) : null;
-      if (!jammedAmmoId) await FoundryAdapter.updateDocument(weapon, { "system.jammed": false });
-      if (loadedAmmo) {
-        await FoundryAdapter.updateDocument(loadedAmmo, { "system.capacity.value": 0 });
-      }
-      const unload = ammoId && weapon.system.loadedAmmo === ammoId;
-      if (jammedAmmoId) {
-        const update = { "system.jammed": false, "system.jammedAmmoId": null };
-        if (unload) update["system.loadedAmmo"] = null;
-        await FoundryAdapter.updateDocument(weapon, update);
-      } else if (unload) {
-        await FoundryAdapter.updateDocument(weapon, { "system.loadedAmmo": null });
-      }
-      const safeWeaponName = Sanitizer.escape(weapon.name);
-      const reload = unload || !weapon.system.loadedAmmo;
-      FoundryAdapter.showNotification('info', `${safeWeaponName} jam cleared!${reload ? ' Weapon needs reloading.' : ''}`);
+      update['system.jammed'] = false;
+      if (ammoId) update['system.jammedAmmoId'] = null;
+      if (burstSize > 0) update['flags.deathwatch.-=jammedBurstSize'] = null;
+      if (failedInRound) update['flags.deathwatch.-=failedClearJamRound'] = null;
+    }
+    if (ammoChange) {
+      if (!success && retryRound) update['flags.deathwatch.failedClearJamRound'] = retryRound;
+      const updates = [{ _id: ammo.id, 'system.capacity.value': ammo.system.capacity.value + ammoChange }];
+      if (success || retryRound) updates.push({ _id: weapon.id, ...update });
+      await actor.updateEmbeddedDocuments('Item', updates);
+    } else if (success) {
+      await FoundryAdapter.updateDocument(weapon, update);
+    } else if (retryRound) {
+      await weapon.setFlag('deathwatch', 'failedClearJamRound', retryRound);
+    }
+    if (success) {
+      FoundryAdapter.showNotification('info', `${safeWeaponName} jam cleared!`);
     } else {
-      const safeWeaponName = Sanitizer.escape(weapon.name);
       FoundryAdapter.showNotification('warn', `Failed to clear jam on ${safeWeaponName}.`);
     }
 
-    const flavor = CombatDialogHelper.buildClearJamFlavor(weapon.name, targetNumber, success);
+    const flavor = CombatDialogHelper.buildClearJamFlavor(weapon.name, targetNumber, success, {
+      degrees, ammoChange, ammoName: ammo?.name, jamLoss
+    });
     const speaker = FoundryAdapter.getChatSpeaker(actor);
     await FoundryAdapter.sendRollToChat(roll, { speaker, flavor });
   }

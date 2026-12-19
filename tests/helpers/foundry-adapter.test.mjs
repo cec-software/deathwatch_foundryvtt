@@ -76,8 +76,8 @@ describe('CombatHelper', () => {
       await CombatHelper.clearJam(actor, weapon);
       
       expect(FoundryAdapter.updateDocument).toHaveBeenCalledWith(weapon, { "system.jammed": false });
-      expect(FoundryAdapter.updateDocument).toHaveBeenCalledWith(loadedAmmo, { "system.capacity.value": 0 });
-      expect(FoundryAdapter.showNotification).toHaveBeenCalledWith('info', 'Bolter jam cleared! Weapon needs reloading.');
+      expect(FoundryAdapter.updateDocument).toHaveBeenCalledTimes(1);
+      expect(FoundryAdapter.showNotification).toHaveBeenCalledWith('info', 'Bolter jam cleared!');
     });
 
     it('fails to clear jam on failure', async () => {
