@@ -5,104 +5,43 @@
   "img": "systems/deathwatch/icons/enemies/necron/necron-lord.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 50
-      },
-      "bs": {
-        "base": 52
-      },
-      "str": {
-        "base": 65
-      },
-      "tg": {
-        "base": 65
-      },
-      "ag": {
-        "base": 35
-      },
-      "int": {
-        "base": 53
-      },
-      "per": {
-        "base": 42
-      },
-      "wil": {
-        "base": 60
-      },
-      "fs": {
-        "base": 35
-      }
+      "ws": { "base": 50 },
+      "bs": { "base": 52 },
+      "str": { "base": 65 },
+      "tg": { "base": 65 },
+      "ag": { "base": 35 },
+      "int": { "base": 53 },
+      "per": { "base": 42 },
+      "wil": { "base": 60 },
+      "fs": { "base": 35 }
     },
-    "wounds": {
-      "base": 65,
-      "max": 65,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 65, "max": 65, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "speak_language_high_gothic": {
-        "trained": true
-      },
-      "speak_language_low_gothic": {
-        "trained": true
-      },
-      "speak_language_necrontyr": {
-        "trained": true
-      },
-      "tactics_air_combat": {
-        "trained": true
-      },
-      "tactics_assault_doctrine": {
-        "trained": true
-      },
-      "tactics_defensive_doctrine": {
-        "trained": true
-      },
-      "awareness": {
-        "trained": true
-      },
-      "charm": {
-        "trained": true,
-        "mastered": true
-      },
-      "command": {
-        "trained": true,
-        "mastered": true
-      },
-      "deceive": {
-        "trained": true,
-        "mastered": true
-      },
-      "intimidate": {
-        "trained": true,
-        "mastered": true
-      },
-      "logic": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "tech_use": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      }
+      "speak_language_high_gothic": { "trained": true },
+      "speak_language_low_gothic": { "trained": true },
+      "speak_language_necrontyr": { "trained": true },
+      "tactics_air_combat": { "trained": true },
+      "tactics_assault_doctrine": { "trained": true },
+      "tactics_defensive_doctrine": { "trained": true },
+      "awareness": { "trained": true },
+      "charm": { "trained": true, "mastered": true },
+      "command": { "trained": true, "mastered": true },
+      "deceive": { "trained": true, "mastered": true },
+      "intimidate": { "trained": true, "mastered": true },
+      "logic": { "trained": true, "mastered": true, "expert": true },
+      "tech_use": { "trained": true, "mastered": true, "expert": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "classification": "xenos",
-    "description": "<p>The Staff of Light starts equipped in both modes. Equip the selected alternate in place of the staff. The Resurrection Orb is optional.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 121 (PDF p. 122).</p>"
+    "description": "<p>The Staff of Light starts equipped in both modes. Equip the selected alternate in place of the staff. The Resurrection Orb is optional.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 121 (PDF p. 122).</p>",
+    "classification": "xenos"
   },
   "items": [
     {
       "_id": "einecr0500000001",
+      "_sourceId": "trtnecro00000001",
       "name": "Necron",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -111,11 +50,11 @@
         "page": "119",
         "description": "<p>Machine, Undying and From Beyond are tracked as separate traits. A Necron with Regeneration can return after being incapacitated or killed.</p><p><strong>GM resolution:</strong> At the end of each combat turn, roll a Hard (-20) Toughness Test for each eligible downed Necron, applying any Regeneration bonuses. Success leaves it with Wounds remaining equal to its Regeneration rating. A destroyed Horde instead returns with that much Magnitude. On a failure of fewer than three degrees, try again after the next turn. At three or more degrees of failure, the Necron phases out and stops testing.</p><p>Track awaiting units and their initiative. If Foundry removes a defeated combatant before it can recover, restore it at the recorded initiative when it reanimates. On a successful recovery test, set damage taken to maximum Wounds or Magnitude minus the Regeneration rating and clear the defeat or incapacitation marker.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trtnecro00000001"
+      }
     },
     {
       "_id": "einecr0500000002",
+      "_sourceId": "trt000000000022",
       "name": "Machine (10)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -133,11 +72,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000022"
+      }
     },
     {
       "_id": "einecr0500000003",
+      "_sourceId": "trt000000000017",
       "name": "From Beyond",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -146,11 +85,11 @@
         "page": "132",
         "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000017"
+      }
     },
     {
       "_id": "einecr0500000004",
+      "_sourceId": "trt000000000044",
       "name": "Undying",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -159,11 +98,11 @@
         "page": "136",
         "description": "<p>This creature has a strange and ill understood physiology. It cannot be harmed by diseases, poisons, or toxic effects. It has no need to breathe and can survive unaided in a vacuum.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000044"
+      }
     },
     {
       "_id": "einecr0500000005",
+      "_sourceId": "trt000000000060",
       "name": "Size (Hulking)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -190,11 +129,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000060"
+      }
     },
     {
       "_id": "einecr0500000006",
+      "_sourceId": "trt000000000051",
       "name": "Unnatural Characteristic (Strength)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -213,11 +152,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000051"
+      }
     },
     {
       "_id": "einecr0500000007",
+      "_sourceId": "trt000000000052",
       "name": "Unnatural Characteristic (Toughness)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -236,11 +175,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000052"
+      }
     },
     {
       "_id": "einecr0500000008",
+      "_sourceId": "trt000000000031",
       "name": "Regeneration (7)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -250,15 +189,11 @@
         "description": "<p>Creatures with this trait heal very quickly. Each round, at the start of its turn, the creature tests Toughness to remove an amount of damage indicated in the parenthesis after the trait. It loses this trait when slain.</p>",
         "modifiers": []
       },
-      "_sourceId": "trt000000000031",
-      "flags": {
-        "deathwatch": {
-          "regenerationRating": 7
-        }
-      }
+      "flags": { "deathwatch": { "regenerationRating": 7 } }
     },
     {
       "_id": "einecr0500000009",
+      "_sourceId": "tal00000000038",
       "name": "Combat Master",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -271,11 +206,11 @@
         "compendiumId": "tal00000000038",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000038"
+      }
     },
     {
       "_id": "einecr0500000010",
+      "_sourceId": "tal00000000042",
       "name": "Crack Shot",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -298,11 +233,11 @@
           }
         ],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000042"
+      }
     },
     {
       "_id": "einecr0500000011",
+      "_sourceId": "tal00000000043",
       "name": "Crippling Strike",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -325,11 +260,11 @@
           }
         ],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000043"
+      }
     },
     {
       "_id": "einecr0500000012",
+      "_sourceId": "tal00000000081",
       "name": "Exotic Weapon Training (All Necron Weapons)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -343,11 +278,11 @@
         "compendiumId": "tal00000000081",
         "modifiers": [],
         "rankRequired": 3
-      },
-      "_sourceId": "tal00000000081"
+      }
     },
     {
       "_id": "einecr0500000013",
+      "_sourceId": "tal00000000252",
       "name": "Swift Attack",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -360,11 +295,11 @@
         "compendiumId": "tal00000000252",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000252"
+      }
     },
     {
       "_id": "einecr0500000014",
+      "_sourceId": "tal00000000251",
       "name": "Sure Strike",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -377,11 +312,11 @@
         "compendiumId": "tal00000000251",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000251"
+      }
     },
     {
       "_id": "einecr0500000015",
+      "_sourceId": "tal00000000268",
       "name": "Wall of Steel",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -394,10 +329,10 @@
         "compendiumId": "tal00000000268",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000268"
+      }
     },
     {
+      "_id": "einecr0500000016",
       "name": "Staff of Light (Ranged)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
@@ -413,17 +348,13 @@
         "clip": "-",
         "reload": "-",
         "equipped": true,
-        "attachedQualities": [
-          {
-            "id": "volatile"
-          }
-        ],
+        "attachedQualities": [{ "id": "volatile" }],
         "description": "<p>The Staff of Light channels energy through its headpiece. Use this profile when firing and the melee profile when striking with the staff.</p>",
         "modifiers": []
-      },
-      "_id": "einecr0500000016"
+      }
     },
     {
+      "_id": "einecr0500000017",
       "name": "Staff of Light (Melee)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -431,28 +362,21 @@
         "book": "The Outer Reach",
         "page": "121",
         "class": "Melee",
-        "range": "",
-        "rof": "",
         "dmg": "1d10+1",
         "dmgType": "Impact",
         "penetration": "6",
+        "range": "",
+        "rof": "",
         "clip": "",
         "reload": "",
         "equipped": true,
-        "modifiers": [],
-        "attachedQualities": [
-          {
-            "id": "balanced"
-          },
-          {
-            "id": "power-field"
-          }
-        ],
-        "description": "<p>Attack profile for Staff of Light (Melee).</p>"
-      },
-      "_id": "einecr0500000017"
+        "attachedQualities": [{ "id": "balanced" }, { "id": "power-field" }],
+        "description": "<p>Attack profile for Staff of Light (Melee).</p>",
+        "modifiers": []
+      }
     },
     {
+      "_id": "einecr0500000018",
       "name": "Warscythe",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -469,23 +393,16 @@
         "reload": "",
         "equipped": false,
         "attachedQualities": [
-          {
-            "id": "felling",
-            "value": "2"
-          },
-          {
-            "id": "power-field"
-          },
-          {
-            "id": "unwieldy"
-          }
+          { "id": "felling", "value": "2" },
+          { "id": "power-field" },
+          { "id": "unwieldy" }
         ],
         "description": "<p>A long polearm with an energy-sheathed blade. Take it as an alternative to the Staff of Light.</p>",
         "modifiers": []
-      },
-      "_id": "einecr0500000018"
+      }
     },
     {
+      "_id": "einecr0500000019",
       "name": "Hyperphase Sword",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -501,20 +418,13 @@
         "clip": "",
         "reload": "",
         "equipped": false,
-        "attachedQualities": [
-          {
-            "id": "balanced"
-          },
-          {
-            "id": "power-field"
-          }
-        ],
+        "attachedQualities": [{ "id": "balanced" }, { "id": "power-field" }],
         "description": "<p>A phase-edged dueling blade that the Overlord can carry in place of a Staff of Light.</p>",
         "modifiers": []
-      },
-      "_id": "einecr0500000019"
+      }
     },
     {
+      "_id": "einecr0500000020",
       "name": "Voidblade",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -531,26 +441,17 @@
         "reload": "",
         "equipped": false,
         "attachedQualities": [
-          {
-            "id": "felling",
-            "value": "1"
-          },
-          {
-            "id": "razor-sharp"
-          },
-          {
-            "id": "tearing"
-          },
-          {
-            "id": "unbalanced"
-          }
+          { "id": "felling", "value": "1" },
+          { "id": "razor-sharp" },
+          { "id": "tearing" },
+          { "id": "unbalanced" }
         ],
         "description": "<p>This heavy-edged blade tears through armour. Take it as an alternative to the Staff of Light.</p>",
         "modifiers": []
-      },
-      "_id": "einecr0500000020"
+      }
     },
     {
+      "_id": "einecr0500000021",
       "name": "Gauntlet of Fire (Ranged)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
@@ -566,17 +467,13 @@
         "clip": "-",
         "reload": "-",
         "equipped": false,
-        "attachedQualities": [
-          {
-            "id": "flame"
-          }
-        ],
+        "attachedQualities": [{ "id": "flame" }],
         "description": "<p>Use the Flame attack workflow with a 15 m reach. For the gauntlet strike, use the separate melee profile and its GM instructions.</p>",
         "modifiers": []
-      },
-      "_id": "einecr0500000021"
+      }
     },
     {
+      "_id": "einecr0500000022",
       "name": "Gauntlet of Fire (Melee)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -592,17 +489,13 @@
         "clip": "",
         "reload": "",
         "equipped": false,
-        "attachedQualities": [
-          {
-            "id": "tearing"
-          }
-        ],
+        "attachedQualities": [{ "id": "tearing" }],
         "description": "<p><strong>GM resolution:</strong> Resolve ignition on a damaging strike using the normal Flame ignition test. Damage from burning in subsequent rounds has Felling (1). Reduce the difficulty of Weapon Skill tests made with the gauntlet by one step.</p>",
         "modifiers": []
-      },
-      "_id": "einecr0500000022"
+      }
     },
     {
+      "_id": "einecr0500000023",
       "name": "Resurrection Orb",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -615,8 +508,7 @@
         "modifiers": [],
         "quantity": 1,
         "stackable": false
-      },
-      "_id": "einecr0500000023"
+      }
     }
   ],
   "prototypeToken": {
@@ -626,14 +518,10 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    },
+    "bar1": { "attribute": "wounds" },
     "texture": {
       "src": "systems/deathwatch/icons/enemies/necron/necron-lord.webp"
     },
-    "bar2": {
-      "attribute": "fatigue"
-    }
+    "bar2": { "attribute": "fatigue" }
   }
 }

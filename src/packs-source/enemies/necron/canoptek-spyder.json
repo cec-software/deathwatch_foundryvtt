@@ -5,62 +5,31 @@
   "img": "systems/deathwatch/icons/enemies/necron/canoptek-spyder.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 55
-      },
-      "bs": {
-        "base": 45
-      },
-      "str": {
-        "base": 55
-      },
-      "tg": {
-        "base": 58
-      },
-      "ag": {
-        "base": 30
-      },
-      "int": {
-        "base": 25
-      },
-      "per": {
-        "base": 35
-      },
-      "wil": {
-        "base": 41
-      },
-      "fs": {
-        "base": 0
-      }
+      "ws": { "base": 55 },
+      "bs": { "base": 45 },
+      "str": { "base": 55 },
+      "tg": { "base": 58 },
+      "ag": { "base": 30 },
+      "int": { "base": 25 },
+      "per": { "base": 35 },
+      "wil": { "base": 41 },
+      "fs": { "base": 0 }
     },
-    "wounds": {
-      "base": 75,
-      "max": 75,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 75, "max": 75, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "tech_use": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      }
+      "tech_use": { "trained": true, "mastered": true, "expert": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "classification": "xenos",
-    "description": "<p>The printed movement is 5/10/15/30 and the printed Hoverer trait is rated 4. The sheet shows the movement line. The Fabricator Array is the default gear choice. Select a different gear option as required.</p><p><strong>Hover movement:</strong> 5/10/15/30 m.</p><p>Fellowship is unlisted in the printed profile.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, pp. 132-133 (PDF pp. 133-134).</p>"
+    "description": "<p>The printed movement is 5/10/15/30 and the printed Hoverer trait is rated 4. The sheet shows the movement line. The Fabricator Array is the default gear choice. Select a different gear option as required.</p><p><strong>Hover movement:</strong> 5/10/15/30 m.</p><p>Fellowship is unlisted in the printed profile.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, pp. 132-133 (PDF pp. 133-134).</p>",
+    "classification": "xenos"
   },
   "items": [
     {
       "_id": "einecr1400000001",
+      "_sourceId": "trtnecro00000001",
       "name": "Necron",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -69,11 +38,11 @@
         "page": "119",
         "description": "<p>Machine, Undying and From Beyond are tracked as separate traits. A Necron with Regeneration can return after being incapacitated or killed.</p><p><strong>GM resolution:</strong> At the end of each combat turn, roll a Hard (-20) Toughness Test for each eligible downed Necron, applying any Regeneration bonuses. Success leaves it with Wounds remaining equal to its Regeneration rating. A destroyed Horde instead returns with that much Magnitude. On a failure of fewer than three degrees, try again after the next turn. At three or more degrees of failure, the Necron phases out and stops testing.</p><p>Track awaiting units and their initiative. If Foundry removes a defeated combatant before it can recover, restore it at the recorded initiative when it reanimates. On a successful recovery test, set damage taken to maximum Wounds or Magnitude minus the Regeneration rating and clear the defeat or incapacitation marker.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trtnecro00000001"
+      }
     },
     {
       "_id": "einecr1400000002",
+      "_sourceId": "trt000000000022",
       "name": "Machine (8)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -91,11 +60,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000022"
+      }
     },
     {
       "_id": "einecr1400000003",
+      "_sourceId": "trt000000000017",
       "name": "From Beyond",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -104,11 +73,11 @@
         "page": "132",
         "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000017"
+      }
     },
     {
       "_id": "einecr1400000004",
+      "_sourceId": "trt000000000044",
       "name": "Undying",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -117,11 +86,11 @@
         "page": "136",
         "description": "<p>This creature has a strange and ill understood physiology. It cannot be harmed by diseases, poisons, or toxic effects. It has no need to breathe and can survive unaided in a vacuum.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000044"
+      }
     },
     {
       "_id": "einecr1400000005",
+      "_sourceId": "trt000000000033",
       "name": "Size (Enormous)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -148,8 +117,7 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000033"
+      }
     },
     {
       "_id": "einecr1400000006",
@@ -197,6 +165,7 @@
     },
     {
       "_id": "einecr1400000008",
+      "_sourceId": "trt000000000018",
       "name": "Hoverer (4)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -205,11 +174,11 @@
         "page": "132",
         "description": "<p>Creatures with this trait have a limited capability for flight, flying no higher than 2 metres. As with the Flyer trait, this trait always includes a number to indicate speed. For more details on flying, see Chapter VII: Playing the Game.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000018"
+      }
     },
     {
       "_id": "einecr1400000009",
+      "_sourceId": "trt000000000003",
       "name": "Auto-Stabilised",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -218,11 +187,11 @@
         "page": "130",
         "description": "<p>The creature always counts as braced when firing heavy weapons and may fire on semi- or full-automatic as a Half Action.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000003"
+      }
     },
     {
       "_id": "einecr1400000010",
+      "_sourceId": "trt000000000011",
       "name": "Dark Sight",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -231,11 +200,11 @@
         "page": "130",
         "description": "<p>A creature with this trait sees normally even in areas of total darkness, and never takes a penalty for fighting in areas of dim or no lighting.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000011"
+      }
     },
     {
       "_id": "einecr1400000011",
+      "_sourceId": "trt000000000013",
       "name": "Fear (1)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -244,11 +213,11 @@
         "page": "131",
         "description": "<p>A creature with this trait has an unnerving appearance. The fear of it always has an associated rating (1–4) to reflect just how awful the creature is to behold. See page 277 for the effects of Fear on Space Marines.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000013"
+      }
     },
     {
       "_id": "einecr1400000012",
+      "_sourceId": "trt000000000019",
       "name": "Improved Natural Weapons (Fabricator Claws)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -257,11 +226,11 @@
         "page": "132",
         "description": "<p>This creature's attacks are powerful enough to crush plasteel or punch through armour. The creature gains all the benefits of the Natural Weapons Trait, except that its attacks do not count as Primitive.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000019"
+      }
     },
     {
       "_id": "einecr1400000013",
+      "_sourceId": "tal00000000081",
       "name": "Exotic Weapon Training (Particle)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -275,11 +244,11 @@
         "compendiumId": "tal00000000081",
         "modifiers": [],
         "rankRequired": 3
-      },
-      "_sourceId": "tal00000000081"
+      }
     },
     {
       "_id": "einecr1400000014",
+      "_sourceId": "tal00000000091",
       "name": "Furious Assault",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -292,8 +261,7 @@
         "compendiumId": "tal00000000091",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000091"
+      }
     },
     {
       "_id": "einecr1400000015",
@@ -322,6 +290,7 @@
       }
     },
     {
+      "_id": "einecr1400000016",
       "name": "Fabricator Claws",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -329,25 +298,21 @@
         "book": "The Outer Reach",
         "page": "132",
         "class": "Melee",
-        "range": "",
-        "rof": "",
         "dmg": "2d10",
         "dmgType": "Rending",
         "penetration": "4",
+        "range": "",
+        "rof": "",
         "clip": "",
         "reload": "",
         "equipped": true,
-        "modifiers": [],
-        "attachedQualities": [
-          {
-            "id": "tearing"
-          }
-        ],
-        "description": "<p>Attack profile for Fabricator Claws.</p>"
-      },
-      "_id": "einecr1400000016"
+        "attachedQualities": [{ "id": "tearing" }],
+        "description": "<p>Attack profile for Fabricator Claws.</p>",
+        "modifiers": []
+      }
     },
     {
+      "_id": "einecr1400000017",
       "name": "Twin-Linked Particle Beamer",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
@@ -355,35 +320,26 @@
         "book": "The Outer Reach",
         "page": "132",
         "class": "Heavy",
-        "range": "70",
-        "rof": "S/-/-",
         "dmg": "3d10+8",
         "dmgType": "Explosive",
         "penetration": "5",
+        "range": "70",
+        "rof": "S/-/-",
         "clip": "-",
         "reload": "-",
         "equipped": false,
-        "modifiers": [],
         "attachedQualities": [
-          {
-            "id": "blast",
-            "value": "4"
-          },
-          {
-            "id": "concussive"
-          },
-          {
-            "id": "reliable"
-          },
-          {
-            "id": "twin-linked"
-          }
+          { "id": "blast", "value": "4" },
+          { "id": "concussive" },
+          { "id": "reliable" },
+          { "id": "twin-linked" }
         ],
-        "description": "<p>Attack profile for Twin-Linked Particle Beamer.</p>"
-      },
-      "_id": "einecr1400000017"
+        "description": "<p>Attack profile for Twin-Linked Particle Beamer.</p>",
+        "modifiers": []
+      }
     },
     {
+      "_id": "einecr1400000018",
       "name": "Fabricator Array",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -391,8 +347,8 @@
         "book": "The Outer Reach",
         "page": "132",
         "equipped": true,
-        "quantity": 1,
-        "stackable": false,
+        "shortDescription": "GM resolution",
+        "description": "<p><strong>GM resolution:</strong> Half Action and +0 Tech-Use. For each Degree of Success, select one Necron within 5 m to automatically pass its next Regeneration test and remove twice its normal damage. An affected Necron Horde automatically passes its next test and regains twice its Regeneration rating plus its current Magnitude divided by ten.</p>",
         "modifiers": [
           {
             "_id": "gear-tech_use",
@@ -404,12 +360,12 @@
             "enabled": true
           }
         ],
-        "shortDescription": "GM resolution",
-        "description": "<p><strong>GM resolution:</strong> Half Action and +0 Tech-Use. For each Degree of Success, select one Necron within 5 m to automatically pass its next Regeneration test and remove twice its normal damage. An affected Necron Horde automatically passes its next test and regains twice its Regeneration rating plus its current Magnitude divided by ten.</p>"
-      },
-      "_id": "einecr1400000018"
+        "quantity": 1,
+        "stackable": false
+      }
     },
     {
+      "_id": "einecr1400000019",
       "name": "Scarab Hive",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -417,15 +373,15 @@
         "book": "The Outer Reach",
         "page": "133",
         "equipped": false,
-        "quantity": 1,
-        "stackable": false,
-        "modifiers": [],
         "shortDescription": "GM resolution",
-        "description": "<p><strong>GM resolution:</strong> Free Action: add 20 Magnitude to a Scarab Horde within 20 m, even above its starting value, or create a Magnitude 20 Scarab Horde. Then test Toughness at -10. On failure, take 1d10 Energy ignoring armour and Toughness. Roll 1d5 rounds before it can be used again.</p>"
-      },
-      "_id": "einecr1400000019"
+        "description": "<p><strong>GM resolution:</strong> Free Action: add 20 Magnitude to a Scarab Horde within 20 m, even above its starting value, or create a Magnitude 20 Scarab Horde. Then test Toughness at -10. On failure, take 1d10 Energy ignoring armour and Toughness. Roll 1d5 rounds before it can be used again.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      }
     },
     {
+      "_id": "einecr1400000020",
       "name": "Processor Link",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -433,15 +389,15 @@
         "book": "The Outer Reach",
         "page": "133",
         "equipped": false,
-        "quantity": 1,
-        "stackable": false,
-        "modifiers": [],
         "shortDescription": "GM resolution",
-        "description": "<p><strong>GM resolution:</strong> Two or more Spyders within 500 m grant linked Spyders, Wraiths and Scarabs within range Unnatural Intelligence (x2). Each linked Spyder gains Combat Formation, which also benefits the affected Wraiths and Scarabs.</p>"
-      },
-      "_id": "einecr1400000020"
+        "description": "<p><strong>GM resolution:</strong> Two or more Spyders within 500 m grant linked Spyders, Wraiths and Scarabs within range Unnatural Intelligence (x2). Each linked Spyder gains Combat Formation, which also benefits the affected Wraiths and Scarabs.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      }
     },
     {
+      "_id": "einecr1400000021",
       "name": "Gloom Prism",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -449,13 +405,12 @@
         "book": "The Outer Reach",
         "page": "133",
         "equipped": false,
-        "quantity": 1,
-        "stackable": false,
-        "modifiers": [],
         "shortDescription": "GM resolution",
-        "description": "<p><strong>GM resolution:</strong> Apply -30 to Focus Power and Warp Instability tests within 50 m.</p>"
-      },
-      "_id": "einecr1400000021"
+        "description": "<p><strong>GM resolution:</strong> Apply -30 to Focus Power and Warp Instability tests within 50 m.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      }
     }
   ],
   "prototypeToken": {
@@ -465,14 +420,10 @@
     "disposition": -1,
     "width": 2,
     "height": 2,
-    "bar1": {
-      "attribute": "wounds"
-    },
+    "bar1": { "attribute": "wounds" },
     "texture": {
       "src": "systems/deathwatch/icons/enemies/necron/canoptek-spyder.webp"
     },
-    "bar2": {
-      "attribute": "fatigue"
-    }
+    "bar2": { "attribute": "fatigue" }
   }
 }

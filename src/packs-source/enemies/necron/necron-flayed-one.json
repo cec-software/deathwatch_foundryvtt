@@ -5,73 +5,34 @@
   "img": "systems/deathwatch/icons/enemies/necron/necron-flayed-one.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 40
-      },
-      "bs": {
-        "base": 15
-      },
-      "str": {
-        "base": 45
-      },
-      "tg": {
-        "base": 45
-      },
-      "ag": {
-        "base": 25
-      },
-      "int": {
-        "base": 15
-      },
-      "per": {
-        "base": 32
-      },
-      "wil": {
-        "base": 37
-      },
-      "fs": {
-        "base": 1
-      }
+      "ws": { "base": 40 },
+      "bs": { "base": 15 },
+      "str": { "base": 45 },
+      "tg": { "base": 45 },
+      "ag": { "base": 25 },
+      "int": { "base": 15 },
+      "per": { "base": 32 },
+      "wil": { "base": 37 },
+      "fs": { "base": 1 }
     },
-    "wounds": {
-      "base": 25,
-      "max": 25,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 25, "max": 25, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "concealment": {
-        "trained": true,
-        "mastered": true
-      },
-      "intimidate": {
-        "trained": true,
-        "mastered": true
-      },
-      "silent_move": {
-        "trained": true,
-        "mastered": true
-      },
-      "tech_use": {
-        "trained": true,
-        "mastered": true
-      }
+      "concealment": { "trained": true, "mastered": true },
+      "intimidate": { "trained": true, "mastered": true },
+      "silent_move": { "trained": true, "mastered": true },
+      "tech_use": { "trained": true, "mastered": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "classification": "xenos",
-    "description": "<p>Flayed Ones can appear from another dimension in the encounter fiction. Choose their arrival position and timing as GM encounter setup.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 137 (PDF p. 138).</p>"
+    "description": "<p>Flayed Ones can appear from another dimension in the encounter fiction. Choose their arrival position and timing as GM encounter setup.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 137 (PDF p. 138).</p>",
+    "classification": "xenos"
   },
   "items": [
     {
       "_id": "einecr1800000001",
+      "_sourceId": "trtnecro00000001",
       "name": "Necron",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -80,11 +41,11 @@
         "page": "119",
         "description": "<p>Machine, Undying and From Beyond are tracked as separate traits. A Necron with Regeneration can return after being incapacitated or killed.</p><p><strong>GM resolution:</strong> At the end of each combat turn, roll a Hard (-20) Toughness Test for each eligible downed Necron, applying any Regeneration bonuses. Success leaves it with Wounds remaining equal to its Regeneration rating. A destroyed Horde instead returns with that much Magnitude. On a failure of fewer than three degrees, try again after the next turn. At three or more degrees of failure, the Necron phases out and stops testing.</p><p>Track awaiting units and their initiative. If Foundry removes a defeated combatant before it can recover, restore it at the recorded initiative when it reanimates. On a successful recovery test, set damage taken to maximum Wounds or Magnitude minus the Regeneration rating and clear the defeat or incapacitation marker.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trtnecro00000001"
+      }
     },
     {
       "_id": "einecr1800000002",
+      "_sourceId": "trt000000000022",
       "name": "Machine (7)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -102,11 +63,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000022"
+      }
     },
     {
       "_id": "einecr1800000003",
+      "_sourceId": "trt000000000017",
       "name": "From Beyond",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -115,11 +76,11 @@
         "page": "132",
         "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000017"
+      }
     },
     {
       "_id": "einecr1800000004",
+      "_sourceId": "trt000000000044",
       "name": "Undying",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -128,11 +89,11 @@
         "page": "136",
         "description": "<p>This creature has a strange and ill understood physiology. It cannot be harmed by diseases, poisons, or toxic effects. It has no need to breathe and can survive unaided in a vacuum.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000044"
+      }
     },
     {
       "_id": "einecr1800000005",
+      "_sourceId": "trt000000000059",
       "name": "Size (Average)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -141,11 +102,11 @@
         "page": "134",
         "description": "<p>This creature is Average-sized. No modifiers to hit, Concealment, or movement.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000059"
+      }
     },
     {
       "_id": "einecr1800000006",
+      "_sourceId": "trt000000000051",
       "name": "Unnatural Characteristic (Strength)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -164,11 +125,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000051"
+      }
     },
     {
       "_id": "einecr1800000007",
+      "_sourceId": "trt000000000052",
       "name": "Unnatural Characteristic (Toughness)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -187,11 +148,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000052"
+      }
     },
     {
       "_id": "einecr1800000008",
+      "_sourceId": "trt000000000045",
       "name": "Unnatural Characteristic (Agility)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -210,11 +171,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000045"
+      }
     },
     {
       "_id": "einecr1800000009",
+      "_sourceId": "trt000000000050",
       "name": "Unnatural Speed",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -232,11 +193,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000050"
+      }
     },
     {
       "_id": "einecr1800000010",
+      "_sourceId": "trt000000000031",
       "name": "Regeneration (5)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -246,15 +207,11 @@
         "description": "<p>Creatures with this trait heal very quickly. Each round, at the start of its turn, the creature tests Toughness to remove an amount of damage indicated in the parenthesis after the trait. It loses this trait when slain.</p>",
         "modifiers": []
       },
-      "_sourceId": "trt000000000031",
-      "flags": {
-        "deathwatch": {
-          "regenerationRating": 5
-        }
-      }
+      "flags": { "deathwatch": { "regenerationRating": 5 } }
     },
     {
       "_id": "einecr1800000011",
+      "_sourceId": "trt000000000013",
       "name": "Fear (2)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -263,11 +220,11 @@
         "page": "131",
         "description": "<p>A creature with this trait has an unnerving appearance. The fear of it always has an associated rating (1–4) to reflect just how awful the creature is to behold. See page 277 for the effects of Fear on Space Marines.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000013"
+      }
     },
     {
       "_id": "einecr1800000012",
+      "_sourceId": "trt000000000019",
       "name": "Improved Natural Weapons (Blades and Claws)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -276,10 +233,10 @@
         "page": "132",
         "description": "<p>This creature's attacks are powerful enough to crush plasteel or punch through armour. The creature gains all the benefits of the Natural Weapons Trait, except that its attacks do not count as Primitive.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000019"
+      }
     },
     {
+      "_id": "einecr1800000013",
       "name": "Stench of the Grave",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -288,11 +245,11 @@
         "page": "137",
         "description": "<p><strong>GM resolution:</strong> Normally allow detection by smell with an Awareness test one difficulty step easier. The GM can suppress this benefit in circumstances such as a bloody battlefield. It does not apply to observers in sealed armour or using respirators.</p>",
         "modifiers": []
-      },
-      "_id": "einecr1800000013"
+      }
     },
     {
       "_id": "einecr1800000014",
+      "_sourceId": "tal00000000011",
       "name": "Ambidextrous",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -306,11 +263,11 @@
         "compendiumId": "tal00000000011",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000011"
+      }
     },
     {
       "_id": "einecr1800000015",
+      "_sourceId": "tal00000000043",
       "name": "Crippling Strike",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -333,11 +290,11 @@
           }
         ],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000043"
+      }
     },
     {
       "_id": "einecr1800000016",
+      "_sourceId": "tal00000000052",
       "name": "Double Team",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -351,11 +308,11 @@
         "compendiumId": "tal00000000052",
         "modifiers": [],
         "rankRequired": 5
-      },
-      "_sourceId": "tal00000000052"
+      }
     },
     {
       "_id": "einecr1800000017",
+      "_sourceId": "tal00000000145",
       "name": "Lightning Attack",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -368,11 +325,11 @@
         "compendiumId": "tal00000000145",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000145"
+      }
     },
     {
       "_id": "einecr1800000018",
+      "_sourceId": "tal00000000146",
       "name": "Lightning Reflexes",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -385,11 +342,11 @@
         "compendiumId": "tal00000000146",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000146"
+      }
     },
     {
       "_id": "einecr1800000019",
+      "_sourceId": "tal00000000252",
       "name": "Swift Attack",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -402,11 +359,11 @@
         "compendiumId": "tal00000000252",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000252"
+      }
     },
     {
       "_id": "einecr1800000020",
+      "_sourceId": "tal00000000263",
       "name": "Two-Weapon Wielder (Melee)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -419,10 +376,10 @@
         "compendiumId": "tal00000000263",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000263"
+      }
     },
     {
+      "_id": "einecr1800000021",
       "name": "Blades and Claws",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -430,23 +387,18 @@
         "book": "The Outer Reach",
         "page": "137",
         "class": "Melee",
-        "range": "",
-        "rof": "",
         "dmg": "1d10+4",
         "dmgType": "Rending",
         "penetration": "2",
+        "range": "",
+        "rof": "",
         "clip": "",
         "reload": "",
         "equipped": true,
-        "modifiers": [],
-        "attachedQualities": [
-          {
-            "id": "razor-sharp"
-          }
-        ],
-        "description": "<p>Attack profile for Blades and Claws.</p>"
-      },
-      "_id": "einecr1800000021"
+        "attachedQualities": [{ "id": "razor-sharp" }],
+        "description": "<p>Attack profile for Blades and Claws.</p>",
+        "modifiers": []
+      }
     }
   ],
   "prototypeToken": {
@@ -456,14 +408,10 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    },
+    "bar1": { "attribute": "wounds" },
     "texture": {
       "src": "systems/deathwatch/icons/enemies/necron/necron-flayed-one.webp"
     },
-    "bar2": {
-      "attribute": "fatigue"
-    }
+    "bar2": { "attribute": "fatigue" }
   }
 }

@@ -5,65 +5,25 @@
   "img": "systems/deathwatch/icons/enemies/necron/canoptek-wraith.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 45
-      },
-      "bs": {
-        "base": 35
-      },
-      "str": {
-        "base": 65
-      },
-      "tg": {
-        "base": 55
-      },
-      "ag": {
-        "base": 45
-      },
-      "int": {
-        "base": 20
-      },
-      "per": {
-        "base": 45
-      },
-      "wil": {
-        "base": 45
-      },
-      "fs": {
-        "base": 0
-      }
+      "ws": { "base": 45 },
+      "bs": { "base": 35 },
+      "str": { "base": 65 },
+      "tg": { "base": 55 },
+      "ag": { "base": 45 },
+      "int": { "base": 20 },
+      "per": { "base": 45 },
+      "wil": { "base": 45 },
+      "fs": { "base": 0 }
     },
-    "wounds": {
-      "base": 40,
-      "max": 40,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 40, "max": 40, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "concealment": {
-        "trained": true,
-        "mastered": true
-      },
-      "dodge": {
-        "trained": true
-      },
-      "silent_move": {
-        "trained": true,
-        "mastered": true
-      },
-      "tech_use": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      }
+      "concealment": { "trained": true, "mastered": true },
+      "dodge": { "trained": true },
+      "silent_move": { "trained": true, "mastered": true },
+      "tech_use": { "trained": true, "mastered": true, "expert": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [
       {
         "_id": "profile-move",
@@ -75,12 +35,13 @@
       }
     ],
     "conditions": {},
-    "classification": "xenos",
-    "description": "<p>Canoptek Wraith uses the profile and equipment below.</p><p><strong>Hover movement:</strong> 8/16/24/48 m.</p><p>Fellowship is unlisted in the printed profile.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 133 (PDF p. 134).</p>"
+    "description": "<p>Canoptek Wraith uses the profile and equipment below.</p><p><strong>Hover movement:</strong> 8/16/24/48 m.</p><p>Fellowship is unlisted in the printed profile.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 133 (PDF p. 134).</p>",
+    "classification": "xenos"
   },
   "items": [
     {
       "_id": "einecr1500000001",
+      "_sourceId": "trtnecro00000001",
       "name": "Necron",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -89,11 +50,11 @@
         "page": "119",
         "description": "<p>Machine, Undying and From Beyond are tracked as separate traits. A Necron with Regeneration can return after being incapacitated or killed.</p><p><strong>GM resolution:</strong> At the end of each combat turn, roll a Hard (-20) Toughness Test for each eligible downed Necron, applying any Regeneration bonuses. Success leaves it with Wounds remaining equal to its Regeneration rating. A destroyed Horde instead returns with that much Magnitude. On a failure of fewer than three degrees, try again after the next turn. At three or more degrees of failure, the Necron phases out and stops testing.</p><p>Track awaiting units and their initiative. If Foundry removes a defeated combatant before it can recover, restore it at the recorded initiative when it reanimates. On a successful recovery test, set damage taken to maximum Wounds or Magnitude minus the Regeneration rating and clear the defeat or incapacitation marker.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trtnecro00000001"
+      }
     },
     {
       "_id": "einecr1500000002",
+      "_sourceId": "trt000000000022",
       "name": "Machine (7)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -111,11 +72,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000022"
+      }
     },
     {
       "_id": "einecr1500000003",
+      "_sourceId": "trt000000000017",
       "name": "From Beyond",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -124,11 +85,11 @@
         "page": "132",
         "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000017"
+      }
     },
     {
       "_id": "einecr1500000004",
+      "_sourceId": "trt000000000044",
       "name": "Undying",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -137,11 +98,11 @@
         "page": "136",
         "description": "<p>This creature has a strange and ill understood physiology. It cannot be harmed by diseases, poisons, or toxic effects. It has no need to breathe and can survive unaided in a vacuum.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000044"
+      }
     },
     {
       "_id": "einecr1500000005",
+      "_sourceId": "trt000000000060",
       "name": "Size (Hulking)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -168,11 +129,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000060"
+      }
     },
     {
       "_id": "einecr1500000006",
+      "_sourceId": "trt000000000051",
       "name": "Unnatural Characteristic (Strength)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -191,11 +152,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000051"
+      }
     },
     {
       "_id": "einecr1500000007",
+      "_sourceId": "trt000000000052",
       "name": "Unnatural Characteristic (Toughness)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -214,11 +175,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000052"
+      }
     },
     {
       "_id": "einecr1500000008",
+      "_sourceId": "trt000000000045",
       "name": "Unnatural Characteristic (Agility)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -237,11 +198,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000045"
+      }
     },
     {
       "_id": "einecr1500000009",
+      "_sourceId": "trt000000000018",
       "name": "Hoverer (8)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -250,11 +211,11 @@
         "page": "132",
         "description": "<p>Creatures with this trait have a limited capability for flight, flying no higher than 2 metres. As with the Flyer trait, this trait always includes a number to indicate speed. For more details on flying, see Chapter VII: Playing the Game.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000018"
+      }
     },
     {
       "_id": "einecr1500000010",
+      "_sourceId": "trt000000000011",
       "name": "Dark Sight",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -263,11 +224,11 @@
         "page": "130",
         "description": "<p>A creature with this trait sees normally even in areas of total darkness, and never takes a penalty for fighting in areas of dim or no lighting.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000011"
+      }
     },
     {
       "_id": "einecr1500000011",
+      "_sourceId": "trt000000000013",
       "name": "Fear (2)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -276,11 +237,11 @@
         "page": "131",
         "description": "<p>A creature with this trait has an unnerving appearance. The fear of it always has an associated rating (1–4) to reflect just how awful the creature is to behold. See page 277 for the effects of Fear on Space Marines.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000013"
+      }
     },
     {
       "_id": "einecr1500000012",
+      "_sourceId": "trt000000000019",
       "name": "Improved Natural Weapons (Claws)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -289,8 +250,7 @@
         "page": "132",
         "description": "<p>This creature's attacks are powerful enough to crush plasteel or punch through armour. The creature gains all the benefits of the Natural Weapons Trait, except that its attacks do not count as Primitive.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000019"
+      }
     },
     {
       "_id": "einecr1500000013",
@@ -306,6 +266,7 @@
     },
     {
       "_id": "einecr1500000014",
+      "_sourceId": "trt000000000028",
       "name": "Phase",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -314,11 +275,11 @@
         "page": "134",
         "description": "<p>A creature with this trait can transform its body into an insubstantial state, passing ghost-like through solid objects or barriers of any sort. This trait functions exactly like the Incorporeal trait, except the creature may become solid or insubstantial by spending a Half Action.</p><p>Phase carries additional limitations. A creature in a phased state cannot cross psychically charged barriers, holy wards, or energy fields designed to flux space or manipulate the warp such as a Gellar Field or a Void Shield.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000028"
+      }
     },
     {
       "_id": "einecr1500000015",
+      "_sourceId": "trt000000000037",
       "name": "Strange Physiology",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -327,10 +288,10 @@
         "page": "135",
         "description": "<p>A creature with this trait has an unusual, alien, or altogether bizarre anatomy. All hits count as Body hits and death results when damage equals or exceeds the creature's Wounds.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000037"
+      }
     },
     {
+      "_id": "einecr1500000016",
       "name": "Phase Shifter",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -339,10 +300,10 @@
         "page": "133",
         "description": "<p><strong>GM resolution:</strong> Protection 45 with no overload. On a melee hit with at least three Degrees of Success, the target may not Parry and its armour does not soak damage.</p>",
         "modifiers": []
-      },
-      "_id": "einecr1500000016"
+      }
     },
     {
+      "_id": "einecr1500000017",
       "name": "Wraithflight",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -351,11 +312,11 @@
         "page": "133",
         "description": "<p><strong>GM resolution:</strong> While moving, the Wraith can phase through barriers without slowing.</p>",
         "modifiers": []
-      },
-      "_id": "einecr1500000017"
+      }
     },
     {
       "_id": "einecr1500000018",
+      "_sourceId": "tal00000000011",
       "name": "Ambidextrous",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -369,11 +330,11 @@
         "compendiumId": "tal00000000011",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000011"
+      }
     },
     {
       "_id": "einecr1500000019",
+      "_sourceId": "tal00000000043",
       "name": "Crippling Strike",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -396,11 +357,11 @@
           }
         ],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000043"
+      }
     },
     {
       "_id": "einecr1500000020",
+      "_sourceId": "tal00000000252",
       "name": "Swift Attack",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -413,11 +374,11 @@
         "compendiumId": "tal00000000252",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000252"
+      }
     },
     {
       "_id": "einecr1500000021",
+      "_sourceId": "tal00000000263",
       "name": "Two-Weapon Wielder (Melee)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -430,10 +391,10 @@
         "compendiumId": "tal00000000263",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000263"
+      }
     },
     {
+      "_id": "einecr1500000022",
       "name": "Claws",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -441,25 +402,21 @@
         "book": "The Outer Reach",
         "page": "133",
         "class": "Melee",
-        "range": "",
-        "rof": "",
         "dmg": "1d10",
         "dmgType": "Rending",
         "penetration": "4",
+        "range": "",
+        "rof": "",
         "clip": "",
         "reload": "",
         "equipped": true,
-        "modifiers": [],
-        "attachedQualities": [
-          {
-            "id": "razor-sharp"
-          }
-        ],
-        "description": "<p>Attack profile for Claws.</p>"
-      },
-      "_id": "einecr1500000022"
+        "attachedQualities": [{ "id": "razor-sharp" }],
+        "description": "<p>Attack profile for Claws.</p>",
+        "modifiers": []
+      }
     },
     {
+      "_id": "einecr1500000023",
       "name": "Whip Coils",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -467,26 +424,18 @@
         "book": "The Outer Reach",
         "page": "133",
         "class": "Melee",
-        "range": "",
-        "rof": "",
         "dmg": "1d10-2",
         "dmgType": "Impact",
         "penetration": "0",
+        "range": "",
+        "rof": "",
         "clip": "",
         "reload": "",
         "equipped": true,
-        "modifiers": [],
-        "attachedQualities": [
-          {
-            "id": "flexible"
-          },
-          {
-            "id": "snare"
-          }
-        ],
-        "description": "<p>Attack profile for Whip Coils.</p>"
-      },
-      "_id": "einecr1500000023"
+        "attachedQualities": [{ "id": "flexible" }, { "id": "snare" }],
+        "description": "<p>Attack profile for Whip Coils.</p>",
+        "modifiers": []
+      }
     }
   ],
   "prototypeToken": {
@@ -496,14 +445,10 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    },
+    "bar1": { "attribute": "wounds" },
     "texture": {
       "src": "systems/deathwatch/icons/enemies/necron/canoptek-wraith.webp"
     },
-    "bar2": {
-      "attribute": "fatigue"
-    }
+    "bar2": { "attribute": "fatigue" }
   }
 }

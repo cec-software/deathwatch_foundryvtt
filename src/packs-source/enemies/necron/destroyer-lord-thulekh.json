@@ -5,92 +5,39 @@
   "img": "systems/deathwatch/icons/enemies/necron/destroyer-lord-thulekh.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 62
-      },
-      "bs": {
-        "base": 50
-      },
-      "str": {
-        "base": 65
-      },
-      "tg": {
-        "base": 72
-      },
-      "ag": {
-        "base": 52
-      },
-      "int": {
-        "base": 50
-      },
-      "per": {
-        "base": 45
-      },
-      "wil": {
-        "base": 60
-      },
-      "fs": {
-        "base": 36
-      }
+      "ws": { "base": 62 },
+      "bs": { "base": 50 },
+      "str": { "base": 65 },
+      "tg": { "base": 72 },
+      "ag": { "base": 52 },
+      "int": { "base": 50 },
+      "per": { "base": 45 },
+      "wil": { "base": 60 },
+      "fs": { "base": 36 }
     },
-    "wounds": {
-      "base": 78,
-      "max": 78,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 78, "max": 78, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "tactics_air_combat": {
-        "trained": true
-      },
-      "tactics_assault_doctrine": {
-        "trained": true
-      },
-      "tactics_defensive_doctrine": {
-        "trained": true
-      },
-      "awareness": {
-        "trained": true
-      },
-      "command": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "intimidate": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "logic": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "speak_language_necrontyr": {
-        "trained": true
-      },
-      "tech_use": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      }
+      "tactics_air_combat": { "trained": true },
+      "tactics_assault_doctrine": { "trained": true },
+      "tactics_defensive_doctrine": { "trained": true },
+      "awareness": { "trained": true },
+      "command": { "trained": true, "mastered": true, "expert": true },
+      "intimidate": { "trained": true, "mastered": true, "expert": true },
+      "logic": { "trained": true, "mastered": true, "expert": true },
+      "speak_language_necrontyr": { "trained": true },
+      "tech_use": { "trained": true, "mastered": true, "expert": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "classification": "xenos",
-    "description": "<p>The source lists Sempiternal Weave and Machine together as AP 10 at all locations. Use the supplied Machine AP as that total.</p><p><strong>Hover movement:</strong> 6/12/18/36 m.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 113 (PDF p. 114).</p>"
+    "description": "<p>The source lists Sempiternal Weave and Machine together as AP 10 at all locations. Use the supplied Machine AP as that total.</p><p><strong>Hover movement:</strong> 6/12/18/36 m.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 113 (PDF p. 114).</p>",
+    "classification": "xenos"
   },
   "items": [
     {
       "_id": "einecr2100000001",
+      "_sourceId": "trtnecro00000001",
       "name": "Necron",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -99,11 +46,11 @@
         "page": "119",
         "description": "<p>Machine, Undying and From Beyond are tracked as separate traits. A Necron with Regeneration can return after being incapacitated or killed.</p><p><strong>GM resolution:</strong> At the end of each combat turn, roll a Hard (-20) Toughness Test for each eligible downed Necron, applying any Regeneration bonuses. Success leaves it with Wounds remaining equal to its Regeneration rating. A destroyed Horde instead returns with that much Magnitude. On a failure of fewer than three degrees, try again after the next turn. At three or more degrees of failure, the Necron phases out and stops testing.</p><p>Track awaiting units and their initiative. If Foundry removes a defeated combatant before it can recover, restore it at the recorded initiative when it reanimates. On a successful recovery test, set damage taken to maximum Wounds or Magnitude minus the Regeneration rating and clear the defeat or incapacitation marker.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trtnecro00000001"
+      }
     },
     {
       "_id": "einecr2100000002",
+      "_sourceId": "trt000000000022",
       "name": "Machine (10)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -121,11 +68,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000022"
+      }
     },
     {
       "_id": "einecr2100000003",
+      "_sourceId": "trt000000000017",
       "name": "From Beyond",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -134,11 +81,11 @@
         "page": "132",
         "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000017"
+      }
     },
     {
       "_id": "einecr2100000004",
+      "_sourceId": "trt000000000044",
       "name": "Undying",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -147,11 +94,11 @@
         "page": "136",
         "description": "<p>This creature has a strange and ill understood physiology. It cannot be harmed by diseases, poisons, or toxic effects. It has no need to breathe and can survive unaided in a vacuum.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000044"
+      }
     },
     {
       "_id": "einecr2100000005",
+      "_sourceId": "trt000000000060",
       "name": "Size (Hulking)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -178,11 +125,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000060"
+      }
     },
     {
       "_id": "einecr2100000006",
+      "_sourceId": "trt000000000051",
       "name": "Unnatural Characteristic (Strength)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -201,11 +148,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000051"
+      }
     },
     {
       "_id": "einecr2100000007",
+      "_sourceId": "trt000000000052",
       "name": "Unnatural Characteristic (Toughness)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -224,11 +171,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000052"
+      }
     },
     {
       "_id": "einecr2100000008",
+      "_sourceId": "trt000000000018",
       "name": "Hoverer (6)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -237,11 +184,11 @@
         "page": "132",
         "description": "<p>Creatures with this trait have a limited capability for flight, flying no higher than 2 metres. As with the Flyer trait, this trait always includes a number to indicate speed. For more details on flying, see Chapter VII: Playing the Game.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000018"
+      }
     },
     {
       "_id": "einecr2100000009",
+      "_sourceId": "trt000000000031",
       "name": "Regeneration (9)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -251,15 +198,11 @@
         "description": "<p>Creatures with this trait heal very quickly. Each round, at the start of its turn, the creature tests Toughness to remove an amount of damage indicated in the parenthesis after the trait. It loses this trait when slain.</p>",
         "modifiers": []
       },
-      "_sourceId": "trt000000000031",
-      "flags": {
-        "deathwatch": {
-          "regenerationRating": 9
-        }
-      }
+      "flags": { "deathwatch": { "regenerationRating": 9 } }
     },
     {
       "_id": "einecr2100000010",
+      "_sourceId": "trt000000000048",
       "name": "Unnatural Characteristic (Perception)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -279,11 +222,11 @@
           }
         ],
         "key": "unnatural-perception"
-      },
-      "_sourceId": "trt000000000048"
+      }
     },
     {
       "_id": "einecr2100000011",
+      "_sourceId": "tal00000000038",
       "name": "Combat Master",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -296,11 +239,11 @@
         "compendiumId": "tal00000000038",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000038"
+      }
     },
     {
       "_id": "einecr2100000012",
+      "_sourceId": "tal00000000042",
       "name": "Crack Shot",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -323,11 +266,11 @@
           }
         ],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000042"
+      }
     },
     {
       "_id": "einecr2100000013",
+      "_sourceId": "tal00000000043",
       "name": "Crippling Strike",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -350,11 +293,11 @@
           }
         ],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000043"
+      }
     },
     {
       "_id": "einecr2100000014",
+      "_sourceId": "tal00000000081",
       "name": "Exotic Weapon Training (All Necron Weapons)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -368,11 +311,11 @@
         "compendiumId": "tal00000000081",
         "modifiers": [],
         "rankRequired": 3
-      },
-      "_sourceId": "tal00000000081"
+      }
     },
     {
       "_id": "einecr2100000015",
+      "_sourceId": "tal00000000252",
       "name": "Swift Attack",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -385,11 +328,11 @@
         "compendiumId": "tal00000000252",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000252"
+      }
     },
     {
       "_id": "einecr2100000016",
+      "_sourceId": "tal00000000251",
       "name": "Sure Strike",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -402,11 +345,11 @@
         "compendiumId": "tal00000000251",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000251"
+      }
     },
     {
       "_id": "einecr2100000017",
+      "_sourceId": "tal00000000268",
       "name": "Wall of Steel",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -419,11 +362,11 @@
         "compendiumId": "tal00000000268",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000268"
+      }
     },
     {
       "_id": "einecr2100000018",
+      "_sourceId": "tal00000000039",
       "name": "Combat Sense",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -436,11 +379,11 @@
         "compendiumId": "tal00000000039",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000039"
+      }
     },
     {
       "_id": "einecr2100000019",
+      "_sourceId": "tal00000000041",
       "name": "Counter Attack",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -453,11 +396,11 @@
         "compendiumId": "tal00000000041",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000041"
+      }
     },
     {
       "_id": "einecr2100000020",
+      "_sourceId": "tal00000000044",
       "name": "Crushing Blow",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -479,11 +422,11 @@
           }
         ],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000044"
+      }
     },
     {
       "_id": "einecr2100000021",
+      "_sourceId": "tal00000000145",
       "name": "Lightning Attack",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -496,11 +439,11 @@
         "compendiumId": "tal00000000145",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000145"
+      }
     },
     {
       "_id": "einecr2100000022",
+      "_sourceId": "tal00000000026",
       "name": "Battle Rage",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -513,11 +456,11 @@
         "compendiumId": "tal00000000026",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000026"
+      }
     },
     {
       "_id": "einecr2100000023",
+      "_sourceId": "tal00000000029",
       "name": "Blademaster",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -530,11 +473,11 @@
         "compendiumId": "tal00000000029",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000029"
+      }
     },
     {
       "_id": "einecr2100000024",
+      "_sourceId": "tal00000000090",
       "name": "Frenzy",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -547,8 +490,7 @@
         "compendiumId": "tal00000000090",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000090"
+      }
     },
     {
       "_id": "einecr2100000025",
@@ -567,6 +509,7 @@
       }
     },
     {
+      "_id": "einecr2100000026",
       "name": "Master-Crafted Warscythe",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -574,32 +517,25 @@
         "book": "The Outer Reach",
         "page": "113",
         "class": "Melee",
-        "range": "",
-        "rof": "",
         "dmg": "2d10+10",
         "dmgType": "Energy",
         "penetration": "9",
+        "range": "",
+        "rof": "",
         "clip": "",
         "reload": "",
         "equipped": true,
-        "modifiers": [],
         "attachedQualities": [
-          {
-            "id": "felling",
-            "value": "2"
-          },
-          {
-            "id": "power-field"
-          },
-          {
-            "id": "unwieldy"
-          }
+          { "id": "felling", "value": "2" },
+          { "id": "power-field" },
+          { "id": "unwieldy" }
         ],
-        "description": "<p><strong>GM resolution:</strong> The stored damage already incorporates this profile's craftsmanship damage. Apply any craftsmanship attack benefit separately.</p>"
-      },
-      "_id": "einecr2100000026"
+        "description": "<p><strong>GM resolution:</strong> The stored damage already incorporates this profile's craftsmanship damage. Apply any craftsmanship attack benefit separately.</p>",
+        "modifiers": []
+      }
     },
     {
+      "_id": "einecr2100000027",
       "name": "Resurrection Orb",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -612,8 +548,7 @@
         "modifiers": [],
         "quantity": 1,
         "stackable": false
-      },
-      "_id": "einecr2100000027"
+      }
     }
   ],
   "prototypeToken": {
@@ -623,14 +558,10 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    },
+    "bar1": { "attribute": "wounds" },
     "texture": {
       "src": "systems/deathwatch/icons/enemies/necron/destroyer-lord-thulekh.webp"
     },
-    "bar2": {
-      "attribute": "fatigue"
-    }
+    "bar2": { "attribute": "fatigue" }
   }
 }

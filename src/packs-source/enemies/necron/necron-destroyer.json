@@ -5,69 +5,26 @@
   "img": "systems/deathwatch/icons/enemies/necron/necron-destroyer.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 40
-      },
-      "bs": {
-        "base": 45
-      },
-      "str": {
-        "base": 55
-      },
-      "tg": {
-        "base": 68
-      },
-      "ag": {
-        "base": 35
-      },
-      "int": {
-        "base": 35
-      },
-      "per": {
-        "base": 35
-      },
-      "wil": {
-        "base": 50
-      },
-      "fs": {
-        "base": 10
-      }
+      "ws": { "base": 40 },
+      "bs": { "base": 45 },
+      "str": { "base": 55 },
+      "tg": { "base": 68 },
+      "ag": { "base": 35 },
+      "int": { "base": 35 },
+      "per": { "base": 35 },
+      "wil": { "base": 50 },
+      "fs": { "base": 10 }
     },
-    "wounds": {
-      "base": 50,
-      "max": 50,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 50, "max": 50, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "awareness": {
-        "trained": true
-      },
-      "intimidate": {
-        "trained": true,
-        "mastered": true
-      },
-      "logic": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "speak_language_necrontyr": {
-        "trained": true
-      },
-      "tech_use": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      }
+      "awareness": { "trained": true },
+      "intimidate": { "trained": true, "mastered": true },
+      "logic": { "trained": true, "mastered": true, "expert": true },
+      "speak_language_necrontyr": { "trained": true },
+      "tech_use": { "trained": true, "mastered": true, "expert": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [
       {
         "_id": "profile-move",
@@ -79,12 +36,13 @@
       }
     ],
     "conditions": {},
-    "classification": "xenos",
-    "description": "<p>Use the Gauss Cannon or switch to the Heavy Gauss Cannon as the alternative armament.</p><p><strong>Hover movement:</strong> 6/12/18/36 m.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 135 (PDF p. 136).</p>"
+    "description": "<p>Use the Gauss Cannon or switch to the Heavy Gauss Cannon as the alternative armament.</p><p><strong>Hover movement:</strong> 6/12/18/36 m.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 135 (PDF p. 136).</p>",
+    "classification": "xenos"
   },
   "items": [
     {
       "_id": "einecr1600000001",
+      "_sourceId": "trtnecro00000001",
       "name": "Necron",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -93,11 +51,11 @@
         "page": "119",
         "description": "<p>Machine, Undying and From Beyond are tracked as separate traits. A Necron with Regeneration can return after being incapacitated or killed.</p><p><strong>GM resolution:</strong> At the end of each combat turn, roll a Hard (-20) Toughness Test for each eligible downed Necron, applying any Regeneration bonuses. Success leaves it with Wounds remaining equal to its Regeneration rating. A destroyed Horde instead returns with that much Magnitude. On a failure of fewer than three degrees, try again after the next turn. At three or more degrees of failure, the Necron phases out and stops testing.</p><p>Track awaiting units and their initiative. If Foundry removes a defeated combatant before it can recover, restore it at the recorded initiative when it reanimates. On a successful recovery test, set damage taken to maximum Wounds or Magnitude minus the Regeneration rating and clear the defeat or incapacitation marker.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trtnecro00000001"
+      }
     },
     {
       "_id": "einecr1600000002",
+      "_sourceId": "trt000000000022",
       "name": "Machine (8)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -115,11 +73,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000022"
+      }
     },
     {
       "_id": "einecr1600000003",
+      "_sourceId": "trt000000000017",
       "name": "From Beyond",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -128,11 +86,11 @@
         "page": "132",
         "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000017"
+      }
     },
     {
       "_id": "einecr1600000004",
+      "_sourceId": "trt000000000044",
       "name": "Undying",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -141,11 +99,11 @@
         "page": "136",
         "description": "<p>This creature has a strange and ill understood physiology. It cannot be harmed by diseases, poisons, or toxic effects. It has no need to breathe and can survive unaided in a vacuum.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000044"
+      }
     },
     {
       "_id": "einecr1600000005",
+      "_sourceId": "trt000000000060",
       "name": "Size (Hulking)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -172,11 +130,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000060"
+      }
     },
     {
       "_id": "einecr1600000006",
+      "_sourceId": "trt000000000051",
       "name": "Unnatural Characteristic (Strength)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -195,11 +153,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000051"
+      }
     },
     {
       "_id": "einecr1600000007",
+      "_sourceId": "trt000000000052",
       "name": "Unnatural Characteristic (Toughness)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -218,11 +176,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000052"
+      }
     },
     {
       "_id": "einecr1600000008",
+      "_sourceId": "trt000000000018",
       "name": "Hoverer (6)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -231,11 +189,11 @@
         "page": "132",
         "description": "<p>Creatures with this trait have a limited capability for flight, flying no higher than 2 metres. As with the Flyer trait, this trait always includes a number to indicate speed. For more details on flying, see Chapter VII: Playing the Game.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000018"
+      }
     },
     {
       "_id": "einecr1600000009",
+      "_sourceId": "trt000000000031",
       "name": "Regeneration (6)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -245,15 +203,11 @@
         "description": "<p>Creatures with this trait heal very quickly. Each round, at the start of its turn, the creature tests Toughness to remove an amount of damage indicated in the parenthesis after the trait. It loses this trait when slain.</p>",
         "modifiers": []
       },
-      "_sourceId": "trt000000000031",
-      "flags": {
-        "deathwatch": {
-          "regenerationRating": 6
-        }
-      }
+      "flags": { "deathwatch": { "regenerationRating": 6 } }
     },
     {
       "_id": "einecr1600000010",
+      "_sourceId": "trt000000000003",
       "name": "Auto-Stabilised",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -262,11 +216,11 @@
         "page": "130",
         "description": "<p>The creature always counts as braced when firing heavy weapons and may fire on semi- or full-automatic as a Half Action.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000003"
+      }
     },
     {
       "_id": "einecr1600000011",
+      "_sourceId": "trt000000000048",
       "name": "Unnatural Characteristic (Perception)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -286,11 +240,11 @@
           }
         ],
         "key": "unnatural-perception"
-      },
-      "_sourceId": "trt000000000048"
+      }
     },
     {
       "_id": "einecr1600000012",
+      "_sourceId": "tal00000000042",
       "name": "Crack Shot",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -313,11 +267,11 @@
           }
         ],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000042"
+      }
     },
     {
       "_id": "einecr1600000013",
+      "_sourceId": "tal00000000081",
       "name": "Exotic Weapon Training (Gauss)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -331,8 +285,7 @@
         "compendiumId": "tal00000000081",
         "modifiers": [],
         "rankRequired": 3
-      },
-      "_sourceId": "tal00000000081"
+      }
     },
     {
       "_id": "einecr1600000014",
@@ -351,6 +304,7 @@
       }
     },
     {
+      "_id": "einecr1600000015",
       "name": "Gauss Cannon",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
@@ -358,25 +312,21 @@
         "book": "The Outer Reach",
         "page": "135",
         "class": "Heavy",
-        "range": "100",
-        "rof": "S/4/6",
         "dmg": "1d10+12",
         "dmgType": "Energy",
         "penetration": "5",
+        "range": "100",
+        "rof": "S/4/6",
         "clip": "-",
         "reload": "-",
         "equipped": true,
-        "modifiers": [],
-        "attachedQualities": [
-          {
-            "id": "gauss"
-          }
-        ],
-        "description": "<p>Attack profile for Gauss Cannon.</p>"
-      },
-      "_id": "einecr1600000015"
+        "attachedQualities": [{ "id": "gauss" }],
+        "description": "<p>Attack profile for Gauss Cannon.</p>",
+        "modifiers": []
+      }
     },
     {
+      "_id": "einecr1600000016",
       "name": "Heavy Gauss Cannon",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
@@ -384,27 +334,21 @@
         "book": "The Outer Reach",
         "page": "135",
         "class": "Heavy",
-        "range": "200",
-        "rof": "S/2/-",
         "dmg": "4d10+10",
         "dmgType": "Energy",
         "penetration": "10",
+        "range": "200",
+        "rof": "S/2/-",
         "clip": "-",
         "reload": "-",
         "equipped": false,
-        "modifiers": [],
         "attachedQualities": [
-          {
-            "id": "gauss"
-          },
-          {
-            "id": "proven",
-            "value": "4"
-          }
+          { "id": "gauss" },
+          { "id": "proven", "value": "4" }
         ],
-        "description": "<p>Attack profile for Heavy Gauss Cannon.</p>"
-      },
-      "_id": "einecr1600000016"
+        "description": "<p>Attack profile for Heavy Gauss Cannon.</p>",
+        "modifiers": []
+      }
     }
   ],
   "prototypeToken": {
@@ -414,14 +358,10 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    },
+    "bar1": { "attribute": "wounds" },
     "texture": {
       "src": "systems/deathwatch/icons/enemies/necron/necron-destroyer.webp"
     },
-    "bar2": {
-      "attribute": "fatigue"
-    }
+    "bar2": { "attribute": "fatigue" }
   }
 }

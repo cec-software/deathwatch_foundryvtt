@@ -5,80 +5,36 @@
   "img": "systems/deathwatch/icons/enemies/necron/necron-lychguard.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 50
-      },
-      "bs": {
-        "base": 45
-      },
-      "str": {
-        "base": 65
-      },
-      "tg": {
-        "base": 68
-      },
-      "ag": {
-        "base": 33
-      },
-      "int": {
-        "base": 42
-      },
-      "per": {
-        "base": 35
-      },
-      "wil": {
-        "base": 50
-      },
-      "fs": {
-        "base": 25
-      }
+      "ws": { "base": 50 },
+      "bs": { "base": 45 },
+      "str": { "base": 65 },
+      "tg": { "base": 68 },
+      "ag": { "base": 33 },
+      "int": { "base": 42 },
+      "per": { "base": 35 },
+      "wil": { "base": 50 },
+      "fs": { "base": 25 }
     },
-    "wounds": {
-      "base": 35,
-      "max": 35,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 35, "max": 35, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "speak_language_high_gothic": {
-        "trained": true
-      },
-      "speak_language_low_gothic": {
-        "trained": true
-      },
-      "speak_language_necrontyr": {
-        "trained": true
-      },
-      "intimidate": {
-        "trained": true,
-        "mastered": true
-      },
-      "logic": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "tech_use": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      }
+      "speak_language_high_gothic": { "trained": true },
+      "speak_language_low_gothic": { "trained": true },
+      "speak_language_necrontyr": { "trained": true },
+      "intimidate": { "trained": true, "mastered": true },
+      "logic": { "trained": true, "mastered": true, "expert": true },
+      "tech_use": { "trained": true, "mastered": true, "expert": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "classification": "xenos",
-    "description": "<p>Use either the Warscythe or the combination of Hyperphase Sword and Dispersion Shield. Equip both alternate entries when selecting the sword and shield.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 131 (PDF p. 132).</p>"
+    "description": "<p>Use either the Warscythe or the combination of Hyperphase Sword and Dispersion Shield. Equip both alternate entries when selecting the sword and shield.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 131 (PDF p. 132).</p>",
+    "classification": "xenos"
   },
   "items": [
     {
       "_id": "einecr1300000001",
+      "_sourceId": "trtnecro00000001",
       "name": "Necron",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -87,11 +43,11 @@
         "page": "119",
         "description": "<p>Machine, Undying and From Beyond are tracked as separate traits. A Necron with Regeneration can return after being incapacitated or killed.</p><p><strong>GM resolution:</strong> At the end of each combat turn, roll a Hard (-20) Toughness Test for each eligible downed Necron, applying any Regeneration bonuses. Success leaves it with Wounds remaining equal to its Regeneration rating. A destroyed Horde instead returns with that much Magnitude. On a failure of fewer than three degrees, try again after the next turn. At three or more degrees of failure, the Necron phases out and stops testing.</p><p>Track awaiting units and their initiative. If Foundry removes a defeated combatant before it can recover, restore it at the recorded initiative when it reanimates. On a successful recovery test, set damage taken to maximum Wounds or Magnitude minus the Regeneration rating and clear the defeat or incapacitation marker.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trtnecro00000001"
+      }
     },
     {
       "_id": "einecr1300000002",
+      "_sourceId": "trt000000000022",
       "name": "Machine (10)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -109,11 +65,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000022"
+      }
     },
     {
       "_id": "einecr1300000003",
+      "_sourceId": "trt000000000017",
       "name": "From Beyond",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -122,11 +78,11 @@
         "page": "132",
         "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000017"
+      }
     },
     {
       "_id": "einecr1300000004",
+      "_sourceId": "trt000000000044",
       "name": "Undying",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -135,11 +91,11 @@
         "page": "136",
         "description": "<p>This creature has a strange and ill understood physiology. It cannot be harmed by diseases, poisons, or toxic effects. It has no need to breathe and can survive unaided in a vacuum.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000044"
+      }
     },
     {
       "_id": "einecr1300000005",
+      "_sourceId": "trt000000000060",
       "name": "Size (Hulking)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -166,11 +122,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000060"
+      }
     },
     {
       "_id": "einecr1300000006",
+      "_sourceId": "trt000000000051",
       "name": "Unnatural Characteristic (Strength)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -189,11 +145,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000051"
+      }
     },
     {
       "_id": "einecr1300000007",
+      "_sourceId": "trt000000000052",
       "name": "Unnatural Characteristic (Toughness)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -212,11 +168,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000052"
+      }
     },
     {
       "_id": "einecr1300000008",
+      "_sourceId": "trt000000000031",
       "name": "Regeneration (7)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -226,15 +182,11 @@
         "description": "<p>Creatures with this trait heal very quickly. Each round, at the start of its turn, the creature tests Toughness to remove an amount of damage indicated in the parenthesis after the trait. It loses this trait when slain.</p>",
         "modifiers": []
       },
-      "_sourceId": "trt000000000031",
-      "flags": {
-        "deathwatch": {
-          "regenerationRating": 7
-        }
-      }
+      "flags": { "deathwatch": { "regenerationRating": 7 } }
     },
     {
       "_id": "einecr1300000009",
+      "_sourceId": "tal00000000029",
       "name": "Blademaster",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -247,11 +199,11 @@
         "compendiumId": "tal00000000029",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000029"
+      }
     },
     {
       "_id": "einecr1300000010",
+      "_sourceId": "tal00000000038",
       "name": "Combat Master",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -264,11 +216,11 @@
         "compendiumId": "tal00000000038",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000038"
+      }
     },
     {
       "_id": "einecr1300000011",
+      "_sourceId": "tal00000000043",
       "name": "Crippling Strike",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -291,11 +243,11 @@
           }
         ],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000043"
+      }
     },
     {
       "_id": "einecr1300000012",
+      "_sourceId": "tal00000000044",
       "name": "Crushing Blow",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -317,11 +269,11 @@
           }
         ],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000044"
+      }
     },
     {
       "_id": "einecr1300000013",
+      "_sourceId": "tal00000000081",
       "name": "Exotic Weapon Training (All Necron Weapons)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -335,11 +287,11 @@
         "compendiumId": "tal00000000081",
         "modifiers": [],
         "rankRequired": 3
-      },
-      "_sourceId": "tal00000000081"
+      }
     },
     {
       "_id": "einecr1300000014",
+      "_sourceId": "tal00000000091",
       "name": "Furious Assault",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -352,11 +304,11 @@
         "compendiumId": "tal00000000091",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000091"
+      }
     },
     {
       "_id": "einecr1300000015",
+      "_sourceId": "tal00000000201",
       "name": "Precise Blow",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -369,11 +321,11 @@
         "compendiumId": "tal00000000201",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000201"
+      }
     },
     {
       "_id": "einecr1300000016",
+      "_sourceId": "tal00000000251",
       "name": "Sure Strike",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -386,10 +338,10 @@
         "compendiumId": "tal00000000251",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000251"
+      }
     },
     {
+      "_id": "einecr1300000017",
       "name": "Warscythe",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -406,23 +358,16 @@
         "reload": "",
         "equipped": true,
         "attachedQualities": [
-          {
-            "id": "felling",
-            "value": "1"
-          },
-          {
-            "id": "power-field"
-          },
-          {
-            "id": "unwieldy"
-          }
+          { "id": "felling", "value": "1" },
+          { "id": "power-field" },
+          { "id": "unwieldy" }
         ],
         "description": "<p>A long polearm with an energy-sheathed blade. Take it as an alternative to the Staff of Light.</p>",
         "modifiers": []
-      },
-      "_id": "einecr1300000017"
+      }
     },
     {
+      "_id": "einecr1300000018",
       "name": "Hyperphase Sword",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -438,20 +383,13 @@
         "clip": "",
         "reload": "",
         "equipped": false,
-        "attachedQualities": [
-          {
-            "id": "balanced"
-          },
-          {
-            "id": "power-field"
-          }
-        ],
+        "attachedQualities": [{ "id": "balanced" }, { "id": "power-field" }],
         "description": "<p>A phase-edged dueling blade that the Overlord can carry in place of a Staff of Light.</p>",
         "modifiers": []
-      },
-      "_id": "einecr1300000018"
+      }
     },
     {
+      "_id": "einecr1300000019",
       "name": "Dispersion Shield",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -459,23 +397,18 @@
         "book": "The Outer Reach",
         "page": "131",
         "class": "Melee",
-        "range": "",
-        "rof": "",
         "dmg": "1d10+2",
         "dmgType": "Impact",
         "penetration": "0",
+        "range": "",
+        "rof": "",
         "clip": "",
         "reload": "",
         "equipped": false,
-        "modifiers": [],
-        "attachedQualities": [
-          {
-            "id": "defensive"
-          }
-        ],
-        "description": "<p><strong>GM resolution:</strong> While equipped, protection 65, overload 01-05. After the shield blocks a ranged hit, it can redirect that shot at an enemy within 25 m using a Standard ranged attack with a -20 BS test.</p>"
-      },
-      "_id": "einecr1300000019"
+        "attachedQualities": [{ "id": "defensive" }],
+        "description": "<p><strong>GM resolution:</strong> While equipped, protection 65, overload 01-05. After the shield blocks a ranged hit, it can redirect that shot at an enemy within 25 m using a Standard ranged attack with a -20 BS test.</p>",
+        "modifiers": []
+      }
     }
   ],
   "prototypeToken": {
@@ -485,14 +418,10 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    },
+    "bar1": { "attribute": "wounds" },
     "texture": {
       "src": "systems/deathwatch/icons/enemies/necron/necron-lychguard.webp"
     },
-    "bar2": {
-      "attribute": "fatigue"
-    }
+    "bar2": { "attribute": "fatigue" }
   }
 }

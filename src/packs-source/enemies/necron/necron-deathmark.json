@@ -5,88 +5,38 @@
   "img": "systems/deathwatch/icons/enemies/necron/necron-deathmark.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 30
-      },
-      "bs": {
-        "base": 50
-      },
-      "str": {
-        "base": 50
-      },
-      "tg": {
-        "base": 50
-      },
-      "ag": {
-        "base": 35
-      },
-      "int": {
-        "base": 35
-      },
-      "per": {
-        "base": 40
-      },
-      "wil": {
-        "base": 40
-      },
-      "fs": {
-        "base": 15
-      }
+      "ws": { "base": 30 },
+      "bs": { "base": 50 },
+      "str": { "base": 50 },
+      "tg": { "base": 50 },
+      "ag": { "base": 35 },
+      "int": { "base": 35 },
+      "per": { "base": 40 },
+      "wil": { "base": 40 },
+      "fs": { "base": 15 }
     },
-    "wounds": {
-      "base": 30,
-      "max": 30,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 30, "max": 30, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "awareness": {
-        "trained": true
-      },
-      "concealment": {
-        "trained": true,
-        "mastered": true
-      },
-      "intimidate": {
-        "trained": true,
-        "mastered": true
-      },
-      "logic": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "navigation_surface": {
-        "trained": true
-      },
-      "silent_move": {
-        "trained": true,
-        "mastered": true
-      },
-      "speak_language_necrontyr": {
-        "trained": true
-      },
-      "tech_use": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      }
+      "awareness": { "trained": true },
+      "concealment": { "trained": true, "mastered": true },
+      "intimidate": { "trained": true, "mastered": true },
+      "logic": { "trained": true, "mastered": true, "expert": true },
+      "navigation_surface": { "trained": true },
+      "silent_move": { "trained": true, "mastered": true },
+      "speak_language_necrontyr": { "trained": true },
+      "tech_use": { "trained": true, "mastered": true, "expert": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "classification": "xenos",
-    "description": "<p>Necron Deathmark uses the profile and equipment below.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 130 (PDF p. 131).</p>"
+    "description": "<p>Necron Deathmark uses the profile and equipment below.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 130 (PDF p. 131).</p>",
+    "classification": "xenos"
   },
   "items": [
     {
       "_id": "einecr1200000001",
+      "_sourceId": "trtnecro00000001",
       "name": "Necron",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -95,11 +45,11 @@
         "page": "119",
         "description": "<p>Machine, Undying and From Beyond are tracked as separate traits. A Necron with Regeneration can return after being incapacitated or killed.</p><p><strong>GM resolution:</strong> At the end of each combat turn, roll a Hard (-20) Toughness Test for each eligible downed Necron, applying any Regeneration bonuses. Success leaves it with Wounds remaining equal to its Regeneration rating. A destroyed Horde instead returns with that much Magnitude. On a failure of fewer than three degrees, try again after the next turn. At three or more degrees of failure, the Necron phases out and stops testing.</p><p>Track awaiting units and their initiative. If Foundry removes a defeated combatant before it can recover, restore it at the recorded initiative when it reanimates. On a successful recovery test, set damage taken to maximum Wounds or Magnitude minus the Regeneration rating and clear the defeat or incapacitation marker.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trtnecro00000001"
+      }
     },
     {
       "_id": "einecr1200000002",
+      "_sourceId": "trt000000000022",
       "name": "Machine (8)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -117,11 +67,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000022"
+      }
     },
     {
       "_id": "einecr1200000003",
+      "_sourceId": "trt000000000017",
       "name": "From Beyond",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -130,11 +80,11 @@
         "page": "132",
         "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000017"
+      }
     },
     {
       "_id": "einecr1200000004",
+      "_sourceId": "trt000000000044",
       "name": "Undying",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -143,11 +93,11 @@
         "page": "136",
         "description": "<p>This creature has a strange and ill understood physiology. It cannot be harmed by diseases, poisons, or toxic effects. It has no need to breathe and can survive unaided in a vacuum.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000044"
+      }
     },
     {
       "_id": "einecr1200000005",
+      "_sourceId": "trt000000000060",
       "name": "Size (Hulking)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -174,11 +124,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000060"
+      }
     },
     {
       "_id": "einecr1200000006",
+      "_sourceId": "trt000000000051",
       "name": "Unnatural Characteristic (Strength)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -197,11 +147,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000051"
+      }
     },
     {
       "_id": "einecr1200000007",
+      "_sourceId": "trt000000000052",
       "name": "Unnatural Characteristic (Toughness)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -220,11 +170,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000052"
+      }
     },
     {
       "_id": "einecr1200000008",
+      "_sourceId": "trt000000000031",
       "name": "Regeneration (6)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -234,15 +184,11 @@
         "description": "<p>Creatures with this trait heal very quickly. Each round, at the start of its turn, the creature tests Toughness to remove an amount of damage indicated in the parenthesis after the trait. It loses this trait when slain.</p>",
         "modifiers": []
       },
-      "_sourceId": "trt000000000031",
-      "flags": {
-        "deathwatch": {
-          "regenerationRating": 6
-        }
-      }
+      "flags": { "deathwatch": { "regenerationRating": 6 } }
     },
     {
       "_id": "einecr1200000009",
+      "_sourceId": "trt000000000011",
       "name": "Dark Sight",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -251,10 +197,10 @@
         "page": "130",
         "description": "<p>A creature with this trait sees normally even in areas of total darkness, and never takes a penalty for fighting in areas of dim or no lighting.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000011"
+      }
     },
     {
+      "_id": "einecr1200000010",
       "name": "Marked for Death",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -263,10 +209,10 @@
         "page": "130",
         "description": "<p><strong>GM resolution:</strong> Half Action against one target within 100 m. The target can avoid the mark with a -20 Dodge test. Against the marked target ignore hit penalties for range, darkness, fog and concealment. Cover still provides AP. Halve Aim time: Half Action for +20, Free Action for +10. Only one mark can be active, and it lasts about one hour.</p>",
         "modifiers": []
-      },
-      "_id": "einecr1200000010"
+      }
     },
     {
+      "_id": "einecr1200000011",
       "name": "Dimensional Oubliette",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -275,11 +221,11 @@
         "page": "130",
         "description": "<p><strong>GM resolution:</strong> Open a portal within 10 m as a Half Action, or close it as a Free Action. Any creature can enter. Apply suffocation, vacuum and a -30 penalty to tests that use the senses inside.</p>",
         "modifiers": []
-      },
-      "_id": "einecr1200000011"
+      }
     },
     {
       "_id": "einecr1200000012",
+      "_sourceId": "tal00000000042",
       "name": "Crack Shot",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -302,11 +248,11 @@
           }
         ],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000042"
+      }
     },
     {
       "_id": "einecr1200000013",
+      "_sourceId": "tal00000000045",
       "name": "Deadeye Shot",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -319,11 +265,11 @@
         "compendiumId": "tal00000000045",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000045"
+      }
     },
     {
       "_id": "einecr1200000014",
+      "_sourceId": "tal00000000081",
       "name": "Exotic Weapon Training (Synaptic Disintegrator)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -337,11 +283,11 @@
         "compendiumId": "tal00000000081",
         "modifiers": [],
         "rankRequired": 3
-      },
-      "_sourceId": "tal00000000081"
+      }
     },
     {
       "_id": "einecr1200000015",
+      "_sourceId": "tal00000000127",
       "name": "Heightened Senses (Sight)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -355,10 +301,10 @@
         "compendiumId": "tal00000000127",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000127"
+      }
     },
     {
+      "_id": "einecr1200000016",
       "name": "Synaptic Disintegrator",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
@@ -366,23 +312,18 @@
         "book": "The Outer Reach",
         "page": "130",
         "class": "Basic",
-        "range": "120",
-        "rof": "S/2/-",
         "dmg": "1d10+7",
         "dmgType": "Energy",
         "penetration": "4",
+        "range": "120",
+        "rof": "S/2/-",
         "clip": "-",
         "reload": "-",
         "equipped": true,
-        "modifiers": [],
-        "attachedQualities": [
-          {
-            "id": "accurate"
-          }
-        ],
-        "description": "<p><strong>GM resolution:</strong> A damaged psyker takes -30 to Focus Power tests for one round. On a damaging Head hit the victim tests Toughness at -20 or suffers 1d10 Intelligence damage and is Stunned for one round.</p>"
-      },
-      "_id": "einecr1200000016"
+        "attachedQualities": [{ "id": "accurate" }],
+        "description": "<p><strong>GM resolution:</strong> A damaged psyker takes -30 to Focus Power tests for one round. On a damaging Head hit the victim tests Toughness at -20 or suffers 1d10 Intelligence damage and is Stunned for one round.</p>",
+        "modifiers": []
+      }
     }
   ],
   "prototypeToken": {
@@ -392,14 +333,10 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    },
+    "bar1": { "attribute": "wounds" },
     "texture": {
       "src": "systems/deathwatch/icons/enemies/necron/necron-deathmark.webp"
     },
-    "bar2": {
-      "attribute": "fatigue"
-    }
+    "bar2": { "attribute": "fatigue" }
   }
 }

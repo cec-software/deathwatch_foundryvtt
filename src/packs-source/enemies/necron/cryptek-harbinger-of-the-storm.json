@@ -5,95 +5,41 @@
   "img": "systems/deathwatch/icons/enemies/necron/cryptek-harbinger-of-the-storm.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 40
-      },
-      "bs": {
-        "base": 43
-      },
-      "str": {
-        "base": 58
-      },
-      "tg": {
-        "base": 55
-      },
-      "ag": {
-        "base": 35
-      },
-      "int": {
-        "base": 65
-      },
-      "per": {
-        "base": 40
-      },
-      "wil": {
-        "base": 55
-      },
-      "fs": {
-        "base": 25
-      }
+      "ws": { "base": 40 },
+      "bs": { "base": 43 },
+      "str": { "base": 58 },
+      "tg": { "base": 55 },
+      "ag": { "base": 35 },
+      "int": { "base": 65 },
+      "per": { "base": 40 },
+      "wil": { "base": 55 },
+      "fs": { "base": 25 }
     },
-    "wounds": {
-      "base": 35,
-      "max": 35,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 35, "max": 35, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "speak_language_high_gothic": {
-        "trained": true
-      },
-      "speak_language_low_gothic": {
-        "trained": true
-      },
-      "speak_language_necrontyr": {
-        "trained": true
-      },
-      "lore_scholastic_astromancy": {
-        "trained": true
-      },
-      "lore_scholastic_chymistry": {
-        "trained": true
-      },
-      "lore_scholastic_numerology": {
-        "trained": true
-      },
-      "awareness": {
-        "trained": true
-      },
-      "dodge": {
-        "trained": true
-      },
-      "logic": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "tech_use": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "intimidate": {
-        "trained": true,
-        "mastered": true
-      }
+      "speak_language_high_gothic": { "trained": true },
+      "speak_language_low_gothic": { "trained": true },
+      "speak_language_necrontyr": { "trained": true },
+      "lore_scholastic_astromancy": { "trained": true },
+      "lore_scholastic_chymistry": { "trained": true },
+      "lore_scholastic_numerology": { "trained": true },
+      "awareness": { "trained": true },
+      "dodge": { "trained": true },
+      "logic": { "trained": true, "mastered": true, "expert": true },
+      "tech_use": { "trained": true, "mastered": true, "expert": true },
+      "intimidate": { "trained": true, "mastered": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "classification": "xenos",
-    "description": "<p>The Voltaic Staff is equipped in both modes. The Ether Crystal and Lightning Field are optional.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 124 (PDF p. 125).</p>"
+    "description": "<p>The Voltaic Staff is equipped in both modes. The Ether Crystal and Lightning Field are optional.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 124 (PDF p. 125).</p>",
+    "classification": "xenos"
   },
   "items": [
     {
       "_id": "einecr1000000001",
+      "_sourceId": "trtnecro00000001",
       "name": "Necron",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -102,11 +48,11 @@
         "page": "119",
         "description": "<p>Machine, Undying and From Beyond are tracked as separate traits. A Necron with Regeneration can return after being incapacitated or killed.</p><p><strong>GM resolution:</strong> At the end of each combat turn, roll a Hard (-20) Toughness Test for each eligible downed Necron, applying any Regeneration bonuses. Success leaves it with Wounds remaining equal to its Regeneration rating. A destroyed Horde instead returns with that much Magnitude. On a failure of fewer than three degrees, try again after the next turn. At three or more degrees of failure, the Necron phases out and stops testing.</p><p>Track awaiting units and their initiative. If Foundry removes a defeated combatant before it can recover, restore it at the recorded initiative when it reanimates. On a successful recovery test, set damage taken to maximum Wounds or Magnitude minus the Regeneration rating and clear the defeat or incapacitation marker.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trtnecro00000001"
+      }
     },
     {
       "_id": "einecr1000000002",
+      "_sourceId": "trt000000000022",
       "name": "Machine (8)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -124,11 +70,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000022"
+      }
     },
     {
       "_id": "einecr1000000003",
+      "_sourceId": "trt000000000017",
       "name": "From Beyond",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -137,11 +83,11 @@
         "page": "132",
         "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000017"
+      }
     },
     {
       "_id": "einecr1000000004",
+      "_sourceId": "trt000000000044",
       "name": "Undying",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -150,11 +96,11 @@
         "page": "136",
         "description": "<p>This creature has a strange and ill understood physiology. It cannot be harmed by diseases, poisons, or toxic effects. It has no need to breathe and can survive unaided in a vacuum.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000044"
+      }
     },
     {
       "_id": "einecr1000000005",
+      "_sourceId": "trt000000000060",
       "name": "Size (Hulking)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -181,11 +127,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000060"
+      }
     },
     {
       "_id": "einecr1000000006",
+      "_sourceId": "trt000000000051",
       "name": "Unnatural Characteristic (Strength)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -204,11 +150,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000051"
+      }
     },
     {
       "_id": "einecr1000000007",
+      "_sourceId": "trt000000000052",
       "name": "Unnatural Characteristic (Toughness)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -227,11 +173,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000052"
+      }
     },
     {
       "_id": "einecr1000000008",
+      "_sourceId": "trt000000000031",
       "name": "Regeneration (7)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -241,15 +187,11 @@
         "description": "<p>Creatures with this trait heal very quickly. Each round, at the start of its turn, the creature tests Toughness to remove an amount of damage indicated in the parenthesis after the trait. It loses this trait when slain.</p>",
         "modifiers": []
       },
-      "_sourceId": "trt000000000031",
-      "flags": {
-        "deathwatch": {
-          "regenerationRating": 7
-        }
-      }
+      "flags": { "deathwatch": { "regenerationRating": 7 } }
     },
     {
       "_id": "einecr1000000009",
+      "_sourceId": "tal00000000040",
       "name": "Concealed Cavity",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -262,11 +204,11 @@
         "compendiumId": "tal00000000040",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000040"
+      }
     },
     {
       "_id": "einecr1000000010",
+      "_sourceId": "tal00000000081",
       "name": "Exotic Weapon Training (All Necron Weapons)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -280,11 +222,11 @@
         "compendiumId": "tal00000000081",
         "modifiers": [],
         "rankRequired": 3
-      },
-      "_sourceId": "tal00000000081"
+      }
     },
     {
       "_id": "einecr1000000011",
+      "_sourceId": "tal00000000252",
       "name": "Swift Attack",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -297,11 +239,11 @@
         "compendiumId": "tal00000000252",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000252"
+      }
     },
     {
       "_id": "einecr1000000012",
+      "_sourceId": "tal00000000150",
       "name": "Luminen Shock",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -314,8 +256,7 @@
         "compendiumId": "tal00000000150",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000150"
+      }
     },
     {
       "_id": "einecr1000000013",
@@ -370,6 +311,7 @@
       }
     },
     {
+      "_id": "einecr1000000015",
       "name": "Voltaic Staff (Ranged)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
@@ -377,29 +319,24 @@
         "book": "The Outer Reach",
         "page": "124",
         "class": "Basic",
-        "range": "30",
-        "rof": "S/3/5",
         "dmg": "1d10+10",
         "dmgType": "Energy",
         "penetration": "0",
+        "range": "30",
+        "rof": "S/3/5",
         "clip": "-",
         "reload": "-",
         "equipped": true,
-        "modifiers": [],
         "attachedQualities": [
-          {
-            "id": "haywire",
-            "value": "1"
-          },
-          {
-            "id": "shocking"
-          }
+          { "id": "haywire", "value": "1" },
+          { "id": "shocking" }
         ],
-        "description": "<p><strong>GM resolution:</strong> Necrons are immune to this weapon's Haywire effect.</p>"
-      },
-      "_id": "einecr1000000015"
+        "description": "<p><strong>GM resolution:</strong> Necrons are immune to this weapon's Haywire effect.</p>",
+        "modifiers": []
+      }
     },
     {
+      "_id": "einecr1000000016",
       "name": "Voltaic Staff (Melee)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -407,29 +344,24 @@
         "book": "The Outer Reach",
         "page": "124",
         "class": "Melee",
-        "range": "",
-        "rof": "",
         "dmg": "1d10+5",
         "dmgType": "Energy",
         "penetration": "0",
+        "range": "",
+        "rof": "",
         "clip": "",
         "reload": "",
         "equipped": true,
-        "modifiers": [],
         "attachedQualities": [
-          {
-            "id": "haywire",
-            "value": "1"
-          },
-          {
-            "id": "shocking"
-          }
+          { "id": "haywire", "value": "1" },
+          { "id": "shocking" }
         ],
-        "description": "<p><strong>GM resolution:</strong> Necrons are immune to this weapon's Haywire effect.</p>"
-      },
-      "_id": "einecr1000000016"
+        "description": "<p><strong>GM resolution:</strong> Necrons are immune to this weapon's Haywire effect.</p>",
+        "modifiers": []
+      }
     },
     {
+      "_id": "einecr1000000017",
       "name": "Ether Crystal",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -437,15 +369,15 @@
         "book": "The Outer Reach",
         "page": "124",
         "equipped": false,
-        "quantity": 1,
-        "stackable": false,
-        "modifiers": [],
         "shortDescription": "GM resolution",
-        "description": "<p><strong>GM resolution:</strong> Sustain the storm with a Full Action each round, including the first. Within the storm, apply -20 to attacks and -30 or more to Perception, and use treacherous terrain at +10. The bearer is unaffected. Each sustained round, a successful Willpower test selects one target plus one per Degree of Success. On a failed Dodge, apply 3d10 Energy with Shocking and Haywire (1). The storm dissipates after 1d5 rounds.</p>"
-      },
-      "_id": "einecr1000000017"
+        "description": "<p><strong>GM resolution:</strong> Sustain the storm with a Full Action each round, including the first. Within the storm, apply -20 to attacks and -30 or more to Perception, and use treacherous terrain at +10. The bearer is unaffected. Each sustained round, a successful Willpower test selects one target plus one per Degree of Success. On a failed Dodge, apply 3d10 Energy with Shocking and Haywire (1). The storm dissipates after 1d5 rounds.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      }
     },
     {
+      "_id": "einecr1000000018",
       "name": "Lightning Field",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -453,13 +385,12 @@
         "book": "The Outer Reach",
         "page": "124",
         "equipped": false,
-        "quantity": 1,
-        "stackable": false,
-        "modifiers": [],
         "shortDescription": "GM resolution",
-        "description": "<p><strong>GM resolution:</strong> Ranged protection 45, overload 01-05. For melee, roll at rating 75 with the same overload range. A successful melee roll leaves the hit in place and deals 2d10+7 Energy to the attacker's Body with Shocking and Devastating (1). Friendly Necrons within 5 m share the field.</p>"
-      },
-      "_id": "einecr1000000018"
+        "description": "<p><strong>GM resolution:</strong> Ranged protection 45, overload 01-05. For melee, roll at rating 75 with the same overload range. A successful melee roll leaves the hit in place and deals 2d10+7 Energy to the attacker's Body with Shocking and Devastating (1). Friendly Necrons within 5 m share the field.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      }
     }
   ],
   "prototypeToken": {
@@ -469,14 +400,10 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    },
+    "bar1": { "attribute": "wounds" },
     "texture": {
       "src": "systems/deathwatch/icons/enemies/necron/cryptek-harbinger-of-the-storm.webp"
     },
-    "bar2": {
-      "attribute": "fatigue"
-    }
+    "bar2": { "attribute": "fatigue" }
   }
 }

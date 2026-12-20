@@ -5,96 +5,41 @@
   "img": "systems/deathwatch/icons/enemies/necron/cryptek-harbinger-of-destruction.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 50
-      },
-      "bs": {
-        "base": 53
-      },
-      "str": {
-        "base": 48
-      },
-      "tg": {
-        "base": 55
-      },
-      "ag": {
-        "base": 30
-      },
-      "int": {
-        "base": 65
-      },
-      "per": {
-        "base": 40
-      },
-      "wil": {
-        "base": 50
-      },
-      "fs": {
-        "base": 25
-      }
+      "ws": { "base": 50 },
+      "bs": { "base": 53 },
+      "str": { "base": 48 },
+      "tg": { "base": 55 },
+      "ag": { "base": 30 },
+      "int": { "base": 65 },
+      "per": { "base": 40 },
+      "wil": { "base": 50 },
+      "fs": { "base": 25 }
     },
-    "wounds": {
-      "base": 35,
-      "max": 35,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 35, "max": 35, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "speak_language_high_gothic": {
-        "trained": true
-      },
-      "speak_language_low_gothic": {
-        "trained": true
-      },
-      "speak_language_necrontyr": {
-        "trained": true
-      },
-      "lore_scholastic_astromancy": {
-        "trained": true
-      },
-      "lore_scholastic_chymistry": {
-        "trained": true
-      },
-      "lore_scholastic_numerology": {
-        "trained": true
-      },
-      "awareness": {
-        "trained": true
-      },
-      "dodge": {
-        "trained": true,
-        "mastered": true
-      },
-      "logic": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "tech_use": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "demolitions": {
-        "trained": true,
-        "mastered": true
-      }
+      "speak_language_high_gothic": { "trained": true },
+      "speak_language_low_gothic": { "trained": true },
+      "speak_language_necrontyr": { "trained": true },
+      "lore_scholastic_astromancy": { "trained": true },
+      "lore_scholastic_chymistry": { "trained": true },
+      "lore_scholastic_numerology": { "trained": true },
+      "awareness": { "trained": true },
+      "dodge": { "trained": true, "mastered": true },
+      "logic": { "trained": true, "mastered": true, "expert": true },
+      "tech_use": { "trained": true, "mastered": true, "expert": true },
+      "demolitions": { "trained": true, "mastered": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "classification": "xenos",
-    "description": "<p>The Eldritch Lance is equipped in both modes. Apply the two optional arcane devices only when equipped.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, pp. 123-124 (PDF pp. 124-125).</p>"
+    "description": "<p>The Eldritch Lance is equipped in both modes. Apply the two optional arcane devices only when equipped.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, pp. 123-124 (PDF pp. 124-125).</p>",
+    "classification": "xenos"
   },
   "items": [
     {
       "_id": "einecr0700000001",
+      "_sourceId": "trtnecro00000001",
       "name": "Necron",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -103,11 +48,11 @@
         "page": "119",
         "description": "<p>Machine, Undying and From Beyond are tracked as separate traits. A Necron with Regeneration can return after being incapacitated or killed.</p><p><strong>GM resolution:</strong> At the end of each combat turn, roll a Hard (-20) Toughness Test for each eligible downed Necron, applying any Regeneration bonuses. Success leaves it with Wounds remaining equal to its Regeneration rating. A destroyed Horde instead returns with that much Magnitude. On a failure of fewer than three degrees, try again after the next turn. At three or more degrees of failure, the Necron phases out and stops testing.</p><p>Track awaiting units and their initiative. If Foundry removes a defeated combatant before it can recover, restore it at the recorded initiative when it reanimates. On a successful recovery test, set damage taken to maximum Wounds or Magnitude minus the Regeneration rating and clear the defeat or incapacitation marker.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trtnecro00000001"
+      }
     },
     {
       "_id": "einecr0700000002",
+      "_sourceId": "trt000000000022",
       "name": "Machine (8)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -125,11 +70,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000022"
+      }
     },
     {
       "_id": "einecr0700000003",
+      "_sourceId": "trt000000000017",
       "name": "From Beyond",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -138,11 +83,11 @@
         "page": "132",
         "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000017"
+      }
     },
     {
       "_id": "einecr0700000004",
+      "_sourceId": "trt000000000044",
       "name": "Undying",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -151,11 +96,11 @@
         "page": "136",
         "description": "<p>This creature has a strange and ill understood physiology. It cannot be harmed by diseases, poisons, or toxic effects. It has no need to breathe and can survive unaided in a vacuum.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000044"
+      }
     },
     {
       "_id": "einecr0700000005",
+      "_sourceId": "trt000000000060",
       "name": "Size (Hulking)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -182,11 +127,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000060"
+      }
     },
     {
       "_id": "einecr0700000006",
+      "_sourceId": "trt000000000051",
       "name": "Unnatural Characteristic (Strength)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -205,11 +150,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000051"
+      }
     },
     {
       "_id": "einecr0700000007",
+      "_sourceId": "trt000000000052",
       "name": "Unnatural Characteristic (Toughness)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -228,11 +173,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000052"
+      }
     },
     {
       "_id": "einecr0700000008",
+      "_sourceId": "trt000000000031",
       "name": "Regeneration (7)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -242,15 +187,11 @@
         "description": "<p>Creatures with this trait heal very quickly. Each round, at the start of its turn, the creature tests Toughness to remove an amount of damage indicated in the parenthesis after the trait. It loses this trait when slain.</p>",
         "modifiers": []
       },
-      "_sourceId": "trt000000000031",
-      "flags": {
-        "deathwatch": {
-          "regenerationRating": 7
-        }
-      }
+      "flags": { "deathwatch": { "regenerationRating": 7 } }
     },
     {
       "_id": "einecr0700000009",
+      "_sourceId": "tal00000000040",
       "name": "Concealed Cavity",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -263,11 +204,11 @@
         "compendiumId": "tal00000000040",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000040"
+      }
     },
     {
       "_id": "einecr0700000010",
+      "_sourceId": "tal00000000081",
       "name": "Exotic Weapon Training (All Necron Weapons)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -281,11 +222,11 @@
         "compendiumId": "tal00000000081",
         "modifiers": [],
         "rankRequired": 3
-      },
-      "_sourceId": "tal00000000081"
+      }
     },
     {
       "_id": "einecr0700000011",
+      "_sourceId": "tal00000000252",
       "name": "Swift Attack",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -298,11 +239,11 @@
         "compendiumId": "tal00000000252",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000252"
+      }
     },
     {
       "_id": "einecr0700000012",
+      "_sourceId": "tal00000000037",
       "name": "Combat Formation",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -315,11 +256,11 @@
         "compendiumId": "tal00000000037",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000037"
+      }
     },
     {
       "_id": "einecr0700000013",
+      "_sourceId": "tal00000000042",
       "name": "Crack Shot",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -342,11 +283,11 @@
           }
         ],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000042"
+      }
     },
     {
       "_id": "einecr0700000014",
+      "_sourceId": "tal00000000045",
       "name": "Deadeye Shot",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -359,11 +300,11 @@
         "compendiumId": "tal00000000045",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000045"
+      }
     },
     {
       "_id": "einecr0700000015",
+      "_sourceId": "tal00000000148",
       "name": "Luminen Blast",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -376,8 +317,7 @@
         "compendiumId": "tal00000000148",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000148"
+      }
     },
     {
       "_id": "einecr0700000016",
@@ -432,6 +372,7 @@
       }
     },
     {
+      "_id": "einecr0700000018",
       "name": "Eldritch Lance (Ranged)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
@@ -439,32 +380,25 @@
         "book": "The Outer Reach",
         "page": "124",
         "class": "Basic",
-        "range": "200",
-        "rof": "S/-/-",
         "dmg": "2d10+8",
         "dmgType": "Energy",
         "penetration": "8",
+        "range": "200",
+        "rof": "S/-/-",
         "clip": "-",
         "reload": "-",
         "equipped": true,
-        "modifiers": [],
         "attachedQualities": [
-          {
-            "id": "accurate"
-          },
-          {
-            "id": "felling",
-            "value": "1"
-          },
-          {
-            "id": "volatile"
-          }
+          { "id": "accurate" },
+          { "id": "felling", "value": "1" },
+          { "id": "volatile" }
         ],
-        "description": "<p>Attack profile for Eldritch Lance (Ranged).</p>"
-      },
-      "_id": "einecr0700000018"
+        "description": "<p>Attack profile for Eldritch Lance (Ranged).</p>",
+        "modifiers": []
+      }
     },
     {
+      "_id": "einecr0700000019",
       "name": "Eldritch Lance (Melee)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -472,29 +406,24 @@
         "book": "The Outer Reach",
         "page": "124",
         "class": "Melee",
-        "range": "",
-        "rof": "",
         "dmg": "1d10+4",
         "dmgType": "Energy",
         "penetration": "6",
+        "range": "",
+        "rof": "",
         "clip": "",
         "reload": "",
         "equipped": true,
-        "modifiers": [],
         "attachedQualities": [
-          {
-            "id": "felling",
-            "value": "1"
-          },
-          {
-            "id": "power-field"
-          }
+          { "id": "felling", "value": "1" },
+          { "id": "power-field" }
         ],
-        "description": "<p>Attack profile for Eldritch Lance (Melee).</p>"
-      },
-      "_id": "einecr0700000019"
+        "description": "<p>Attack profile for Eldritch Lance (Melee).</p>",
+        "modifiers": []
+      }
     },
     {
+      "_id": "einecr0700000020",
       "name": "Gaze of Flame",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -502,15 +431,15 @@
         "book": "The Outer Reach",
         "page": "123",
         "equipped": false,
-        "quantity": 1,
-        "stackable": false,
-        "modifiers": [],
         "shortDescription": "GM resolution",
-        "description": "<p><strong>GM resolution:</strong> Equipping this option grants Fear (2). Each round, opponents engaged in melee with the bearer test Agility at +0 or catch fire. Fire damage has Felling (1).</p>"
-      },
-      "_id": "einecr0700000020"
+        "description": "<p><strong>GM resolution:</strong> Equipping this option grants Fear (2). Each round, opponents engaged in melee with the bearer test Agility at +0 or catch fire. Fire damage has Felling (1).</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      }
     },
     {
+      "_id": "einecr0700000021",
       "name": "Solar Pulse",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -518,13 +447,12 @@
         "book": "The Outer Reach",
         "page": "123",
         "equipped": false,
-        "quantity": 1,
-        "stackable": false,
-        "modifiers": [],
         "shortDescription": "GM resolution",
-        "description": "<p><strong>GM resolution:</strong> Half Action. Non-Necrons within 1 km test Toughness at -30. Failure inflicts Blindness for 1d10+5 rounds and Stunned for 1d5 rounds. Astartes auto-senses grant +20 to the resistance test. The source describes one use per combat as customary.</p>"
-      },
-      "_id": "einecr0700000021"
+        "description": "<p><strong>GM resolution:</strong> Half Action. Non-Necrons within 1 km test Toughness at -30. Failure inflicts Blindness for 1d10+5 rounds and Stunned for 1d5 rounds. Astartes auto-senses grant +20 to the resistance test. The source describes one use per combat as customary.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      }
     }
   ],
   "prototypeToken": {
@@ -534,14 +462,10 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    },
+    "bar1": { "attribute": "wounds" },
     "texture": {
       "src": "systems/deathwatch/icons/enemies/necron/cryptek-harbinger-of-destruction.webp"
     },
-    "bar2": {
-      "attribute": "fatigue"
-    }
+    "bar2": { "attribute": "fatigue" }
   }
 }

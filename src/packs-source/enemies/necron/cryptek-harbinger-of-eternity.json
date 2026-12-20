@@ -5,101 +5,42 @@
   "img": "systems/deathwatch/icons/enemies/necron/cryptek-harbinger-of-eternity.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 45
-      },
-      "bs": {
-        "base": 43
-      },
-      "str": {
-        "base": 48
-      },
-      "tg": {
-        "base": 55
-      },
-      "ag": {
-        "base": 25
-      },
-      "int": {
-        "base": 70
-      },
-      "per": {
-        "base": 50
-      },
-      "wil": {
-        "base": 55
-      },
-      "fs": {
-        "base": 25
-      }
+      "ws": { "base": 45 },
+      "bs": { "base": 43 },
+      "str": { "base": 48 },
+      "tg": { "base": 55 },
+      "ag": { "base": 25 },
+      "int": { "base": 70 },
+      "per": { "base": 50 },
+      "wil": { "base": 55 },
+      "fs": { "base": 25 }
     },
-    "wounds": {
-      "base": 35,
-      "max": 35,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 35, "max": 35, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "speak_language_high_gothic": {
-        "trained": true
-      },
-      "speak_language_low_gothic": {
-        "trained": true
-      },
-      "speak_language_necrontyr": {
-        "trained": true
-      },
-      "lore_scholastic_astromancy": {
-        "trained": true
-      },
-      "lore_scholastic_chymistry": {
-        "trained": true
-      },
-      "lore_scholastic_numerology": {
-        "trained": true
-      },
-      "awareness": {
-        "trained": true
-      },
-      "dodge": {
-        "trained": true
-      },
-      "logic": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "tech_use": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "deceive": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "scrutiny": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      }
+      "speak_language_high_gothic": { "trained": true },
+      "speak_language_low_gothic": { "trained": true },
+      "speak_language_necrontyr": { "trained": true },
+      "lore_scholastic_astromancy": { "trained": true },
+      "lore_scholastic_chymistry": { "trained": true },
+      "lore_scholastic_numerology": { "trained": true },
+      "awareness": { "trained": true },
+      "dodge": { "trained": true },
+      "logic": { "trained": true, "mastered": true, "expert": true },
+      "tech_use": { "trained": true, "mastered": true, "expert": true },
+      "deceive": { "trained": true, "mastered": true, "expert": true },
+      "scrutiny": { "trained": true, "mastered": true, "expert": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "classification": "xenos",
-    "description": "<p>The Aeonstave is equipped. The Chronometron and Timesplinter Cloak are selectable loadout items.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 124 (PDF p. 125).</p>"
+    "description": "<p>The Aeonstave is equipped. The Chronometron and Timesplinter Cloak are selectable loadout items.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 124 (PDF p. 125).</p>",
+    "classification": "xenos"
   },
   "items": [
     {
       "_id": "einecr0900000001",
+      "_sourceId": "trtnecro00000001",
       "name": "Necron",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -108,11 +49,11 @@
         "page": "119",
         "description": "<p>Machine, Undying and From Beyond are tracked as separate traits. A Necron with Regeneration can return after being incapacitated or killed.</p><p><strong>GM resolution:</strong> At the end of each combat turn, roll a Hard (-20) Toughness Test for each eligible downed Necron, applying any Regeneration bonuses. Success leaves it with Wounds remaining equal to its Regeneration rating. A destroyed Horde instead returns with that much Magnitude. On a failure of fewer than three degrees, try again after the next turn. At three or more degrees of failure, the Necron phases out and stops testing.</p><p>Track awaiting units and their initiative. If Foundry removes a defeated combatant before it can recover, restore it at the recorded initiative when it reanimates. On a successful recovery test, set damage taken to maximum Wounds or Magnitude minus the Regeneration rating and clear the defeat or incapacitation marker.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trtnecro00000001"
+      }
     },
     {
       "_id": "einecr0900000002",
+      "_sourceId": "trt000000000022",
       "name": "Machine (8)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -130,11 +71,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000022"
+      }
     },
     {
       "_id": "einecr0900000003",
+      "_sourceId": "trt000000000017",
       "name": "From Beyond",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -143,11 +84,11 @@
         "page": "132",
         "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000017"
+      }
     },
     {
       "_id": "einecr0900000004",
+      "_sourceId": "trt000000000044",
       "name": "Undying",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -156,11 +97,11 @@
         "page": "136",
         "description": "<p>This creature has a strange and ill understood physiology. It cannot be harmed by diseases, poisons, or toxic effects. It has no need to breathe and can survive unaided in a vacuum.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000044"
+      }
     },
     {
       "_id": "einecr0900000005",
+      "_sourceId": "trt000000000060",
       "name": "Size (Hulking)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -187,11 +128,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000060"
+      }
     },
     {
       "_id": "einecr0900000006",
+      "_sourceId": "trt000000000051",
       "name": "Unnatural Characteristic (Strength)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -210,11 +151,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000051"
+      }
     },
     {
       "_id": "einecr0900000007",
+      "_sourceId": "trt000000000052",
       "name": "Unnatural Characteristic (Toughness)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -233,11 +174,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000052"
+      }
     },
     {
       "_id": "einecr0900000008",
+      "_sourceId": "trt000000000031",
       "name": "Regeneration (7)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -247,15 +188,11 @@
         "description": "<p>Creatures with this trait heal very quickly. Each round, at the start of its turn, the creature tests Toughness to remove an amount of damage indicated in the parenthesis after the trait. It loses this trait when slain.</p>",
         "modifiers": []
       },
-      "_sourceId": "trt000000000031",
-      "flags": {
-        "deathwatch": {
-          "regenerationRating": 7
-        }
-      }
+      "flags": { "deathwatch": { "regenerationRating": 7 } }
     },
     {
       "_id": "einecr0900000009",
+      "_sourceId": "tal00000000040",
       "name": "Concealed Cavity",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -268,11 +205,11 @@
         "compendiumId": "tal00000000040",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000040"
+      }
     },
     {
       "_id": "einecr0900000010",
+      "_sourceId": "tal00000000081",
       "name": "Exotic Weapon Training (All Necron Weapons)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -286,11 +223,11 @@
         "compendiumId": "tal00000000081",
         "modifiers": [],
         "rankRequired": 3
-      },
-      "_sourceId": "tal00000000081"
+      }
     },
     {
       "_id": "einecr0900000011",
+      "_sourceId": "tal00000000252",
       "name": "Swift Attack",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -303,11 +240,11 @@
         "compendiumId": "tal00000000252",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000252"
+      }
     },
     {
       "_id": "einecr0900000012",
+      "_sourceId": "tal00000000089",
       "name": "Foresight",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -320,11 +257,11 @@
         "compendiumId": "tal00000000089",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000089"
+      }
     },
     {
       "_id": "einecr0900000013",
+      "_sourceId": "tal00000000247",
       "name": "Step Aside",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -337,8 +274,7 @@
         "compendiumId": "tal00000000247",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000247"
+      }
     },
     {
       "_id": "einecr0900000014",
@@ -393,6 +329,7 @@
       }
     },
     {
+      "_id": "einecr0900000016",
       "name": "Aeonstave",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -400,21 +337,21 @@
         "book": "The Outer Reach",
         "page": "124",
         "class": "Melee",
-        "range": "",
-        "rof": "",
         "dmg": "1d10+4",
         "dmgType": "Impact",
         "penetration": "0",
+        "range": "",
+        "rof": "",
         "clip": "",
         "reload": "",
         "equipped": true,
-        "modifiers": [],
         "attachedQualities": [],
-        "description": "<p><strong>GM resolution:</strong> On a hit, even if it inflicts no damage, halve the target's WS, BS, Agility, movement and Perception for 1d5 rounds. It loses one Half Action each round. Attacks against it gain +10 to hit for that duration.</p>"
-      },
-      "_id": "einecr0900000016"
+        "description": "<p><strong>GM resolution:</strong> On a hit, even if it inflicts no damage, halve the target's WS, BS, Agility, movement and Perception for 1d5 rounds. It loses one Half Action each round. Attacks against it gain +10 to hit for that duration.</p>",
+        "modifiers": []
+      }
     },
     {
+      "_id": "einecr0900000017",
       "name": "Chronometron",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -422,15 +359,15 @@
         "book": "The Outer Reach",
         "page": "124",
         "equipped": false,
-        "quantity": 1,
-        "stackable": false,
-        "modifiers": [],
         "shortDescription": "GM resolution",
-        "description": "<p><strong>GM resolution:</strong> Attacks against the bearer take -10, and its attacks gain +10. It may reroll one test per turn. Add its Intelligence and Perception Bonuses to initiative.</p>"
-      },
-      "_id": "einecr0900000017"
+        "description": "<p><strong>GM resolution:</strong> Attacks against the bearer take -10, and its attacks gain +10. It may reroll one test per turn. Add its Intelligence and Perception Bonuses to initiative.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      }
     },
     {
+      "_id": "einecr0900000018",
       "name": "Timesplinter Cloak",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -438,13 +375,12 @@
         "book": "The Outer Reach",
         "page": "124",
         "equipped": false,
-        "quantity": 1,
-        "stackable": false,
-        "modifiers": [],
         "shortDescription": "GM resolution",
-        "description": "<p><strong>GM resolution:</strong> Force field protection 70, overload on 01. When the field stops a melee hit, the attacker must pass an Agility test or be disarmed. At two or more Degrees of Failure, their weapon cannot be retrieved for 1d5 rounds.</p>"
-      },
-      "_id": "einecr0900000018"
+        "description": "<p><strong>GM resolution:</strong> Force field protection 70, overload on 01. When the field stops a melee hit, the attacker must pass an Agility test or be disarmed. At two or more Degrees of Failure, their weapon cannot be retrieved for 1d5 rounds.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      }
     }
   ],
   "prototypeToken": {
@@ -454,14 +390,10 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    },
+    "bar1": { "attribute": "wounds" },
     "texture": {
       "src": "systems/deathwatch/icons/enemies/necron/cryptek-harbinger-of-eternity.webp"
     },
-    "bar2": {
-      "attribute": "fatigue"
-    }
+    "bar2": { "attribute": "fatigue" }
   }
 }

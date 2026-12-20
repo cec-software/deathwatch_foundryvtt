@@ -5,76 +5,29 @@
   "img": "systems/deathwatch/icons/enemies/necron/ctan-shard.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 50
-      },
-      "bs": {
-        "base": 50
-      },
-      "str": {
-        "base": 65
-      },
-      "tg": {
-        "base": 65
-      },
-      "ag": {
-        "base": 45
-      },
-      "int": {
-        "base": 55
-      },
-      "per": {
-        "base": 50
-      },
-      "wil": {
-        "base": 65
-      },
-      "fs": {
-        "base": 35
-      }
+      "ws": { "base": 50 },
+      "bs": { "base": 50 },
+      "str": { "base": 65 },
+      "tg": { "base": 65 },
+      "ag": { "base": 45 },
+      "int": { "base": 55 },
+      "per": { "base": 50 },
+      "wil": { "base": 65 },
+      "fs": { "base": 35 }
     },
-    "wounds": {
-      "base": 175,
-      "max": 175,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 175, "max": 175, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "speak_language_high_gothic": {
-        "trained": true
-      },
-      "speak_language_low_gothic": {
-        "trained": true
-      },
-      "speak_language_necrontyr": {
-        "trained": true
-      },
-      "speak_language_eldar": {
-        "trained": true
-      },
-      "awareness": {
-        "trained": true
-      },
-      "dodge": {
-        "trained": true
-      },
-      "concealment": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "intimidate": {
-        "trained": true,
-        "mastered": true
-      }
+      "speak_language_high_gothic": { "trained": true },
+      "speak_language_low_gothic": { "trained": true },
+      "speak_language_necrontyr": { "trained": true },
+      "speak_language_eldar": { "trained": true },
+      "awareness": { "trained": true },
+      "dodge": { "trained": true },
+      "concealment": { "trained": true, "mastered": true, "expert": true },
+      "intimidate": { "trained": true, "mastered": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [
       {
         "_id": "profile-move",
@@ -86,12 +39,13 @@
       }
     ],
     "conditions": {},
-    "classification": "xenos",
-    "description": "<p>Generated example using the published profile recipe with every characteristic and Wounds die set to 5. Roll anew for a different shard: WS/BS 35+3d10, S/T 45+4d10, Ag 25+4d10, Int 35+4d10, Per 35+3d10, WP 50+3d10, Fel 25+2d10 and Wounds 150+5d10. This example uses Dodge, Concealment, Assassin Strike, Step Aside and Amorphous from the printed choices, and selects Event Horizon and Transdimensional Thunderbolt. The movement fields show flight. Use the Manifestations of Power entry to customize a duplicate.</p><p><strong>Flight movement:</strong> 4/8/12/24 m.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, pp. 126-127 (PDF pp. 127-128).</p>"
+    "description": "<p>Generated example using the published profile recipe with every characteristic and Wounds die set to 5. Roll anew for a different shard: WS/BS 35+3d10, S/T 45+4d10, Ag 25+4d10, Int 35+4d10, Per 35+3d10, WP 50+3d10, Fel 25+2d10 and Wounds 150+5d10. This example uses Dodge, Concealment, Assassin Strike, Step Aside and Amorphous from the printed choices, and selects Event Horizon and Transdimensional Thunderbolt. The movement fields show flight. Use the Manifestations of Power entry to customize a duplicate.</p><p><strong>Flight movement:</strong> 4/8/12/24 m.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, pp. 126-127 (PDF pp. 127-128).</p>",
+    "classification": "xenos"
   },
   "items": [
     {
       "_id": "einecr2400000001",
+      "_sourceId": "trt000000000017",
       "name": "From Beyond",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -100,11 +54,11 @@
         "page": "132",
         "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000017"
+      }
     },
     {
       "_id": "einecr2400000002",
+      "_sourceId": "trt000000000044",
       "name": "Undying",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -113,11 +67,11 @@
         "page": "136",
         "description": "<p>This creature has a strange and ill understood physiology. It cannot be harmed by diseases, poisons, or toxic effects. It has no need to breathe and can survive unaided in a vacuum.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000044"
+      }
     },
     {
       "_id": "einecr2400000003",
+      "_sourceId": "trt000000000033",
       "name": "Size (Enormous)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -144,8 +98,7 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000033"
+      }
     },
     {
       "_id": "einecr2400000004",
@@ -193,6 +146,7 @@
     },
     {
       "_id": "einecr2400000006",
+      "_sourceId": "trt000000000016",
       "name": "Flyer (4)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -201,11 +155,11 @@
         "page": "132",
         "description": "<p>A creature with this trait has the natural ability to fly, whether with broad leathery wings, strange warp energies, or inflatable gas sacs. This trait always includes a number to indicate at what speeds it moves when it flies. For more details on flying, see Chapter VII: Playing the Game.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000016"
+      }
     },
     {
       "_id": "einecr2400000007",
+      "_sourceId": "trt000000000011",
       "name": "Dark Sight",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -214,11 +168,11 @@
         "page": "130",
         "description": "<p>A creature with this trait sees normally even in areas of total darkness, and never takes a penalty for fighting in areas of dim or no lighting.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000011"
+      }
     },
     {
       "_id": "einecr2400000008",
+      "_sourceId": "trt000000000013",
       "name": "Fear (4)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -227,11 +181,11 @@
         "page": "131",
         "description": "<p>A creature with this trait has an unnerving appearance. The fear of it always has an associated rating (1–4) to reflect just how awful the creature is to behold. See page 277 for the effects of Fear on Space Marines.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000013"
+      }
     },
     {
       "_id": "einecr2400000009",
+      "_sourceId": "trt000000000019",
       "name": "Improved Natural Weapons (Necrodermis)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -240,11 +194,11 @@
         "page": "132",
         "description": "<p>This creature's attacks are powerful enough to crush plasteel or punch through armour. The creature gains all the benefits of the Natural Weapons Trait, except that its attacks do not count as Primitive.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000019"
+      }
     },
     {
       "_id": "einecr2400000010",
+      "_sourceId": "trt000000000001",
       "name": "Amorphous",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -253,11 +207,11 @@
         "page": "130",
         "description": "<p>An amorphous creature has a malleable form, capable of squeezing its body or expanding it. It can change size by one step in either direction, though doing so does not change its speed. Creatures with this trait determine their movement rates using one-half their Agility Bonus (rounding up). Amorphous creatures are often missing senses and so rely on the Unnatural Senses Trait to perceive their surroundings.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000001"
+      }
     },
     {
       "_id": "einecr2400000011",
+      "_sourceId": "trt000000000037",
       "name": "Strange Physiology",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -266,10 +220,10 @@
         "page": "135",
         "description": "<p>A creature with this trait has an unusual, alien, or altogether bizarre anatomy. All hits count as Body hits and death results when damage equals or exceeds the creature's Wounds.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000037"
+      }
     },
     {
+      "_id": "einecr2400000012",
       "name": "Immune to Natural Law",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -278,10 +232,10 @@
         "page": "127",
         "description": "<p><strong>GM resolution:</strong> Ignore cover on the Shard's attacks. Natural weapons have Pen 10 and add +10 to the struck field's overload roll for that attack. Gravity conditions and environmental harm do not affect the Shard. It can move silently at will.</p>",
         "modifiers": []
-      },
-      "_id": "einecr2400000012"
+      }
     },
     {
+      "_id": "einecr2400000013",
       "name": "Necrodermis",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -299,10 +253,10 @@
             "enabled": true
           }
         ]
-      },
-      "_id": "einecr2400000013"
+      }
     },
     {
+      "_id": "einecr2400000014",
       "name": "Event Horizon",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -311,10 +265,10 @@
         "page": "127",
         "description": "<p><strong>GM resolution:</strong> Treat the Shard as being in darkness for other combatants even if they have detection gear. Use the usual darkness penalties. The Shard ignores those penalties.</p>",
         "modifiers": []
-      },
-      "_id": "einecr2400000014"
+      }
     },
     {
+      "_id": "einecr2400000015",
       "name": "Manifestations of Power",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -323,11 +277,11 @@
         "page": "127",
         "description": "<p><strong>GM resolution:</strong> Select or roll two or three effects. 01-15 Event Horizon: treat incoming attacks as in darkness. 16-30 Entropic Touch: apply Power Field and parry to natural weapons, and remove 1d5 AP on melee hits, breaking seals below half AP at any location. 31-40 Gaze of Death: Full Action, living targets within 15 m test Willpower +0 or lose 1d10 Strength and Toughness plus 1d10 per Degree of Failure. Heal 1d5 per failed target. 41-55 Grand Illusion: add a mission complication and use a Half Action to inflict effective Blinded and Deafened on creatures within 20 m failing Perception at -10. 56-70 Lord of Fire: heat-based weapons do half damage to the Shard and gain Unreliable and Overheats within 25 m. 71-85 Transdimensional Thunderbolt: use the listed ranged profile as a Half Action. 86-00 Sentient Singularity: high gravity within 30 m and each round a +0 Toughness test or 1d5 Impact ignoring armour and Toughness.</p>",
         "modifiers": []
-      },
-      "_id": "einecr2400000015"
+      }
     },
     {
       "_id": "einecr2400000016",
+      "_sourceId": "tal00000000011",
       "name": "Ambidextrous",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -341,11 +295,11 @@
         "compendiumId": "tal00000000011",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000011"
+      }
     },
     {
       "_id": "einecr2400000017",
+      "_sourceId": "tal00000000013",
       "name": "Assassin Strike",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -358,11 +312,11 @@
         "compendiumId": "tal00000000013",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000013"
+      }
     },
     {
       "_id": "einecr2400000018",
+      "_sourceId": "tal00000000038",
       "name": "Combat Master",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -375,11 +329,11 @@
         "compendiumId": "tal00000000038",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000038"
+      }
     },
     {
       "_id": "einecr2400000019",
+      "_sourceId": "tal00000000145",
       "name": "Lightning Attack",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -392,11 +346,11 @@
         "compendiumId": "tal00000000145",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000145"
+      }
     },
     {
       "_id": "einecr2400000020",
+      "_sourceId": "tal00000000247",
       "name": "Step Aside",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -409,11 +363,11 @@
         "compendiumId": "tal00000000247",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000247"
+      }
     },
     {
       "_id": "einecr2400000021",
+      "_sourceId": "tal00000000252",
       "name": "Swift Attack",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -426,10 +380,10 @@
         "compendiumId": "tal00000000252",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000252"
+      }
     },
     {
+      "_id": "einecr2400000022",
       "name": "Necrodermis Natural Weapons",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -437,21 +391,21 @@
         "book": "The Outer Reach",
         "page": "127",
         "class": "Melee",
-        "range": "",
-        "rof": "",
         "dmg": "1d10",
         "dmgType": "Impact",
         "penetration": "10",
+        "range": "",
+        "rof": "",
         "clip": "",
         "reload": "",
         "equipped": true,
-        "modifiers": [],
         "attachedQualities": [],
-        "description": "<p><strong>GM resolution:</strong> Apply Immune to Natural Law on a hit.</p>"
-      },
-      "_id": "einecr2400000022"
+        "description": "<p><strong>GM resolution:</strong> Apply Immune to Natural Law on a hit.</p>",
+        "modifiers": []
+      }
     },
     {
+      "_id": "einecr2400000023",
       "name": "Transdimensional Thunderbolt",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
@@ -459,31 +413,22 @@
         "book": "The Outer Reach",
         "page": "127",
         "class": "Basic",
-        "range": "100",
-        "rof": "S/-/-",
         "dmg": "4d10+15",
         "dmgType": "Energy",
         "penetration": "9",
+        "range": "100",
+        "rof": "S/-/-",
         "clip": "-",
         "reload": "-",
         "equipped": true,
-        "modifiers": [],
         "attachedQualities": [
-          {
-            "id": "blast",
-            "value": "3"
-          },
-          {
-            "id": "concussive"
-          },
-          {
-            "id": "devastating",
-            "value": "3"
-          }
+          { "id": "blast", "value": "3" },
+          { "id": "concussive" },
+          { "id": "devastating", "value": "3" }
         ],
-        "description": "<p><strong>GM resolution:</strong> Half Action manifestation.</p>"
-      },
-      "_id": "einecr2400000023"
+        "description": "<p><strong>GM resolution:</strong> Half Action manifestation.</p>",
+        "modifiers": []
+      }
     }
   ],
   "prototypeToken": {
@@ -493,14 +438,10 @@
     "disposition": -1,
     "width": 2,
     "height": 2,
-    "bar1": {
-      "attribute": "wounds"
-    },
+    "bar1": { "attribute": "wounds" },
     "texture": {
       "src": "systems/deathwatch/icons/enemies/necron/ctan-shard.webp"
     },
-    "bar2": {
-      "attribute": "fatigue"
-    }
+    "bar2": { "attribute": "fatigue" }
   }
 }

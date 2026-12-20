@@ -5,79 +5,28 @@
   "img": "systems/deathwatch/icons/enemies/necron/cryptek-ozkan.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 51
-      },
-      "bs": {
-        "base": 38
-      },
-      "str": {
-        "base": 53
-      },
-      "tg": {
-        "base": 65
-      },
-      "ag": {
-        "base": 30
-      },
-      "int": {
-        "base": 65
-      },
-      "per": {
-        "base": 45
-      },
-      "wil": {
-        "base": 60
-      },
-      "fs": {
-        "base": 25
-      }
+      "ws": { "base": 51 },
+      "bs": { "base": 38 },
+      "str": { "base": 53 },
+      "tg": { "base": 65 },
+      "ag": { "base": 30 },
+      "int": { "base": 65 },
+      "per": { "base": 45 },
+      "wil": { "base": 60 },
+      "fs": { "base": 25 }
     },
-    "wounds": {
-      "base": 42,
-      "max": 42,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 42, "max": 42, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "speak_language_high_gothic": {
-        "trained": true
-      },
-      "speak_language_low_gothic": {
-        "trained": true
-      },
-      "speak_language_necrontyr": {
-        "trained": true
-      },
-      "awareness": {
-        "trained": true,
-        "mastered": true
-      },
-      "chem_use": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "dodge": {
-        "trained": true
-      },
-      "logic": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "medicae": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "lore_common_adeptus_astartes": {
-        "trained": true,
-        "mastered": true
-      },
+      "speak_language_high_gothic": { "trained": true },
+      "speak_language_low_gothic": { "trained": true },
+      "speak_language_necrontyr": { "trained": true },
+      "awareness": { "trained": true, "mastered": true },
+      "chem_use": { "trained": true, "mastered": true, "expert": true },
+      "dodge": { "trained": true },
+      "logic": { "trained": true, "mastered": true, "expert": true },
+      "medicae": { "trained": true, "mastered": true, "expert": true },
+      "lore_common_adeptus_astartes": { "trained": true, "mastered": true },
       "lore_scholastic_astromancy": {
         "trained": true,
         "mastered": true,
@@ -93,16 +42,9 @@
         "mastered": true,
         "expert": true
       },
-      "tech_use": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      }
+      "tech_use": { "trained": true, "mastered": true, "expert": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [
       {
         "_id": "profile-move",
@@ -114,12 +56,13 @@
       }
     ],
     "conditions": {},
-    "classification": "xenos",
-    "description": "<p>The Codifier has his own characteristics and prepared movement. The Tremorstave has a normal melee entry and a GM-resolved ranged procedure.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 116 (PDF p. 117).</p>"
+    "description": "<p>The Codifier has his own characteristics and prepared movement. The Tremorstave has a normal melee entry and a GM-resolved ranged procedure.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 116 (PDF p. 117).</p>",
+    "classification": "xenos"
   },
   "items": [
     {
       "_id": "einecr2200000001",
+      "_sourceId": "trtnecro00000001",
       "name": "Necron",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -128,11 +71,11 @@
         "page": "119",
         "description": "<p>Machine, Undying and From Beyond are tracked as separate traits. A Necron with Regeneration can return after being incapacitated or killed.</p><p><strong>GM resolution:</strong> At the end of each combat turn, roll a Hard (-20) Toughness Test for each eligible downed Necron, applying any Regeneration bonuses. Success leaves it with Wounds remaining equal to its Regeneration rating. A destroyed Horde instead returns with that much Magnitude. On a failure of fewer than three degrees, try again after the next turn. At three or more degrees of failure, the Necron phases out and stops testing.</p><p>Track awaiting units and their initiative. If Foundry removes a defeated combatant before it can recover, restore it at the recorded initiative when it reanimates. On a successful recovery test, set damage taken to maximum Wounds or Magnitude minus the Regeneration rating and clear the defeat or incapacitation marker.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trtnecro00000001"
+      }
     },
     {
       "_id": "einecr2200000002",
+      "_sourceId": "trt000000000022",
       "name": "Machine (8)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -150,11 +93,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000022"
+      }
     },
     {
       "_id": "einecr2200000003",
+      "_sourceId": "trt000000000017",
       "name": "From Beyond",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -163,11 +106,11 @@
         "page": "132",
         "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000017"
+      }
     },
     {
       "_id": "einecr2200000004",
+      "_sourceId": "trt000000000044",
       "name": "Undying",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -176,11 +119,11 @@
         "page": "136",
         "description": "<p>This creature has a strange and ill understood physiology. It cannot be harmed by diseases, poisons, or toxic effects. It has no need to breathe and can survive unaided in a vacuum.</p>",
         "modifiers": []
-      },
-      "_sourceId": "trt000000000044"
+      }
     },
     {
       "_id": "einecr2200000005",
+      "_sourceId": "trt000000000060",
       "name": "Size (Hulking)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -207,11 +150,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000060"
+      }
     },
     {
       "_id": "einecr2200000006",
+      "_sourceId": "trt000000000051",
       "name": "Unnatural Characteristic (Strength)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -230,11 +173,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000051"
+      }
     },
     {
       "_id": "einecr2200000007",
+      "_sourceId": "trt000000000052",
       "name": "Unnatural Characteristic (Toughness)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -253,11 +196,11 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "trt000000000052"
+      }
     },
     {
       "_id": "einecr2200000008",
+      "_sourceId": "trt000000000031",
       "name": "Regeneration (7)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -267,15 +210,11 @@
         "description": "<p>Creatures with this trait heal very quickly. Each round, at the start of its turn, the creature tests Toughness to remove an amount of damage indicated in the parenthesis after the trait. It loses this trait when slain.</p>",
         "modifiers": []
       },
-      "_sourceId": "trt000000000031",
-      "flags": {
-        "deathwatch": {
-          "regenerationRating": 7
-        }
-      }
+      "flags": { "deathwatch": { "regenerationRating": 7 } }
     },
     {
       "_id": "einecr2200000009",
+      "_sourceId": "tal00000000040",
       "name": "Concealed Cavity",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -288,11 +227,11 @@
         "compendiumId": "tal00000000040",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000040"
+      }
     },
     {
       "_id": "einecr2200000010",
+      "_sourceId": "tal00000000081",
       "name": "Exotic Weapon Training (All Necron Weapons)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -306,11 +245,11 @@
         "compendiumId": "tal00000000081",
         "modifiers": [],
         "rankRequired": 3
-      },
-      "_sourceId": "tal00000000081"
+      }
     },
     {
       "_id": "einecr2200000011",
+      "_sourceId": "tal00000000252",
       "name": "Swift Attack",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -323,11 +262,11 @@
         "compendiumId": "tal00000000252",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000252"
+      }
     },
     {
       "_id": "einecr2200000012",
+      "_sourceId": "tal00000000085",
       "name": "Ferric Lure",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -340,11 +279,11 @@
         "compendiumId": "tal00000000085",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000085"
+      }
     },
     {
       "_id": "einecr2200000013",
+      "_sourceId": "tal00000000152",
       "name": "Maglev Grace",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -357,8 +296,7 @@
         "compendiumId": "tal00000000152",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000152"
+      }
     },
     {
       "_id": "einecr2200000014",
@@ -413,6 +351,7 @@
       }
     },
     {
+      "_id": "einecr2200000016",
       "name": "Tremorstave (Melee)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -420,28 +359,21 @@
         "book": "The Outer Reach",
         "page": "116",
         "class": "Melee",
-        "range": "",
-        "rof": "",
         "dmg": "1d10-1",
         "dmgType": "Impact",
         "penetration": "4",
+        "range": "",
+        "rof": "",
         "clip": "",
         "reload": "",
         "equipped": true,
-        "modifiers": [],
-        "attachedQualities": [
-          {
-            "id": "balanced"
-          },
-          {
-            "id": "power-field"
-          }
-        ],
-        "description": "<p>Attack profile for Tremorstave (Melee).</p>"
-      },
-      "_id": "einecr2200000016"
+        "attachedQualities": [{ "id": "balanced" }, { "id": "power-field" }],
+        "description": "<p>Attack profile for Tremorstave (Melee).</p>",
+        "modifiers": []
+      }
     },
     {
+      "_id": "einecr2200000017",
       "name": "Tremorstave (Ranged)",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -449,15 +381,15 @@
         "book": "The Outer Reach",
         "page": "125",
         "equipped": true,
-        "quantity": 1,
-        "stackable": false,
-        "modifiers": [],
         "shortDescription": "GM resolution",
-        "description": "<p><strong>GM resolution:</strong> Draw a fissure to a point within 50 m. Creatures within 2 m of the line may Dodge. A failed Dodge inflicts 2d10 Impact with Concussive, ignoring armour. At the endpoint, resolve 4d10 Impact with Concussive within 5 m and apply terrain effects as appropriate.</p>"
-      },
-      "_id": "einecr2200000017"
+        "description": "<p><strong>GM resolution:</strong> Draw a fissure to a point within 50 m. Creatures within 2 m of the line may Dodge. A failed Dodge inflicts 2d10 Impact with Concussive, ignoring armour. At the endpoint, resolve 4d10 Impact with Concussive within 5 m and apply terrain effects as appropriate.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      }
     },
     {
+      "_id": "einecr2200000018",
       "name": "Seismic Crucible",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -465,13 +397,12 @@
         "book": "The Outer Reach",
         "page": "125",
         "equipped": true,
-        "quantity": 1,
-        "stackable": false,
-        "modifiers": [],
         "shortDescription": "GM resolution",
-        "description": "<p><strong>GM resolution:</strong> Half Action Attack. Choose a point within 50 m and a 5 to 15 m radius. Grounded creatures make a -30 Agility test or fall prone, then a +0 Toughness test or become Stunned for one round. Apply -20 to the Toughness test if the Agility test failed. Treat the area as treacherous terrain for 1d5 rounds.</p>"
-      },
-      "_id": "einecr2200000018"
+        "description": "<p><strong>GM resolution:</strong> Half Action Attack. Choose a point within 50 m and a 5 to 15 m radius. Grounded creatures make a -30 Agility test or fall prone, then a +0 Toughness test or become Stunned for one round. Apply -20 to the Toughness test if the Agility test failed. Treat the area as treacherous terrain for 1d5 rounds.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      }
     }
   ],
   "prototypeToken": {
@@ -481,14 +412,10 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    },
+    "bar1": { "attribute": "wounds" },
     "texture": {
       "src": "systems/deathwatch/icons/enemies/necron/cryptek-ozkan.webp"
     },
-    "bar2": {
-      "attribute": "fatigue"
-    }
+    "bar2": { "attribute": "fatigue" }
   }
 }
