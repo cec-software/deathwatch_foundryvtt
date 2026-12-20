@@ -1,0 +1,494 @@
+{
+  "_id": "enmynecr00000011",
+  "name": "Cryptek Harbinger of Transmogrification",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/necron/cryptek-harbinger-of-transmogrification.webp",
+  "system": {
+    "characteristics": {
+      "ws": {
+        "base": 45
+      },
+      "bs": {
+        "base": 38
+      },
+      "str": {
+        "base": 48
+      },
+      "tg": {
+        "base": 65
+      },
+      "ag": {
+        "base": 30
+      },
+      "int": {
+        "base": 65
+      },
+      "per": {
+        "base": 45
+      },
+      "wil": {
+        "base": 55
+      },
+      "fs": {
+        "base": 25
+      }
+    },
+    "wounds": {
+      "base": 35,
+      "max": 35,
+      "value": 0
+    },
+    "fatigue": {
+      "value": 0,
+      "max": 0
+    },
+    "skills": {
+      "speak_language_high_gothic": {
+        "trained": true
+      },
+      "speak_language_low_gothic": {
+        "trained": true
+      },
+      "speak_language_necrontyr": {
+        "trained": true
+      },
+      "lore_scholastic_astromancy": {
+        "trained": true
+      },
+      "lore_scholastic_chymistry": {
+        "trained": true
+      },
+      "lore_scholastic_numerology": {
+        "trained": true
+      },
+      "awareness": {
+        "trained": true
+      },
+      "dodge": {
+        "trained": true
+      },
+      "logic": {
+        "trained": true,
+        "mastered": true,
+        "expert": true
+      },
+      "tech_use": {
+        "trained": true,
+        "mastered": true,
+        "expert": true
+      },
+      "chem_use": {
+        "trained": true,
+        "mastered": true
+      }
+    },
+    "psyRating": {
+      "value": 0,
+      "base": 0
+    },
+    "modifiers": [],
+    "conditions": {},
+    "classification": "xenos",
+    "description": "<p>The Harp of Dissonance is equipped. The Tremorstave melee base is normalized from Ozkan's printed profile on page 116. If you switch to the Tremorstave, equip its melee profile and use the separate ranged procedure.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 125 (PDF p. 126).</p>"
+  },
+  "items": [
+    {
+      "_id": "einecr1100000001",
+      "name": "Necron",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "119",
+        "description": "<p>Machine, Undying and From Beyond are tracked as separate traits. A Necron with Regeneration can return after being incapacitated or killed.</p><p><strong>GM resolution:</strong> At the end of each combat turn, roll a Hard (-20) Toughness Test for each eligible downed Necron, applying any Regeneration bonuses. Success leaves it with Wounds remaining equal to its Regeneration rating. A destroyed Horde instead returns with that much Magnitude. On a failure of fewer than three degrees, try again after the next turn. At three or more degrees of failure, the Necron phases out and stops testing.</p><p>Track awaiting units and their initiative. If Foundry removes a defeated combatant before it can recover, restore it at the recorded initiative when it reanimates. On a successful recovery test, set damage taken to maximum Wounds or Magnitude minus the Regeneration rating and clear the defeat or incapacitation marker.</p>",
+        "modifiers": []
+      },
+      "_sourceId": "trtnecro00000001"
+    },
+    {
+      "_id": "einecr1100000002",
+      "name": "Machine (8)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>A creature with the Machine trait is fashioned from inorganic materials and is generally more rigourous than fleshy folks. Machines do not breathe, are immune to the effects of a vacuum, extremes of cold, any mind-influencing psychic effect, and their Armour Points apply toward fire damage. Machines are also resilient to injury, having 1 to 5 Armour Points for each location. This number is indicated next to the trait.</p>",
+        "modifiers": [
+          {
+            "_id": "machine-armour-mod",
+            "name": "Machine",
+            "modifier": "8",
+            "type": "trait",
+            "effectType": "armor",
+            "enabled": true
+          }
+        ]
+      },
+      "_sourceId": "trt000000000022"
+    },
+    {
+      "_id": "einecr1100000003",
+      "name": "From Beyond",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
+        "modifiers": []
+      },
+      "_sourceId": "trt000000000017"
+    },
+    {
+      "_id": "einecr1100000004",
+      "name": "Undying",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>This creature has a strange and ill understood physiology. It cannot be harmed by diseases, poisons, or toxic effects. It has no need to breathe and can survive unaided in a vacuum.</p>",
+        "modifiers": []
+      },
+      "_sourceId": "trt000000000044"
+    },
+    {
+      "_id": "einecr1100000005",
+      "name": "Size (Hulking)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>This creature is Hulking. Enemies gain +10 to hit it, and it suffers –10 to Concealment. Its base movement is Agility Bonus +1.</p>",
+        "modifiers": [
+          {
+            "_id": "b70df60aff07990c",
+            "name": "Size (Hulking)",
+            "modifier": 1,
+            "type": "trait",
+            "effectType": "movement",
+            "enabled": true
+          },
+          {
+            "_id": "273c48b2d24be279",
+            "name": "Size (Hulking)",
+            "modifier": -10,
+            "type": "trait",
+            "effectType": "skill",
+            "valueAffected": "concealment",
+            "enabled": true
+          }
+        ]
+      },
+      "_sourceId": "trt000000000060"
+    },
+    {
+      "_id": "einecr1100000006",
+      "name": "Unnatural Characteristic (Strength)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Strength Characteristic is unnatural. Each time this trait is gained, double its Strength Bonus. For example, a creature with Strength 41 normally has a 4 Strength Bonus. With this trait, its Strength Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Strength, the Bonus multiplier increases by 1. For example, one selection multiplies the Strength Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics (i.e., if a Space Marine with Unnatural Strength (x2) uses a Powerfist, which doubles the user's Strength Bonus), simply improves the existing multiplier by 1. For a Space Marine using a Powerfist, he would triple his Strength Bonus rather than doubling it and then doubling it again.</p><p>When taking a Skill Test based upon Strength with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "e2a1c8bc5e470bd0",
+            "name": "Unnatural Strength",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "str",
+            "enabled": true
+          }
+        ]
+      },
+      "_sourceId": "trt000000000051"
+    },
+    {
+      "_id": "einecr1100000007",
+      "name": "Unnatural Characteristic (Toughness)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Toughness Characteristic is unnatural. Each time this trait is gained, double its Toughness Bonus. For example, a creature with Toughness 41 normally has a 4 Toughness Bonus. With this trait, its Toughness Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Toughness, the Bonus multiplier increases by 1. For example, one selection multiplies the Toughness Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics simply improve the existing multiplier by 1.</p><p>When taking a Skill Test based upon Toughness with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "265336d1e56cc6ce",
+            "name": "Unnatural Toughness",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "tg",
+            "enabled": true
+          }
+        ]
+      },
+      "_sourceId": "trt000000000052"
+    },
+    {
+      "_id": "einecr1100000008",
+      "name": "Regeneration (7)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>Creatures with this trait heal very quickly. Each round, at the start of its turn, the creature tests Toughness to remove an amount of damage indicated in the parenthesis after the trait. It loses this trait when slain.</p>",
+        "modifiers": []
+      },
+      "_sourceId": "trt000000000031",
+      "flags": {
+        "deathwatch": {
+          "regenerationRating": 7
+        }
+      }
+    },
+    {
+      "_id": "einecr1100000009",
+      "name": "Concealed Cavity",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "",
+        "benefit": "Conceal small item in body cavity",
+        "description": "<p>The character's flesh or augmetics conceals a small compartment. This might be a pouch hidden under a flap of flesh or a chamber fitted into a cybernetic enhancement. The character may conceal one small item, no larger than a closed fist, within this cavity. Discovering this compartment requires success on a <b>Difficult (–10) Search Test</b>. If using a medicae scanner or auspex, the Difficulty is reduced to <b>Ordinary (+10)</b>.</p>",
+        "compendiumId": "tal00000000040",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_sourceId": "tal00000000040"
+    },
+    {
+      "_id": "einecr1100000010",
+      "name": "Exotic Weapon Training (All Necron Weapons)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "117",
+        "prerequisite": "",
+        "benefit": "Use exotic weapon without penalty",
+        "description": "<p><b>Talent Groups:</b> Each exotic weapon</p><p>The character is trained to use a particularly obscure type of weapon, allowing him to use armaments few others have ever seen. Weapons requiring this unique Talent are noted in their armoury descriptions. <b>Weapon Skill or Ballistic Skill Tests used with a weapon that a character does not have training for suffer a –20 penalty.</b></p>",
+        "cost": 500,
+        "compendiumId": "tal00000000081",
+        "modifiers": [],
+        "rankRequired": 3
+      },
+      "_sourceId": "tal00000000081"
+    },
+    {
+      "_id": "einecr1100000011",
+      "name": "Swift Attack",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "127",
+        "prerequisite": "Weapon Skill 35",
+        "benefit": "Make two melee attacks as Full Action",
+        "description": "<p>The character's speed and martial ability allows him to land flurries of blows. <b>As a Full Action, the character may make two melee attacks.</b> If the character has the Two-Weapon Wielder Talent and is wielding two melee weapons, the character gains the advantage of Swift Attack with only one of the weapons, and a single attack with the other. If the character had the Two-Weapon Wielder Talent and is wielding a melee weapon in one hand and a gun in the other, the character gets the advantage of Swift Attack with the melee weapon and a single attack with the gun.</p>",
+        "compendiumId": "tal00000000252",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_sourceId": "tal00000000252"
+    },
+    {
+      "_id": "einecr1100000012",
+      "name": "Ferric Summons",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "118",
+        "prerequisite": "Techmarine or Mechanicus Implants, Ferric Lure",
+        "benefit": "Pull heavier metal objects from farther",
+        "description": "<p>The character can call an unsecured metal object to his hand as with Ferric Lure. <b>The character may summon objects of up to 2 kilograms per point of Willpower Bonus, and the object may be up to 40 metres distant.</b> The character must spend a Full Action and succeed on a Willpower Test to enact this rite.</p>",
+        "compendiumId": "tal00000000086",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_sourceId": "tal00000000086"
+    },
+    {
+      "_id": "einecr1100000013",
+      "name": "Maglev Transcendence",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "122",
+        "prerequisite": "Mechanicus Implants, Maglev Grace",
+        "benefit": "Hover 20-30cm for 2d10+TG Bonus minutes at running speed, no falling damage",
+        "description": "<p>The character has proven his devotion to the Machine God by lacing anti-grav coils through every portion of his body. <b>Using a Half Action, the character may hover 20–30 centimetres off the ground for a number of minutes equal to 2d10 plus the character's Toughness Bonus. The character must employ a Half Action each Round to concentrate on maintaining this rite, but any Move Action allows the character to move up to his running speed. The character can slow his rate of descent when falling so long as this rite is active when the character reaches the ground, taking no falling Damage. Each time the character enacts this rite, it drains 50% of the power stored in his Potentia Coil.</b></p>",
+        "compendiumId": "tal00000000153",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_sourceId": "tal00000000153"
+    },
+    {
+      "_id": "einecr1100000014",
+      "name": "Talented (Logic)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "127",
+        "prerequisite": "",
+        "benefit": "+10 to tests with chosen Skill",
+        "description": "<p>The character has an affinity for a particular Skill. <b>Choose any one of the character's Skills, and gain a +10 bonus to tests made using the Skill.</b></p>",
+        "compendiumId": "tal00000000254",
+        "modifiers": [
+          {
+            "_id": "talent-logic",
+            "name": "Talented (Logic)",
+            "modifier": 10,
+            "type": "talent",
+            "effectType": "skill",
+            "valueAffected": "logic",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "einecr1100000015",
+      "name": "Talented (Tech-Use)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "127",
+        "prerequisite": "",
+        "benefit": "+10 to tests with chosen Skill",
+        "description": "<p>The character has an affinity for a particular Skill. <b>Choose any one of the character's Skills, and gain a +10 bonus to tests made using the Skill.</b></p>",
+        "compendiumId": "tal00000000254",
+        "modifiers": [
+          {
+            "_id": "talent-tech_use",
+            "name": "Talented (Tech-Use)",
+            "modifier": 10,
+            "type": "talent",
+            "effectType": "skill",
+            "valueAffected": "tech_use",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
+      }
+    },
+    {
+      "name": "Harp of Dissonance",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "124",
+        "class": "Basic",
+        "range": "700",
+        "rof": "S/-/-",
+        "dmg": "2d10+3",
+        "dmgType": "Impact",
+        "penetration": "0",
+        "clip": "-",
+        "reload": "-",
+        "equipped": true,
+        "modifiers": [],
+        "attachedQualities": [
+          {
+            "id": "concussive"
+          }
+        ],
+        "description": "<p><strong>GM resolution:</strong> A hit removes 1d10 AP at the struck location before resolving damage and breaks the environmental seal. Apply the location and seal changes manually.</p>"
+      },
+      "_id": "einecr1100000016"
+    },
+    {
+      "name": "Seismic Crucible",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/generic/gear.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "125",
+        "equipped": false,
+        "quantity": 1,
+        "stackable": false,
+        "modifiers": [],
+        "shortDescription": "GM resolution",
+        "description": "<p><strong>GM resolution:</strong> Half Action Attack. Choose a point within 50 m and a 5 to 15 m radius. Grounded creatures make a -30 Agility test or fall prone, then a +0 Toughness test or become Stunned for one round. Apply -20 to the Toughness test if the Agility test failed. Treat the area as treacherous terrain for 1d5 rounds.</p>"
+      },
+      "_id": "einecr1100000017"
+    },
+    {
+      "name": "Tremorstave (Ranged)",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/generic/gear.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "125",
+        "equipped": false,
+        "quantity": 1,
+        "stackable": false,
+        "modifiers": [],
+        "shortDescription": "GM resolution",
+        "description": "<p><strong>GM resolution:</strong> Draw a fissure to a point within 50 m. Creatures within 2 m of the line may Dodge. A failed Dodge inflicts 2d10 Impact with Concussive, ignoring armour. At the endpoint, resolve 4d10 Impact with Concussive within 5 m and apply terrain effects as appropriate.</p>"
+      },
+      "_id": "einecr1100000018"
+    },
+    {
+      "name": "Tremorstave (Melee)",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "125",
+        "class": "Melee",
+        "range": "",
+        "rof": "",
+        "dmg": "1d10-1",
+        "dmgType": "Impact",
+        "penetration": "4",
+        "clip": "",
+        "reload": "",
+        "equipped": false,
+        "modifiers": [],
+        "attachedQualities": [
+          {
+            "id": "balanced"
+          },
+          {
+            "id": "power-field"
+          }
+        ],
+        "description": "<p>Attack profile for Tremorstave (Melee).</p>"
+      },
+      "_id": "einecr1100000019"
+    }
+  ],
+  "prototypeToken": {
+    "name": "Cryptek Harbinger of Transmogrification",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": {
+      "attribute": "wounds"
+    },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/necron/cryptek-harbinger-of-transmogrification.webp"
+    },
+    "bar2": {
+      "attribute": "fatigue"
+    }
+  }
+}

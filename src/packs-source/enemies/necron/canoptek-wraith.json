@@ -1,0 +1,509 @@
+{
+  "_id": "enmynecr00000015",
+  "name": "Canoptek Wraith",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/necron/canoptek-wraith.webp",
+  "system": {
+    "characteristics": {
+      "ws": {
+        "base": 45
+      },
+      "bs": {
+        "base": 35
+      },
+      "str": {
+        "base": 65
+      },
+      "tg": {
+        "base": 55
+      },
+      "ag": {
+        "base": 45
+      },
+      "int": {
+        "base": 20
+      },
+      "per": {
+        "base": 45
+      },
+      "wil": {
+        "base": 45
+      },
+      "fs": {
+        "base": 0
+      }
+    },
+    "wounds": {
+      "base": 40,
+      "max": 40,
+      "value": 0
+    },
+    "fatigue": {
+      "value": 0,
+      "max": 0
+    },
+    "skills": {
+      "concealment": {
+        "trained": true,
+        "mastered": true
+      },
+      "dodge": {
+        "trained": true
+      },
+      "silent_move": {
+        "trained": true,
+        "mastered": true
+      },
+      "tech_use": {
+        "trained": true,
+        "mastered": true,
+        "expert": true
+      }
+    },
+    "psyRating": {
+      "value": 0,
+      "base": 0
+    },
+    "modifiers": [
+      {
+        "_id": "profile-move",
+        "name": "Published movement profile",
+        "modifier": -1,
+        "type": "trait",
+        "effectType": "movement",
+        "enabled": true
+      }
+    ],
+    "conditions": {},
+    "classification": "xenos",
+    "description": "<p>Canoptek Wraith uses the profile and equipment below.</p><p><strong>Hover movement:</strong> 8/16/24/48 m.</p><p>Fellowship is unlisted in the printed profile.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 133 (PDF p. 134).</p>"
+  },
+  "items": [
+    {
+      "_id": "einecr1500000001",
+      "name": "Necron",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "119",
+        "description": "<p>Machine, Undying and From Beyond are tracked as separate traits. A Necron with Regeneration can return after being incapacitated or killed.</p><p><strong>GM resolution:</strong> At the end of each combat turn, roll a Hard (-20) Toughness Test for each eligible downed Necron, applying any Regeneration bonuses. Success leaves it with Wounds remaining equal to its Regeneration rating. A destroyed Horde instead returns with that much Magnitude. On a failure of fewer than three degrees, try again after the next turn. At three or more degrees of failure, the Necron phases out and stops testing.</p><p>Track awaiting units and their initiative. If Foundry removes a defeated combatant before it can recover, restore it at the recorded initiative when it reanimates. On a successful recovery test, set damage taken to maximum Wounds or Magnitude minus the Regeneration rating and clear the defeat or incapacitation marker.</p>",
+        "modifiers": []
+      },
+      "_sourceId": "trtnecro00000001"
+    },
+    {
+      "_id": "einecr1500000002",
+      "name": "Machine (7)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>A creature with the Machine trait is fashioned from inorganic materials and is generally more rigourous than fleshy folks. Machines do not breathe, are immune to the effects of a vacuum, extremes of cold, any mind-influencing psychic effect, and their Armour Points apply toward fire damage. Machines are also resilient to injury, having 1 to 5 Armour Points for each location. This number is indicated next to the trait.</p>",
+        "modifiers": [
+          {
+            "_id": "machine-armour-mod",
+            "name": "Machine",
+            "modifier": "7",
+            "type": "trait",
+            "effectType": "armor",
+            "enabled": true
+          }
+        ]
+      },
+      "_sourceId": "trt000000000022"
+    },
+    {
+      "_id": "einecr1500000003",
+      "name": "From Beyond",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
+        "modifiers": []
+      },
+      "_sourceId": "trt000000000017"
+    },
+    {
+      "_id": "einecr1500000004",
+      "name": "Undying",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>This creature has a strange and ill understood physiology. It cannot be harmed by diseases, poisons, or toxic effects. It has no need to breathe and can survive unaided in a vacuum.</p>",
+        "modifiers": []
+      },
+      "_sourceId": "trt000000000044"
+    },
+    {
+      "_id": "einecr1500000005",
+      "name": "Size (Hulking)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>This creature is Hulking. Enemies gain +10 to hit it, and it suffers –10 to Concealment. Its base movement is Agility Bonus +1.</p>",
+        "modifiers": [
+          {
+            "_id": "b70df60aff07990c",
+            "name": "Size (Hulking)",
+            "modifier": 1,
+            "type": "trait",
+            "effectType": "movement",
+            "enabled": true
+          },
+          {
+            "_id": "273c48b2d24be279",
+            "name": "Size (Hulking)",
+            "modifier": -10,
+            "type": "trait",
+            "effectType": "skill",
+            "valueAffected": "concealment",
+            "enabled": true
+          }
+        ]
+      },
+      "_sourceId": "trt000000000060"
+    },
+    {
+      "_id": "einecr1500000006",
+      "name": "Unnatural Characteristic (Strength)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Strength Characteristic is unnatural. Each time this trait is gained, double its Strength Bonus. For example, a creature with Strength 41 normally has a 4 Strength Bonus. With this trait, its Strength Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Strength, the Bonus multiplier increases by 1. For example, one selection multiplies the Strength Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics (i.e., if a Space Marine with Unnatural Strength (x2) uses a Powerfist, which doubles the user's Strength Bonus), simply improves the existing multiplier by 1. For a Space Marine using a Powerfist, he would triple his Strength Bonus rather than doubling it and then doubling it again.</p><p>When taking a Skill Test based upon Strength with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "e2a1c8bc5e470bd0",
+            "name": "Unnatural Strength",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "str",
+            "enabled": true
+          }
+        ]
+      },
+      "_sourceId": "trt000000000051"
+    },
+    {
+      "_id": "einecr1500000007",
+      "name": "Unnatural Characteristic (Toughness)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Toughness Characteristic is unnatural. Each time this trait is gained, double its Toughness Bonus. For example, a creature with Toughness 41 normally has a 4 Toughness Bonus. With this trait, its Toughness Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Toughness, the Bonus multiplier increases by 1. For example, one selection multiplies the Toughness Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics simply improve the existing multiplier by 1.</p><p>When taking a Skill Test based upon Toughness with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "265336d1e56cc6ce",
+            "name": "Unnatural Toughness",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "tg",
+            "enabled": true
+          }
+        ]
+      },
+      "_sourceId": "trt000000000052"
+    },
+    {
+      "_id": "einecr1500000008",
+      "name": "Unnatural Characteristic (Agility)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Agility Characteristic is unnatural. Each time this trait is gained, double its Agility Bonus. For example, a creature with Agility 41 normally has a 4 Agility Bonus. With this trait, its Agility Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Agility, the Bonus multiplier increases by 1. For example, one selection multiplies the Agility Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics simply improve the existing multiplier by 1.</p><p>When taking a Skill Test based upon Agility with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "231cf0a6fc0768dd",
+            "name": "Unnatural Agility",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "ag",
+            "enabled": true
+          }
+        ]
+      },
+      "_sourceId": "trt000000000045"
+    },
+    {
+      "_id": "einecr1500000009",
+      "name": "Hoverer (8)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>Creatures with this trait have a limited capability for flight, flying no higher than 2 metres. As with the Flyer trait, this trait always includes a number to indicate speed. For more details on flying, see Chapter VII: Playing the Game.</p>",
+        "modifiers": []
+      },
+      "_sourceId": "trt000000000018"
+    },
+    {
+      "_id": "einecr1500000010",
+      "name": "Dark Sight",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>A creature with this trait sees normally even in areas of total darkness, and never takes a penalty for fighting in areas of dim or no lighting.</p>",
+        "modifiers": []
+      },
+      "_sourceId": "trt000000000011"
+    },
+    {
+      "_id": "einecr1500000011",
+      "name": "Fear (2)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "131",
+        "description": "<p>A creature with this trait has an unnerving appearance. The fear of it always has an associated rating (1–4) to reflect just how awful the creature is to behold. See page 277 for the effects of Fear on Space Marines.</p>",
+        "modifiers": []
+      },
+      "_sourceId": "trt000000000013"
+    },
+    {
+      "_id": "einecr1500000012",
+      "name": "Improved Natural Weapons (Claws)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>This creature's attacks are powerful enough to crush plasteel or punch through armour. The creature gains all the benefits of the Natural Weapons Trait, except that its attacks do not count as Primitive.</p>",
+        "modifiers": []
+      },
+      "_sourceId": "trt000000000019"
+    },
+    {
+      "_id": "einecr1500000013",
+      "name": "Multiple Arms",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>The Wraith's printed Toughness already includes the Multiple Arms increase. Apply +10 to Strength tests for movement such as Climb and Swim. Multiple Attack allows two attacks, or grants one extra attack when used with Swift Attack or Lightning Attack.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "einecr1500000014",
+      "name": "Phase",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>A creature with this trait can transform its body into an insubstantial state, passing ghost-like through solid objects or barriers of any sort. This trait functions exactly like the Incorporeal trait, except the creature may become solid or insubstantial by spending a Half Action.</p><p>Phase carries additional limitations. A creature in a phased state cannot cross psychically charged barriers, holy wards, or energy fields designed to flux space or manipulate the warp such as a Gellar Field or a Void Shield.</p>",
+        "modifiers": []
+      },
+      "_sourceId": "trt000000000028"
+    },
+    {
+      "_id": "einecr1500000015",
+      "name": "Strange Physiology",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "135",
+        "description": "<p>A creature with this trait has an unusual, alien, or altogether bizarre anatomy. All hits count as Body hits and death results when damage equals or exceeds the creature's Wounds.</p>",
+        "modifiers": []
+      },
+      "_sourceId": "trt000000000037"
+    },
+    {
+      "name": "Phase Shifter",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "133",
+        "description": "<p><strong>GM resolution:</strong> Protection 45 with no overload. On a melee hit with at least three Degrees of Success, the target may not Parry and its armour does not soak damage.</p>",
+        "modifiers": []
+      },
+      "_id": "einecr1500000016"
+    },
+    {
+      "name": "Wraithflight",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "133",
+        "description": "<p><strong>GM resolution:</strong> While moving, the Wraith can phase through barriers without slowing.</p>",
+        "modifiers": []
+      },
+      "_id": "einecr1500000017"
+    },
+    {
+      "_id": "einecr1500000018",
+      "name": "Ambidextrous",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "113",
+        "prerequisite": "Ag 30",
+        "benefit": "Use either hand equally well",
+        "description": "<p>This Talent does not represent true ambidexterity so much as sufficient training with both hands to make the distinction moot. The character may use either hand equally well for any task, and does not suffer the <b>–20 penalty for actions using his off hand</b>.</p><p>Special: When combined with a Two-Weapon Wielder Talent, the penalty for making attacks with both weapons in the same turn drops to –10.</p>",
+        "cost": 0,
+        "compendiumId": "tal00000000011",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_sourceId": "tal00000000011"
+    },
+    {
+      "_id": "einecr1500000019",
+      "name": "Crippling Strike",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "WS 50",
+        "benefit": "+4 Critical Damage",
+        "description": "<p>The character can land his blows precisely where they inflict the most harm, cutting into seams or hammering at weak points. <b>When the character's melee attack causes Critical Damage add +4 Damage.</b></p>",
+        "compendiumId": "tal00000000043",
+        "modifiers": [
+          {
+            "_id": "crippstrike00001",
+            "name": "Crippling Strike - Critical Damage",
+            "modifier": 4,
+            "type": "talent",
+            "effectType": "critical-damage",
+            "valueAffected": "melee",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
+      },
+      "_sourceId": "tal00000000043"
+    },
+    {
+      "_id": "einecr1500000020",
+      "name": "Swift Attack",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "127",
+        "prerequisite": "Weapon Skill 35",
+        "benefit": "Make two melee attacks as Full Action",
+        "description": "<p>The character's speed and martial ability allows him to land flurries of blows. <b>As a Full Action, the character may make two melee attacks.</b> If the character has the Two-Weapon Wielder Talent and is wielding two melee weapons, the character gains the advantage of Swift Attack with only one of the weapons, and a single attack with the other. If the character had the Two-Weapon Wielder Talent and is wielding a melee weapon in one hand and a gun in the other, the character gets the advantage of Swift Attack with the melee weapon and a single attack with the gun.</p>",
+        "compendiumId": "tal00000000252",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_sourceId": "tal00000000252"
+    },
+    {
+      "_id": "einecr1500000021",
+      "name": "Two-Weapon Wielder (Melee)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "128",
+        "prerequisite": "Weapon Skill 35, Agility 35",
+        "benefit": "Attack with two melee weapons as Full Action with -20 penalty",
+        "description": "<p>Years of training allow the character to use a weapon in each hand when needed. <b>When armed with two weapons of the same type, the character may spend a Full Action to attack with both. Both tests made to attack with the weapons suffer a –20 penalty (see Chapter VIII: Combat for more details on fighting with two weapons). The character must possess Two-Weapon Wielder (Melee) and Two-Weapon Wielder (Ballistic) if he wishes to use a gun and hand weapon with this Talent.</b></p>",
+        "compendiumId": "tal00000000263",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_sourceId": "tal00000000263"
+    },
+    {
+      "name": "Claws",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "133",
+        "class": "Melee",
+        "range": "",
+        "rof": "",
+        "dmg": "1d10",
+        "dmgType": "Rending",
+        "penetration": "4",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "modifiers": [],
+        "attachedQualities": [
+          {
+            "id": "razor-sharp"
+          }
+        ],
+        "description": "<p>Attack profile for Claws.</p>"
+      },
+      "_id": "einecr1500000022"
+    },
+    {
+      "name": "Whip Coils",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "133",
+        "class": "Melee",
+        "range": "",
+        "rof": "",
+        "dmg": "1d10-2",
+        "dmgType": "Impact",
+        "penetration": "0",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "modifiers": [],
+        "attachedQualities": [
+          {
+            "id": "flexible"
+          },
+          {
+            "id": "snare"
+          }
+        ],
+        "description": "<p>Attack profile for Whip Coils.</p>"
+      },
+      "_id": "einecr1500000023"
+    }
+  ],
+  "prototypeToken": {
+    "name": "Canoptek Wraith",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": {
+      "attribute": "wounds"
+    },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/necron/canoptek-wraith.webp"
+    },
+    "bar2": {
+      "attribute": "fatigue"
+    }
+  }
+}

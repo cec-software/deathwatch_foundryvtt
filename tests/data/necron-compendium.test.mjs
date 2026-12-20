@@ -77,6 +77,44 @@ const overlordLoadout = [
   ['gear/necron/resurrection-orb', false]
 ];
 
+const expandedRoster = [
+  ['necron-lord', '05', 65, 10, 12, 12, 4, 7, 'Staff of Light (Melee)'],
+  ['cryptek', '06', 35, 8, 8, 10, 4, 7, 'Staff of Light (Melee)'],
+  ['cryptek-harbinger-of-destruction', '07', 35, 8, 8, 10, 4, 7, 'Eldritch Lance (Ranged)'],
+  ['cryptek-harbinger-of-despair', '08', 35, 8, 8, 10, 4, 7, 'Abyssal Staff'],
+  ['cryptek-harbinger-of-eternity', '09', 35, 8, 8, 10, 3, 7, 'Aeonstave'],
+  ['cryptek-harbinger-of-the-storm', '10', 35, 8, 10, 10, 4, 7, 'Voltaic Staff (Ranged)'],
+  ['cryptek-harbinger-of-transmogrification', '11', 35, 8, 8, 12, 4, 7, 'Harp of Dissonance'],
+  ['necron-deathmark', '12', 30, 8, 10, 10, 4, 6, 'Synaptic Disintegrator'],
+  ['necron-lychguard', '13', 35, 10, 12, 12, 4, 7, 'Warscythe'],
+  ['canoptek-spyder', '14', 75, 8, 15, 15, 5, 0, 'Fabricator Claws'],
+  ['canoptek-wraith', '15', 40, 7, 12, 10, 8, 0, 'Claws'],
+  ['necron-destroyer', '16', 50, 8, 10, 12, 6, 6, 'Gauss Cannon'],
+  ['necron-destroyer-lord', '17', 70, 10, 12, 14, 6, 7, 'Staff of Light (Melee)'],
+  ['necron-flayed-one', '18', 25, 7, 8, 8, 8, 5, 'Blades and Claws'],
+  ['overlord-regent-ahhotekh', '19', 50, 10, 12, 12, 4, 7, 'Resurrection Orb'],
+  ['lord-illmahnokh', '20', 50, 10, 12, 12, 4, 7, 'Phylactery'],
+  ['destroyer-lord-thulekh', '21', 78, 10, 12, 14, 6, 9, 'Master-Crafted Warscythe'],
+  ['cryptek-ozkan', '22', 42, 8, 10, 12, 3, 7, 'Tremorstave (Melee)'],
+  ['cryptek-rahkoz', '23', 35, 8, 8, 10, 2, 7, 'Chronometron'],
+  ['ctan-shard', '24', 175, 7, 18, 18, 4, 0, 'Transdimensional Thunderbolt']
+];
+
+function prepareActor(source) {
+  const Model = source.type === 'horde' ? DeathwatchHorde : DeathwatchEnemy;
+  const system = Object.assign(new Model(), structuredClone(source.system));
+  const actor = { type: source.type, system };
+  actor.items = source.items.map(item => {
+    if (item.type !== 'weapon') return item;
+    const embedded = { ...item, actor, system: Object.assign(new DeathwatchWeapon(), item.system) };
+    embedded.system.parent = embedded;
+    return embedded;
+  });
+  system.parent = actor;
+  system.prepareDerivedData();
+  return system;
+}
+
 describe('Necron compendium profiles', () => {
   const getSkillTarget = (system, key) => SkillHelper.calculateSkillTarget(system.skills[key], system.characteristics);
   let previousPacks;
@@ -101,17 +139,7 @@ describe('Necron compendium profiles', () => {
     });
     expect(new Set(source.items.map(item => item._id)).size).toBe(source.items.length);
 
-    const Model = source.type === 'horde' ? DeathwatchHorde : DeathwatchEnemy;
-    const system = Object.assign(new Model(), source.system);
-    const actor = { type: source.type, system };
-    actor.items = source.items.map(item => {
-      if (item.type !== 'weapon') return item;
-      const embedded = { ...item, actor, system: Object.assign(new DeathwatchWeapon(), item.system) };
-      embedded.system.parent = embedded;
-      return embedded;
-    });
-    system.parent = actor;
-    system.prepareDerivedData();
+    const system = prepareActor(source);
 
     expect(system.wounds).toMatchObject({ base: profile.health, max: profile.health, value: 0 });
     expect(system.wounds.max - system.wounds.value).toBe(profile.health);
@@ -153,6 +181,48 @@ describe('Necron compendium profiles', () => {
     expect(CombatDialogHelper.buildDamageFormula({
       baseDmg: melee.system.dmg, isMelee: true, strBonus: system.characteristics.str.mod, hitIndex: 0
     })).toBe(profile.total);
+  });
+
+  test.each(expandedRoster)('%s has a usable roster profile', (file, suffix, wounds, ap, sb, tb, halfMove, regen, signature) => {
+    const actor = readPackEntry(`enemies/necron/${file}`);
+    const portrait = `icons/enemies/necron/${file}.webp`;
+    const texture = `systems/deathwatch/${portrait}`;
+    expect(actor).toMatchObject({
+      _id: `enmynecr000000${suffix}`,
+      type: 'enemy',
+      img: texture,
+      prototypeToken: { actorLink: false, bar1: { attribute: 'wounds' }, texture: { src: texture } }
+    });
+    const webp = readFileSync(new URL(`../../src/${portrait}`, import.meta.url));
+    expect(webp.toString('ascii', 8, 12)).toBe('WEBP');
+    expect(new Set(actor.items.map(item => item._id)).size).toBe(actor.items.length);
+    expect(actor.system.description).toMatch(/The Outer Reach.*PDF/);
+    expect(actor.items.find(item => item.name === signature)?.system.equipped).toBe(true);
+    const recovery = actor.items.find(item => item._sourceId === 'trt000000000031');
+    expect(recovery?.flags?.deathwatch?.regenerationRating ?? 0).toBe(regen);
+
+    const system = prepareActor(actor);
+    expect(system.wounds).toMatchObject({ base: wounds, max: wounds, value: 0 });
+    expect(system.getArmorValue('Body')).toBe(ap);
+    expect(system.characteristics.str.mod).toBe(sb);
+    expect(system.characteristics.tg.mod).toBe(tb);
+    expect(system.movement).toMatchObject({ half: halfMove, full: halfMove * 2, charge: halfMove * 3, run: halfMove * 6 });
+  });
+
+  test('roster alternates and generated encounter preserve their source distinctions', () => {
+    const lychguard = readPackEntry('enemies/necron/necron-lychguard');
+    expect(lychguard.items.find(item => item.name === 'Warscythe').system.attachedQualities)
+      .toContainEqual({ id: 'felling', value: '1' });
+    expect(lychguard.items.find(item => item.name === 'Dispersion Shield').system.equipped).toBe(false);
+    const destroyer = readPackEntry('enemies/necron/necron-destroyer');
+    expect(destroyer.items.find(item => item.name === 'Heavy Gauss Cannon').system)
+      .toMatchObject({ equipped: false, rof: 'S/2/-', penetration: '10' });
+    const shard = readPackEntry('enemies/necron/ctan-shard');
+    expect(shard.items.some(item => item.name === 'Necron')).toBe(false);
+    expect(shard.system.description).toMatch(/generated example/i);
+    const ozkan = prepareActor(readPackEntry('enemies/necron/cryptek-ozkan'));
+    expect(getSkillTarget(ozkan, 'logic')).toBe(95);
+    expect(getSkillTarget(ozkan, 'tech_use')).toBe(95);
   });
 
   test.each(weapons)('%s has the expected weapon profile', async (file, range, rof, dmg, dmgType, penetration, qualities, rangedClass = 'Basic') => {

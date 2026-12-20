@@ -1,0 +1,405 @@
+{
+  "_id": "enmynecr00000012",
+  "name": "Necron Deathmark",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/necron/necron-deathmark.webp",
+  "system": {
+    "characteristics": {
+      "ws": {
+        "base": 30
+      },
+      "bs": {
+        "base": 50
+      },
+      "str": {
+        "base": 50
+      },
+      "tg": {
+        "base": 50
+      },
+      "ag": {
+        "base": 35
+      },
+      "int": {
+        "base": 35
+      },
+      "per": {
+        "base": 40
+      },
+      "wil": {
+        "base": 40
+      },
+      "fs": {
+        "base": 15
+      }
+    },
+    "wounds": {
+      "base": 30,
+      "max": 30,
+      "value": 0
+    },
+    "fatigue": {
+      "value": 0,
+      "max": 0
+    },
+    "skills": {
+      "awareness": {
+        "trained": true
+      },
+      "concealment": {
+        "trained": true,
+        "mastered": true
+      },
+      "intimidate": {
+        "trained": true,
+        "mastered": true
+      },
+      "logic": {
+        "trained": true,
+        "mastered": true,
+        "expert": true
+      },
+      "navigation_surface": {
+        "trained": true
+      },
+      "silent_move": {
+        "trained": true,
+        "mastered": true
+      },
+      "speak_language_necrontyr": {
+        "trained": true
+      },
+      "tech_use": {
+        "trained": true,
+        "mastered": true,
+        "expert": true
+      }
+    },
+    "psyRating": {
+      "value": 0,
+      "base": 0
+    },
+    "modifiers": [],
+    "conditions": {},
+    "classification": "xenos",
+    "description": "<p>Necron Deathmark uses the profile and equipment below.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 130 (PDF p. 131).</p>"
+  },
+  "items": [
+    {
+      "_id": "einecr1200000001",
+      "name": "Necron",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "119",
+        "description": "<p>Machine, Undying and From Beyond are tracked as separate traits. A Necron with Regeneration can return after being incapacitated or killed.</p><p><strong>GM resolution:</strong> At the end of each combat turn, roll a Hard (-20) Toughness Test for each eligible downed Necron, applying any Regeneration bonuses. Success leaves it with Wounds remaining equal to its Regeneration rating. A destroyed Horde instead returns with that much Magnitude. On a failure of fewer than three degrees, try again after the next turn. At three or more degrees of failure, the Necron phases out and stops testing.</p><p>Track awaiting units and their initiative. If Foundry removes a defeated combatant before it can recover, restore it at the recorded initiative when it reanimates. On a successful recovery test, set damage taken to maximum Wounds or Magnitude minus the Regeneration rating and clear the defeat or incapacitation marker.</p>",
+        "modifiers": []
+      },
+      "_sourceId": "trtnecro00000001"
+    },
+    {
+      "_id": "einecr1200000002",
+      "name": "Machine (8)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>A creature with the Machine trait is fashioned from inorganic materials and is generally more rigourous than fleshy folks. Machines do not breathe, are immune to the effects of a vacuum, extremes of cold, any mind-influencing psychic effect, and their Armour Points apply toward fire damage. Machines are also resilient to injury, having 1 to 5 Armour Points for each location. This number is indicated next to the trait.</p>",
+        "modifiers": [
+          {
+            "_id": "machine-armour-mod",
+            "name": "Machine",
+            "modifier": "8",
+            "type": "trait",
+            "effectType": "armor",
+            "enabled": true
+          }
+        ]
+      },
+      "_sourceId": "trt000000000022"
+    },
+    {
+      "_id": "einecr1200000003",
+      "name": "From Beyond",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
+        "modifiers": []
+      },
+      "_sourceId": "trt000000000017"
+    },
+    {
+      "_id": "einecr1200000004",
+      "name": "Undying",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>This creature has a strange and ill understood physiology. It cannot be harmed by diseases, poisons, or toxic effects. It has no need to breathe and can survive unaided in a vacuum.</p>",
+        "modifiers": []
+      },
+      "_sourceId": "trt000000000044"
+    },
+    {
+      "_id": "einecr1200000005",
+      "name": "Size (Hulking)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>This creature is Hulking. Enemies gain +10 to hit it, and it suffers –10 to Concealment. Its base movement is Agility Bonus +1.</p>",
+        "modifiers": [
+          {
+            "_id": "b70df60aff07990c",
+            "name": "Size (Hulking)",
+            "modifier": 1,
+            "type": "trait",
+            "effectType": "movement",
+            "enabled": true
+          },
+          {
+            "_id": "273c48b2d24be279",
+            "name": "Size (Hulking)",
+            "modifier": -10,
+            "type": "trait",
+            "effectType": "skill",
+            "valueAffected": "concealment",
+            "enabled": true
+          }
+        ]
+      },
+      "_sourceId": "trt000000000060"
+    },
+    {
+      "_id": "einecr1200000006",
+      "name": "Unnatural Characteristic (Strength)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Strength Characteristic is unnatural. Each time this trait is gained, double its Strength Bonus. For example, a creature with Strength 41 normally has a 4 Strength Bonus. With this trait, its Strength Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Strength, the Bonus multiplier increases by 1. For example, one selection multiplies the Strength Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics (i.e., if a Space Marine with Unnatural Strength (x2) uses a Powerfist, which doubles the user's Strength Bonus), simply improves the existing multiplier by 1. For a Space Marine using a Powerfist, he would triple his Strength Bonus rather than doubling it and then doubling it again.</p><p>When taking a Skill Test based upon Strength with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "e2a1c8bc5e470bd0",
+            "name": "Unnatural Strength",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "str",
+            "enabled": true
+          }
+        ]
+      },
+      "_sourceId": "trt000000000051"
+    },
+    {
+      "_id": "einecr1200000007",
+      "name": "Unnatural Characteristic (Toughness)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Toughness Characteristic is unnatural. Each time this trait is gained, double its Toughness Bonus. For example, a creature with Toughness 41 normally has a 4 Toughness Bonus. With this trait, its Toughness Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Toughness, the Bonus multiplier increases by 1. For example, one selection multiplies the Toughness Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics simply improve the existing multiplier by 1.</p><p>When taking a Skill Test based upon Toughness with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "265336d1e56cc6ce",
+            "name": "Unnatural Toughness",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "tg",
+            "enabled": true
+          }
+        ]
+      },
+      "_sourceId": "trt000000000052"
+    },
+    {
+      "_id": "einecr1200000008",
+      "name": "Regeneration (6)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>Creatures with this trait heal very quickly. Each round, at the start of its turn, the creature tests Toughness to remove an amount of damage indicated in the parenthesis after the trait. It loses this trait when slain.</p>",
+        "modifiers": []
+      },
+      "_sourceId": "trt000000000031",
+      "flags": {
+        "deathwatch": {
+          "regenerationRating": 6
+        }
+      }
+    },
+    {
+      "_id": "einecr1200000009",
+      "name": "Dark Sight",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>A creature with this trait sees normally even in areas of total darkness, and never takes a penalty for fighting in areas of dim or no lighting.</p>",
+        "modifiers": []
+      },
+      "_sourceId": "trt000000000011"
+    },
+    {
+      "name": "Marked for Death",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "130",
+        "description": "<p><strong>GM resolution:</strong> Half Action against one target within 100 m. The target can avoid the mark with a -20 Dodge test. Against the marked target ignore hit penalties for range, darkness, fog and concealment. Cover still provides AP. Halve Aim time: Half Action for +20, Free Action for +10. Only one mark can be active, and it lasts about one hour.</p>",
+        "modifiers": []
+      },
+      "_id": "einecr1200000010"
+    },
+    {
+      "name": "Dimensional Oubliette",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "130",
+        "description": "<p><strong>GM resolution:</strong> Open a portal within 10 m as a Half Action, or close it as a Free Action. Any creature can enter. Apply suffocation, vacuum and a -30 penalty to tests that use the senses inside.</p>",
+        "modifiers": []
+      },
+      "_id": "einecr1200000011"
+    },
+    {
+      "_id": "einecr1200000012",
+      "name": "Crack Shot",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "BS 40",
+        "benefit": "+2 Critical Damage",
+        "description": "<p>The character can place his shots where they inflict more harm, at creases, gaps, or joints in armour. <b>When the character's ranged attack causes Critical Damage, add +2 to the Damage.</b></p>",
+        "compendiumId": "tal00000000042",
+        "modifiers": [
+          {
+            "_id": "crackshot0000001",
+            "name": "Crack Shot - Critical Damage",
+            "modifier": 2,
+            "type": "talent",
+            "effectType": "critical-damage",
+            "valueAffected": "ranged",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
+      },
+      "_sourceId": "tal00000000042"
+    },
+    {
+      "_id": "einecr1200000013",
+      "name": "Deadeye Shot",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "BS 30",
+        "benefit": "Called shots at –10 instead of –20",
+        "description": "<p>The character's rock-steady hand and hawk-like eyesight make him a dreaded marksman. No target, however precise, can escape his crosshairs. <b>When making a called shot, the character suffers a –10 penalty instead of –20.</b></p>",
+        "compendiumId": "tal00000000045",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_sourceId": "tal00000000045"
+    },
+    {
+      "_id": "einecr1200000014",
+      "name": "Exotic Weapon Training (Synaptic Disintegrator)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "117",
+        "prerequisite": "",
+        "benefit": "Use exotic weapon without penalty",
+        "description": "<p><b>Talent Groups:</b> Each exotic weapon</p><p>The character is trained to use a particularly obscure type of weapon, allowing him to use armaments few others have ever seen. Weapons requiring this unique Talent are noted in their armoury descriptions. <b>Weapon Skill or Ballistic Skill Tests used with a weapon that a character does not have training for suffer a –20 penalty.</b></p>",
+        "cost": 500,
+        "compendiumId": "tal00000000081",
+        "modifiers": [],
+        "rankRequired": 3
+      },
+      "_sourceId": "tal00000000081"
+    },
+    {
+      "_id": "einecr1200000015",
+      "name": "Heightened Senses (Sight)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "120",
+        "prerequisite": "PER 30",
+        "benefit": "+10 to tests specifically involving sight",
+        "description": "<p>Either genetics or augmetics have made one of the character’s senses are superior to others. When the character gains this Talent, select one of the five senses. The character gains a <b>+10 bonus to any tests specifically involving this sense</b>. Thus, Heightened Senses (Sight) would apply to an Awareness Test to see a distant flock of shale crows, but <b>not to a Ballistic Skill Test or a Weapon Skill Test simply because the character is using his eyes</b>.</p>",
+        "cost": 0,
+        "compendiumId": "tal00000000127",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_sourceId": "tal00000000127"
+    },
+    {
+      "name": "Synaptic Disintegrator",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "130",
+        "class": "Basic",
+        "range": "120",
+        "rof": "S/2/-",
+        "dmg": "1d10+7",
+        "dmgType": "Energy",
+        "penetration": "4",
+        "clip": "-",
+        "reload": "-",
+        "equipped": true,
+        "modifiers": [],
+        "attachedQualities": [
+          {
+            "id": "accurate"
+          }
+        ],
+        "description": "<p><strong>GM resolution:</strong> A damaged psyker takes -30 to Focus Power tests for one round. On a damaging Head hit the victim tests Toughness at -20 or suffers 1d10 Intelligence damage and is Stunned for one round.</p>"
+      },
+      "_id": "einecr1200000016"
+    }
+  ],
+  "prototypeToken": {
+    "name": "Necron Deathmark",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": {
+      "attribute": "wounds"
+    },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/necron/necron-deathmark.webp"
+    },
+    "bar2": {
+      "attribute": "fatigue"
+    }
+  }
+}
