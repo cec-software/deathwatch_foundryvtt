@@ -1505,6 +1505,25 @@
       }
     }
   },
+  "speak_language_necrontyr": {
+    "isBasic": false,
+    "characteristic": "int",
+    "descriptor": "",
+    "training": {
+      "trained": {
+        "cost": 200,
+        "rank": 1
+      },
+      "mastered": {
+        "cost": 200,
+        "rank": 2
+      },
+      "expert": {
+        "cost": 200,
+        "rank": 3
+      }
+    }
+  },
   "speak_language_ork": {
     "isBasic": false,
     "characteristic": "int",

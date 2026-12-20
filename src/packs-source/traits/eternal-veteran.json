@@ -1,0 +1,12 @@
+{
+  "_id": "trtnecro00000002",
+  "name": "Eternal Veteran",
+  "type": "trait",
+  "img": "systems/deathwatch/icons/generic/traits.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "129",
+    "description": "<p><strong>GM resolution:</strong> Once per combat the Immortal can use a Half Action to make a Challenging (+0) Logic Test. On success, Necron Warriors within 50 m gain +10 BS for one turn. On failure by three or more degrees, they instead take -10 BS for one turn. A smaller failure has no effect.</p>",
+    "modifiers": []
+  }
+}

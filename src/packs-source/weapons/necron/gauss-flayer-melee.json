@@ -1,0 +1,22 @@
+{
+  "_id": "wpnnecro00000002",
+  "name": "Gauss Flayer (Melee)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "128",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "2",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "unwieldy" }],
+    "description": "<p>Use this profile when striking with the flayer in close combat. The attack adds the wielder's Strength Bonus.</p>",
+    "modifiers": []
+  }
+}

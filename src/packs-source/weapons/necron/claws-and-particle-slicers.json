@@ -1,0 +1,22 @@
+{
+  "_id": "wpnnecro00000006",
+  "name": "Claws and Particle Slicers",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "134",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "2",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "razor-sharp" }, { "id": "tearing" }],
+    "description": "<p>The Scarab uses claws to grip its target and particle slicers to cut into it. The attack adds its Strength Bonus.</p>",
+    "modifiers": []
+  }
+}

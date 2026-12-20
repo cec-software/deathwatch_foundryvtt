@@ -4,10 +4,10 @@
   "type": "trait",
   "img": "systems/deathwatch/icons/generic/traits.webp",
   "system": {
-    "key": "blind",
     "book": "Core Rulebook",
     "page": "130",
     "description": "<p>Blind creatures automatically fail all tests based on vision and automatically fail all Ballistic Skill Tests. Such creatures take a –30 penalty to Weapon Skill Tests and most other tests that ordinarily involve or are benefited by vision.</p>",
-    "modifiers": []
+    "modifiers": [],
+    "key": "blind"
   }
 }

@@ -1,0 +1,22 @@
+{
+  "_id": "wpnnecro00000004",
+  "name": "Tesla Carbine",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "129",
+    "class": "Basic",
+    "dmg": "2d10+3",
+    "dmgType": "Energy",
+    "penetration": "3",
+    "range": "75",
+    "rof": "S/-/-",
+    "clip": "-",
+    "reload": "-",
+    "equipped": false,
+    "attachedQualities": [{ "id": "shocking" }, { "id": "tesla" }],
+    "description": "<p>Alternate ranged loadout for the Immortal. See Tesla for the GM procedure when its discharge arcs.</p>",
+    "modifiers": []
+  }
+}

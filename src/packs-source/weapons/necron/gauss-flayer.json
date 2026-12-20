@@ -1,0 +1,22 @@
+{
+  "_id": "wpnnecro00000001",
+  "name": "Gauss Flayer",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "128",
+    "class": "Basic",
+    "dmg": "1d10+8",
+    "dmgType": "Energy",
+    "penetration": "5",
+    "range": "100",
+    "rof": "S/2/-",
+    "clip": "-",
+    "reload": "-",
+    "equipped": false,
+    "attachedQualities": [{ "id": "gauss" }],
+    "description": "<p>The Warrior's standard ranged weapon has no tracked ammunition or reload. See Gauss for Righteous Fury.</p>",
+    "modifiers": []
+  }
+}

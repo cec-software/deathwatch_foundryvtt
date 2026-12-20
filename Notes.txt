@@ -46,6 +46,7 @@ Ammmunition:
 Enemies:
     TODO: add dark eldar
     TODO: add eldar
+    TODO: Add Necron
 
 Armor:
     TODO: 163 - Artificer Armor acts like a MIU (CYbernetcis not implemented yet)
