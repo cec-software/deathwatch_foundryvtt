@@ -15,6 +15,25 @@ function readPackEntry(path) {
   return JSON.parse(readFileSync(url, 'utf8'));
 }
 
+function expectRosterEntry(actor, file, id, type) {
+  const portrait = `icons/enemies/necron/${file}.webp`;
+  const texture = `systems/deathwatch/${portrait}`;
+  expect(actor).toMatchObject({
+    _id: id,
+    type,
+    img: texture,
+    prototypeToken: {
+      actorLink: false,
+      bar1: { attribute: 'wounds' },
+      texture: { src: texture }
+    }
+  });
+  const webp = readFileSync(new URL(`../../src/${portrait}`, import.meta.url));
+  expect(webp.toString('ascii', 0, 4)).toBe('RIFF');
+  expect(webp.toString('ascii', 8, 12)).toBe('WEBP');
+  expect(new Set(actor.items.map(item => item._id)).size).toBe(actor.items.length);
+}
+
 const actors = [
   {
     file: 'necron-warrior', id: 'enmynecr00000001', type: 'enemy',
@@ -132,12 +151,7 @@ describe('Necron compendium profiles', () => {
 
   test.each(actors)('$file prepares with the printed defenses and movement', profile => {
     const source = readPackEntry(`enemies/necron/${profile.file}`);
-    expect(source).toMatchObject({
-      _id: profile.id,
-      type: profile.type,
-      prototypeToken: { actorLink: false, bar1: { attribute: 'wounds' } }
-    });
-    expect(new Set(source.items.map(item => item._id)).size).toBe(source.items.length);
+    expectRosterEntry(source, profile.file, profile.id, profile.type);
 
     const system = prepareActor(source);
 
@@ -185,17 +199,7 @@ describe('Necron compendium profiles', () => {
 
   test.each(expandedRoster)('%s has a usable roster profile', (file, suffix, wounds, ap, sb, tb, halfMove, regen, signature) => {
     const actor = readPackEntry(`enemies/necron/${file}`);
-    const portrait = `icons/enemies/necron/${file}.webp`;
-    const texture = `systems/deathwatch/${portrait}`;
-    expect(actor).toMatchObject({
-      _id: `enmynecr000000${suffix}`,
-      type: 'enemy',
-      img: texture,
-      prototypeToken: { actorLink: false, bar1: { attribute: 'wounds' }, texture: { src: texture } }
-    });
-    const webp = readFileSync(new URL(`../../src/${portrait}`, import.meta.url));
-    expect(webp.toString('ascii', 8, 12)).toBe('WEBP');
-    expect(new Set(actor.items.map(item => item._id)).size).toBe(actor.items.length);
+    expectRosterEntry(actor, file, `enmynecr000000${suffix}`, 'enemy');
     expect(actor.system.description).toMatch(/The Outer Reach.*PDF/);
     expect(actor.items.find(item => item.name === signature)?.system.equipped).toBe(true);
     const recovery = actor.items.find(item => item._sourceId === 'trt000000000031');
@@ -207,6 +211,31 @@ describe('Necron compendium profiles', () => {
     expect(system.characteristics.str.mod).toBe(sb);
     expect(system.characteristics.tg.mod).toBe(tb);
     expect(system.movement).toMatchObject({ half: halfMove, full: halfMove * 2, charge: halfMove * 3, run: halfMove * 6 });
+  });
+
+  test.each(['canoptek-scarab', 'canoptek-scarab-swarm'])('%s uses quarter-square artwork', file => {
+    const actor = readPackEntry(`enemies/necron/${file}`);
+    expect(actor.prototypeToken).toMatchObject({
+      width: 0.5,
+      height: 0.5,
+      texture: { scaleX: 0.5, scaleY: 0.5 }
+    });
+  });
+
+  test.each(['canoptek-spyder', 'ctan-shard'])('%s stacks the shared Unnatural Characteristic traits', file => {
+    const actor = readPackEntry(`enemies/necron/${file}`);
+    const system = prepareActor(actor);
+
+    for (const [trait, characteristic] of [['unnatural-strength', 'str'], ['unnatural-toughness', 'tg']]) {
+      const shared = readPackEntry(`traits/${trait}`);
+      const copies = actor.items.filter(item => item._sourceId === shared._id);
+      expect(copies).toHaveLength(2);
+      expect(copies.map(item => item.system.modifiers)).toEqual([
+        shared.system.modifiers,
+        shared.system.modifiers
+      ]);
+      expect(system.characteristics[characteristic].unnaturalMultiplier).toBe(3);
+    }
   });
 
   test('roster alternates and generated encounter preserve their source distinctions', () => {

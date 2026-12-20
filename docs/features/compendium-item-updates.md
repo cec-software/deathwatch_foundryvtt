@@ -15,6 +15,8 @@ The package review can update linked copies in the Items sidebar, on world actor
 
 The updater compares an item's name, image, and definition fields such as its description, book reference, or damage formula. It protects play state such as quantities, equipped status, loaded ammunition, rounds remaining, and attached upgrades. It can also block changes that conflict with that state, such as reducing a magazine's capacity below its remaining rounds.
 
+The review updates existing items. If a bundled actor now uses two copies of a shared trait to replace one older entry, check the full set of traits on the world actor and any unlinked tokens with their own items. Replacing one Unnatural Characteristic ×3 entry with the shared trait requires two copies to keep the ×3 bonus. Confirm the effective multiplier on the actor sheet after the change. See [stacked traits](compendium-packs.md#actor-items-and-stacked-traits).
+
 An interrupted **Apply** saves its selection and progress in the GM-only **Deathwatch Compendium Review Log**. Reopen the review and choose **Resume Apply** while the same system version is installed. If the updater still reports an active reservation after the browser closed unexpectedly, retry after five minutes. If the system version has changed, use a fresh preview to approve changes for that version.
 
 If the preview lists an item under **Unavailable Sources**, choose **Relink Source** and paste the UUID of its replacement in the original Deathwatch compendium. The replacement must have the same item type. The new link appears in a fresh preview, where you can choose which definition changes to apply.

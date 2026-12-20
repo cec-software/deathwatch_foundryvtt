@@ -17,7 +17,7 @@ When adding or moving a note, update this index. Keep notes focused and actionab
 ## System Memories
 
 - [Testing Standards](testing_standards.md) — Jest with ES modules and test-driven development
-- [Compendium System](compendium_system.md) — Source JSON, validation, ID conventions
+- [Compendium System](compendium_system.md) — Shared item authoring, actor-specific exceptions, trait stacking, and source IDs
 - [Macro System](macro_system.md) — Three-tier macro architecture (compendium, API, drag-drop)
 
 ## UI Conventions
