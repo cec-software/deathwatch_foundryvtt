@@ -230,11 +230,13 @@
     "displayName": 30,
     "actorLink": false,
     "disposition": -1,
-    "width": 1,
-    "height": 1,
+    "width": 0.5,
+    "height": 0.5,
     "bar1": { "attribute": "wounds" },
     "texture": {
-      "src": "systems/deathwatch/icons/enemies/necron/canoptek-scarab.webp"
+      "src": "systems/deathwatch/icons/enemies/necron/canoptek-scarab.webp",
+      "scaleX": 0.5,
+      "scaleY": 0.5
     },
     "bar2": { "attribute": "fatigue" }
   }
