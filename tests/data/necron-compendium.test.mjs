@@ -40,6 +40,11 @@ const actors = [
     file: 'canoptek-scarab-swarm', id: 'hordnecr00000002', type: 'horde',
     health: 30, armor: 4, strength: 2, toughness: 3, move: 1,
     melee: 'claws-and-particle-slicers', total: '1d10 + 2', hordeTrait: 'Overwhelming (Horde)'
+  },
+  {
+    file: 'necron-overlord', id: 'enmynecr00000004', type: 'enemy',
+    health: 80, armor: 10, strength: 12, toughness: 12, move: 4, regeneration: 7,
+    melee: 'staff-of-light-melee', total: '1d10+3 + 12'
   }
 ];
 
@@ -49,7 +54,27 @@ const weapons = [
   ['gauss-blaster', '100', 'S/4/-', '2d10+5', 'Energy', '5', ['gauss']],
   ['tesla-carbine', '75', 'S/-/-', '2d10+3', 'Energy', '3', ['shocking', 'tesla']],
   ['combat-attachment', '', '', '1d10', 'Rending', '2', ['unwieldy']],
-  ['claws-and-particle-slicers', '', '', '1d10', 'Rending', '2', ['razor-sharp', 'tearing']]
+  ['claws-and-particle-slicers', '', '', '1d10', 'Rending', '2', ['razor-sharp', 'tearing']],
+  ['staff-of-light-ranged', '25', 'S/4/-', '1d10+12', 'Energy', '7', ['volatile']],
+  ['staff-of-light-melee', '', '', '1d10+3', 'Impact', '6', ['balanced', 'power-field']],
+  ['warscythe', '', '', '2d10+8', 'Energy', '9', ['felling', 'power-field', 'unwieldy']],
+  ['hyperphase-sword', '', '', '1d10+8', 'Energy', '6', ['balanced', 'power-field']],
+  ['voidblade', '', '', '1d10+2', 'Rending', '4', ['felling', 'razor-sharp', 'tearing', 'unbalanced']],
+  ['gauntlet-of-fire-ranged', '15', 'S/-/-', '1d10+9', 'Energy', '5', ['flame'], 'Pistol'],
+  ['gauntlet-of-fire-melee', '', '', '1d10+7', 'Energy', '5', ['tearing']]
+];
+
+const overlordLoadout = [
+  ['weapons/necron/staff-of-light-ranged', true],
+  ['weapons/necron/staff-of-light-melee', true],
+  ['weapons/necron/warscythe', false],
+  ['weapons/necron/hyperphase-sword', false],
+  ['weapons/necron/voidblade', false],
+  ['weapons/necron/gauntlet-of-fire-ranged', false],
+  ['weapons/necron/gauntlet-of-fire-melee', false],
+  ['gear/necron/phase-shifter', false],
+  ['gear/necron/phylactery', false],
+  ['gear/necron/resurrection-orb', false]
 ];
 
 describe('Necron compendium profiles', () => {
@@ -95,6 +120,12 @@ describe('Necron compendium profiles', () => {
     expect(system.characteristics.str.mod).toBe(profile.strength);
     expect(system.characteristics.tg.mod).toBe(profile.toughness);
     expect(system.movement.half).toBe(profile.move);
+    if (profile.file === 'necron-overlord') {
+      expect(system.movement).toMatchObject({ half: 4, full: 8, charge: 12, run: 24 });
+      expect(getSkillTarget(system, 'command')).toBe(60);
+      expect(getSkillTarget(system, 'speak_language_necrontyr')).toBe(55);
+      expect(source.items.map(item => item.name)).toContain('Exotic Weapon Training (All Necron Weapons)');
+    }
 
     const regeneration = source.items.find(item => item._sourceId === 'trt000000000031');
     expect(regeneration?.flags.deathwatch.regenerationRating).toBe(profile.regeneration);
@@ -124,16 +155,40 @@ describe('Necron compendium profiles', () => {
     })).toBe(profile.total);
   });
 
-  test.each(weapons)('%s has the expected weapon profile', async (file, range, rof, dmg, dmgType, penetration, qualities) => {
+  test.each(weapons)('%s has the expected weapon profile', async (file, range, rof, dmg, dmgType, penetration, qualities, rangedClass = 'Basic') => {
     const weapon = readPackEntry(`weapons/necron/${file}`);
     expect(weapon.system).toMatchObject({ range, rof, dmg, dmgType, penetration });
     expect(weapon.system.attachedQualities.map(quality => quality.id)).toEqual(qualities);
-    if (range) expect(weapon.system).toMatchObject({ class: 'Basic', clip: '-', reload: '-' });
+    if (range) expect(weapon.system).toMatchObject({ class: rangedClass, clip: '-', reload: '-' });
     else expect(weapon.system.class).toBe('Melee');
 
     for (const quality of qualities) {
       expect(await WeaponQualityHelper.hasQuality(weapon, quality)).toBe(true);
     }
+  });
+
+  test('the Overlord carries all alternate loadouts and equips only the two Staff of Light modes', () => {
+    const overlord = readPackEntry('enemies/necron/necron-overlord');
+    const equipment = overlord.items.filter(item => ['weapon', 'gear'].includes(item.type));
+    expect(equipment).toHaveLength(overlordLoadout.length);
+    for (const [path, equipped] of overlordLoadout) {
+      const profile = readPackEntry(path);
+      expect(equipment.find(item => item.name === profile.name && item.type === profile.type)?.system).toEqual({
+        ...profile.system, equipped
+      });
+    }
+  });
+
+  test('the Overlord variants carry the Felling ratings and manual rules', () => {
+    const warscythe = readPackEntry('weapons/necron/warscythe');
+    const voidblade = readPackEntry('weapons/necron/voidblade');
+    const gauntlet = readPackEntry('weapons/necron/gauntlet-of-fire-melee');
+    expect(warscythe.system.attachedQualities).toContainEqual({ id: 'felling', value: '2' });
+    expect(voidblade.system.attachedQualities).toContainEqual({ id: 'felling', value: '1' });
+    expect(gauntlet.system.description).toMatch(/Felling \(1\).*one step/i);
+    expect(readPackEntry('gear/necron/phase-shifter').system.description).toMatch(/45.*never overload.*three or more degrees.*parry.*armour/i);
+    expect(readPackEntry('gear/necron/phylactery').system.description).toMatch(/ready action.*1d10\+5.*unnatural toughness.*regeneration/i);
+    expect(readPackEntry('gear/necron/resurrection-orb').system.description).toMatch(/50 m.*including the bearer.*reroll.*failed toughness/i);
   });
 
   test('the Immortal can read Necrontyr and switch from its blaster to the Tesla carbine', () => {
@@ -148,7 +203,8 @@ describe('Necron compendium profiles', () => {
   test.each([
     ['necron-warrior', 'gauss-flayer', 1],
     ['necron-immortal', 'gauss-blaster', 1],
-    ['necron-immortal', 'tesla-carbine', 0]
+    ['necron-immortal', 'tesla-carbine', 0],
+    ['necron-overlord', 'staff-of-light-ranged', 1]
   ])('%s can attack with %s without an ammunition item', async (file, weaponFile, rof) => {
     const source = readPackEntry(`enemies/necron/${file}`);
     const profile = readPackEntry(`weapons/necron/${weaponFile}`);

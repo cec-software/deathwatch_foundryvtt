@@ -1,0 +1,22 @@
+{
+  "_id": "wpnnecro00000007",
+  "name": "Staff of Light (Ranged)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "121",
+    "class": "Basic",
+    "dmg": "1d10+12",
+    "dmgType": "Energy",
+    "penetration": "7",
+    "range": "25",
+    "rof": "S/4/-",
+    "clip": "-",
+    "reload": "-",
+    "equipped": false,
+    "attachedQualities": [{ "id": "volatile" }],
+    "description": "<p>The Staff of Light channels energy through its headpiece. Use this profile when firing and the melee profile when striking with the staff.</p>",
+    "modifiers": []
+  }
+}

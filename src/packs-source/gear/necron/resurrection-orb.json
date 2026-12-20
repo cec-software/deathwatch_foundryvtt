@@ -1,0 +1,16 @@
+{
+  "_id": "geanecro00000003",
+  "name": "Resurrection Orb",
+  "type": "gear",
+  "img": "systems/deathwatch/icons/generic/gear.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "121",
+    "equipped": false,
+    "shortDescription": "Toughness rerolls within 50 m",
+    "description": "<p><strong>GM resolution:</strong> When equipped, every Necron within 50 m of the orb, including the bearer, may reroll a failed Toughness test. Apply the result of the reroll, including its Degrees of Failure where relevant. This includes Toughness tests for Regeneration and Reanimation Protocols.</p><p>Use one reroll per test even when multiple equipped orbs overlap.</p>",
+    "modifiers": [],
+    "quantity": 1,
+    "stackable": false
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_id": "wpnnecro00000011",
+  "name": "Voidblade",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "121",
+    "class": "Melee",
+    "dmg": "1d10+2",
+    "dmgType": "Rending",
+    "penetration": "4",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [
+      { "id": "felling", "value": "1" },
+      { "id": "razor-sharp" },
+      { "id": "tearing" },
+      { "id": "unbalanced" }
+    ],
+    "description": "<p>This heavy-edged blade tears through armour. Take it as an alternative to the Staff of Light.</p>",
+    "modifiers": []
+  }
+}

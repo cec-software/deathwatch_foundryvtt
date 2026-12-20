@@ -1,0 +1,22 @@
+{
+  "_id": "wpnnecro00000012",
+  "name": "Gauntlet of Fire (Ranged)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "121",
+    "class": "Pistol",
+    "dmg": "1d10+9",
+    "dmgType": "Energy",
+    "penetration": "5",
+    "range": "15",
+    "rof": "S/-/-",
+    "clip": "-",
+    "reload": "-",
+    "equipped": false,
+    "attachedQualities": [{ "id": "flame" }],
+    "description": "<p>Use the Flame attack workflow with a 15 m reach. For the gauntlet strike, use the separate melee profile and its GM instructions.</p>",
+    "modifiers": []
+  }
+}

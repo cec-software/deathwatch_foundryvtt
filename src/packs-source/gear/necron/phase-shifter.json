@@ -1,0 +1,16 @@
+{
+  "_id": "geanecro00000001",
+  "name": "Phase Shifter",
+  "type": "gear",
+  "img": "systems/deathwatch/icons/generic/gear.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "121",
+    "equipped": false,
+    "shortDescription": "Force field: Protection 45",
+    "description": "<p><strong>GM resolution:</strong> While equipped, apply a force field with Protection Rating 45. Roll 1d100 against 45 when the field can protect the Overlord. The field can never overload.</p><p>When the Overlord scores three or more Degrees of Success on a melee hit roll, the target cannot parry that attack. Resolve damage without the target&apos;s armour. Apply Toughness normally.</p>",
+    "modifiers": [],
+    "quantity": 1,
+    "stackable": false
+  }
+}
