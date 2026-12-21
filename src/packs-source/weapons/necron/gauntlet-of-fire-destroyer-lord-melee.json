@@ -2,7 +2,7 @@
   "_id": "wpnnecro00000035",
   "name": "Gauntlet of Fire (Melee, Destroyer Lord Profile)",
   "type": "weapon",
-  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "img": "systems/deathwatch/icons/weapons/gauntlet-of-fire.webp",
   "system": {
     "book": "The Outer Reach",
     "page": "136",

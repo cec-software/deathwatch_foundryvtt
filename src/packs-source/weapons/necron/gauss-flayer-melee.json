@@ -2,7 +2,7 @@
   "_id": "wpnnecro00000002",
   "name": "Gauss Flayer (Melee)",
   "type": "weapon",
-  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "img": "systems/deathwatch/icons/weapons/gauss-flayer-melee.webp",
   "system": {
     "book": "The Outer Reach",
     "page": "128",

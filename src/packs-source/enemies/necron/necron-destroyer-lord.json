@@ -551,7 +551,7 @@
       "_sourceId": "wpnnecro00000010",
       "name": "Hyperphase Sword",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+      "img": "systems/deathwatch/icons/weapons/hyperphase-sword.webp",
       "system": {
         "book": "The Outer Reach",
         "page": "136",
@@ -602,7 +602,7 @@
       "_sourceId": "wpnnecro00000012",
       "name": "Gauntlet of Fire (Ranged)",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+      "img": "systems/deathwatch/icons/weapons/gauntlet-of-fire.webp",
       "system": {
         "book": "The Outer Reach",
         "page": "136",
@@ -625,7 +625,7 @@
       "_sourceId": "wpnnecro00000035",
       "name": "Gauntlet of Fire (Melee)",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+      "img": "systems/deathwatch/icons/weapons/gauntlet-of-fire.webp",
       "system": {
         "book": "The Outer Reach",
         "page": "136",

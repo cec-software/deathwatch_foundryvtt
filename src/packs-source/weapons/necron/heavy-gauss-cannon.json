@@ -2,7 +2,7 @@
   "_id": "wpnnecro00000015",
   "name": "Heavy Gauss Cannon",
   "type": "weapon",
-  "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+  "img": "systems/deathwatch/icons/weapons/heavy-gauss-cannon.webp",
   "system": {
     "book": "The Outer Reach",
     "page": "135",

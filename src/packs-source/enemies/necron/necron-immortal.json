@@ -258,7 +258,7 @@
       "_sourceId": "wpnnecro00000003",
       "name": "Gauss Blaster",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+      "img": "systems/deathwatch/icons/weapons/gauss-blaster.webp",
       "system": {
         "book": "The Outer Reach",
         "page": "129",
@@ -281,7 +281,7 @@
       "_sourceId": "wpnnecro00000004",
       "name": "Tesla Carbine",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+      "img": "systems/deathwatch/icons/weapons/tesla-carbine.webp",
       "system": {
         "book": "The Outer Reach",
         "page": "129",

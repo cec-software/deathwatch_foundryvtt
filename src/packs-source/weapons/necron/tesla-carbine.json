@@ -2,7 +2,7 @@
   "_id": "wpnnecro00000004",
   "name": "Tesla Carbine",
   "type": "weapon",
-  "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+  "img": "systems/deathwatch/icons/weapons/tesla-carbine.webp",
   "system": {
     "book": "The Outer Reach",
     "page": "129",

@@ -374,7 +374,7 @@
       "_sourceId": "wpnnecro00000010",
       "name": "Hyperphase Sword",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+      "img": "systems/deathwatch/icons/weapons/hyperphase-sword.webp",
       "system": {
         "book": "The Outer Reach",
         "page": "131",
@@ -397,7 +397,7 @@
       "_sourceId": "wpnnecro00000018",
       "name": "Dispersion Shield",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+      "img": "systems/deathwatch/icons/weapons/dispersion-shield.webp",
       "system": {
         "book": "The Outer Reach",
         "page": "131",

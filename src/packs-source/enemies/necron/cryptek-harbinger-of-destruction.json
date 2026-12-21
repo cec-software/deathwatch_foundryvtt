@@ -378,7 +378,7 @@
       "_sourceId": "wpnnecro00000021",
       "name": "Eldritch Lance (Ranged)",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+      "img": "systems/deathwatch/icons/weapons/eldritch-lance.webp",
       "system": {
         "book": "The Outer Reach",
         "page": "124",
@@ -405,7 +405,7 @@
       "_sourceId": "wpnnecro00000020",
       "name": "Eldritch Lance (Melee)",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+      "img": "systems/deathwatch/icons/weapons/eldritch-lance.webp",
       "system": {
         "book": "The Outer Reach",
         "page": "124",

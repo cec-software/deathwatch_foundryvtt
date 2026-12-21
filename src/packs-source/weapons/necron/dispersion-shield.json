@@ -2,7 +2,7 @@
   "_id": "wpnnecro00000018",
   "name": "Dispersion Shield",
   "type": "weapon",
-  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "img": "systems/deathwatch/icons/weapons/dispersion-shield.webp",
   "system": {
     "book": "The Outer Reach",
     "page": "131",

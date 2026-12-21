@@ -312,7 +312,7 @@
       "_sourceId": "wpnnecro00000014",
       "name": "Gauss Cannon",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+      "img": "systems/deathwatch/icons/weapons/gauss-cannon.webp",
       "system": {
         "book": "The Outer Reach",
         "page": "135",
@@ -335,7 +335,7 @@
       "_sourceId": "wpnnecro00000015",
       "name": "Heavy Gauss Cannon",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+      "img": "systems/deathwatch/icons/weapons/heavy-gauss-cannon.webp",
       "system": {
         "book": "The Outer Reach",
         "page": "135",

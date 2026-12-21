@@ -2,7 +2,7 @@
   "_id": "wpnnecro00000025",
   "name": "Aeonstave (Balanced)",
   "type": "weapon",
-  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "img": "systems/deathwatch/icons/weapons/aeonstave-balanced.webp",
   "system": {
     "book": "The Outer Reach",
     "page": "117",

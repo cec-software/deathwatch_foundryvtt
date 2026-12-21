@@ -2,7 +2,7 @@
   "_id": "wpnnecro00000006",
   "name": "Claws and Particle Slicers",
   "type": "weapon",
-  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "img": "systems/deathwatch/icons/weapons/claws-and-particle-slicers.webp",
   "system": {
     "book": "The Outer Reach",
     "page": "134",
