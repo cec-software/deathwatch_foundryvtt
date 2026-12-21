@@ -27,6 +27,8 @@
 
 In the weapon sheet's **Attributes** tab, choose one **Ammo Family**. In the ammunition sheet's **Attributes** tab, select one or more **Fits** families. A new load requires a match. This applies to regular loads and Fire Selector magazines. The existing Grenades supply can still be used by thrown grenade weapons.
 
+Ranged weapons with a dash in **Clip** show **Ammo — Untracked** in their Attributes. This includes Necron Gauss and Tesla weapons and Tyranid Living Ammunition weapons. Untracked weapons fire without a loaded ammo item and use their own weapon qualities to resolve attacks.
+
 The active GM can choose **Create family** beside either field. The new family is selected on that item and becomes available in both fields across the world. To set up a custom weapon and its ammunition, create the family once and select it on the other item.
 
 Open **Game Settings → Configure Settings → Deathwatch → Manage Ammo Families** to see the built-in and custom families and their assigned world items. The active GM can create or rename custom families there. Renaming preserves all assignments. To delete a custom family, reassign the items listed for it, then select **Refresh assignments** before deleting the family.
@@ -66,6 +68,8 @@ The Cover section is available for ordinary single-target ranged weapon damage. 
 ## Righteous Fury and Damage Cards
 
 Characters and NPCs or enemies with **Touched by the Fates** can trigger Righteous Fury with a natural 10 on a damage die. A 5 on Foundry's d5 also qualifies. Hellfire Rounds trigger on a 9 or 10. The attacker repeats the original modified WS or BS test once, with automatic confirmation from Volatile or from Deathwatch Training against a xenos target. A failed confirmation keeps the original damage. A confirmed hit gains 1d10 damage, with another 1d10 for every bonus die that shows a natural 10. A bonus 9 ends the chain, including with Hellfire Rounds.
+
+**Gauss** triggers Fury on a kept natural 9 or 10 on the weapon's initial d10 damage roll. It lets ordinary enemies, NPCs and Hordes attempt confirmation. Enemies and NPCs that already qualify for Fury automatically confirm. Characters use their usual confirmation rules, and bonus dice still chain on a natural 10. The GM can disable this rule for Horde attackers in **Game Settings → Configure Settings → Deathwatch → Gauss Righteous Fury for Hordes**.
 
 Resolve the original **Opposed Willpower Test** from the psychic attack card before rolling damage. If the psyker wins and triggers Fury, the original Focus Power Test is rolled again at the same power level with its saved modifiers. An opposed power also repeats the defender's Willpower Test with the saved adjustment. These confirmation rolls cause no Warp effects.
 

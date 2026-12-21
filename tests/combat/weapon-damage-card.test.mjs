@@ -1,6 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { jest } from '@jest/globals';
+import { DamageCardActions } from '../../src/module/chat/damage-card-actions.mjs';
 import { CombatHelper } from '../../src/module/helpers/combat/combat.mjs';
+import { FoundryAdapter } from '../../src/module/helpers/foundry-adapter.mjs';
 import { DamageCard } from '../../src/module/helpers/ui/damage-card.mjs';
+import DeathwatchEnemy from '../../src/module/data/actor/enemy.mjs';
 import DeathwatchHorde from '../../src/module/data/actor/horde.mjs';
 
 describe('weapon damage cards', () => {
@@ -49,6 +53,93 @@ describe('weapon damage cards', () => {
       global.Roll = originalRoll;
       game.user = originalUser;
       wait.mockRestore();
+    }
+  });
+
+  test.each([
+    ['Warrior against a player-owned actor', false, true, true, 23],
+    ['Warrior against a GM-owned actor', false, false, false, 23],
+    ['Horde with Gauss enabled', true, true, true, 23],
+    ['Horde with Gauss disabled', true, false, true, 17]
+  ])('%s records and applies each hit separately', async (_name, horde, setting, playerOwnsTarget, firstDamage) => {
+    const file = horde ? 'necron-warrior-horde' : 'necron-warrior';
+    const readPack = path => JSON.parse(readFileSync(new URL(`../../src/packs-source/${path}.json`, import.meta.url), 'utf8'));
+    const actor = readPack(`enemies/necron/${file}`);
+    const Model = horde ? DeathwatchHorde : DeathwatchEnemy;
+    actor.system = Object.assign(new Model(), actor.system);
+    actor.system.parent = actor;
+    if (horde) actor.system.wounds.value = actor.system.wounds.max - 5;
+    const weapon = actor.items.find(item => item.name === 'Gauss Flayer');
+    const gauss = readPack('weapon-qualities/gauss');
+    const author = { id: 'attacker', isGM: false };
+    const gm = { id: 'gm', isGM: true };
+    const receiveDamage = jest.fn();
+    const target = {
+      id: 'victim', type: 'enemy', name: 'Defender', system: { receiveDamage },
+      testUserPermission: user => user.isGM || (user.id === author.id && playerOwnsTarget)
+    };
+    const targetToken = { id: 'defender', parent: { id: 'scene' }, actor: target };
+    const originalGame = global.game;
+    const originalRoll = global.Roll;
+    const getSetting = jest.fn((_scope, key) => key === 'gaussRighteousFuryForHordes' ? setting : undefined);
+    global.game = {
+      ...originalGame, user: author, users: { activeGM: playerOwnsTarget ? null : gm },
+      settings: { ...originalGame.settings, get: getSetting },
+      packs: new Map([['deathwatch.weapon-qualities', { getDocument: async id => id === gauss._id ? gauss : null }]]),
+      scenes: new Map([['scene', { tokens: new Map([[targetToken.id, targetToken]]) }]]),
+      messages: new Map()
+    };
+    const faces = [9, 8];
+    global.Roll = class {
+      constructor(formula) { this.formula = formula; }
+      async evaluate() {
+        const face = faces.shift();
+        this.total = face + 8;
+        this.dice = [{ faces: 10, results: [{ result: face, active: true }] }];
+        return this;
+      }
+    };
+    const wait = jest.spyOn(foundry.applications.api.DialogV2, 'wait').mockImplementation(({ buttons }) =>
+      buttons[0].callback(null, null, { element: {
+        querySelector: selector => ({ value: selector === '#numHits' ? '2' : '' }), querySelectorAll: () => []
+      } }));
+    const evaluate = jest.spyOn(FoundryAdapter, 'evaluateRoll')
+      .mockResolvedValueOnce({ total: 30 }).mockResolvedValueOnce({ total: 6 });
+    ChatMessage.create.mockClear();
+
+    try {
+      await CombatHelper.weaponDamageRoll(actor, weapon, {
+        attackResult: { roll: 24, targetNumber: 50, hits: 2 }, targetToken, visibility: { whisper: [] }
+      });
+      expect(ChatMessage.create).toHaveBeenCalledTimes(1);
+      const [posted] = ChatMessage.create.mock.calls[0];
+      expect(posted.flags.deathwatch.damageCard.hits).toMatchObject([
+        { damage: firstDamage, penetration: '5' }, { damage: 16, penetration: '5' }
+      ]);
+      expect(evaluate.mock.calls).toEqual(firstDamage === 23 ? [['1d100'], ['1d10']] : []);
+      if (horde) expect(getSetting).toHaveBeenCalledWith('deathwatch', 'gaussRighteousFuryForHordes');
+
+      const states = {};
+      const message = {
+        ...posted, author, id: 'gauss-damage',
+        getFlag: (_scope, key) => key === 'damageCardState' ? states : posted.flags.deathwatch[key],
+        update: async changes => {
+          for (const [key, value] of Object.entries(changes)) states[key.split('.').at(-1)] = value;
+        }
+      };
+      game.messages.set(message.id, message);
+      if (!playerOwnsTarget) game.user = gm;
+      await DamageCardActions.request(message, 0);
+      await DamageCardActions.request(message, 0);
+      await DamageCardActions.request(message, 1);
+      expect(receiveDamage).toHaveBeenCalledTimes(2);
+      expect(receiveDamage.mock.calls.map(([hit]) => [hit.damage, hit.penetration]))
+        .toEqual([[firstDamage, '5'], [16, '5']]);
+    } finally {
+      wait.mockRestore();
+      evaluate.mockRestore();
+      global.Roll = originalRoll;
+      global.game = originalGame;
     }
   });
 

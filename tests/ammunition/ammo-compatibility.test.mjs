@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { installMagazine, selectMagazine } from '../../src/module/sheets/shared/handlers/ammunition-handlers.mjs';
 import { CombatDialogHelper } from '../../src/module/helpers/combat/combat-dialog.mjs';
 import { WeaponModifierCollector } from '../../src/module/helpers/combat/weapon-modifier-collector.mjs';
-import { getAmmoCompatibility } from '../../src/module/helpers/combat/ammo-compatibility.mjs';
+import { getAmmoCompatibility, usesUntrackedAmmo } from '../../src/module/helpers/combat/ammo-compatibility.mjs';
 import { CombatHelper } from '../../src/module/helpers/combat/combat.mjs';
 
 const weapon = {
@@ -42,6 +42,35 @@ test('loads a shared supply into a matching family', async () => {
   ammo.system.ammoFamilies = ['melta', 'bolt'];
   expect(await installMagazine(actor, weapon, ammo.id)).toBe(true);
   expect(weapon.update).toHaveBeenCalledWith({ 'system.loadedAmmo': ammo.id });
+});
+
+test.each(['-', '—'])('a ranged weapon with Clip %s fires without an ammo item and rejects a magazine', async clip => {
+  const untracked = { ...weapon, system: { ...weapon.system, clip } };
+  const inventory = { items: new Map(actor.items).set(untracked.id, untracked) };
+  ammo.system.ammoFamilies = ['bolt'];
+  expect(usesUntrackedAmmo(untracked)).toBe(true);
+  expect(CombatDialogHelper.validateWeaponForAttack(untracked, inventory).valid).toBe(true);
+  expect(await installMagazine(inventory, untracked, ammo.id)).toBe(false);
+  expect(weapon.update).not.toHaveBeenCalled();
+  expect(ui.notifications.warn).toHaveBeenCalledWith('Heavy Bolter uses untracked ammunition.');
+
+  untracked.system.loadedAmmo = ammo.id;
+  expect(CombatDialogHelper.validateWeaponForAttack(untracked, inventory).valid).toBe(true);
+  expect(WeaponModifierCollector.collectWeaponModifiers(untracked, inventory).damageOverride).toBeNull();
+});
+
+test.each([['Thrown', '-'], ['Melee', '-'], ['Basic', ''], ['Basic', '12']])(
+  '%s with Clip %j keeps its normal ammunition classification', (weaponClass, clip) => {
+    expect(usesUntrackedAmmo({ system: { class: weaponClass, clip } })).toBe(false);
+  }
+);
+
+test.each([
+  'necron/gauss-flayer', 'necron/gauss-blaster', 'necron/gauss-cannon', 'necron/heavy-gauss-cannon',
+  'necron/tesla-carbine', 'tyranid/fleshborer', 'tyranid/venom-cannon'
+])('%s uses the Untracked category using its compendium data', path => {
+  const item = JSON.parse(readFileSync(new URL(`../../src/packs-source/weapons/${path}.json`, import.meta.url), 'utf8'));
+  expect(usesUntrackedAmmo(item)).toBe(true);
 });
 
 test('requires both items to be classified on a new load', async () => {

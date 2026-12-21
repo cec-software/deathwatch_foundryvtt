@@ -107,7 +107,14 @@ export function deleteAmmoFamily(key) {
   });
 }
 
+export function usesUntrackedAmmo(weapon) {
+  const { class: weaponClass, clip } = weapon.system;
+  return (clip === '-' || clip === '—')
+    && Boolean(weaponClass?.trim()) && !/melee|thrown|grenade/i.test(weaponClass);
+}
+
 export function getAmmoCompatibility(weapon, ammo) {
+  if (usesUntrackedAmmo(weapon)) return 'incompatible';
   const family = weapon.system.ammoFamily;
   const fits = ammo?.system?.ammoFamilies;
   if (!family || !fits?.length) return 'unconfigured';
@@ -115,6 +122,7 @@ export function getAmmoCompatibility(weapon, ammo) {
 }
 
 export function describeAmmoMismatch(weapon, ammo) {
+  if (usesUntrackedAmmo(weapon)) return `${Sanitizer.escape(weapon.name)} uses untracked ammunition.`;
   const labels = getAmmoFamilies();
   const label = key => Sanitizer.escape(labels[key] ?? key);
   const fits = ammo.system.ammoFamilies.map(label).join(', ');

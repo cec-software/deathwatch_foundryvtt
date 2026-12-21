@@ -8,6 +8,6 @@
     "page": "119",
     "key": "gauss",
     "value": "",
-    "description": "<p><strong>GM resolution:</strong> A natural 9 or 10 on a damage die can trigger Righteous Fury. An NPC using Gauss can attempt confirmation even when it would ordinarily be ineligible. An NPC that could already trigger Righteous Fury confirms automatically. For PCs, use their usual confirmation rules. The GM may suspend the Gauss rule for Hordes.</p><p>If Foundry did not resolve Gauss on the damage card, adjudicate it before applying damage and add only the missing Righteous Fury damage.</p>"
+    "description": "<p>A kept natural 9 or 10 on a d10 in the initial damage roll can trigger Righteous Fury. Gauss lets ordinary NPCs, enemies and Hordes attempt confirmation. NPCs and enemies already eligible for Fury confirm automatically. PCs use their usual confirmation rules. Bonus dice chain on a natural 10.</p><p>The standard weapon damage card resolves Gauss. The GM can disable it for Horde attackers in system settings.</p>"
   }
 }

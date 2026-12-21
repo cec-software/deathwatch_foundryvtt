@@ -16,6 +16,8 @@ Use a source UUID or recorded Foundry provenance when tracking a copy back to it
 
 For ammunition compatibility, weapons store a single `system.ammoFamily` key and ammunition stores the list `system.ammoFamilies`. Built-in labels and the world setting for custom labels are in the [compatibility helper](../../src/module/helpers/combat/ammo-compatibility.mjs). These keys are shared by all compatible weapon models. `loadedAmmo` still identifies one inventory item. The load handler requires a family match when installing ammunition. For installed ammunition, combat and Fire Selector block a known mismatch and tolerate missing assignments during compendium review.
 
+Use a dash in `system.clip` for a ranged weapon with untracked ammunition. The weapon sheet derives **Untracked** from an explicit hyphen or em dash in Clip. This category blocks magazine installation and suppresses modifiers from stale ammo links. Keep `system.ammoFamily` empty on these profiles and use the weapon's own qualities for special combat rules. Melee and thrown weapons retain their own handling.
+
 - [Base item DataModel](../../src/module/data/item/base-item.mjs)
 - [Weapon quality DataModel](../../src/module/data/item/weapon-quality.mjs) and [quality lookup](../../src/module/helpers/combat/weapon-quality-helper.mjs)
 - [Weapon upgrade lookup](../../src/module/helpers/combat/weapon-upgrade-helper.mjs) and [weapon modifier collection](../../src/module/helpers/combat/weapon-modifier-collector.mjs)

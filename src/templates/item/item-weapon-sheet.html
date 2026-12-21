@@ -99,12 +99,17 @@
                     <input type="text" name="system.clip" value="{{system.clip}}" />
                 </div>
                 <div class="resource">
+                    {{#if untrackedAmmo}}
+                    <label class="resource-label" for="ammo-family-{{item.uuid}}">Ammo</label>
+                    <input id="ammo-family-{{item.uuid}}" type="text" value="Untracked" readonly />
+                    {{else}}
                     <label class="resource-label" for="ammo-family-{{item.uuid}}">Ammo Family</label>
                     <select id="ammo-family-{{item.uuid}}" name="system.ammoFamily" {{#unless editable}}disabled{{/unless}}>
                         {{selectOptions ammoFamilyOptions selected=system.ammoFamily blank="Unconfigured"}}
                     </select>
                     {{#if canCreateAmmoFamily}}
                     <button type="button" data-action="createAmmoFamily">Create family</button>
+                    {{/if}}
                     {{/if}}
                 </div>
                 <div class="resource">
