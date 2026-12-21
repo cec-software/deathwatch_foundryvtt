@@ -326,7 +326,7 @@ Use a local Deathwatch build from the same checkout as the test add-on. The scri
 1. From the repository, run `npm run test-tools:install` using the existing `LOCAL_DIR` in `env/local.env`. This installs the separate add-on under Foundry's `Data/modules/deathwatch-test-tools/`.
 2. Restart Foundry after the first install. In your Deathwatch test world, sign in as GM and enable **Deathwatch Test Tools** under **Game Settings ? Manage Modules**.
 3. Create or edit a hotbar macro named **Automated Test Setup** with type **Script**. Paste the [launcher command](../example-macros/automated-test-setup.js) and save it.
-4. Run the launcher and select **Flamer vs. Orks**, **Righteous Fury**, or **Jamming and Unjam**. Choose **Load** to open the scenario. Use one GM client when setting up fixtures or running checks.
+4. Run the launcher, select a scenario, and choose **Load**. Use one GM client when setting up fixtures or running checks.
 
 After updating the test tools, rerun the install command and reload the world. The hotbar command works with every installed scenario. The add-on lives under `tools/foundry-test-tools/` and is excluded from the published Deathwatch system.
 
@@ -368,6 +368,21 @@ Select **Jamming and Unjam**, then **Load**. The scene contains a linked Marine 
 3. Start an encounter with the Marine to test retry timing. Use **Unjam** and inspect chat for the Full Action, Ballistic Skill test result, degree count, and ammo change. With a target of 50, a roll of 30 or less recovers the one lost round. A roll of 31–50 costs the selected shot or burst in total, including the round lost when the weapon jammed. A roll of 60–69 loses one more round, and 80+ loses the selected burst, up to the ammo remaining. A failed test blocks another attempt until the next round.
 4. On a Fire Selector jam, switch to Kraken before unjamming. Check that any refund or additional loss applies to the original magazine. On a Heavy Bolter jam, check that a severe failed Unjam costs at most six more rounds from the backpack.
 5. Use **Reset** to restore the starting loadout before repeating. **Load** reopens the current fixtures with their existing state.
+
+### Necron Reanimation Protocols
+
+Select **Necron Reanimation Protocols** and choose **Load**. The scene has two Necron Warriors, a Warrior Horde, a Canoptek Scarab Swarm, and two living characters to advance initiative. Use a system build that includes Necron recovery. Enable **Automate Necron Reanimation** in Deathwatch world settings and **Skip Defeated** in the Combat Tracker.
+
+Choose **Run Checks** as the active GM. The check creates and advances an encounter in the generated scene. It uses fixed damage through the system's damage cards and applies the defeated condition to the Warriors after their fatal critical damage, as a GM would. The Horde damage path applies defeat directly when Magnitude reaches zero.
+
+| Check | Expected outcome |
+| --- | --- |
+| Defeat | The Warriors and Warrior Horde keep their tracker entries. The Scarab Swarm leaves initiative and retains its scene token. |
+| First turn advance | The tracker skips defeated combatants. The Warrior and Horde roll 25 against Toughness 25 and return at 5 Wounds or Magnitude at their original initiative. The other Warrior rolls 54 and stays defeated pending a retry. |
+| Second turn advance | The retrying Warrior rolls 55 and phases out. Its tracker entry is removed and its token remains. |
+| Restored Warrior's turn | The Warrior rolls 45 for Regeneration and reaches 10 Wounds remaining. |
+
+The encounter and chat results remain available for inspection. Choose **Reset** before rerunning. For manual checks with normal rolls, reset and set up initiative before applying damage. To verify GM handoff, advance manually from a second GM client after the first GM disconnects.
 
 ### Add a scenario
 

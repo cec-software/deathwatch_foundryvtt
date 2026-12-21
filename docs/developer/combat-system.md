@@ -22,6 +22,12 @@ Weapon and psychic damage keep evaluated rolls on a single chat message with the
 
 Hordes track Magnitude lost in `system.wounds.value`. A hit that deals damage after armor and Toughness normally removes one Magnitude. Blast adds its rating in hits, Explosive damage adds one hit on the applicable ranged paths, and melee gets one hit per two degrees of success with a minimum of one on success. Power Field adds one melee hit. Flame uses `ceil(range / 4) + 1d5`. The psychic Horde hit calculation uses effective Psy Rating. A Horde's outgoing damage bonus is one d10 per ten points of remaining Magnitude, capped at two dice. See [HordeCombatHelper](../../src/module/helpers/combat/horde-combat.mjs).
 
+### Necron Reanimation and Regeneration
+
+The active GM processes forward `combatTurnChange` events for the encounter supplied by Foundry. End-of-turn reanimation runs before incoming Regeneration and Horde breaking. Starting combat can run the incoming checks. It has no outgoing turn to resolve. The helper retains eligible defeated combatants and uses their encounter identity when saving recovery outcomes. See [NecronReanimation](../../src/module/helpers/combat/necron-reanimation.mjs).
+
+Each combatant stores separate latest reanimation and Regeneration receipts under `flags.deathwatch.reanimation`. A receipt records the original state, roll, outcome, and intended damage taken before the actor changes. Incomplete receipts can resume after an interruption. Recovery preserves unrelated effects and compares the current wounds and recovery markers with the receipt before applying it. The automation setting can be disabled for manual rolls with equipment bonuses. See [GM recovery instructions](../features/enemies-and-hordes.md#necron-recovery).
+
 ## Psychic Powers
 
 The Focus Power Test uses Willpower and selected bonuses (including up to five times effective Psy Rating), capped at 90.

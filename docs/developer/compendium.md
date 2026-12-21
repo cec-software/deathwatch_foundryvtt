@@ -26,7 +26,7 @@ When replacing an older single ×3 entry, preserve its embedded ID on the first 
 | Command or stage | Behavior |
 |---|---|
 | `npm run format:json` | Compacts source JSON and formats it with Prettier. |
-| `npm run build:validate` | Checks cross-pack top-level ID uniqueness, source IDs, talent compendium IDs, and weapon quality ID/key matches. Synchronizes select fields of embedded enemy traits, talents, and psychic powers linked by `_sourceId`. Missing images produce warnings. |
+| `npm run build:validate` | Checks cross-pack top-level ID uniqueness, source IDs, talent compendium IDs, and weapon quality ID/key matches. Synchronizes select fields of embedded enemy traits, talents, and psychic powers linked by `_sourceId`. Linked traits inherit a shared rule key when the embedded copy has none. Missing images produce warnings. |
 | `npm run build:packs` | Formats, validates, and compiles the packs. Macro commands are populated from sibling JavaScript during compilation. |
 
 The validator checks build invariants. Use the actual DataModel and a Foundry check for schema and gameplay verification. See [macro development](macro-development.md) for macro pairs, [item identification](item-patterns.md) for cross-references, and [compendium item updates](migration-system.md) for how changes reach existing world copies.

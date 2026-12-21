@@ -1,6 +1,6 @@
 import { CohesionPanel } from "../ui/cohesion-panel.mjs";
 import { ModeHelper } from "../helpers/mode-helper.mjs";
-import { HordeBreakingHelper } from "../helpers/combat/horde-breaking.mjs";
+import { NecronReanimation } from "../helpers/combat/necron-reanimation.mjs";
 import { FoundryAdapter } from "../helpers/foundry-adapter.mjs";
 import { FireHelper } from "../helpers/combat/fire-helper.mjs";
 import { Logger } from "../helpers/logger.mjs";
@@ -36,8 +36,7 @@ export class SocketHandler {
     // Register hooks for actor updates
     this._registerActorUpdateHooks();
 
-    // Register hooks for horde breaking checks
-    this._registerHordeBreakingHooks();
+    this._registerRecoveryTurnHook();
   }
 
   /**
@@ -136,43 +135,10 @@ export class SocketHandler {
     });
   }
 
-  /**
-   * Check for horde breaking at start of horde's turn (GM only)
-   */
-  static _registerHordeBreakingHooks() {
-    const checking = new WeakSet();
-    Hooks.on('updateCombat', async (combat, changed) => {
-      if (!game.user.isGM || game.users?.activeGM?.id !== game.user.id || !combat.started) return;
-      if (!("turn" in changed || "round" in changed)) return;
-
-      const combatant = combat.combatants.get(combat.current?.combatantId);
-      const actor = combatant?.actor;
-      if (actor?.type !== 'horde' || combatant.defeated || checking.has(actor)) return;
-
-      checking.add(actor);
-      try {
-        const { combatId, pendingLoss, pendingTurn } = actor.system.hordeBreaking ?? {};
-        const checkResult = HordeBreakingHelper.checkBreaking(actor, combat.id);
-        if (checkResult.autoBreaks) {
-          await HordeBreakingHelper.applyBroken(actor, true);
-        } else if (checkResult.needsTest) {
-          const result = await HordeBreakingHelper.promptBreakingTest(actor, checkResult);
-          if (result === null) return;
-        }
-
-        // Preserve a new qualifying loss recorded while the GM was rolling.
-        const latest = actor.system.hordeBreaking;
-        if (combatId === combat.id && pendingLoss &&
-            latest?.combatId === combatId && latest.pendingTurn === pendingTurn && latest.pendingLoss === pendingLoss) {
-          await FoundryAdapter.updateDocument(actor, {
-            "system.hordeBreaking.pendingLoss": 0,
-            "system.hordeBreaking.pendingTurn": ""
-          });
-        }
-      } finally {
-        checking.delete(actor);
-      }
-    });
+  static _registerRecoveryTurnHook() {
+    Hooks.on('combatTurnChange', (combat, prior, current) => ErrorHandler.wrap(
+      () => NecronReanimation.onTurnChange(combat, prior, current), 'Combat Recovery'
+    )());
   }
 }
 

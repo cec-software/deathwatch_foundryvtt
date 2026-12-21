@@ -47,6 +47,27 @@ describe('Dead combatant removal', () => {
     expect(combat.deleteEmbeddedDocuments).toHaveBeenCalledTimes(1);
   });
 
+  it.each(['dead', 'unconscious'])('retains a rated Necron with %s and skips its turn', async status => {
+    actor.type = 'enemy';
+    actor.items = [
+      { type: 'trait', _sourceId: 'trtnecro00000001' },
+      { type: 'trait', _sourceId: 'trt000000000031', flags: { deathwatch: { regenerationRating: 5 } } }
+    ];
+    actor.system = { wounds: { max: 20, value: 14 } };
+    actor.statuses = new Set([status]);
+    effect.statuses = actor.statuses;
+    const [row] = combat.combatants;
+    row.parent = combat;
+    row.update = jest.fn();
+    row.isDefeated = status === 'dead';
+
+    await hooks.get('createActiveEffect')(effect);
+
+    expect(combat.deleteEmbeddedDocuments).not.toHaveBeenCalled();
+    if (status === 'unconscious') expect(row.update).toHaveBeenCalledWith({ defeated: true });
+    else expect(row.update).not.toHaveBeenCalled();
+  });
+
   it.each([
     ['combat has not started', () => { combat.started = false; }],
     ['the client is not the active GM', () => { game.user.isActiveGM = false; }],

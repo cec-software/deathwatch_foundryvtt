@@ -345,3 +345,33 @@ test('Righteous Fury uses a PC and Reset replaces a legacy NPC attacker', async 
   expect(attacker()).toMatchObject({ type: 'character' });
   expect(legacy.delete).toHaveBeenCalledTimes(1);
 });
+
+test('Necron Reanimation Protocols loads current compendium profiles and resets its fixtures', async () => {
+  const world = createWorld();
+  for (const file of ['necron-warrior', 'necron-warrior-horde', 'canoptek-scarab-swarm']) {
+    const source = JSON.parse(readFileSync(new URL(`../../src/packs-source/enemies/necron/${file}.json`, import.meta.url)));
+    world.sources.set(`Compendium.deathwatch.enemies.Actor.${source._id}`, source);
+  }
+  const id = 'necron-reanimation';
+  await world.run('load', id);
+  expect(world.notifications.error).not.toHaveBeenCalled();
+  const [scene] = world.game.scenes.values();
+  const actors = [...world.game.actors.values()];
+  expect(scene.getFlag('deathwatch', 'testScenario')).toEqual({ id, role: 'scene' });
+  expect(actors.map(actor => [actor.getFlag('deathwatch', 'testScenario').role, actor.type, actor.system.wounds.base])).toEqual([
+    ['marine', 'character', 20], ['warrior', 'enemy', 20], ['retry', 'enemy', 20],
+    ['horde', 'horde', 30], ['scarabs', 'horde', 30], ['observer', 'character', 20]
+  ]);
+  expect(actors.slice(1, 5).map(actor => actor.img)).toEqual([
+    'systems/deathwatch/icons/enemies/necron/necron-warrior.webp',
+    'systems/deathwatch/icons/enemies/necron/necron-warrior.webp',
+    'systems/deathwatch/icons/enemies/necron/necron-warrior-horde.webp',
+    'systems/deathwatch/icons/enemies/necron/canoptek-scarab-swarm.webp'
+  ]);
+  expect([...scene.tokens.values()].map(token => token.actorId)).toEqual(actors.map(actor => actor.id));
+  const encounter = world.addCombat(scene);
+  await world.run('reset', id);
+  expect(encounter.delete).toHaveBeenCalledTimes(1);
+  expect(world.game.actors.size).toBe(6);
+  expect(actors.every(actor => actor.delete.mock.calls.length === 1)).toBe(true);
+});

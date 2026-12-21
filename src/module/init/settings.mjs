@@ -5,6 +5,7 @@ import { ContentMigrationApp } from '../ui/content-migration-app.mjs';
 import { LAST_REVIEWED_SETTING } from '../migrations/content-runner.mjs';
 import { CUSTOM_AMMO_FAMILIES_SETTING } from '../helpers/combat/ammo-compatibility.mjs';
 import { AmmoFamilyConfig } from '../ui/ammo-family-config.mjs';
+import { NECRON_REANIMATION_SETTING } from '../helpers/combat/necron-reanimation.mjs';
 import { GAUSS_FURY_FOR_HORDES_SETTING } from '../helpers/constants/combat-constants.mjs';
 
 /**
@@ -123,6 +124,15 @@ export class SettingsRegistrar {
     game.settings.register('deathwatch', GAUSS_FURY_FOR_HORDES_SETTING, {
       name: 'Gauss Righteous Fury for Hordes',
       hint: 'Allow Horde attackers to trigger Righteous Fury with the Gauss weapon quality.',
+      scope: 'world',
+      config: true,
+      type: Boolean,
+      default: true
+    });
+
+    game.settings.register('deathwatch', NECRON_REANIMATION_SETTING, {
+      name: 'Automate Necron Reanimation',
+      hint: 'Roll Reanimation Protocols and Regeneration for eligible Necrons in combat. Disable to resolve recovery manually.',
       scope: 'world',
       config: true,
       type: Boolean,

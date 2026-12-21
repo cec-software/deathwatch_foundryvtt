@@ -264,7 +264,8 @@ describe('HordeBreakingHelper', () => {
 describe('Horde breaking combat hook', () => {
   let previousHooks;
   let previousUsers;
-  let updateCombat;
+  let previousUser;
+  let combatTurnChange;
   let prompt;
   let update;
 
@@ -272,17 +273,23 @@ describe('Horde breaking combat hook', () => {
     jest.clearAllMocks();
     previousHooks = globalThis.Hooks;
     previousUsers = game.users;
-    globalThis.Hooks = { on: (_name, callback) => { updateCombat = callback; } };
+    previousUser = game.user;
+    globalThis.Hooks = { on: (name, callback) => {
+      expect(name).toBe('combatTurnChange');
+      combatTurnChange = callback;
+    } };
+    game.user = { ...game.user, id: 'gm' };
     game.users = { activeGM: game.user };
     prompt = jest.spyOn(HordeBreakingHelper, 'promptBreakingTest').mockResolvedValue(true);
     update = jest.spyOn(FoundryAdapter, 'updateDocument').mockResolvedValue();
-    SocketHandler._registerHordeBreakingHooks();
+    SocketHandler._registerRecoveryTurnHook();
   });
 
   afterEach(() => {
     jest.restoreAllMocks();
     globalThis.Hooks = previousHooks;
     game.users = previousUsers;
+    game.user = previousUser;
   });
 
   it('resolves a pending test on round rollover and consumes it once', async () => {
@@ -291,8 +298,10 @@ describe('Horde breaking combat hook', () => {
     const combat = { id: 'battle', started: true, current: { combatantId: 'horde' }, combatants: new Map([['horde', { actor }]]) };
     update.mockImplementation(() => { state.pendingLoss = 0; state.pendingTurn = ''; });
 
-    await updateCombat(combat, { round: 2 });
-    await updateCombat(combat, { turn: 1 });
+    const prior = { round: 1, turn: 3, combatantId: 'other' };
+    const current = { round: 2, turn: 0, combatantId: 'horde' };
+    await combatTurnChange(combat, prior, current);
+    await combatTurnChange(combat, prior, current);
 
     expect(prompt).toHaveBeenCalledTimes(1);
     expect(update).toHaveBeenCalledWith(actor, {
@@ -308,9 +317,9 @@ describe('Horde breaking combat hook', () => {
     };
     const combat = { id: 'battle', started: true, current: { combatantId: 'horde' }, combatants: new Map([['horde', { actor }]]) };
     prompt.mockResolvedValue(null);
-    await updateCombat(combat, { turn: 1 });
+    await combatTurnChange(combat, { round: 1, turn: 0, combatantId: 'other' }, { round: 1, turn: 1, combatantId: 'horde' });
     game.users.activeGM = { id: 'other-gm' };
-    await updateCombat(combat, { round: 2 });
+    await combatTurnChange(combat, { round: 1, turn: 1, combatantId: 'horde' }, { round: 2, turn: 0, combatantId: 'horde' });
 
     expect(prompt).toHaveBeenCalledTimes(1);
     expect(update).not.toHaveBeenCalled();

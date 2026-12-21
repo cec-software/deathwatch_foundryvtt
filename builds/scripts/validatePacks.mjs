@@ -188,6 +188,10 @@ function syncEmbeddedItems() {
         if (source.system?.description && item.system?.description !== source.system.description) { item.system.description = source.system.description; fields.push('description'); }
         if (source.system?.book && item.system?.book !== source.system.book) { item.system.book = source.system.book; fields.push('book'); }
         if (source.system?.page && item.system?.page !== source.system.page) { item.system.page = source.system.page; fields.push('page'); }
+        if (source.type === 'trait' && source.system?.key && !item.system.key) {
+          item.system.key = source.system.key;
+          fields.push('key');
+        }
         if (source.img && item.img !== source.img) { item.img = source.img; fields.push('img'); }
 
         if (fields.length > 0) {
