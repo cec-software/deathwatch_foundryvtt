@@ -8,7 +8,7 @@
 - **Damage Application**: Armor, penetration, Toughness Bonus, critical damage, and Righteous Fury
 - **[Cover](#cover)**: The GM can assign cover Armour Points by hit location in the ranged damage dialog.
 - **Target Size Modifiers**: Automatic hit modifiers based on target Size trait (Miniscule to Massive)
-- **24+ Weapon Qualities**: Accurate, Tearing, Melta, Primitive, Force, Power Field, Twin-Linked, Storm, and more — all automated
+- Foundry resolves **weapon qualities** such as Accurate, Tearing, and Melta during attacks. Some qualities, including [Tesla](#gauss-and-tesla), have GM procedures on the item.
 - **Weapon Upgrades**: Attachable modifications (Red-Dot Laser Sight, Telescopic Sight, etc.)
 - **Ammunition Modifiers**: Special ammo types that modify weapon damage, rate of fire, blast radius, and more
 - **Flame Weapons & Powers**: Automatic routing for flame-quality weapons and psychic powers (e.g., Avenger)
@@ -69,8 +69,17 @@ The Cover section is available for ordinary single-target ranged weapon damage. 
 
 Characters and NPCs or enemies with **Touched by the Fates** can trigger Righteous Fury with a natural 10 on a damage die. A 5 on Foundry's d5 also qualifies. Hellfire Rounds trigger on a 9 or 10. The attacker repeats the original modified WS or BS test once, with automatic confirmation from Volatile or from Deathwatch Training against a xenos target. A failed confirmation keeps the original damage. A confirmed hit gains 1d10 damage, with another 1d10 for every bonus die that shows a natural 10. A bonus 9 ends the chain, including with Hellfire Rounds.
 
-**Gauss** triggers Fury on a kept natural 9 or 10 on the weapon's initial d10 damage roll. It lets ordinary enemies, NPCs and Hordes attempt confirmation. Enemies and NPCs that already qualify for Fury automatically confirm. Characters use their usual confirmation rules, and bonus dice still chain on a natural 10. The GM can disable this rule for Horde attackers in **Game Settings → Configure Settings → Deathwatch → Gauss Righteous Fury for Hordes**.
-
 Resolve the original **Opposed Willpower Test** from the psychic attack card before rolling damage. If the psyker wins and triggers Fury, the original Focus Power Test is rolled again at the same power level with its saved modifiers. An opposed power also repeats the defender's Willpower Test with the saved adjustment. These confirmation rolls cause no Warp effects.
 
 The damage card lists each hit's total before Armour and Toughness, including any Fury bonus. Open **Roll details** to see the dice, confirmation, penetration, damage type and cover. Use **Apply Damage** on each hit against an individual target. The result is saved as **Applied**. With no GM online, the card author can apply damage if they also own the target. **GM required** indicates a hit needs a GM. If a hit shows **Check damage**, the GM verifies the target's wounds and effects before marking the hit applied or allowing another attempt. Horde damage resolves automatically and its card reports the Magnitude lost.
+
+## Gauss and Tesla
+
+**Gauss** triggers Fury on a kept natural 9 or 10 on the weapon's initial d10 damage roll. It lets ordinary enemies, NPCs and Hordes attempt confirmation. Enemies and NPCs that already qualify for Fury automatically confirm. Characters use their usual confirmation rules, and bonus dice still chain on a natural 10. The GM can disable this rule for Horde attackers in **Game Settings → Configure Settings → Deathwatch → Gauss Righteous Fury for Hordes**.
+
+**Tesla** uses the ordinary ranged attack workflow for the initial hit. The GM resolves any arcs after applying that hit's damage.
+
+1. Check the kept, unadjusted damage dice and the target's condition. A natural 9 or 10 or a hit that incapacitates the target permits one arc.
+2. Randomly choose a different eligible target within **5 m** of the latest target. Allies can be eligible. End the chain if there is no eligible target in range.
+3. Roll separate damage for a **Body** hit on the new target. Apply normal defences and weapon qualities, including **Shocking** on the Tesla Carbine. The arc uses neither a new attack roll nor an extra shot.
+4. Check the new hit for another qualifying roll or incapacitation. Measure any further arc from the target just hit. End the chain when the hit fails to qualify or no target is eligible.

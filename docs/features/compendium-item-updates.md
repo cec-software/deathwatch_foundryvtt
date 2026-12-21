@@ -31,7 +31,7 @@ Both reviews use the recorded source and require the source and copy to have the
 
 1. Edit the shared item under `src/packs-source/`. Keep its `_id` stable so existing world copies can still resolve their source. Keep the bundled actor's `_id` and its embedded item's `_id` stable for the same reason.
 2. For a shared trait, talent, or psychic power embedded in an actor under `src/packs-source/enemies/`, set the embedded item's top-level `_sourceId` to the shared item's bare `_id`. For example, the Lictor's Ambidextrous entry has its own `_id` and uses `_sourceId: "tal00000000011"` to refer to the Ambidextrous talent.
-   Matching weapons and gear can use the same source link. Their authored actor data supplies the full embedded profile and its loadout settings.
+   Matching weapons and gear can use the same source link. The validator checks that the link resolves. Edit the shared entry and the actor's embedded copy when both need a new image. The embedded copy supplies its own image, rules, and loadout settings.
 3. Run `npm run build:validate` and review the changes it writes to enemy JSON. The sync copies the shared image, description, book, and page when the source supplies them, and syncs the modifier list. A source modifier with a value of `0` keeps the actor's full modifier entry when the modifier `_id` matches. Edit the embedded item directly for other fields, such as a psychic power's range or XP cost. A missing `_sourceId` leaves the entry outside this sync. An unresolved `_sourceId` produces a warning and skips the entry.
 4. Run `npm run build:packs` to validate and compile the updated packs. Include the intended changes to both the shared definitions and enemy JSON in the same contribution.
 
