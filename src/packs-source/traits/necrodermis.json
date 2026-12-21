@@ -1,0 +1,21 @@
+{
+  "_id": "trtnecro00000008",
+  "name": "Necrodermis",
+  "type": "trait",
+  "img": "systems/deathwatch/icons/generic/traits.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "127",
+    "description": "<p><strong>GM resolution:</strong> Protection 45 with no overload. On reaching zero remaining Wounds, release 4d10 Energy ignoring armour against creatures within 16 m.</p>",
+    "modifiers": [
+      {
+        "_id": "necrodermis-armour",
+        "name": "Necrodermis AP",
+        "modifier": "7",
+        "type": "trait",
+        "effectType": "armor",
+        "enabled": true
+      }
+    ]
+  }
+}

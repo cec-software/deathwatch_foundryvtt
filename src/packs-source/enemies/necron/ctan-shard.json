@@ -272,6 +272,7 @@
     },
     {
       "_id": "einecr2400000012",
+      "_sourceId": "trtnecro00000007",
       "name": "Immune to Natural Law",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -284,6 +285,7 @@
     },
     {
       "_id": "einecr2400000013",
+      "_sourceId": "trtnecro00000008",
       "name": "Necrodermis",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -305,6 +307,7 @@
     },
     {
       "_id": "einecr2400000014",
+      "_sourceId": "trtnecro00000009",
       "name": "Event Horizon",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -454,6 +457,7 @@
     },
     {
       "_id": "einecr2400000023",
+      "_sourceId": "wpnnecro00000028",
       "name": "Transdimensional Thunderbolt",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",

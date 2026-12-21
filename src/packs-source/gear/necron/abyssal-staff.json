@@ -1,0 +1,16 @@
+{
+  "_id": "geanecro00000004",
+  "name": "Abyssal Staff",
+  "type": "gear",
+  "img": "systems/deathwatch/icons/generic/gear.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "124",
+    "equipped": false,
+    "shortDescription": "GM resolution",
+    "description": "<p><strong>GM resolution:</strong> Use a 35 m Flame-style cloud that cannot ignite targets. Affected targets suffer 1d10+3 Willpower damage and 1d5 Insanity Points. Reduce each by their Willpower Bonus to a minimum of 1.</p>",
+    "modifiers": [],
+    "quantity": 1,
+    "stackable": false
+  }
+}

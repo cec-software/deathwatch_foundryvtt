@@ -11,6 +11,8 @@ The registered packs and document types are listed in [src/system.json](../../sr
 
 When an actor uses a reusable item, create or reuse its standalone compendium definition first, then embed a copy with the actor's loadout. Keep entries that depend on a particular actor or encounter embedded on that actor. The [source authoring standard](../../src/packs-source/AGENTS.md#items-on-actors) describes how to choose and preserve per-actor values.
 
+For a matching embedded weapon or gear item, use the shared item's bare ID in the embedded item's top-level `_sourceId`. The validator checks that the source resolves. The actor copy supplies its own system fields, including equipped state and profile citations.
+
 For a current weapon example, see the [Ragefire plasma gun source](../../src/packs-source/weapons/imperial/plasma/plasma-gun-ragefire.json). It uses `system.dmg` for the damage formula, `dmgType` for damage type, `class` for the weapon class, `rof` for the fire modes, and `attachedQualities` entries such as `{ "id": "volatile" }`. See the [weapon DataModel](../../src/module/data/item/weapon.mjs) for field types and defaults.
 
 ### Author and review stackable traits

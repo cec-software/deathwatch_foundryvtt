@@ -410,6 +410,7 @@
     },
     {
       "_id": "einecr0400000020",
+      "_sourceId": "wpnnecro00000007",
       "name": "Staff of Light (Ranged)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
@@ -432,6 +433,7 @@
     },
     {
       "_id": "einecr0400000021",
+      "_sourceId": "wpnnecro00000008",
       "name": "Staff of Light (Melee)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -454,6 +456,7 @@
     },
     {
       "_id": "einecr0400000022",
+      "_sourceId": "wpnnecro00000009",
       "name": "Warscythe",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -480,6 +483,7 @@
     },
     {
       "_id": "einecr0400000023",
+      "_sourceId": "wpnnecro00000010",
       "name": "Hyperphase Sword",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -502,6 +506,7 @@
     },
     {
       "_id": "einecr0400000024",
+      "_sourceId": "wpnnecro00000011",
       "name": "Voidblade",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -529,6 +534,7 @@
     },
     {
       "_id": "einecr0400000025",
+      "_sourceId": "wpnnecro00000012",
       "name": "Gauntlet of Fire (Ranged)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
@@ -551,6 +557,7 @@
     },
     {
       "_id": "einecr0400000026",
+      "_sourceId": "wpnnecro00000013",
       "name": "Gauntlet of Fire (Melee)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -573,6 +580,7 @@
     },
     {
       "_id": "einecr0400000027",
+      "_sourceId": "geanecro00000001",
       "name": "Phase Shifter",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -589,6 +597,7 @@
     },
     {
       "_id": "einecr0400000028",
+      "_sourceId": "geanecro00000002",
       "name": "Phylactery",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -605,6 +614,7 @@
     },
     {
       "_id": "einecr0400000029",
+      "_sourceId": "geanecro00000003",
       "name": "Resurrection Orb",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",

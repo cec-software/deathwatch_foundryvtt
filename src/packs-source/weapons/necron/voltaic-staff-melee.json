@@ -1,0 +1,25 @@
+{
+  "_id": "wpnnecro00000022",
+  "name": "Voltaic Staff (Melee)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "124",
+    "class": "Melee",
+    "dmg": "1d10+5",
+    "dmgType": "Energy",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [
+      { "id": "haywire", "value": "1" },
+      { "id": "shocking" }
+    ],
+    "description": "<p><strong>GM resolution:</strong> Necrons are immune to this weapon's Haywire effect.</p>",
+    "modifiers": []
+  }
+}

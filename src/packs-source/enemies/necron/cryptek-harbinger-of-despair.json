@@ -325,6 +325,7 @@
     },
     {
       "_id": "einecr0800000016",
+      "_sourceId": "geanecro00000004",
       "name": "Abyssal Staff",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -341,6 +342,7 @@
     },
     {
       "_id": "einecr0800000017",
+      "_sourceId": "geanecro00000011",
       "name": "Nightmare Shroud",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -357,6 +359,7 @@
     },
     {
       "_id": "einecr0800000018",
+      "_sourceId": "geanecro00000016",
       "name": "Veil of Darkness",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",

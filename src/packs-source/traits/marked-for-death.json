@@ -1,0 +1,12 @@
+{
+  "_id": "trtnecro00000004",
+  "name": "Marked for Death",
+  "type": "trait",
+  "img": "systems/deathwatch/icons/generic/traits.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "130",
+    "description": "<p><strong>GM resolution:</strong> Half Action against one target within 100 m. The target can avoid the mark with a -20 Dodge test. Against the marked target ignore hit penalties for range, darkness, fog and concealment. Cover still provides AP. Halve Aim time: Half Action for +20, Free Action for +10. Only one mark can be active, and it lasts about one hour.</p>",
+    "modifiers": []
+  }
+}

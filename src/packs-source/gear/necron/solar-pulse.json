@@ -1,0 +1,16 @@
+{
+  "_id": "geanecro00000013",
+  "name": "Solar Pulse",
+  "type": "gear",
+  "img": "systems/deathwatch/icons/generic/gear.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "123",
+    "equipped": false,
+    "shortDescription": "GM resolution",
+    "description": "<p><strong>GM resolution:</strong> Half Action. Non-Necrons within 1 km test Toughness at -30. Failure inflicts Blindness for 1d10+5 rounds and Stunned for 1d5 rounds. Astartes auto-senses grant +20 to the resistance test. The source describes one use per combat as customary.</p>",
+    "modifiers": [],
+    "quantity": 1,
+    "stackable": false
+  }
+}

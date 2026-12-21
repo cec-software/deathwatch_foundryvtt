@@ -1,0 +1,12 @@
+{
+  "_id": "trtnecro00000007",
+  "name": "Immune to Natural Law",
+  "type": "trait",
+  "img": "systems/deathwatch/icons/generic/traits.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "127",
+    "description": "<p><strong>GM resolution:</strong> Ignore cover on the Shard's attacks. Natural weapons have Pen 10 and add +10 to the struck field's overload roll for that attack. Gravity conditions and environmental harm do not affect the Shard. It can move silently at will.</p>",
+    "modifiers": []
+  }
+}

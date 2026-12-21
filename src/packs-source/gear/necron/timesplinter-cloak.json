@@ -1,0 +1,16 @@
+{
+  "_id": "geanecro00000014",
+  "name": "Timesplinter Cloak",
+  "type": "gear",
+  "img": "systems/deathwatch/icons/generic/gear.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "124",
+    "equipped": false,
+    "shortDescription": "GM resolution",
+    "description": "<p><strong>GM resolution:</strong> Force field protection 70, overload on 01. When the field stops a melee hit, the attacker must pass an Agility test or be disarmed. At two or more Degrees of Failure, their weapon cannot be retrieved for 1d5 rounds.</p>",
+    "modifiers": [],
+    "quantity": 1,
+    "stackable": false
+  }
+}

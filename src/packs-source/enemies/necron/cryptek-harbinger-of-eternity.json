@@ -330,6 +330,7 @@
     },
     {
       "_id": "einecr0900000016",
+      "_sourceId": "wpnnecro00000024",
       "name": "Aeonstave",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -352,6 +353,7 @@
     },
     {
       "_id": "einecr0900000017",
+      "_sourceId": "geanecro00000005",
       "name": "Chronometron",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -368,6 +370,7 @@
     },
     {
       "_id": "einecr0900000018",
+      "_sourceId": "geanecro00000014",
       "name": "Timesplinter Cloak",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",

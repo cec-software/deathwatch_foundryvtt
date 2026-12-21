@@ -351,6 +351,7 @@
     },
     {
       "_id": "einecr1900000017",
+      "_sourceId": "wpnnecro00000029",
       "name": "Staff of Light (Ranged)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
@@ -395,6 +396,7 @@
     },
     {
       "_id": "einecr1900000019",
+      "_sourceId": "geanecro00000003",
       "name": "Resurrection Orb",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",

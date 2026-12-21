@@ -312,6 +312,7 @@
     },
     {
       "_id": "einecr1000000015",
+      "_sourceId": "wpnnecro00000023",
       "name": "Voltaic Staff (Ranged)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
@@ -337,6 +338,7 @@
     },
     {
       "_id": "einecr1000000016",
+      "_sourceId": "wpnnecro00000022",
       "name": "Voltaic Staff (Melee)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -362,6 +364,7 @@
     },
     {
       "_id": "einecr1000000017",
+      "_sourceId": "geanecro00000006",
       "name": "Ether Crystal",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -378,6 +381,7 @@
     },
     {
       "_id": "einecr1000000018",
+      "_sourceId": "geanecro00000010",
       "name": "Lightning Field",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",

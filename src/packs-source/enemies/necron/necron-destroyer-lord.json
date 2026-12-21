@@ -455,6 +455,7 @@
     },
     {
       "_id": "einecr1700000022",
+      "_sourceId": "talnecro00000001",
       "name": "Hatred (All)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -462,15 +463,17 @@
         "book": "DeathWatch Core Rulebook",
         "page": "119",
         "prerequisite": "",
-        "benefit": "+10 WS against Xenos in melee",
+        "benefit": "+10 WS against any opponent in melee",
         "description": "<p><strong>GM resolution:</strong> Apply the Hatred talent against every opponent: +10 to Weapon Skill tests when fighting hated opponents in close combat.</p>",
         "cost": 500,
+        "compendiumId": "talnecro00000001",
         "modifiers": [],
         "rankRequired": 2
       }
     },
     {
       "_id": "einecr1700000023",
+      "_sourceId": "wpnnecro00000029",
       "name": "Staff of Light (Ranged)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
@@ -493,6 +496,7 @@
     },
     {
       "_id": "einecr1700000024",
+      "_sourceId": "wpnnecro00000031",
       "name": "Staff of Light (Melee)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -515,6 +519,7 @@
     },
     {
       "_id": "einecr1700000025",
+      "_sourceId": "wpnnecro00000009",
       "name": "Warscythe",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -541,6 +546,7 @@
     },
     {
       "_id": "einecr1700000026",
+      "_sourceId": "wpnnecro00000010",
       "name": "Hyperphase Sword",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -563,6 +569,7 @@
     },
     {
       "_id": "einecr1700000027",
+      "_sourceId": "wpnnecro00000011",
       "name": "Voidblade",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -590,6 +597,7 @@
     },
     {
       "_id": "einecr1700000028",
+      "_sourceId": "wpnnecro00000012",
       "name": "Gauntlet of Fire (Ranged)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
@@ -612,6 +620,7 @@
     },
     {
       "_id": "einecr1700000029",
+      "_sourceId": "wpnnecro00000035",
       "name": "Gauntlet of Fire (Melee)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -634,6 +643,7 @@
     },
     {
       "_id": "einecr1700000030",
+      "_sourceId": "geanecro00000003",
       "name": "Resurrection Orb",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",

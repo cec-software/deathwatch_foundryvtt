@@ -237,6 +237,7 @@
     },
     {
       "_id": "einecr1800000013",
+      "_sourceId": "trtnecro00000006",
       "name": "Stench of the Grave",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",

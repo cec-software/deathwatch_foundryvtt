@@ -411,6 +411,7 @@
     },
     {
       "_id": "einecr2000000020",
+      "_sourceId": "wpnnecro00000033",
       "name": "Warscythe",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -437,6 +438,7 @@
     },
     {
       "_id": "einecr2000000021",
+      "_sourceId": "geanecro00000002",
       "name": "Phylactery",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",

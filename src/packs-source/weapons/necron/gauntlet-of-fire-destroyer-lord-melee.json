@@ -1,0 +1,22 @@
+{
+  "_id": "wpnnecro00000035",
+  "name": "Gauntlet of Fire (Melee, Destroyer Lord Profile)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "136",
+    "class": "Melee",
+    "dmg": "1d10+7",
+    "dmgType": "Energy",
+    "penetration": "5",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "tearing" }],
+    "description": "<p><strong>GM resolution:</strong> Apply +10 to Weapon Skill tests with this gauntlet. A damaging hit can ignite its target. Damage from burning on later rounds has Felling (1).</p>",
+    "modifiers": []
+  }
+}

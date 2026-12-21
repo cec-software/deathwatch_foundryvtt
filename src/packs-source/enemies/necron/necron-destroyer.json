@@ -289,6 +289,7 @@
     },
     {
       "_id": "einecr1600000014",
+      "_sourceId": "talnecro00000001",
       "name": "Hatred (All)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -296,15 +297,17 @@
         "book": "DeathWatch Core Rulebook",
         "page": "119",
         "prerequisite": "",
-        "benefit": "+10 WS against Xenos in melee",
+        "benefit": "+10 WS against any opponent in melee",
         "description": "<p><strong>GM resolution:</strong> Apply the Hatred talent against every opponent: +10 to Weapon Skill tests when fighting hated opponents in close combat.</p>",
         "cost": 500,
+        "compendiumId": "talnecro00000001",
         "modifiers": [],
         "rankRequired": 2
       }
     },
     {
       "_id": "einecr1600000015",
+      "_sourceId": "wpnnecro00000014",
       "name": "Gauss Cannon",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
@@ -327,6 +330,7 @@
     },
     {
       "_id": "einecr1600000016",
+      "_sourceId": "wpnnecro00000015",
       "name": "Heavy Gauss Cannon",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",

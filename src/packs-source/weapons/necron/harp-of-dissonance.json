@@ -1,0 +1,22 @@
+{
+  "_id": "wpnnecro00000027",
+  "name": "Harp of Dissonance",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "124",
+    "class": "Basic",
+    "dmg": "2d10+3",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "700",
+    "rof": "S/-/-",
+    "clip": "-",
+    "reload": "-",
+    "equipped": false,
+    "attachedQualities": [{ "id": "concussive" }],
+    "description": "<p><strong>GM resolution:</strong> A hit removes 1d10 AP at the struck location before resolving damage and breaks the environmental seal. Apply the location and seal changes manually.</p>",
+    "modifiers": []
+  }
+}

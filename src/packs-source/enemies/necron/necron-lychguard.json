@@ -342,6 +342,7 @@
     },
     {
       "_id": "einecr1300000017",
+      "_sourceId": "wpnnecro00000034",
       "name": "Warscythe",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -368,6 +369,7 @@
     },
     {
       "_id": "einecr1300000018",
+      "_sourceId": "wpnnecro00000010",
       "name": "Hyperphase Sword",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -390,6 +392,7 @@
     },
     {
       "_id": "einecr1300000019",
+      "_sourceId": "wpnnecro00000018",
       "name": "Dispersion Shield",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",

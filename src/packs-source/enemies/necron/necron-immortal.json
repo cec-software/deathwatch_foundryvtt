@@ -254,6 +254,7 @@
     },
     {
       "_id": "einecr0200000012",
+      "_sourceId": "wpnnecro00000003",
       "name": "Gauss Blaster",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
@@ -276,6 +277,7 @@
     },
     {
       "_id": "einecr0200000013",
+      "_sourceId": "wpnnecro00000004",
       "name": "Tesla Carbine",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
@@ -298,6 +300,7 @@
     },
     {
       "_id": "einecr0200000014",
+      "_sourceId": "wpnnecro00000005",
       "name": "Combat Attachment",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",

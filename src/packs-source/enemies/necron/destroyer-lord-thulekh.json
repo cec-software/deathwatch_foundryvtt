@@ -494,6 +494,7 @@
     },
     {
       "_id": "einecr2100000025",
+      "_sourceId": "talnecro00000001",
       "name": "Hatred (All)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -501,9 +502,10 @@
         "book": "DeathWatch Core Rulebook",
         "page": "119",
         "prerequisite": "",
-        "benefit": "+10 WS against Xenos in melee",
+        "benefit": "+10 WS against any opponent in melee",
         "description": "<p><strong>GM resolution:</strong> Apply the Hatred talent against every opponent: +10 to Weapon Skill tests when fighting hated opponents in close combat.</p>",
         "cost": 500,
+        "compendiumId": "talnecro00000001",
         "modifiers": [],
         "rankRequired": 2
       }
@@ -536,6 +538,7 @@
     },
     {
       "_id": "einecr2100000027",
+      "_sourceId": "geanecro00000003",
       "name": "Resurrection Orb",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",

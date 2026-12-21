@@ -352,6 +352,7 @@
     },
     {
       "_id": "einecr2200000016",
+      "_sourceId": "wpnnecro00000026",
       "name": "Tremorstave (Melee)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -374,6 +375,7 @@
     },
     {
       "_id": "einecr2200000017",
+      "_sourceId": "geanecro00000015",
       "name": "Tremorstave (Ranged)",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -390,6 +392,7 @@
     },
     {
       "_id": "einecr2200000018",
+      "_sourceId": "geanecro00000012",
       "name": "Seismic Crucible",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",

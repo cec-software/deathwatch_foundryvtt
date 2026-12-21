@@ -1,0 +1,12 @@
+{
+  "_id": "trtnecro00000009",
+  "name": "Event Horizon",
+  "type": "trait",
+  "img": "systems/deathwatch/icons/generic/traits.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "127",
+    "description": "<p><strong>GM resolution:</strong> Treat the Shard as being in darkness for other combatants even if they have detection gear. Use the usual darkness penalties. The Shard ignores those penalties.</p>",
+    "modifiers": []
+  }
+}

@@ -201,6 +201,7 @@
     },
     {
       "_id": "einecr1200000010",
+      "_sourceId": "trtnecro00000004",
       "name": "Marked for Death",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -213,6 +214,7 @@
     },
     {
       "_id": "einecr1200000011",
+      "_sourceId": "trtnecro00000005",
       "name": "Dimensional Oubliette",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -305,6 +307,7 @@
     },
     {
       "_id": "einecr1200000016",
+      "_sourceId": "wpnnecro00000016",
       "name": "Synaptic Disintegrator",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",

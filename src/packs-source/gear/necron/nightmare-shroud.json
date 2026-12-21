@@ -1,0 +1,16 @@
+{
+  "_id": "geanecro00000011",
+  "name": "Nightmare Shroud",
+  "type": "gear",
+  "img": "systems/deathwatch/icons/generic/gear.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "122",
+    "equipped": false,
+    "shortDescription": "GM resolution",
+    "description": "<p><strong>GM resolution:</strong> Half Action. Creatures within 50 m without Machine resolve Fear (4) on each use. The Willpower penalty for Space Marines in Solo Mode lasts 1d5 rounds.</p>",
+    "modifiers": [],
+    "quantity": 1,
+    "stackable": false
+  }
+}

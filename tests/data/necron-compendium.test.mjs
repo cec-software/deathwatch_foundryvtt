@@ -83,6 +83,51 @@ const weapons = [
   ['gauntlet-of-fire-melee', '', '', '1d10+7', 'Energy', '5', ['tearing']]
 ];
 
+const additionalSharedItems = [
+  ['weapons/necron/gauss-cannon', 'necron-destroyer', 'Gauss Cannon'],
+  ['weapons/necron/heavy-gauss-cannon', 'necron-destroyer', 'Heavy Gauss Cannon'],
+  ['weapons/necron/synaptic-disintegrator', 'necron-deathmark', 'Synaptic Disintegrator'],
+  ['weapons/necron/twin-linked-particle-beamer', 'canoptek-spyder', 'Twin-Linked Particle Beamer'],
+  ['weapons/necron/dispersion-shield', 'necron-lychguard', 'Dispersion Shield'],
+  ['weapons/necron/whip-coils', 'canoptek-wraith', 'Whip Coils'],
+  ['weapons/necron/eldritch-lance-melee', 'cryptek-harbinger-of-destruction', 'Eldritch Lance (Melee)'],
+  ['weapons/necron/eldritch-lance-ranged', 'cryptek-harbinger-of-destruction', 'Eldritch Lance (Ranged)'],
+  ['weapons/necron/voltaic-staff-melee', 'cryptek-harbinger-of-the-storm', 'Voltaic Staff (Melee)'],
+  ['weapons/necron/voltaic-staff-ranged', 'cryptek-harbinger-of-the-storm', 'Voltaic Staff (Ranged)'],
+  ['weapons/necron/aeonstave', 'cryptek-harbinger-of-eternity', 'Aeonstave'],
+  ['weapons/necron/aeonstave-balanced', 'cryptek-rahkoz', 'Aeonstave'],
+  ['weapons/necron/tremorstave-melee', 'cryptek-harbinger-of-transmogrification', 'Tremorstave (Melee)'],
+  ['weapons/necron/harp-of-dissonance', 'cryptek-harbinger-of-transmogrification', 'Harp of Dissonance'],
+  ['weapons/necron/transdimensional-thunderbolt', 'ctan-shard', 'Transdimensional Thunderbolt'],
+  ['weapons/necron/staff-of-light-cryptek-ranged', 'cryptek', 'Staff of Light (Ranged)'],
+  ['weapons/necron/staff-of-light-cryptek-melee', 'cryptek', 'Staff of Light (Melee)'],
+  ['weapons/necron/staff-of-light-destroyer-lord-melee', 'necron-destroyer-lord', 'Staff of Light (Melee)'],
+  ['weapons/necron/staff-of-light-lord-melee', 'necron-lord', 'Staff of Light (Melee)'],
+  ['weapons/necron/warscythe-lord', 'necron-lord', 'Warscythe'],
+  ['weapons/necron/warscythe-lychguard', 'necron-lychguard', 'Warscythe'],
+  ['weapons/necron/gauntlet-of-fire-destroyer-lord-melee', 'necron-destroyer-lord', 'Gauntlet of Fire (Melee)'],
+  ['traits/marked-for-death', 'necron-deathmark', 'Marked for Death'],
+  ['traits/dimensional-oubliette', 'necron-deathmark', 'Dimensional Oubliette'],
+  ['traits/stench-of-the-grave', 'necron-flayed-one', 'Stench of the Grave'],
+  ['traits/immune-to-natural-law', 'ctan-shard', 'Immune to Natural Law'],
+  ['traits/necrodermis', 'ctan-shard', 'Necrodermis'],
+  ['traits/event-horizon', 'ctan-shard', 'Event Horizon'],
+  ['talents/hatred-all', 'necron-destroyer', 'Hatred (All)'],
+  ['gear/necron/abyssal-staff', 'cryptek-harbinger-of-despair', 'Abyssal Staff'],
+  ['gear/necron/chronometron', 'cryptek-harbinger-of-eternity', 'Chronometron'],
+  ['gear/necron/ether-crystal', 'cryptek-harbinger-of-the-storm', 'Ether Crystal'],
+  ['gear/necron/fabricator-array', 'canoptek-spyder', 'Fabricator Array'],
+  ['gear/necron/gaze-of-flame', 'cryptek-harbinger-of-destruction', 'Gaze of Flame'],
+  ['gear/necron/gloom-prism', 'canoptek-spyder', 'Gloom Prism'],
+  ['gear/necron/lightning-field', 'cryptek-harbinger-of-the-storm', 'Lightning Field'],
+  ['gear/necron/nightmare-shroud', 'cryptek-harbinger-of-despair', 'Nightmare Shroud'],
+  ['gear/necron/seismic-crucible', 'cryptek-ozkan', 'Seismic Crucible'],
+  ['gear/necron/solar-pulse', 'cryptek-harbinger-of-destruction', 'Solar Pulse'],
+  ['gear/necron/timesplinter-cloak', 'cryptek-harbinger-of-eternity', 'Timesplinter Cloak'],
+  ['gear/necron/tremorstave-ranged', 'cryptek-harbinger-of-transmogrification', 'Tremorstave (Ranged)'],
+  ['gear/necron/veil-of-darkness', 'cryptek-harbinger-of-despair', 'Veil of Darkness'],
+];
+
 const overlordLoadout = [
   ['weapons/necron/staff-of-light-ranged', true],
   ['weapons/necron/staff-of-light-melee', true],
@@ -236,6 +281,44 @@ describe('Necron compendium profiles', () => {
       ]);
       expect(system.characteristics[characteristic].unnaturalMultiplier).toBe(3);
     }
+  });
+
+  test.each(additionalSharedItems)('%s has a matching embedded actor copy', (path, actorFile, itemName) => {
+    const shared = readPackEntry(path);
+    const actor = readPackEntry(`enemies/necron/${actorFile}`);
+    const embedded = actor.items.find(item => item.name === itemName && item.type === shared.type);
+    expect(embedded?._sourceId).toBe(shared._id);
+    expect(embedded._id).not.toBe(shared._id);
+    expect(shared.system).toEqual(expect.objectContaining({
+      book: expect.any(String), page: expect.any(String), description: expect.any(String)
+    }));
+    if (shared.type === 'weapon' || shared.type === 'gear') {
+      const { equipped: sharedEquipped, ...sharedDefinition } = shared.system;
+      const { equipped: actorEquipped, ...actorDefinition } = embedded.system;
+      expect(sharedEquipped).toBe(false);
+      expect(typeof actorEquipped).toBe('boolean');
+      expect(actorDefinition).toEqual(sharedDefinition);
+    } else {
+      expect(embedded.system).toEqual(shared.system);
+    }
+  });
+
+  test('shared weapon and gear links preserve the actor profiles and loadout', () => {
+    const destroyer = readPackEntry('enemies/necron/necron-destroyer');
+    const heavyGaussCannon = readPackEntry('weapons/necron/heavy-gauss-cannon');
+    expect(destroyer.items.find(item => item._sourceId === heavyGaussCannon._id)?.system)
+      .toMatchObject({ equipped: false, dmg: '4d10+10', penetration: '10' });
+
+    const rahkoz = readPackEntry('enemies/necron/cryptek-rahkoz');
+    const chronometron = readPackEntry('gear/necron/chronometron');
+    expect(rahkoz.items.find(item => item._sourceId === chronometron._id)?.system.equipped).toBe(true);
+    expect(rahkoz.items.find(item => item.name === 'Talented (Logic)')?.system.modifiers)
+      .toEqual([expect.objectContaining({ modifier: 10, valueAffected: 'logic' })]);
+
+    const regent = readPackEntry('enemies/necron/overlord-regent-ahhotekh');
+    const meleeStaff = regent.items.find(item => item.name === 'Staff of Light (Melee)');
+    expect(meleeStaff).not.toHaveProperty('_sourceId');
+    expect(meleeStaff.system).toMatchObject({ dmgType: 'Energy', penetration: '4', equipped: true });
   });
 
   test('roster alternates and generated encounter preserve their source distinctions', () => {

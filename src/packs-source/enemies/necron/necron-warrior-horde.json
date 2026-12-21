@@ -183,6 +183,7 @@
     },
     {
       "_id": "hinecr0100000009",
+      "_sourceId": "wpnnecro00000001",
       "name": "Gauss Flayer",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
@@ -205,6 +206,7 @@
     },
     {
       "_id": "hinecr0100000010",
+      "_sourceId": "wpnnecro00000002",
       "name": "Gauss Flayer (Melee)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",

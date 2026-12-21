@@ -1,0 +1,16 @@
+{
+  "_id": "geanecro00000016",
+  "name": "Veil of Darkness",
+  "type": "gear",
+  "img": "systems/deathwatch/icons/generic/gear.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "122",
+    "equipped": false,
+    "shortDescription": "GM resolution",
+    "description": "<p><strong>GM resolution:</strong> Full Action. The bearer and any number of Necrons within 10 m can teleport to a point within 300 m. The bearer tests Tech-Use at +10. On failure, scatter 1d10 m per Degree of Failure in a random direction.</p>",
+    "modifiers": [],
+    "quantity": 1,
+    "stackable": false
+  }
+}

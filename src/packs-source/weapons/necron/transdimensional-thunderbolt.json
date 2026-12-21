@@ -1,0 +1,26 @@
+{
+  "_id": "wpnnecro00000028",
+  "name": "Transdimensional Thunderbolt",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "127",
+    "class": "Basic",
+    "dmg": "4d10+15",
+    "dmgType": "Energy",
+    "penetration": "9",
+    "range": "100",
+    "rof": "S/-/-",
+    "clip": "-",
+    "reload": "-",
+    "equipped": false,
+    "attachedQualities": [
+      { "id": "blast", "value": "3" },
+      { "id": "concussive" },
+      { "id": "devastating", "value": "3" }
+    ],
+    "description": "<p><strong>GM resolution:</strong> Half Action manifestation.</p>",
+    "modifiers": []
+  }
+}

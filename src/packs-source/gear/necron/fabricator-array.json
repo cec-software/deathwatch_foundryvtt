@@ -1,0 +1,26 @@
+{
+  "_id": "geanecro00000007",
+  "name": "Fabricator Array",
+  "type": "gear",
+  "img": "systems/deathwatch/icons/generic/gear.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "132",
+    "equipped": false,
+    "shortDescription": "GM resolution",
+    "description": "<p><strong>GM resolution:</strong> Half Action and +0 Tech-Use. For each Degree of Success, select one Necron within 5 m to automatically pass its next Regeneration test and remove twice its normal damage. An affected Necron Horde automatically passes its next test and regains twice its Regeneration rating plus its current Magnitude divided by ten.</p>",
+    "modifiers": [
+      {
+        "_id": "gear-tech_use",
+        "name": "Fabricator Array",
+        "modifier": 20,
+        "type": "gear",
+        "effectType": "skill",
+        "valueAffected": "tech_use",
+        "enabled": true
+      }
+    ],
+    "quantity": 1,
+    "stackable": false
+  }
+}

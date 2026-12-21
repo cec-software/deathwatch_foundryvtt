@@ -133,12 +133,12 @@ function validateWeaponQualityIds() {
 }
 
 function syncEmbeddedItems() {
-  const SYNC_DIRS = ['traits', 'talents', 'psychic-powers'];
+  const SOURCE_DIRS = ['traits', 'talents', 'psychic-powers', 'weapons', 'gear'];
   const ACTOR_DIRS = ['enemies'];
 
   // Build lookup of compendium source items by _id
   const lookup = {};
-  for (const dir of SYNC_DIRS) {
+  for (const dir of SOURCE_DIRS) {
     const dirPath = path.join(PACKS_SOURCE, dir);
     if (!fs.existsSync(dirPath)) continue;
     for (const filePath of getAllJsonFiles(dirPath)) {
@@ -167,6 +167,9 @@ function syncEmbeddedItems() {
           console.warn(`  \x1b[33mWARNING: _sourceId "${item._sourceId}" not found for "${item.name}" in ${relative}\x1b[0m`);
           continue;
         }
+
+        // Weapon and gear links identify the shared definition without replacing loadout data.
+        if (source.type === 'weapon' || source.type === 'gear') continue;
 
         const fields = [];
         const srcMods = source.system?.modifiers || [];

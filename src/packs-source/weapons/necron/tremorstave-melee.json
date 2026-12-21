@@ -1,0 +1,22 @@
+{
+  "_id": "wpnnecro00000026",
+  "name": "Tremorstave (Melee)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "125",
+    "class": "Melee",
+    "dmg": "1d10-1",
+    "dmgType": "Impact",
+    "penetration": "4",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "balanced" }, { "id": "power-field" }],
+    "description": "<p>Attack profile for Tremorstave (Melee).</p>",
+    "modifiers": []
+  }
+}

@@ -373,6 +373,7 @@
     },
     {
       "_id": "einecr0700000018",
+      "_sourceId": "wpnnecro00000021",
       "name": "Eldritch Lance (Ranged)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
@@ -399,6 +400,7 @@
     },
     {
       "_id": "einecr0700000019",
+      "_sourceId": "wpnnecro00000020",
       "name": "Eldritch Lance (Melee)",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -424,6 +426,7 @@
     },
     {
       "_id": "einecr0700000020",
+      "_sourceId": "geanecro00000008",
       "name": "Gaze of Flame",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",
@@ -440,6 +443,7 @@
     },
     {
       "_id": "einecr0700000021",
+      "_sourceId": "geanecro00000013",
       "name": "Solar Pulse",
       "type": "gear",
       "img": "systems/deathwatch/icons/generic/gear.webp",

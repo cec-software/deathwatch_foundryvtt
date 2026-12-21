@@ -1,0 +1,17 @@
+{
+  "_id": "talnecro00000001",
+  "name": "Hatred (All)",
+  "type": "talent",
+  "img": "systems/deathwatch/icons/talents/generic.webp",
+  "system": {
+    "book": "DeathWatch Core Rulebook",
+    "page": "119",
+    "prerequisite": "",
+    "benefit": "+10 WS against any opponent in melee",
+    "description": "<p><strong>GM resolution:</strong> Apply the Hatred talent against every opponent: +10 to Weapon Skill tests when fighting hated opponents in close combat.</p>",
+    "cost": 500,
+    "compendiumId": "talnecro00000001",
+    "modifiers": [],
+    "rankRequired": 2
+  }
+}

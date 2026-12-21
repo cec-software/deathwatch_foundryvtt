@@ -417,6 +417,7 @@
     },
     {
       "_id": "einecr1500000023",
+      "_sourceId": "wpnnecro00000019",
       "name": "Whip Coils",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",

@@ -204,6 +204,7 @@
     },
     {
       "_id": "einecr0300000012",
+      "_sourceId": "wpnnecro00000006",
       "name": "Claws and Particle Slicers",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",

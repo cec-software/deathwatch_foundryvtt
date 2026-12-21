@@ -1,0 +1,22 @@
+{
+  "_id": "wpnnecro00000032",
+  "name": "Staff of Light (Melee, Lord Profile)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "121",
+    "class": "Melee",
+    "dmg": "1d10+1",
+    "dmgType": "Impact",
+    "penetration": "6",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "balanced" }, { "id": "power-field" }],
+    "description": "<p>Attack profile for Staff of Light (Melee).</p>",
+    "modifiers": []
+  }
+}
