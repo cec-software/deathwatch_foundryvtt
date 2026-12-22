@@ -476,7 +476,11 @@ export class CombatHelper {
     const dmgType = weapon.system.dmgType || 'Energy';
     const range = weapon.system.effectiveRange || weapon.system.range || '—';
 
-    const roll = await FoundryAdapter.evaluateRoll(dmg);
+    const damageFormula = CombatDialogHelper.buildDamageFormula({
+      baseDmg: dmg,
+      weaponDamageBonus: this.getWeaponDamageBonus(actor, false)
+    });
+    const roll = await FoundryAdapter.evaluateRoll(damageFormula);
     const safeWeaponName = Sanitizer.escape(weapon.name);
     const flavor = `<strong style="font-size: 1.1em;">\uD83D\uDD25 ${safeWeaponName}</strong><br><strong>Range:</strong> ${range}m | <strong>Damage:</strong> ${roll.total} | <strong>Pen:</strong> ${penetration} | <strong>Type:</strong> ${dmgType}<br><em>No attack roll — all targets in 30° cone must test Agility to dodge. Use \uD83D\uDD25 Flame Attack macro to apply damage per target.</em>`;
 
@@ -814,8 +818,12 @@ export class CombatHelper {
     const modifiers = ModifierCollector.collectAllModifiers(actor, actor.items);
 
     const classification = targetActor?.system?.classification;
+    const attackType = isMelee ? 'melee' : 'ranged';
     const weaponDamageMods = modifiers.filter(m => {
-      if (m.effectType !== 'weapon-damage' || m.enabled === false) {
+      if (m.effectType !== EFFECT_TYPES.WEAPON_DAMAGE || m.enabled === false) {
+        return false;
+      }
+      if (m.valueAffected && m.valueAffected !== attackType) {
         return false;
       }
       return !m.targetClassification || (isMelee && m.targetClassification === classification);
@@ -932,7 +940,11 @@ export class CombatHelper {
       const penetration = weapon.system.effectivePenetration ?? weapon.system.penetration ?? weapon.system.pen ?? 0;
       const damageType = weapon.system.dmgType || 'Energy';
       const range = parseInt(weapon.system.effectiveRange || weapon.system.range) || 20;
-      const damageRoll = await new Roll(dmg).evaluate();
+      const damageFormula = CombatDialogHelper.buildDamageFormula({
+        baseDmg: dmg,
+        weaponDamageBonus: this.getWeaponDamageBonus(actor, false)
+      });
+      const damageRoll = await new Roll(damageFormula).evaluate();
       const damage = damageRoll.total;
       const timestamp = Date.now();
       const safeWeaponName = Sanitizer.escape(weapon.name);

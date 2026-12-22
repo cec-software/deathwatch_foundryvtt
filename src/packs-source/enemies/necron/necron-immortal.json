@@ -157,6 +157,7 @@
             "modifier": 2,
             "type": "talent",
             "effectType": "weapon-damage",
+            "valueAffected": "ranged",
             "enabled": true
           }
         ],

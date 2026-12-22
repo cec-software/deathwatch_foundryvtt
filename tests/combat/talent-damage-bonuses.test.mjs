@@ -1,7 +1,23 @@
+import { readFileSync } from 'node:fs';
 import { jest } from '@jest/globals';
 import { CombatDialogHelper } from '../../src/module/helpers/combat/combat-dialog.mjs';
 import { CombatHelper } from '../../src/module/helpers/combat/combat.mjs';
 import { ChatMessageBuilder } from '../../src/module/helpers/ui/chat-message-builder.mjs';
+import { FoundryAdapter } from '../../src/module/helpers/foundry-adapter.mjs';
+import DeathwatchTalent from '../../src/module/data/item/talent.mjs';
+
+const readTalent = name => JSON.parse(readFileSync(
+  new URL(`../../src/packs-source/talents/${name}.json`, import.meta.url), 'utf8'
+));
+const crushingBlow = readTalent('crushing-blow');
+const mightyShot = readTalent('mighty-shot');
+
+const damageCases = [
+  ['neither talent', [], 0, 0],
+  ['Crushing Blow only', [crushingBlow], 2, 0],
+  ['Mighty Shot only', [mightyShot], 0, 2],
+  ['both talents', [crushingBlow, mightyShot], 2, 2]
+];
 
 describe('Talent Damage Bonuses', () => {
 
@@ -42,72 +58,64 @@ describe('Talent Damage Bonuses', () => {
     });
   });
 
+  describe('CombatHelper.weaponDamageRoll', () => {
+    afterEach(() => jest.restoreAllMocks());
+
+    it.each(damageCases)('rolls melee and ranged damage with %s', async (_label, items, melee, ranged) => {
+      const actor = { system: { characteristics: { str: { mod: 4 } } }, items };
+      const damageOptions = { targetToken: null, attackResult: { roll: 50, targetNumber: 50 } };
+      jest.spyOn(foundry.applications.api.DialogV2, 'wait').mockImplementation(({ buttons }) =>
+        buttons[0].callback(null, null, { element: { querySelector: () => ({ value: '' }) } })
+      );
+      jest.spyOn(FoundryAdapter, 'createChatMessage').mockResolvedValue({});
+      const roll = jest.spyOn(globalThis, 'Roll').mockClear().mockImplementation(formula => ({
+        evaluate: async () => ({ formula, total: 5, dice: [] })
+      }));
+
+      await CombatHelper.weaponDamageRoll(actor, { name: 'Sword', system: { dmg: '1d10', class: 'Melee' } }, damageOptions);
+      await CombatHelper.weaponDamageRoll(actor, { name: 'Bolter', system: { dmg: '1d10', class: 'Basic' } }, damageOptions);
+      await CombatHelper.weaponDamageRoll(actor, { name: 'Flamer', system: { dmg: '1d10', class: 'Basic' } }, { isFlamerAttack: true });
+
+      const meleeFormula = melee ? `1d10 + 4 + ${melee}` : '1d10 + 4';
+      const rangedFormula = ranged ? `1d10 + ${ranged}` : '1d10';
+      expect(roll.mock.calls).toEqual([[meleeFormula], [rangedFormula], [rangedFormula]]);
+    });
+  });
+
   describe('CombatHelper.getWeaponDamageBonus', () => {
-    it('returns 2 for melee when actor has Crushing Blow', () => {
-      const actor = {
-        system: { modifiers: [] },
-        effects: [],
-        items: [{
-          type: 'talent',
-          name: 'Crushing Blow',
-          system: {
-            modifiers: [{
-              name: 'Crushing Blow',
-              modifier: 2,
-              effectType: 'weapon-damage',
-              enabled: true
-            }]
-          }
-        }]
-      };
-      expect(CombatHelper.getWeaponDamageBonus(actor, true)).toBe(2);
+    it('scopes existing talent modifiers on load and preserves custom modifiers', () => {
+      const items = structuredClone([crushingBlow, mightyShot]);
+      for (const item of items) {
+        const [modifier] = item.system.modifiers;
+        delete modifier.valueAffected;
+        modifier.name = 'Renamed bonus';
+        delete item.system.compendiumId;
+        DeathwatchTalent.migrateData(item.system);
+        DeathwatchTalent.migrateData(item.system);
+      }
+      const customBonus = { effectType: 'weapon-damage', modifier: 1 };
+      items[0].system.modifiers.push(customBonus);
+      DeathwatchTalent.migrateData(items[0].system);
+      expect(customBonus.valueAffected).toBeUndefined();
+      const actor = { system: { modifiers: [] }, items };
+      expect(CombatHelper.getWeaponDamageBonus(actor, true)).toBe(3);
+      expect(CombatHelper.getWeaponDamageBonus(actor, false)).toBe(3);
     });
 
-    it('returns 2 for ranged when actor has Mighty Shot', () => {
+    it('keeps unrestricted damage modifiers eligible for both attack types', () => {
       const actor = {
-        system: { modifiers: [] },
-        effects: [],
-        items: [{
-          type: 'talent',
-          name: 'Mighty Shot',
-          system: {
-            modifiers: [{
-              name: 'Mighty Shot',
-              modifier: 2,
-              effectType: 'weapon-damage',
-              enabled: true
-            }]
-          }
-        }]
-      };
-      expect(CombatHelper.getWeaponDamageBonus(actor, false)).toBe(2);
-    });
-
-    it('returns 0 when actor has no weapon-damage modifiers', () => {
-      const actor = {
-        system: { modifiers: [] },
-        effects: [],
+        system: { modifiers: [{ effectType: 'weapon-damage', modifier: 1 }] },
         items: []
       };
-      expect(CombatHelper.getWeaponDamageBonus(actor, true)).toBe(0);
+      expect(CombatHelper.getWeaponDamageBonus(actor, true)).toBe(1);
+      expect(CombatHelper.getWeaponDamageBonus(actor, false)).toBe(1);
     });
 
     it('adds Hunter of Aliens damage only to melee attacks against xenos', () => {
       const actor = {
         system: { modifiers: [] },
         effects: [],
-        items: [{
-          type: 'talent',
-          name: 'Crushing Blow',
-          system: {
-            modifiers: [{
-              name: 'Crushing Blow',
-              modifier: 2,
-              effectType: 'weapon-damage',
-              enabled: true
-            }]
-          }
-        }, {
+        items: [crushingBlow, {
           type: 'talent',
           name: 'Hunter of Aliens',
           system: {
@@ -123,7 +131,7 @@ describe('Talent Damage Bonuses', () => {
       };
       const xenos = { system: { classification: 'xenos' } };
       expect(CombatHelper.getWeaponDamageBonus(actor, true, xenos)).toBe(4);
-      expect(CombatHelper.getWeaponDamageBonus(actor, false, xenos)).toBe(2);
+      expect(CombatHelper.getWeaponDamageBonus(actor, false, xenos)).toBe(0);
       expect(CombatHelper.getWeaponDamageBonus(actor, true, { system: { classification: 'human' } })).toBe(2);
       expect(CombatHelper.getWeaponDamageBonus(actor, true, { system: { classification: 'chaos' } })).toBe(2);
       expect(CombatHelper.getWeaponDamageBonus(actor, true)).toBe(2);
