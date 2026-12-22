@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { jest } from '@jest/globals';
 import { RangedCombatHelper } from '../../src/module/helpers/combat/ranged-combat.mjs';
 import { CombatHelper } from '../../src/module/helpers/combat/combat.mjs';
@@ -124,6 +125,51 @@ describe('Ranged Combat with Preset Options', () => {
       chat.mockRestore();
       tokens.mockRestore();
     }
+  });
+
+  describe.each([
+    ['without a Fire Selector', []],
+    ['with a Fire Selector', [{ id: 'selector' }]]
+  ])('sight bonuses %s', (_setup, selectorUpgrades) => {
+    const readSight = key => JSON.parse(readFileSync(
+      new URL(`../../src/packs-source/weapon-upgrades/${key}.json`, import.meta.url), 'utf8'
+    ));
+    const redDot = readSight('red-dot-laser-sight');
+    const motionPredictor = readSight('motion-predictor');
+
+    it.each([
+      ['single shot', 0, 'S/3/6', 8, 1, 50, 40],
+      ['semi-auto', 1, 'S/3/6', 8, 3, 50, 60],
+      ['full-auto', 2, 'S/3/6', 8, 6, 60, 70],
+      ['semi-auto firing the last round', 1, 'S/1/6', 1, 1, 50, 60],
+      ['full-auto firing the last round', 2, 'S/3/1', 1, 1, 60, 70]
+    ])('use the selected mode for %s', async (_mode, rofOption, rof, capacity, rounds, redDotTarget, motionTarget) => {
+      const chat = jest.spyOn(CombatHelper, 'createAttackChatMessage').mockResolvedValue();
+      const tokens = jest.spyOn(CombatHelper, 'getAttackTokens').mockReturnValue({});
+      const originalRoll = global.Roll;
+      global.Roll = jest.fn(() => ({ evaluate: async () => ({ total: 30 }) }));
+
+      try {
+        for (const [sight, targetNumber] of [[redDot, redDotTarget], [motionPredictor, motionTarget]]) {
+          const { actor, weapon, kraken } = setupSelectorAttack();
+          kraken.system.capacity.value = capacity;
+          actor.items.set(sight._id, sight);
+          weapon.system.rof = rof;
+          weapon.system.attachedUpgrades = [...selectorUpgrades, { id: sight._id }];
+
+          await RangedCombatHelper.attackDialog(actor, weapon, { skipDialog: true, rof: rofOption });
+
+          expect(chat).toHaveBeenCalledTimes(1);
+          expect(chat.mock.lastCall[5]).toMatchObject({ roundsFired: rounds, attackResult: { targetNumber } });
+          expect(kraken.update).toHaveBeenCalledWith({ 'system.capacity.value': capacity - rounds });
+          chat.mockClear();
+        }
+      } finally {
+        global.Roll = originalRoll;
+        chat.mockRestore();
+        tokens.mockRestore();
+      }
+    });
   });
 
   it.each([

@@ -9,12 +9,16 @@ import { getActorFireSelectorState } from './fire-selector.mjs';
 import { CHARACTERISTICS } from '../constants/characteristic-constants.mjs';
 import { getBlindTestEffect } from '../../data/item/blind.mjs';
 
-function captureSelectorAttack(actor, weapon, ammoId, autoFire, rofParts) {
-  const isSingleShot = CombatDialogHelper.determineRoundsFired(autoFire, rofParts) === 1;
-  const isAutoFire = autoFire !== RATE_OF_FIRE_MODIFIERS.SINGLE;
+function collectRangedAttackModifiers(actor, weapon, autoFire) {
+  const isSingleShot = autoFire === RATE_OF_FIRE_MODIFIERS.SINGLE;
+  const isAutoFire = autoFire === RATE_OF_FIRE_MODIFIERS.SEMI_AUTO || autoFire === RATE_OF_FIRE_MODIFIERS.FULL_AUTO;
+  return WeaponModifierCollector.collectWeaponModifiers(weapon, actor, { isSingleShot, isAutoFire });
+}
+
+function captureSelectorAttack(actor, weapon, ammoId, autoFire) {
   return {
     ammoId,
-    modifiers: WeaponModifierCollector.collectWeaponModifiers(weapon, actor, { isSingleShot, isAutoFire }),
+    modifiers: collectRangedAttackModifiers(actor, weapon, autoFire),
     detonationThreshold: WeaponModifierCollector.collectWeaponModifiers(weapon, actor).prematureDetonation.threshold,
     blast: weapon.system.effectiveBlast ?? 0,
     damage: CombatHelper.captureDamageProfile(actor, weapon)
@@ -309,11 +313,7 @@ export class RangedCombatHelper {
 
     const maxHits = RangedCombatHelper.calculateMaxHits(roundsFired, isTwinLinked);
     const isPointBlank = rangeLabel === "Point Blank";
-    const isSingleShot = roundsFired === 1;
-    const isAutoFire = autoFire !== RATE_OF_FIRE_MODIFIERS.SINGLE;
-
-    const weaponMods = selectorAttack?.modifiers
-      ?? WeaponModifierCollector.collectWeaponModifiers(weapon, actor, { isSingleShot, isAutoFire });
+    const weaponMods = selectorAttack?.modifiers ?? collectRangedAttackModifiers(actor, weapon, autoFire);
     const upgradeBSBonus = weaponMods.characteristic
       .filter(m => m.valueAffected === 'bs')
       .reduce((sum, m) => sum + (parseInt(m.modifier) || 0), 0);
@@ -796,7 +796,7 @@ export class RangedCombatHelper {
                 ui.notifications.warn('The rate of fire changed. Reopen the attack dialog.');
                 return;
               }
-              selectorAttack = captureSelectorAttack(actor, weapon, currentSelector.activeAmmoId, autoFire, rofParts);
+              selectorAttack = captureSelectorAttack(actor, weapon, currentSelector.activeAmmoId, autoFire);
             }
             const currentValidation = CombatDialogHelper.validateWeaponForAttack(weapon, actor);
             if (!currentValidation.valid) {
@@ -885,7 +885,7 @@ export class RangedCombatHelper {
 
     const selector = getActorFireSelectorState(weapon, actor);
     const selectorAttack = selector.enabled
-      ? captureSelectorAttack(actor, weapon, selector.activeAmmoId, autoFire, rofParts)
+      ? captureSelectorAttack(actor, weapon, selector.activeAmmoId, autoFire)
       : undefined;
     const ammoId = selectorAttack?.ammoId ?? weapon.system.loadedAmmo;
     const hitRoll = await new Roll('1d100').evaluate();
