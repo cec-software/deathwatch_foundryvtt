@@ -2,7 +2,7 @@
   "_id": "wpnnecro00000033",
   "name": "Warscythe (Lord Profile)",
   "type": "weapon",
-  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "img": "systems/deathwatch/icons/weapons/warscythe.webp",
   "system": {
     "book": "The Outer Reach",
     "page": "121",

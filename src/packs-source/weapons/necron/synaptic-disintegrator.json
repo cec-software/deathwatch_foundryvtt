@@ -2,7 +2,7 @@
   "_id": "wpnnecro00000016",
   "name": "Synaptic Disintegrator",
   "type": "weapon",
-  "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+  "img": "systems/deathwatch/icons/weapons/synaptic-disintegrator.webp",
   "system": {
     "book": "The Outer Reach",
     "page": "130",

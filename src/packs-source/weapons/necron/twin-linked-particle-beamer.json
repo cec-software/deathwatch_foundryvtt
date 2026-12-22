@@ -2,7 +2,7 @@
   "_id": "wpnnecro00000017",
   "name": "Twin-Linked Particle Beamer",
   "type": "weapon",
-  "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+  "img": "systems/deathwatch/icons/weapons/twin-linked-particle-beamer.webp",
   "system": {
     "book": "The Outer Reach",
     "page": "132",

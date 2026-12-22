@@ -2,7 +2,7 @@
   "_id": "wpnnecro00000011",
   "name": "Voidblade",
   "type": "weapon",
-  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "img": "systems/deathwatch/icons/weapons/voidblade.webp",
   "system": {
     "book": "The Outer Reach",
     "page": "121",

@@ -2,7 +2,7 @@
   "_id": "wpnnecro00000022",
   "name": "Voltaic Staff (Melee)",
   "type": "weapon",
-  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "img": "systems/deathwatch/icons/weapons/voltaic-staff.webp",
   "system": {
     "book": "The Outer Reach",
     "page": "124",

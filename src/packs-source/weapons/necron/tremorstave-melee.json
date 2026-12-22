@@ -2,7 +2,7 @@
   "_id": "wpnnecro00000026",
   "name": "Tremorstave (Melee)",
   "type": "weapon",
-  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "img": "systems/deathwatch/icons/weapons/tremorstave.webp",
   "system": {
     "book": "The Outer Reach",
     "page": "125",
