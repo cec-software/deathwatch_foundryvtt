@@ -2,6 +2,7 @@ import { CombatHelper } from './combat.mjs';
 import { GrenadeHelper } from './grenade-helper.mjs';
 import { PsychicCombatHelper } from './psychic-combat.mjs';
 import { WeaponQualityHelper } from './weapon-quality-helper.mjs';
+import { createUnarmedStrike } from './unarmed-strike.mjs';
 
 /**
  * Unified combat routing system.
@@ -9,6 +10,10 @@ import { WeaponQualityHelper } from './weapon-quality-helper.mjs';
  * handling template weapons, psychic powers, and special weapon qualities.
  */
 export class CombatRouter {
+  static async executeUnarmedStrike(actor) {
+    return this._getHelper('CombatHelper').weaponAttackDialog(actor, createUnarmedStrike(actor));
+  }
+
   static _mocks = null;
 
   /**

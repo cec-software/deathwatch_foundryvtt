@@ -63,6 +63,24 @@ describe('resolveMeleeAttack', () => {
     expect(result.degreesOfSuccess).toBe(2);
   });
 
+  it.each([
+    ['untrained', undefined, 30],
+    ['untrained', false, 50],
+    ['warrior', true, 50],
+    ['master', true, 50]
+  ])('resolves %s unarmed strikes with armed override %s', async (unarmedTier, targetArmed, targetNumber) => {
+    const targetActor = {
+      items: [{ type: 'weapon', system: { equipped: true } }],
+      system: { calculateHitsReceived: () => 1 }
+    };
+    const strike = { ...makeWeapon(), unarmedTier, name: 'Unarmed Strike' };
+    const result = await MeleeCombatHelper.resolveMeleeAttack(
+      makeActor(), strike, baseOptions({ targetActor, targetArmed })
+    );
+    expect(result.targetNumber).toBe(targetNumber);
+    expect(result.modifierParts.includes('-20 Armed Opponent')).toBe(targetNumber === 30);
+  });
+
   it.each([['xenos', 60], ['human', 50], ['chaos', 50], [null, 50]])(
     'applies Hunter of Aliens Weapon Skill against %s with a target number of %i',
     async (classification, targetNumber) => {

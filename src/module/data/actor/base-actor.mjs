@@ -251,6 +251,12 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
       locationToughnessBonus: ignoresArmourAndToughness ? 0 : defenses.locationToughnessBonus,
       unnaturalToughnessMultiplier: defenses.unnaturalToughnessMultiplier, isMeltaRange
     });
+    // Unarmed damage that reaches Toughness can cause Fatigue even without Wounds.
+    const damageAfterArmor = damage - damageResult.effectiveArmor;
+    const gainsFatigue = options.isUnarmed === true && damageAfterArmor > 0
+      && damageAfterArmor >= damageResult.effectiveTB;
+    const fatigueUpdate = gainsFatigue ? { 'system.fatigue.value': (this.fatigue?.value ?? 0) + 1 } : {};
+    const fatigueMessage = gainsFatigue ? '<br>Gains 1 Fatigue.' : '';
 
     if (damageResult.woundsTaken > 0) {
       const currentWounds = this.wounds.value || 0;
@@ -273,7 +279,7 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
       const woundsTaken = reduction > 0 ? newWounds - currentWounds : damageResult.woundsTaken;
 
       options.beforeDamageEffects?.();
-      await FoundryAdapter.updateDocument(actor, { "system.wounds.value": newWounds });
+      await FoundryAdapter.updateDocument(actor, { "system.wounds.value": newWounds, ...fatigueUpdate });
 
       const drainLifeMessage = (hasDrainLife && attackerActor)
         ? `<button class="drain-life-test-btn" data-attacker-id="${attackerActor.id}" data-target-id="${actor.id}">Drain Life: Opposed Willpower Test</button>`
@@ -290,7 +296,7 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
         isCritical ? `${safeActorName} is taking CRITICAL DAMAGE!` : `${safeActorName} takes ${damageResult.woundsTaken} wounds!`
       );
       const messageData = {
-        content: message,
+        content: message + fatigueMessage,
         speaker: FoundryAdapter.getChatSpeaker(actor),
         ...(forceWeaponData && {
           flags: {
@@ -304,12 +310,18 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
       else await FoundryAdapter.createChatMessage(messageData);
     } else {
       const safeActorName = Sanitizer.escape(actor.name);
-      FoundryAdapter.showNotification('info', `${safeActorName}'s armor absorbs all damage!`);
+      if (gainsFatigue) {
+        options.beforeDamageEffects?.();
+        await FoundryAdapter.updateDocument(actor, fatigueUpdate);
+        FoundryAdapter.showNotification('info', `${safeActorName} gains 1 Fatigue.`);
+      } else {
+        FoundryAdapter.showNotification('info', `${safeActorName}'s armor absorbs all damage!`);
+      }
       const message = CombatDialogHelper.buildArmorAbsorbMessage(
         actor.name, location, damage, defenses.armorValue, penetration, damageResult.effectiveTB, coverArmorPoints
       );
       const messageData = {
-        content: message,
+        content: message + fatigueMessage,
         speaker: FoundryAdapter.getChatSpeaker(actor)
       };
       if (options.chatVisibility) await DamageCard.post(messageData, options.chatVisibility);

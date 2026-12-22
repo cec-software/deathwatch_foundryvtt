@@ -24,6 +24,7 @@ export const preloadHandlebarsTemplates = async function () {
     "systems/deathwatch/templates/actor/parts/actor-biography-fields.html",
     "systems/deathwatch/templates/actor/parts/actor-skills.html",
     "systems/deathwatch/templates/actor/parts/actor-items.html",
+    "systems/deathwatch/templates/actor/parts/unarmed-strike.html",
     "systems/deathwatch/templates/actor/parts/actor-psychic-powers.html",
     "systems/deathwatch/templates/actor/parts/actor-effects.html",
     "systems/deathwatch/templates/actor/parts/actor-mental-state.html",
