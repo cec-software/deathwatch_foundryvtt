@@ -54,9 +54,6 @@ Armor:
     TODO: Armor History for Death Is Joy should allow for critical damage modifer.
 
 Cybernetics:
-    TODO: Apply the general cybernetic Toughness Bonus at the struck location during damage resolution. Add +2 after Unnatural Toughness where the general cybernetic protection rule applies. Apply the +2 only once if several implants share that location. Verify mixed implants in the Body and both sides of paired limbs. Bionic Hearts already apply their separate +1 Body Toughness Bonus during wound-based damage. See Core Rulebook pp. 176–178, Tables 5–20 and 5–21, and Living Errata v1.1 p. 3.
-    TODO: Model active Auger Array use as a Half Action requiring concentration. Grant +20 Awareness while scanning and allow the special detection Tech-Use tests described by the auspex. Exceptional arrays allow rerolls on Perception-based tests made using their functions. Equipped state alone previously granted +20 Awareness on unrelated tests. See Core Rulebook pp. 174 and 177.
-    TODO: Verify the above with equipped and unequipped items, ordinary and Exceptional variants, and mixed implants. Existing actor copies may still contain the old pack modifiers. Address those copies when implementing the corresponding automation so a manual bonus and an automatic bonus cannot stack.
 
 Psychic Powers:
     TODO: Add powers from Black Crusade
