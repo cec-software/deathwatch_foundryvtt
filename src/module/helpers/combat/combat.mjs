@@ -122,8 +122,8 @@ export class CombatHelper {
     // Build data attributes (common to all attack types)
     const dataAttributes = {
       'data-actor-id': actor.id,
-      'data-item-id': weapon.id,
-      'data-item-uuid': weapon.uuid,
+      'data-item-id': weapon.id ?? '',
+      'data-item-uuid': weapon.uuid ?? '',
       'data-attack-type': attackType,
       'data-animation-key': Sanitizer.escape(animationKey),
       'data-damage-type': Sanitizer.escape(weapon.system.dmgType || ''),
@@ -173,7 +173,7 @@ export class CombatHelper {
           deathwatch: {
             attackResult: {
               actorUuid: actor.uuid,
-              weaponUuid: weapon.uuid,
+              ...(weapon.unarmedTier ? { unarmedTier: weapon.unarmedTier } : { weaponUuid: weapon.uuid }),
               attackType,
               roll: roll.total,
               targetNumber: attackResult.targetNumber,
@@ -1175,7 +1175,8 @@ export class CombatHelper {
                 degreesOfSuccess, isScatter, isLongOrExtremeRange, isShocking, isToxic, isMeltaRange,
                 charDamageEffect, forceWeaponData, tokenInfo, magnitudeBonusDamage, ignoresNaturalArmour,
                 criticalDamageBonus, coverArmorPoints: coverByLocation.get(hitLocations[i]) ?? 0,
-                weaponQualities: weapon.system.attachedQualities || []
+                weaponQualities: weapon.system.attachedQualities || [],
+                ...(weapon.unarmedTier && { isUnarmed: true })
               }, roll, fury));
             }
 

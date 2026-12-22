@@ -10,6 +10,7 @@ import { ForceChannel } from "../helpers/combat/force-channel.mjs";
 import { MODIFIER_TYPES } from "../helpers/constants/modifier-constants.mjs";
 import { DamageCard } from "../helpers/ui/damage-card.mjs";
 import { DamageCardActions } from "./damage-card-actions.mjs";
+import { createUnarmedStrike } from "../helpers/combat/unarmed-strike.mjs";
 
 /**
  * Handles chat message button event listeners.
@@ -85,7 +86,9 @@ export class ChatButtonHandlers {
       return;
     }
 
-    const weapon = actor.items.find(item => item.uuid === attackResult.weaponUuid && item.type === 'weapon');
+    const weapon = attackResult.unarmedTier
+      ? createUnarmedStrike(actor, attackResult.unarmedTier)
+      : actor.items.find(item => item.uuid === attackResult.weaponUuid && item.type === 'weapon');
     if (!weapon) {
       ui.notifications.warn('The weapon from this attack is no longer available.');
       return;

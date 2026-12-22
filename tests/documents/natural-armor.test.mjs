@@ -274,3 +274,40 @@ describe('Bionic Heart damage mitigation', () => {
     }
   });
 });
+
+describe('Unarmed Strike fatigue', () => {
+  it.each([
+    [6, true, null],
+    [7, false, null],
+    [7, true, { 'system.fatigue.value': 2 }],
+    [8, true, { 'system.wounds.value': 1, 'system.fatigue.value': 2 }]
+  ])('handles %i damage with unarmed flag %s', async (damage, isUnarmed, expectedUpdate) => {
+    const npc = new DeathwatchNPC();
+    npc.wounds = { value: 0, max: 10 };
+    npc.fatigue = { value: 1 };
+    npc.parent = { id: 'target', name: 'Target', items: [], system: npc };
+    jest.spyOn(npc, 'getDefenses').mockReturnValue({
+      armorValue: 2, naturalArmorValue: 0, toughnessBonus: 3,
+      locationToughnessBonus: 0, unnaturalToughnessMultiplier: 1
+    });
+    const update = jest.spyOn(FoundryAdapter, 'updateDocument').mockResolvedValue(undefined);
+    jest.spyOn(FoundryAdapter, 'createChatMessage').mockResolvedValue(undefined);
+    jest.spyOn(FoundryAdapter, 'showNotification').mockImplementation(() => {});
+    const beforeDamageEffects = jest.fn();
+    try {
+      await npc.receiveDamage({
+        damage, isUnarmed, isPrimitive: true, penetration: 0, location: 'Body', beforeDamageEffects
+      });
+      if (expectedUpdate) {
+        expect(update).toHaveBeenCalledTimes(1);
+        expect(update).toHaveBeenCalledWith(npc.parent, expectedUpdate);
+        expect(beforeDamageEffects).toHaveBeenCalledTimes(1);
+      } else {
+        expect(update).not.toHaveBeenCalled();
+        expect(beforeDamageEffects).not.toHaveBeenCalled();
+      }
+    } finally {
+      jest.restoreAllMocks();
+    }
+  });
+});

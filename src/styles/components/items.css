@@ -1,4 +1,31 @@
 /* Items Lists */
+.deathwatch .unarmed-strike {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--dw-spacing-sm);
+  margin-block: var(--dw-spacing-sm);
+  padding: var(--dw-spacing-sm);
+  border: 1px solid var(--dw-color-primary-hover);
+  border-radius: 4px;
+  background: var(--dw-color-bg-tertiary);
+}
+
+.deathwatch .unarmed-strike-icon,
+.deathwatch .unarmed-strike button {
+  color: var(--dw-color-primary-light);
+}
+
+.deathwatch .unarmed-strike-profile {
+  color: var(--dw-color-text-secondary);
+  font-size: var(--dw-font-size-sm);
+}
+
+.deathwatch .unarmed-strike button {
+  border: 1px solid var(--dw-color-primary-hover);
+  padding-inline: var(--dw-spacing-md);
+}
+
 .deathwatch .items-header {
   height: 28px;
   margin: var(--dw-spacing-xs) 0;
