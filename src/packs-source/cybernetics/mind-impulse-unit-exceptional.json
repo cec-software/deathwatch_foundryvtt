@@ -7,7 +7,7 @@
     "book": "Deathwatch Core Rulebook",
     "page": "178",
     "equipped": false,
-    "description": "<p>These devices, also known as sense-links, allow the owner to directly interface with a machine or technological device. MIUs see widespread use among Techmarines.</p><p>Exceptional models include advanced spinal/cortex connectors, wrist connector probes, and possibly mechadendrite connectors for enhanced machine communion.</p><p><strong>Game Effects:</strong> Grants a +10 bonus to communicate with machine spirits. When interfaced with MIU systems, grants a +10 bonus to Tech-Use, Pilot, Drive, Logic, Inquiry, and Ballistic Skill Tests.</p><p><em>Note: Bonuses only apply when directly interfaced with MIU-capable devices/systems. Machine spirit communication bonus applies during communion rituals and interactions with machine spirits.</em></p>",
+    "description": "<p>These devices, also known as sense-links, allow the owner to directly interface with a machine or technological device. MIUs see widespread use among Techmarines.</p><p>Exceptional models include advanced spinal/cortex connectors, wrist connector probes, and possibly mechadendrite connectors for enhanced machine communion.</p><p><strong>Situational Bonuses:</strong> Add +10 in Misc on Tech-Use, Pilot, Drive, Logic, Inquiry, or Ballistic Skill Tests while directly interfaced with the MIU-compatible equipment used for the test.</p><p><strong>Machine-Spirit Communication:</strong> Add +10 in Misc on tests to communicate with a machine spirit.</p>",
     "modifiers": [],
     "req": 15,
     "renown": "Respected",

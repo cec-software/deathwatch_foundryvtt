@@ -7,18 +7,9 @@
     "book": "Deathwatch Core Rulebook",
     "page": "177",
     "equipped": false,
-    "description": "<p>A Space Marine is quite capable of living through the destruction of one of his two hearts. Naturally if this happens, the organ must be replaced. The necessarily lightweight materials of a bionic heart do not provide quite as much shielding as the thick plating of an external bionic, adding only 1 to the Body location's Toughness Bonus.</p><p><strong>Exceptional Craftsmanship:</strong> Can be triggered to pump more rapidly to increase physical capacity, though prolonged operation puts stress on the circulatory system. This provides the Sprint Talent. A Full Move adds metres equal to the character's Agility Bonus, or a Run doubles movement for one Round. Using Sprint on two consecutive Turns causes 1 Fatigue (see page 126).</p><p><em>Foundry:</em> Apply +1 Toughness Bonus when resolving a hit to the Body. Track Sprint using the talent rules.</p>",
-    "modifiers": [
-      {
-        "_id": "mod000000007",
-        "name": "Bionic Heart Body Armor",
-        "modifier": 1,
-        "type": "equipment",
-        "effectType": "armor",
-        "valueAffected": "body",
-        "enabled": false
-      }
-    ],
+    "description": "<p>A Space Marine is quite capable of living through the destruction of one of his two hearts. Naturally if this happens, the organ must be replaced. The necessarily lightweight materials of a bionic heart do not provide quite as much shielding as the thick plating of an external bionic, adding only 1 to the Body location's Toughness Bonus.</p><p><strong>Sprint:</strong> An Exceptional Bionic Heart grants the Sprint Talent (Core Rulebook p. 126). When you use Sprint, add your Agility Bonus in metres to a Full Move or double your Run distance for one Round. Track Sprint use manually and add 1 Fatigue when you use it on two consecutive Turns.</p><p><strong>Foundry:</strong> An equipped Bionic Heart automatically adds +1 Toughness Bonus against Body hits.</p>",
+    "modifiers": [],
+    "bodyToughnessBonus": 1,
     "req": 15,
     "renown": "Respected",
     "replacesCharacteristic": "",

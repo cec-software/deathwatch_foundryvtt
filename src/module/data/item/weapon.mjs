@@ -33,7 +33,7 @@ export default class DeathwatchWeapon extends DeathwatchItemBase {
     schema.attachedUpgrades = new fields.ArrayField(new fields.ObjectField(), { initial: [] });
     schema.doublesStrengthBonus = new fields.BooleanField({ initial: false });
     schema.wt = new fields.NumberField({ initial: 0, min: 0 });
-    // Cybernetic weapon source (e.g., servo-arm uses cybernetic's Str, not character's)
+    // Embedded cybernetic ID or compendium source for weapons with a fixed Strength source.
     schema.cyberneticSource = new fields.StringField({ initial: "", blank: true });
     schema.animationKey = new fields.StringField({
       blank: true,

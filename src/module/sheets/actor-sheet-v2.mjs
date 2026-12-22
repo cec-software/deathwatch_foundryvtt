@@ -1,6 +1,7 @@
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../helpers/effects.mjs";
 import { DWConfig } from "../helpers/config.mjs";
 import { CombatHelper } from "../helpers/combat/combat.mjs";
+import { createUnarmedStrike } from "../helpers/combat/unarmed-strike.mjs";
 import { ModifierHelper } from "../helpers/character/modifiers.mjs";
 import { RollExecutor } from "../helpers/roll-executor.mjs";
 import { SkillHelper } from "../helpers/character/skill-helper.mjs";
@@ -63,6 +64,7 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
       toggleEquip: DeathwatchActorSheetV2._onToggleEquip,
       // Step 4: combat handlers
       weaponAttack: DeathwatchActorSheetV2._onWeaponAttack,
+      unarmedStrike: DeathwatchActorSheetV2._onUnarmedStrike,
       weaponDamage: DeathwatchActorSheetV2._onWeaponDamage,
       weaponUnjam: DeathwatchActorSheetV2._onWeaponUnjam,
       removeAmmo: DeathwatchActorSheetV2._onRemoveAmmo,
@@ -153,6 +155,7 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
     context.editable = this.isEditable;
     context.owner = this.actor.isOwner;
     context.isGM = game.user.isGM;
+    if (context.owner || context.isGM) context.unarmedStrike = createUnarmedStrike(this.actor);
 
     // Provide source data for prose-mirror value attribute
     context.source = this.actor._source.system;
@@ -339,6 +342,12 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
   /* -------------------------------------------- */
   /*  Combat Handlers                             */
   /* -------------------------------------------- */
+
+  static async _onUnarmedStrike() {
+    if (this.actor.isOwner || game.user.isGM) {
+      await game.deathwatch.CombatRouter.executeUnarmedStrike(this.actor);
+    }
+  }
 
   static _onWeaponAttack(event, target) {
     const itemId = target.dataset.itemId || target.closest('[data-item-id]')?.dataset.itemId;

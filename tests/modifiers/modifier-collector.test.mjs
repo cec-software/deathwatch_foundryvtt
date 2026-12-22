@@ -97,6 +97,21 @@ describe('ModifierCollector', () => {
   });
 
   describe('collectItemModifiers', () => {
+    it('ignores obsolete global cybernetic modifiers on older copies and keeps custom modifiers', () => {
+      const items = [{
+        type: 'cybernetic', system: { equipped: true, modifiers: [
+          { _id: 'mod000000002', effectType: 'characteristic', valueAffected: 'ws', modifier: 5, enabled: true },
+          { _id: 'mod000000003', effectType: 'characteristic', valueAffected: 'bs', modifier: 5, enabled: true },
+          { _id: 'custom', effectType: 'characteristic', valueAffected: 'ws', modifier: 3, enabled: true }
+        ] }
+      }, {
+        type: 'cybernetic', system: { equipped: true, modifiers: [
+          { _id: 'mod000000005', effectType: 'skill', valueAffected: 'awareness', modifier: 20, enabled: true }
+        ] }
+      }];
+
+      expect(ModifierCollector.collectItemModifiers(items).map(modifier => modifier._id)).toEqual(['custom']);
+    });
     it('collects modifiers from chapter items without requiring equipped status', () => {
       const items = [
         {

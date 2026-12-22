@@ -1,0 +1,26 @@
+{
+  "_id": "melee0000000017",
+  "name": "Astartes Servo-Harness Arm (Weapon)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/servo-arm.webp",
+  "system": {
+    "book": "Deathwatch Core Rulebook",
+    "page": "177",
+    "class": "Melee",
+    "dmg": "2d10",
+    "dmgType": "Impact",
+    "penetration": "10",
+    "range": "1.5m",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [],
+    "description": "<p>One of the two arms built into an Astartes Servo-Harness. It uses the Techmarine's Weapon Skill and the arm's fixed Strength of 75 with Unnatural Strength (x2), for 2d10+14 Impact damage at Pen 10. The Techmarine may use his Reaction to strike once with one harness weapon.</p><p><strong>Requires:</strong> An equipped Astartes Servo-Harness and the Servo-Harness Integration Talent.</p>",
+    "modifiers": [],
+    "cyberneticSource": "Compendium.deathwatch.cybernetics.Item.cyb000000003"
+  }
+}

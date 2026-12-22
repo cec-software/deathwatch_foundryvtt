@@ -76,3 +76,24 @@ test('keeps the Tyranid and Black Crusade Psychic Scream definitions distinct', 
   expect(tyranid.sourceIdentity).not.toContain(telepathy._id);
   expect(tyranid.proposed).not.toEqual(telepathy.system.description);
 });
+
+test.each([
+  ['astartes-servo-arm-exceptional', 'mod000000001'],
+  ['astartes-servo-harness-exceptional', 'mod000000002'],
+  ['astartes-servo-harness-exceptional', 'mod000000003'],
+  ['auger-array', 'mod000000004'],
+  ['auger-array-exceptional', 'mod000000005'],
+  ['bionic-heart', 'mod000000006'],
+  ['bionic-heart-exceptional', 'mod000000007'],
+  ['bionic-locomotion-exceptional', 'mod000000008']
+])('offers removal of the obsolete modifier from %s (%s)', (path, id) => {
+  const source = packFile(`cybernetics/${path}`);
+  const item = structuredClone(source);
+  item.system.modifiers = [{ _id: id, enabled: true }, { _id: 'custom', enabled: true }];
+  const identity = `Compendium.deathwatch.cybernetics.Item.${source._id}`;
+  const rows = planContentReview([{ item, locator: { actorId: 'fixture', itemId: item._id } }],
+    new Map([[item, { source, identity }]]));
+  const removal = rows.find(row => row.entryId === id);
+  expect(removal).toMatchObject({ path: 'system.modifiers', eligible: true, selected: false });
+  expect(buildContentPatch(item, [removal])).toEqual({ 'system.modifiers': [{ _id: 'custom', enabled: true }] });
+});

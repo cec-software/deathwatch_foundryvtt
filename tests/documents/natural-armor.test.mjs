@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { readFileSync } from 'node:fs';
 import DeathwatchActorBase from '../../src/module/data/actor/base-actor.mjs';
 import DeathwatchNPC from '../../src/module/data/actor/npc.mjs';
 import { FoundryAdapter } from '../../src/module/helpers/foundry-adapter.mjs';
@@ -221,5 +222,92 @@ describe('Trait armour through actor preparation and damage', () => {
     // Worn AP is 11 (8 + 1 + 2), of which 9 remains after penetration.
     expect(npc.wounds.value).toBe(8);
     expect(npc.getArmorValue('Body')).toBe(13);
+  });
+});
+
+describe('Bionic Heart damage mitigation', () => {
+  const legacyArmor = {
+    _id: 'mod000000006', effectType: 'armor', valueAffected: 'body', modifier: 1, enabled: true
+  };
+  function equippedHeart(name) {
+    const file = new URL(`../../src/packs-source/cybernetics/${name}.json`, import.meta.url);
+    const item = JSON.parse(readFileSync(file, 'utf8'));
+    return { ...item, id: 'equipped-heart', _id: 'equipped-heart', system: { ...item.system, equipped: true } };
+  }
+
+  const heart = equippedHeart('bionic-heart');
+  const exceptionalHeart = equippedHeart('bionic-heart-exceptional');
+
+  it.each([
+    ['a Body hit with Unnatural Toughness', [heart], 'Body', {}, 13],
+    ['a Body hit with an Exceptional heart and Felling', [exceptionalHeart], 'Body', { felling: 1 }, 16],
+    ['a Head hit', [heart], 'Head', {}, 14],
+    ['an unequipped heart', [{ ...heart, system: { ...heart.system, equipped: false } }], 'Body', {}, 14],
+    ['multiple equipped hearts', [heart, exceptionalHeart], 'Body', {}, 13],
+    ['a renamed copy with recorded provenance', [{
+      id: 'old-copy', type: 'cybernetic', system: { equipped: true },
+      _stats: { compendiumSource: 'Compendium.deathwatch.cybernetics.Item.cyb000000008' }
+    }], 'Body', {}, 13],
+    ['a legacy copy with its old Armour Points enabled', [{ type: 'cybernetic', system: {
+      equipped: true, modifiers: [legacyArmor]
+    } }], 'Body', { penetration: 0 }, 13],
+    ['a hit that bypasses armour and Toughness', [heart], 'Body', { ignoresArmourAndToughness: true }, 20]
+  ])('handles %s', async (_label, items, location, options, expectedWounds) => {
+    const npc = new DeathwatchNPC();
+    npc.characteristics = { tg: { value: 30, base: 30 } };
+    npc.wounds = { value: 0, base: 30, max: 30 };
+    npc.fatigue = { value: 0 };
+    const unnatural = { type: 'trait', system: { modifiers: [{
+      effectType: 'characteristic-bonus', valueAffected: 'tg', modifier: 'x2', enabled: true
+    }] } };
+    npc.parent = { id: 'npc', name: 'Target', items: [...items, unnatural], system: npc };
+    npc.prepareDerivedData();
+    const update = jest.spyOn(FoundryAdapter, 'updateDocument').mockResolvedValue(undefined);
+    jest.spyOn(FoundryAdapter, 'createChatMessage').mockResolvedValue(undefined);
+    jest.spyOn(FoundryAdapter, 'showNotification').mockImplementation(() => {});
+    try {
+      await npc.receiveDamage({ damage: 20, penetration: 10, location, ...options });
+      expect(npc.getArmorValue(location)).toBe(0);
+      expect(update).toHaveBeenCalledWith(npc.parent, { 'system.wounds.value': expectedWounds });
+    } finally {
+      jest.restoreAllMocks();
+    }
+  });
+});
+
+describe('Unarmed Strike fatigue', () => {
+  it.each([
+    [6, true, null],
+    [7, false, null],
+    [7, true, { 'system.fatigue.value': 2 }],
+    [8, true, { 'system.wounds.value': 1, 'system.fatigue.value': 2 }]
+  ])('handles %i damage with unarmed flag %s', async (damage, isUnarmed, expectedUpdate) => {
+    const npc = new DeathwatchNPC();
+    npc.wounds = { value: 0, max: 10 };
+    npc.fatigue = { value: 1 };
+    npc.parent = { id: 'target', name: 'Target', items: [], system: npc };
+    jest.spyOn(npc, 'getDefenses').mockReturnValue({
+      armorValue: 2, naturalArmorValue: 0, toughnessBonus: 3,
+      locationToughnessBonus: 0, unnaturalToughnessMultiplier: 1
+    });
+    const update = jest.spyOn(FoundryAdapter, 'updateDocument').mockResolvedValue(undefined);
+    jest.spyOn(FoundryAdapter, 'createChatMessage').mockResolvedValue(undefined);
+    jest.spyOn(FoundryAdapter, 'showNotification').mockImplementation(() => {});
+    const beforeDamageEffects = jest.fn();
+    try {
+      await npc.receiveDamage({
+        damage, isUnarmed, isPrimitive: true, penetration: 0, location: 'Body', beforeDamageEffects
+      });
+      if (expectedUpdate) {
+        expect(update).toHaveBeenCalledTimes(1);
+        expect(update).toHaveBeenCalledWith(npc.parent, expectedUpdate);
+        expect(beforeDamageEffects).toHaveBeenCalledTimes(1);
+      } else {
+        expect(update).not.toHaveBeenCalled();
+        expect(beforeDamageEffects).not.toHaveBeenCalled();
+      }
+    } finally {
+      jest.restoreAllMocks();
+    }
   });
 });

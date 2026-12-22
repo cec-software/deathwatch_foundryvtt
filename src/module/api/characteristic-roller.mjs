@@ -69,7 +69,8 @@ export class CharacteristicRoller {
    * @param {number} [options.modifier=0] - Additional modifier to apply
    * @param {string|number} [options.difficulty='Challenging'] - Difficulty name or numeric modifier
    * @param {boolean} [options.skipDialog=false] - If true, roll immediately without showing dialog
-   * @param {boolean} [options.useCybernetic=false] - If true and cybernetic available, use cybernetic value
+   * @param {boolean} [options.useCybernetic=false] - For direct rolls, use the sole equipped characteristic replacement
+   * @param {string} [options.cyberneticId] - Embedded ID of the cybernetic performing a direct test
    * @param {boolean} [options.useNatural=false] - If true, force use of natural characteristic (ignore cybernetics)
    * @returns {Promise<Roll|null>} The rolled result, or null if canceled/failed
    *         On automatic failure, `roll.options.deathwatch.automaticFailure` gives the reason.
@@ -129,6 +130,7 @@ export class CharacteristicRoller {
       difficulty = 'Challenging',
       skipDialog = false,
       useCybernetic = false,
+      cyberneticId,
       useNatural = false
     } = options;
 
@@ -154,13 +156,16 @@ export class CharacteristicRoller {
       let selectedValue = characteristic.value;
       let selectedLabel = label;
 
-      if (hasReplacements && !useNatural) {
-        if (useCybernetic || replacements.length === 1) {
-          // Use first (or only) cybernetic replacement
-          const replacement = replacements[0];
-          selectedValue = replacement.value;
-          selectedLabel = `${label} (${replacement.label})`;
+      if (!useNatural && (cyberneticId || useCybernetic)) {
+        const replacement = cyberneticId
+          ? replacements.find(({ item }) => item.id === cyberneticId)
+          : replacements.length === 1 ? replacements[0] : null;
+        if (!replacement) {
+          ui.notifications.warn(`Select an equipped cybernetic that replaces ${label} for this test.`);
+          return null;
         }
+        selectedValue = replacement.value;
+        selectedLabel = `${label} (${replacement.label})`;
       }
 
       const modifiers = { difficultyModifier, additionalModifier: modifier };

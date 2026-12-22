@@ -53,6 +53,19 @@ describe('Token Action HUD - ActionHandler', () => {
   });
 
   describe('Weapon Categorization', () => {
+    test('offers Unarmed Strike for an owned actor with an empty inventory', async () => {
+      initializeActionHandler({ api: { ActionHandler: class {
+        groupHandler = { addGroup: jest.fn() };
+        addActions = jest.fn();
+      } } });
+      const hud = new LiveActionHandler();
+      hud.actors = [{ ...mockActor, isOwner: true }];
+      await hud.buildSystemActions(['melee-weapons']);
+      expect(hud.addActions).toHaveBeenCalledWith([
+        expect.objectContaining({ name: 'Unarmed Strike', encodedValue: 'unarmed-strike' })
+      ], { id: 'melee-weapons' });
+    });
+
     test('displays the active selector magazine capacity after switching', async () => {
       initializeActionHandler({
         api: { ActionHandler: class {

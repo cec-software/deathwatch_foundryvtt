@@ -6,13 +6,16 @@ import { Validation } from '../../helpers/validation.mjs';
 import { Sanitizer } from '../../helpers/sanitizer.mjs';
 import { SkillLoader } from '../../helpers/character/skill-loader.mjs';
 import { ModifierCollector } from '../../helpers/character/modifier-collector.mjs';
+import { CyberneticHelper } from '../../helpers/cybernetic-helper.mjs';
 import { applyKrootArmourRestriction } from '../../helpers/character/kroot-armour.mjs';
 import { ARMOR_FIELDS_BY_HIT_LOCATION } from '../../helpers/constants/combat-constants.mjs';
 import { isTouchedByTheFates } from '../item/touched-by-the-fates.mjs';
 import { isLegacyBlindedModifier } from '../item/blind.mjs';
 import { DamageCard } from '../../helpers/ui/damage-card.mjs';
+import { recordedContentIdentity } from '../../migrations/content-sources.mjs';
 
 const { fields } = foundry.data;
+const TRUE_GRIT_ID = 'tal00000000261';
 
 /**
  * Base DataModel for all Deathwatch actor types.
@@ -201,14 +204,15 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
   /**
    * Get defensive stats for damage calculation.
    * @param {string} location - Hit location name
-   * @returns {{armorValue: number, naturalArmorValue: number, toughnessBonus: number, unnaturalToughnessMultiplier: number}}
+   * @returns {{armorValue: number, naturalArmorValue: number, toughnessBonus: number, unnaturalToughnessMultiplier: number, locationToughnessBonus: number}}
    */
   getDefenses(location) {
     return {
       armorValue: this.getArmorValue(location),
       naturalArmorValue: this.naturalArmorValue || 0,
       toughnessBonus: this.characteristics?.tg?.baseMod || 0,
-      unnaturalToughnessMultiplier: this.characteristics?.tg?.unnaturalMultiplier || 1
+      unnaturalToughnessMultiplier: this.characteristics?.tg?.unnaturalMultiplier || 1,
+      locationToughnessBonus: location === 'Body' ? CyberneticHelper.getBodyToughnessBonus(this.parent) : 0
     };
   }
 
@@ -244,26 +248,46 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
       damage, penetration, felling, isPrimitive, isRazorSharp, degreesOfSuccess,
       isScatter, isLongOrExtremeRange, armorValue: effectiveArmorValue, coverArmorPoints,
       toughnessBonus: ignoresArmourAndToughness ? 0 : defenses.toughnessBonus,
+      locationToughnessBonus: ignoresArmourAndToughness ? 0 : defenses.locationToughnessBonus,
       unnaturalToughnessMultiplier: defenses.unnaturalToughnessMultiplier, isMeltaRange
     });
+    // Unarmed damage that reaches Toughness can cause Fatigue even without Wounds.
+    const damageAfterArmor = damage - damageResult.effectiveArmor;
+    const gainsFatigue = options.isUnarmed === true && damageAfterArmor > 0
+      && damageAfterArmor >= damageResult.effectiveTB;
+    const fatigueUpdate = gainsFatigue ? { 'system.fatigue.value': (this.fatigue?.value ?? 0) + 1 } : {};
+    const fatigueMessage = gainsFatigue ? '<br>Gains 1 Fatigue.' : '';
 
     if (damageResult.woundsTaken > 0) {
+      const currentWounds = this.wounds.value || 0;
+      const maxWounds = this.wounds.max || 0;
       const { newWounds: baseNewWounds, isCritical, criticalDamage: baseCriticalDamage } = CombatDialogHelper.calculateCriticalDamage(
-        this.wounds.value || 0, damageResult.woundsTaken, this.wounds.max || 0
+        currentWounds, damageResult.woundsTaken, maxWounds
       );
-      const criticalDamage = baseCriticalDamage + (isCritical ? criticalDamageBonus : 0);
-      const newWounds = baseNewWounds + (isCritical ? criticalDamageBonus : 0);
+      const attackBonus = isCritical ? criticalDamageBonus : 0;
+      const hasTrueGrit = isCritical && actor.items && this._getItemsArray().some(item =>
+        item.type === 'talent' && (
+          item.system?.compendiumId === TRUE_GRIT_ID
+          || item._sourceId === TRUE_GRIT_ID
+          || recordedContentIdentity(item) === `Compendium.deathwatch.talents.Item.${TRUE_GRIT_ID}`
+        )
+      );
+      const incomingCriticalDamage = baseCriticalDamage + attackBonus - Math.max(0, currentWounds - maxWounds);
+      const reduction = hasTrueGrit ? incomingCriticalDamage - Math.ceil(incomingCriticalDamage / 2) : 0;
+      const criticalDamage = baseCriticalDamage + attackBonus - reduction;
+      const newWounds = baseNewWounds + attackBonus - reduction;
+      const woundsTaken = reduction > 0 ? newWounds - currentWounds : damageResult.woundsTaken;
 
       options.beforeDamageEffects?.();
-      await FoundryAdapter.updateDocument(actor, { "system.wounds.value": newWounds });
+      await FoundryAdapter.updateDocument(actor, { "system.wounds.value": newWounds, ...fatigueUpdate });
 
       const drainLifeMessage = (hasDrainLife && attackerActor)
         ? `<button class="drain-life-test-btn" data-attacker-id="${attackerActor.id}" data-target-id="${actor.id}">Drain Life: Opposed Willpower Test</button>`
         : '';
       const message = CombatDialogHelper.buildDamageMessage(
-        actor.name, damageResult.woundsTaken, location, damage, defenses.armorValue, penetration,
+        actor.name, woundsTaken, location, damage, defenses.armorValue, penetration,
         damageResult.effectiveArmor, damageResult.effectiveTB, isCritical, criticalDamage, actor.id,
-        damageType, isShocking, isToxic, drainLifeMessage, charDamageEffect, forceWeaponData, tokenInfo, criticalDamageBonus, coverArmorPoints
+        damageType, isShocking, isToxic, drainLifeMessage, charDamageEffect, forceWeaponData, tokenInfo, attackBonus, coverArmorPoints, reduction
       );
 
       const safeActorName = Sanitizer.escape(actor.name);
@@ -272,7 +296,7 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
         isCritical ? `${safeActorName} is taking CRITICAL DAMAGE!` : `${safeActorName} takes ${damageResult.woundsTaken} wounds!`
       );
       const messageData = {
-        content: message,
+        content: message + fatigueMessage,
         speaker: FoundryAdapter.getChatSpeaker(actor),
         ...(forceWeaponData && {
           flags: {
@@ -286,12 +310,18 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
       else await FoundryAdapter.createChatMessage(messageData);
     } else {
       const safeActorName = Sanitizer.escape(actor.name);
-      FoundryAdapter.showNotification('info', `${safeActorName}'s armor absorbs all damage!`);
+      if (gainsFatigue) {
+        options.beforeDamageEffects?.();
+        await FoundryAdapter.updateDocument(actor, fatigueUpdate);
+        FoundryAdapter.showNotification('info', `${safeActorName} gains 1 Fatigue.`);
+      } else {
+        FoundryAdapter.showNotification('info', `${safeActorName}'s armor absorbs all damage!`);
+      }
       const message = CombatDialogHelper.buildArmorAbsorbMessage(
         actor.name, location, damage, defenses.armorValue, penetration, damageResult.effectiveTB, coverArmorPoints
       );
       const messageData = {
-        content: message,
+        content: message + fatigueMessage,
         speaker: FoundryAdapter.getChatSpeaker(actor)
       };
       if (options.chatVisibility) await DamageCard.post(messageData, options.chatVisibility);

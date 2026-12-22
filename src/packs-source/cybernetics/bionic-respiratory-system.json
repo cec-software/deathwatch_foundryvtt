@@ -7,7 +7,7 @@
     "book": "Deathwatch Core Rulebook",
     "page": "178",
     "equipped": false,
-    "description": "<p>Common bionic lungs and implanted respiratory systems mimic the action of human lungs and keep the body supplied with oxygen. Characters with such a system installed gain a +20 bonus to Toughness Tests made to resist airborne toxins and gas weapons.</p>",
+    "description": "<p>Common bionic lungs and implanted respiratory systems mimic the action of human lungs and keep the body supplied with oxygen.</p><p><strong>Situational Bonuses:</strong> Add +20 in Misc on Toughness Tests to resist airborne toxins or gas weapons. If a Toxic chat button presents an eligible test, roll Toughness from the actor sheet, enter the net modifier including the listed penalty and the +20 bonus, and resolve the result manually.</p>",
     "modifiers": [],
     "req": 10,
     "renown": "",

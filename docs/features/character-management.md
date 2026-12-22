@@ -10,9 +10,9 @@
 - XP tracking with automatic rank calculation and spent XP computation
 - Modifier system supporting temporary and permanent adjustments from multiple sources
 - Movement calculation with modifier and restriction support
-- **Cybernetics**: Characteristic replacement system (e.g., servo-arms replace natural Strength with cybernetic Strength)
-  - Weapon-cybernetic linking for automatic strength bonus calculation
-  - Characteristic source selection dialog for tests (natural vs. cybernetic)
+- **Cybernetics**: An equipped servo-arm supplies its fixed Strength when it performs a test or makes a linked weapon attack.
+  - For an arm strike, use the weapon that matches the equipped standalone arm or harness and its craftsmanship.
+  - For a Strength test performed with the arm, select it in the characteristic dialog. The dialog defaults to natural Strength.
   - Exceptional craftsmanship variants with enhanced capabilities
 - **Insanity & Corruption**: Mental state tracking with XP-based recovery
   - Insanity Points (IP) accumulation with threshold-based mechanical penalties

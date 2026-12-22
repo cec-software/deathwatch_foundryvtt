@@ -48,17 +48,14 @@ Roll a characteristic test programmatically from a macro.
   - `modifier` (number): Additional modifier to apply (default: 0)
   - `difficulty` (string|number): Difficulty preset or numeric modifier (default: 'Challenging')
   - `skipDialog` (boolean): If true, roll immediately without dialog (default: false)
-  - `useCybernetic` (boolean): If true and cybernetic available, use cybernetic value (default: false)
-  - `useNatural` (boolean): If true, force use of natural characteristic (default: false)
+  - `useCybernetic` (boolean): For a direct roll, use the sole equipped characteristic replacement (default: false)
+  - `cyberneticId` (string): Embedded item ID of the equipped cybernetic performing a direct test
+  - `useNatural` (boolean): For a direct roll, force use of the natural characteristic (default: false)
 
 **Returns:** `Promise<Roll|null>` - The rolled result, or null if canceled/failed
 
 **Cybernetic Support:**
-If a character has an equipped cybernetic that replaces a characteristic (e.g., servo-arm replaces Strength), the API will:
-- Show a source selector in the dialog (natural vs cybernetic)
-- Use cybernetic automatically if `useCybernetic: true` is set
-- Use natural characteristic if `useNatural: true` is set
-- Default to natural characteristic unless explicitly specified
+The dialog defaults to the natural characteristic and offers equipped replacements. For a direct roll, use `cyberneticId` to identify the implant, or `useCybernetic: true` when exactly one replacement is equipped. A direct roll with neither option uses the natural characteristic. An unavailable or ambiguous cybernetic selection stops the roll and shows a warning.
 
 ---
 
@@ -77,7 +74,7 @@ await game.deathwatch.rollCharacteristic(token.actor.id, 'ag', {
   skipDialog: true
 });
 
-// Force use of servo-arm strength (if equipped)
+// Roll a test performed by the actor's sole equipped Strength cybernetic
 await game.deathwatch.rollCharacteristic(token.actor.id, 'str', {
   useCybernetic: true,
   skipDialog: true
@@ -242,24 +239,14 @@ await game.deathwatch.rollCharacteristic(token.actor.id, 'tg', {
 #### Servo-Arm Strength Test
 
 ```javascript
-// Automatically use servo-arm if equipped, otherwise natural strength
+// Open the source selector for a test performed with a servo-arm.
 const token = canvas.tokens.controlled[0];
 if (!token) {
   ui.notifications.warn('Please select a token first');
   return;
 }
 
-// Check if actor has servo-arm
-const hasServoArm = token.actor.items.find(i => 
-  i.type === 'cybernetic' && 
-  i.system.replacesCharacteristic === 'str' && 
-  i.system.equipped
-);
-
-await game.deathwatch.rollCharacteristic(token.actor.id, 'str', {
-  useCybernetic: hasServoArm ? true : false,
-  skipDialog: true
-});
+await game.deathwatch.rollCharacteristic(token.actor.id, 'str');
 ```
 
 #### Dialog: "Which Skill?"

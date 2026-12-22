@@ -46,6 +46,11 @@ export function createRollHandler(BaseRollHandler, rollExecutor = RollExecutor, 
       const hasPermission =
         game.user.isGM || this.actor.testUserPermission(game.user, 'OWNER');
 
+      if (encodedValue === 'unarmed-strike') {
+        if (hasPermission) await combatRouter.executeUnarmedStrike(this.actor);
+        return;
+      }
+
       if (!hasPermission) {
         // Route through socket - GM will execute
         const socketData = {
@@ -187,6 +192,11 @@ export function initializeRollHandler(coreModule) {
       // Check permissions
       const hasPermission =
         game.user.isGM || this.actor.testUserPermission(game.user, 'OWNER');
+
+      if (encodedValue === 'unarmed-strike') {
+        if (hasPermission) await CombatRouter.executeUnarmedStrike(this.actor);
+        return;
+      }
 
       if (!hasPermission) {
         // Route through socket - GM will execute

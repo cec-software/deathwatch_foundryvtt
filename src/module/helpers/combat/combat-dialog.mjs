@@ -292,6 +292,7 @@ export class CombatDialogHelper {
       coverArmorPoints = 0,
       penetration,
       toughnessBonus = 0,
+      locationToughnessBonus = 0,
       unnaturalToughnessMultiplier = 1,
       felling = 0,
       isPrimitive = false,
@@ -303,7 +304,7 @@ export class CombatDialogHelper {
     } = options;
 
     const effectiveMultiplier = Math.max(1, unnaturalToughnessMultiplier - felling);
-    const effectiveTB = toughnessBonus * effectiveMultiplier;
+    const effectiveTB = toughnessBonus * effectiveMultiplier + locationToughnessBonus;
     let effectivePenetration = penetration;
     if (isRazorSharp && degreesOfSuccess >= 2) {
       effectivePenetration = penetration * 2;
@@ -324,7 +325,7 @@ export class CombatDialogHelper {
     return { newWounds, isCritical, criticalDamage };
   }
 
-  static buildDamageMessage(targetName, woundsTaken, location, damage, armorValue, penetration, effectiveArmor, toughnessBonus, isCritical, criticalDamage, targetId, damageType, isShocking = false, isToxic = false, drainLifeMessage = '', charDamageEffect = null, forceWeaponData = null, tokenInfo = null, criticalDamageBonus = 0, coverArmorPoints = 0) {
+  static buildDamageMessage(targetName, woundsTaken, location, damage, armorValue, penetration, effectiveArmor, toughnessBonus, isCritical, criticalDamage, targetId, damageType, isShocking = false, isToxic = false, drainLifeMessage = '', charDamageEffect = null, forceWeaponData = null, tokenInfo = null, criticalDamageBonus = 0, coverArmorPoints = 0, trueGritReduction = 0) {
     const safeTargetName = Sanitizer.escape(targetName);
     const safeLocation = Sanitizer.escape(location);
     const safeDamageType = Sanitizer.escape(damageType);
@@ -359,8 +360,11 @@ export class CombatDialogHelper {
     
     if (isCritical) {
       message += `<br><strong style="color: darkred; font-size: 1.1em;">☠ CRITICAL DAMAGE: ${criticalDamage} ☠</strong>`;
-      if (criticalDamageBonus > 0) {
-        message += `<br><em style="color: #888; font-size: 0.85em;">(${criticalDamage - criticalDamageBonus} base + ${criticalDamageBonus} talent bonus)</em>`;
+      if (criticalDamageBonus > 0 || trueGritReduction > 0) {
+        const base = criticalDamage - criticalDamageBonus + trueGritReduction;
+        const bonus = criticalDamageBonus > 0 ? ` + ${criticalDamageBonus} talent bonus` : '';
+        const reduction = trueGritReduction > 0 ? ` − ${trueGritReduction} True Grit reduction` : '';
+        message += `<br><em style="color: #888; font-size: 0.85em;">(${base} base${bonus}${reduction})</em>`;
       }
       message += `<br><button class="roll-critical-btn" data-actor-id="${targetId}"${tokenData} data-location="${safeLocation}" data-damage-type="${safeDamageType}" data-critical-damage="${criticalDamage}">Apply Critical Effect</button>`;
     }

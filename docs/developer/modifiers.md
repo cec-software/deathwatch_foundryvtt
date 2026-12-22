@@ -4,6 +4,12 @@
 
 Store manual modifiers and characteristic damage in `actor.system.modifiers`. The actor sheet shows these entries under **Effects → Modifiers**. Foundry Active Effects separately provide status conditions and can contribute to modifier collection.
 
+### Situational Bonuses
+
+Automate a situational bonus only when Foundry can identify the qualifying roll or event from the normal workflow, such as a weapon's link to an equipped servo-arm, or when the player can clearly apply it to a single roll. An equipped item alone does not establish that it was used for the test.
+
+When the player or GM must judge whether a bonus applies, put the amount and trigger under a bold **Situational Bonuses** heading in the item description. Tell the player to enter the bonus in the roll's **Misc** field when it applies. For benefits resolved outside a roll, describe the manual adjustment at the point it applies. Use the item's **Modifiers** section for effects that Foundry can apply within their intended scope.
+
 ---
 
 ## Modifier Schema
@@ -35,6 +41,7 @@ Modifier-bearing documents store entries in `system.modifiers`. The numeric valu
 - `movement-multiplier` — Multiplies the adjusted movement bonus. Multipliers such as Quadruped and Unnatural Speed compound before Half, Full, Charge, and Run are calculated.
 - `movement-restriction` — Sets max movement type (e.g., "half" restricts to Half Action moves)
 - `psychic-test` — Modifier to Focus Power tests
+- `weapon-damage` — Adds weapon damage. Set `valueAffected` to `melee` or `ranged` to restrict the bonus to that attack type. Omit it for a bonus that can apply to either attack type.
 - `no-perils` — Suppresses Perils of the Warp (e.g., Psychic Hood)
 
 ---
@@ -148,14 +155,17 @@ Cybernetics can provide characteristic replacements (e.g., servo-arm replaces na
 - `unnaturalMultiplier` — Unnatural characteristic multiplier (e.g., 2 for Unnatural Strength x2)
 - `replacementLabel` — Display name for UI (e.g., "Servo-Arm")
 - `canBeModified` — Stored on the item. The replacement lookup uses the configured value and multiplier.
+- `bodyToughnessBonus` — An equipped Bionic Heart adds +1 Toughness Bonus on Body hits. Wound-based damage applies the highest equipped value after Unnatural Toughness and Felling. Penetration only reduces Armour Points.
+
+The modifier collector skips the obsolete bundled servo-arm, servo-harness, auger array, bionic locomotion, and heart modifiers on older item copies. The compendium update review can remove the old entries and refresh the descriptions while preserving custom modifiers. Older equipped Bionic Hearts can supply the Body bonus through their source ID or legacy Armour Points entry.
 
 ### Weapon-Cybernetic Linking
 
-A nonempty `weapon.system.cyberneticSource` opts the weapon into cybernetic Strength. The helper takes the first equipped cybernetic that replaces Strength and has a configured value.
+`weapon.system.cyberneticSource` identifies the cybernetic that supplies the weapon's Strength Bonus. It accepts an actor's embedded item ID, a cybernetics compendium UUID, or a legacy bare compendium ID such as `cyb000000001`. Compendium references match the provenance recorded on an actor's copy. If several equipped copies share the same source, set the weapon's reference to the intended embedded item ID.
 
-- The damage roll uses the resulting Strength Bonus when a matching equipped cybernetic exists
-- Example: Servo-arm weapon has `dmg: "2d10"` and `cyberneticSource: "cyb000000001"`
-- When attacking with the weapon, system uses servo-arm's Str 75 (SB 14) instead of character's natural strength
+The linked source must be equipped and supply a fixed Strength. Attack and damage rolls warn and stop when the source is unavailable or ambiguous. Unlinked melee weapons use the actor's Strength Bonus.
+
+The Weapons compendium has separate standalone and harness arm entries in both craftsmanship grades. For harness attacks, use the matching **Astartes Servo-Harness Arm** entry and equip its harness. Each arm has a base profile of `2d10` Impact, Pen 10. The ordinary cybernetic adds 14 and the Exceptional cybernetic adds 16.
 
 ### Characteristic Test Flow
 
@@ -164,7 +174,7 @@ A nonempty `weapon.system.cyberneticSource` opts the weapon into cybernetic Stre
 3. If found, dialog shows source selector:
    - "Natural Strength (40) - Bonus: 4"
    - "Servo-Arm (75, Unnatural x2) - Bonus: 14"
-4. Player selects source, roll proceeds with chosen value
+4. Natural Strength is selected by default. Select the arm when it performs the test. Macros that skip the dialog can pass `cyberneticId`, or use `useCybernetic: true` when exactly one equipped cybernetic replaces the characteristic.
 
 ### Example: Astartes Servo-Arm
 

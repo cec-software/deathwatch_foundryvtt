@@ -1,5 +1,7 @@
 # Compendium Source Authoring
 
+- **Document situational bonuses in the item description when they need player or GM judgment.** Use the item's **Modifiers** section when the normal workflow identifies the qualifying roll or event, or offers a clear one-roll choice. See [situational bonuses](../../docs/developer/modifiers.md#situational-bonuses).
+
 ## Items on actors
 
 - **Start with the shared compendium for reusable items.** Find the equivalent item in its category pack or create the standalone source first. Then embed a copy on the actor and record the source link where the pack tooling supports it. Follow this order for weapons, armour, traits, talents, gear and other items a GM could reasonably use on another actor. An item can qualify even when only one published profile currently uses it.

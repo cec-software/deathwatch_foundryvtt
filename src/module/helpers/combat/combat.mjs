@@ -122,8 +122,8 @@ export class CombatHelper {
     // Build data attributes (common to all attack types)
     const dataAttributes = {
       'data-actor-id': actor.id,
-      'data-item-id': weapon.id,
-      'data-item-uuid': weapon.uuid,
+      'data-item-id': weapon.id ?? '',
+      'data-item-uuid': weapon.uuid ?? '',
       'data-attack-type': attackType,
       'data-animation-key': Sanitizer.escape(animationKey),
       'data-damage-type': Sanitizer.escape(weapon.system.dmgType || ''),
@@ -173,7 +173,7 @@ export class CombatHelper {
           deathwatch: {
             attackResult: {
               actorUuid: actor.uuid,
-              weaponUuid: weapon.uuid,
+              ...(weapon.unarmedTier ? { unarmedTier: weapon.unarmedTier } : { weaponUuid: weapon.uuid }),
               attackType,
               roll: roll.total,
               targetNumber: attackResult.targetNumber,
@@ -443,10 +443,17 @@ export class CombatHelper {
    */
   /* istanbul ignore next */
   static async weaponAttackDialog(actor, weapon, options = {}) {
+    if (weapon.system.cyberneticSource && CyberneticHelper.getWeaponStrengthBonus(actor, weapon) === null) {
+      return this._warnWeaponCybernetic(weapon);
+    }
     const attackType = await this.getWeaponAttackType(weapon);
     if (attackType === 'melee') return MeleeCombatHelper.attackDialog(actor, weapon, options);
     if (attackType === 'flame') return this._flameWeaponRoll(actor, weapon);
     return RangedCombatHelper.attackDialog(actor, weapon, options);
+  }
+
+  static _warnWeaponCybernetic(weapon) {
+    return FoundryAdapter.showNotification('warn', `${weapon.name} requires a single matching equipped cybernetic with a fixed Strength value.`);
   }
 
   /**
@@ -469,7 +476,11 @@ export class CombatHelper {
     const dmgType = weapon.system.dmgType || 'Energy';
     const range = weapon.system.effectiveRange || weapon.system.range || '—';
 
-    const roll = await FoundryAdapter.evaluateRoll(dmg);
+    const damageFormula = CombatDialogHelper.buildDamageFormula({
+      baseDmg: dmg,
+      weaponDamageBonus: this.getWeaponDamageBonus(actor, false)
+    });
+    const roll = await FoundryAdapter.evaluateRoll(damageFormula);
     const safeWeaponName = Sanitizer.escape(weapon.name);
     const flavor = `<strong style="font-size: 1.1em;">\uD83D\uDD25 ${safeWeaponName}</strong><br><strong>Range:</strong> ${range}m | <strong>Damage:</strong> ${roll.total} | <strong>Pen:</strong> ${penetration} | <strong>Type:</strong> ${dmgType}<br><em>No attack roll — all targets in 30° cone must test Agility to dodge. Use \uD83D\uDD25 Flame Attack macro to apply damage per target.</em>`;
 
@@ -789,7 +800,6 @@ export class CombatHelper {
    * - Crushing Blow (+2 melee damage)
    * - Mighty Shot (+2 ranged damage)
    * - Hunter of Aliens (+2 melee damage)
-   * - Scourge of Heretics (+2 melee damage)
    * - Slayer of Daemons (+2 melee damage)
    *
    * @param {Actor} actor - Actor document
@@ -807,8 +817,12 @@ export class CombatHelper {
     const modifiers = ModifierCollector.collectAllModifiers(actor, actor.items);
 
     const classification = targetActor?.system?.classification;
+    const attackType = isMelee ? 'melee' : 'ranged';
     const weaponDamageMods = modifiers.filter(m => {
-      if (m.effectType !== 'weapon-damage' || m.enabled === false) {
+      if (m.effectType !== EFFECT_TYPES.WEAPON_DAMAGE || m.enabled === false) {
+        return false;
+      }
+      if (m.valueAffected && m.valueAffected !== attackType) {
         return false;
       }
       return !m.targetClassification || (isMelee && m.targetClassification === classification);
@@ -896,6 +910,9 @@ export class CombatHelper {
    */
   /* istanbul ignore next */
   static async weaponDamageRoll(actor, weapon, options = {}) {
+    if (weapon.system.cyberneticSource && CyberneticHelper.getWeaponStrengthBonus(actor, weapon) === null) {
+      return this._warnWeaponCybernetic(weapon);
+    }
     const damageProfile = options.attackResult?.damageProfile;
     const dmg = damageProfile?.formula ?? (weapon.system.effectiveDamage || weapon.system.dmg);
     if (!dmg) return ui.notifications.warn("This weapon has no damage value.");
@@ -922,7 +939,11 @@ export class CombatHelper {
       const penetration = weapon.system.effectivePenetration ?? weapon.system.penetration ?? weapon.system.pen ?? 0;
       const damageType = weapon.system.dmgType || 'Energy';
       const range = parseInt(weapon.system.effectiveRange || weapon.system.range) || 20;
-      const damageRoll = await new Roll(dmg).evaluate();
+      const damageFormula = CombatDialogHelper.buildDamageFormula({
+        baseDmg: dmg,
+        weaponDamageBonus: this.getWeaponDamageBonus(actor, false)
+      });
+      const damageRoll = await new Roll(damageFormula).evaluate();
       const damage = damageRoll.total;
       const timestamp = Date.now();
       const safeWeaponName = Sanitizer.escape(weapon.name);
@@ -984,9 +1005,6 @@ export class CombatHelper {
       rangeLabel,
       distance = null
     } = options.attackResult ?? {};
-    // Check if weapon uses cybernetic strength (e.g., servo-arm)
-    const cyberneticStrBonus = CyberneticHelper.getWeaponStrengthBonus(actor, weapon);
-    const strBonus = cyberneticStrBonus !== null ? cyberneticStrBonus : (actor.system.characteristics.str?.mod || 0);
     const recordedTarget = options.attackResult?.targetToken;
     const targetToken = options.targetToken !== undefined
       ? options.targetToken
@@ -1044,6 +1062,11 @@ export class CombatHelper {
         {
           label: "Roll Damage", action: "roll",
           callback: async (event, button, dialog) => {
+            const cyberneticStrBonus = CyberneticHelper.getWeaponStrengthBonus(actor, weapon);
+            if (weapon.system.cyberneticSource && cyberneticStrBonus === null) {
+              return this._warnWeaponCybernetic(weapon);
+            }
+            const strBonus = cyberneticStrBonus ?? actor.system.characteristics[CHARACTERISTICS.STR]?.mod ?? 0;
             const el = dialog.element;
             const attackRollInput = options.attackResult?.roll ?? el.querySelector('#attackRoll').value;
             const targetNumberInput = options.attackResult?.targetNumber ?? el.querySelector('#targetNumber').value;
@@ -1152,7 +1175,8 @@ export class CombatHelper {
                 degreesOfSuccess, isScatter, isLongOrExtremeRange, isShocking, isToxic, isMeltaRange,
                 charDamageEffect, forceWeaponData, tokenInfo, magnitudeBonusDamage, ignoresNaturalArmour,
                 criticalDamageBonus, coverArmorPoints: coverByLocation.get(hitLocations[i]) ?? 0,
-                weaponQualities: weapon.system.attachedQualities || []
+                weaponQualities: weapon.system.attachedQualities || [],
+                ...(weapon.unarmedTier && { isUnarmed: true })
               }, roll, fury));
             }
 

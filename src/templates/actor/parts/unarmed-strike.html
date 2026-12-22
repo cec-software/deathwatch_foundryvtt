@@ -1,0 +1,12 @@
+{{#if unarmedStrike}}
+<div class="unarmed-strike">
+  <i class="fas fa-hand-fist unarmed-strike-icon" aria-hidden="true"></i>
+  <div>
+    <strong>{{unarmedStrike.name}}</strong>
+    <div class="unarmed-strike-profile">
+      {{unarmedStrike.system.dmg}} + SB Impact{{#if unarmedStrike.system.isPrimitive}} · Primitive{{/if}}
+    </div>
+  </div>
+  <button type="button" data-action="unarmedStrike" aria-label="Attack with Unarmed Strike">Attack</button>
+</div>
+{{/if}}
