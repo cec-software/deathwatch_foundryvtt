@@ -11,6 +11,12 @@ Keep migrations safe when Foundry supplies partial data or a document has alread
 - [Weapon DataModel](../../src/module/data/item/weapon.mjs)
 - [Talent DataModel](../../src/module/data/item/talent.mjs)
 
+## Temporary Compatibility Code
+
+Mark temporary runtime fallbacks with `TODO(compat-cleanup)`. Name the legacy data they handle, the upgrade condition that makes removal safe, and any related call sites. Include a target release when one has been decided.
+
+Before removing a fallback, verify that every supported upgrade path converts or excludes the affected data, including worlds that skip releases. For compendium fixes, check existing world, actor, and unlinked token items, including copies without recorded provenance. A rebuilt pack or a completed optional GM review can still leave legacy copies behind.
+
 ## Compendium Item Updates
 
 The GM can open **Compendium Item Updates** in system settings. During `ready`, the system checks `deathwatch.lastReviewedSystemVersion` and offers a package review when the installed version is newer or has never been reviewed. A clean scan with no proposed changes or read issues records the version immediately. The GM can also review copies of an original world item from its sidebar context menu.

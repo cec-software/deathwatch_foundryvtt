@@ -7,18 +7,8 @@
     "book": "Deathwatch Core Rulebook",
     "page": "178",
     "equipped": false,
-    "description": "<p>Common locomotion bionics (legs, etc.) must be fully integrated into the spine and nervous system to function properly. Exceptional versions of these systems provide enhanced mobility and performance.</p><p><strong>Exceptional Craftsmanship:</strong> Grants the Sprint Talent. A Full Move adds metres equal to the character's Agility Bonus, or a Run doubles movement for one Round. Using Sprint on two consecutive Turns causes 1 Fatigue (see page 126). In addition, adds a +20 bonus to Tests made to jump or leap.</p><p><em>Foundry:</em> Apply the +20 only to jump or leap tests. Track Sprint using the talent rules.</p>",
-    "modifiers": [
-      {
-        "_id": "mod000000008",
-        "name": "Bionic Locomotion Jump/Leap Bonus",
-        "modifier": 20,
-        "type": "equipment",
-        "effectType": "skill",
-        "valueAffected": "athletics",
-        "enabled": false
-      }
-    ],
+    "description": "<p>Common locomotion bionics (legs, etc.) must be fully integrated into the spine and nervous system to function properly. Exceptional versions of these systems provide enhanced mobility and performance.</p><p><strong>Exceptional Craftsmanship:</strong> Grants the Sprint Talent. A Full Move adds metres equal to the character's Agility Bonus, or a Run doubles movement for one Round. Using Sprint on two consecutive Turns causes 1 Fatigue (see page 126). In addition, adds a +20 bonus to Tests made to jump or leap.</p><p><strong>Situational Bonuses:</strong> Add +20 in Misc on tests to jump or leap. Track Sprint using the talent rules.</p>",
+    "modifiers": [],
     "req": 15,
     "renown": "Respected",
     "replacesCharacteristic": "",

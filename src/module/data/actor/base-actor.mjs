@@ -6,6 +6,7 @@ import { Validation } from '../../helpers/validation.mjs';
 import { Sanitizer } from '../../helpers/sanitizer.mjs';
 import { SkillLoader } from '../../helpers/character/skill-loader.mjs';
 import { ModifierCollector } from '../../helpers/character/modifier-collector.mjs';
+import { CyberneticHelper } from '../../helpers/cybernetic-helper.mjs';
 import { applyKrootArmourRestriction } from '../../helpers/character/kroot-armour.mjs';
 import { ARMOR_FIELDS_BY_HIT_LOCATION } from '../../helpers/constants/combat-constants.mjs';
 import { isTouchedByTheFates } from '../item/touched-by-the-fates.mjs';
@@ -201,14 +202,15 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
   /**
    * Get defensive stats for damage calculation.
    * @param {string} location - Hit location name
-   * @returns {{armorValue: number, naturalArmorValue: number, toughnessBonus: number, unnaturalToughnessMultiplier: number}}
+   * @returns {{armorValue: number, naturalArmorValue: number, toughnessBonus: number, unnaturalToughnessMultiplier: number, locationToughnessBonus: number}}
    */
   getDefenses(location) {
     return {
       armorValue: this.getArmorValue(location),
       naturalArmorValue: this.naturalArmorValue || 0,
       toughnessBonus: this.characteristics?.tg?.baseMod || 0,
-      unnaturalToughnessMultiplier: this.characteristics?.tg?.unnaturalMultiplier || 1
+      unnaturalToughnessMultiplier: this.characteristics?.tg?.unnaturalMultiplier || 1,
+      locationToughnessBonus: location === 'Body' ? CyberneticHelper.getBodyToughnessBonus(this.parent) : 0
     };
   }
 
@@ -244,6 +246,7 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
       damage, penetration, felling, isPrimitive, isRazorSharp, degreesOfSuccess,
       isScatter, isLongOrExtremeRange, armorValue: effectiveArmorValue, coverArmorPoints,
       toughnessBonus: ignoresArmourAndToughness ? 0 : defenses.toughnessBonus,
+      locationToughnessBonus: ignoresArmourAndToughness ? 0 : defenses.locationToughnessBonus,
       unnaturalToughnessMultiplier: defenses.unnaturalToughnessMultiplier, isMeltaRange
     });
 

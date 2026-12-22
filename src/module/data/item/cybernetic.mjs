@@ -20,6 +20,7 @@ export default class DeathwatchCybernetic extends DeathwatchItemBase {
     schema.unnaturalMultiplier = new fields.NumberField({ initial: 1, min: 1, integer: true });
     schema.replacementLabel = new fields.StringField({ initial: "", blank: true });
     schema.canBeModified = new fields.BooleanField({ initial: true });
+    schema.bodyToughnessBonus = new fields.NumberField({ initial: 0, min: 0, integer: true });
 
     return schema;
   }

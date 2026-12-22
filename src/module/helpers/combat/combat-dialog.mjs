@@ -292,6 +292,7 @@ export class CombatDialogHelper {
       coverArmorPoints = 0,
       penetration,
       toughnessBonus = 0,
+      locationToughnessBonus = 0,
       unnaturalToughnessMultiplier = 1,
       felling = 0,
       isPrimitive = false,
@@ -303,7 +304,7 @@ export class CombatDialogHelper {
     } = options;
 
     const effectiveMultiplier = Math.max(1, unnaturalToughnessMultiplier - felling);
-    const effectiveTB = toughnessBonus * effectiveMultiplier;
+    const effectiveTB = toughnessBonus * effectiveMultiplier + locationToughnessBonus;
     let effectivePenetration = penetration;
     if (isRazorSharp && degreesOfSuccess >= 2) {
       effectivePenetration = penetration * 2;

@@ -1,6 +1,7 @@
 import { Logger } from "../logger.mjs";
 import { ARMOR_FIELDS_BY_HIT_LOCATION, CHARACTERISTIC_CONSTANTS } from "../constants/index.mjs";
 import { isLegacyBlindedModifier, isLegacyBlindTraitModifier } from "../../data/item/blind.mjs";
+import { CyberneticHelper } from '../cybernetic-helper.mjs';
 
 /**
  * Collects and applies modifiers from various sources to actor characteristics, skills, and attributes.
@@ -122,7 +123,8 @@ export class ModifierCollector {
       if (item.system.modifiers) {
         Logger.category('CHARACTER.MODIFIERS').debug(`  Found ${item.system.modifiers.length} modifiers on ${item.name}`);
         for (const mod of item.system.modifiers) {
-          if (mod.enabled !== false && !(item.type === 'trait' && isLegacyBlindTraitModifier(mod))) {
+          if (mod.enabled !== false && !CyberneticHelper.isObsoleteModifier(item, mod)
+            && !(item.type === 'trait' && isLegacyBlindTraitModifier(mod))) {
             modifiers.push({ ...mod, source: item.name, sourceItemType: item.type, sourceItemId: item.id ?? item._id });
           }
         }

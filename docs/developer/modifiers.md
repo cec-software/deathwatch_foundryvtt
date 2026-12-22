@@ -4,6 +4,12 @@
 
 Store manual modifiers and characteristic damage in `actor.system.modifiers`. The actor sheet shows these entries under **Effects → Modifiers**. Foundry Active Effects separately provide status conditions and can contribute to modifier collection.
 
+### Situational Bonuses
+
+Automate a situational bonus only when Foundry can identify the qualifying roll or event from the normal workflow, such as a weapon's link to an equipped servo-arm, or when the player can clearly apply it to a single roll. An equipped item alone does not establish that it was used for the test.
+
+When the player or GM must judge whether a bonus applies, put the amount and trigger under a bold **Situational Bonuses** heading in the item description. Tell the player to enter the bonus in the roll's **Misc** field when it applies. For benefits resolved outside a roll, describe the manual adjustment at the point it applies. Use the item's **Modifiers** section for effects that Foundry can apply within their intended scope.
+
 ---
 
 ## Modifier Schema
@@ -148,6 +154,9 @@ Cybernetics can provide characteristic replacements (e.g., servo-arm replaces na
 - `unnaturalMultiplier` — Unnatural characteristic multiplier (e.g., 2 for Unnatural Strength x2)
 - `replacementLabel` — Display name for UI (e.g., "Servo-Arm")
 - `canBeModified` — Stored on the item. The replacement lookup uses the configured value and multiplier.
+- `bodyToughnessBonus` — An equipped Bionic Heart adds +1 Toughness Bonus on Body hits. Wound-based damage applies the highest equipped value after Unnatural Toughness and Felling. Penetration only reduces Armour Points.
+
+The modifier collector skips the obsolete bundled servo-arm, servo-harness, auger array, bionic locomotion, and heart modifiers on older item copies. The compendium update review can remove the old entries and refresh the descriptions while preserving custom modifiers. Older equipped Bionic Hearts can supply the Body bonus through their source ID or legacy Armour Points entry.
 
 ### Weapon-Cybernetic Linking
 
