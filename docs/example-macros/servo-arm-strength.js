@@ -1,8 +1,7 @@
 /**
  * Servo-Arm Strength Test
  *
- * Rolls a Strength test using servo-arm if equipped, otherwise natural strength.
- * Great for macros where you want to automatically use cybernetic strength.
+ * Use when an equipped servo-arm performs a Strength test.
  */
 
 const token = canvas.tokens.controlled[0];
@@ -11,18 +10,21 @@ if (!token) {
   return;
 }
 
-// Check if actor has equipped servo-arm or other strength cybernetic
-const hasStrengthCybernetic = token.actor.items.find(i =>
+const strengthCybernetics = token.actor.items.filter(i =>
   i.type === 'cybernetic' &&
   i.system.replacesCharacteristic === 'str' &&
-  i.system.equipped
+  i.system.equipped &&
+  i.system.replacementValue
 );
 
-if (hasStrengthCybernetic) {
-  ui.notifications.info(`Using ${hasStrengthCybernetic.name} for Strength test`);
+if (strengthCybernetics.length === 0) {
+  ui.notifications.warn('Equip a Strength cybernetic to use this macro');
+  return;
 }
 
-await game.deathwatch.rollCharacteristic(token.actor.id, 'str', {
-  useCybernetic: hasStrengthCybernetic ? true : false,
+const [cybernetic] = strengthCybernetics;
+const options = strengthCybernetics.length === 1 ? {
+  cyberneticId: cybernetic.id,
   skipDialog: true
-});
+} : {};
+await game.deathwatch.rollCharacteristic(token.actor.id, 'str', options);

@@ -1,9 +1,92 @@
 import { jest } from '@jest/globals';
+import { readFileSync } from 'node:fs';
 import { CombatHelper } from '../../src/module/helpers/combat/combat.mjs';
 import { FoundryAdapter } from '../../src/module/helpers/foundry-adapter.mjs';
 import { RANGE_MODIFIERS, AIM_MODIFIERS, RATE_OF_FIRE_MODIFIERS, COMBAT_PENALTIES } from "../../src/module/helpers/constants/index.mjs";
 
 describe('CombatHelper', () => {
+  describe('servo-arm damage', () => {
+    const packSource = path => JSON.parse(readFileSync(new URL(`../../src/packs-source/${path}.json`, import.meta.url), 'utf8'));
+    const weaponSource = name => packSource(`weapons/imperial/melee/${name}`);
+    const cyberneticCopy = name => {
+      const source = packSource(`cybernetics/astartes-${name}`);
+      return {
+        ...source, id: `actor-${name}`,
+        _stats: { compendiumSource: `Compendium.deathwatch.cybernetics.Item.${source._id}` },
+        system: { ...source.system, equipped: true }
+      };
+    };
+    const makeActor = items => ({ items, system: { characteristics: { str: { mod: 7 }, ws: { value: 60 } } } });
+    const damageOptions = { targetToken: null, attackResult: { roll: 60, targetNumber: 60 } };
+    const submitDamage = ({ buttons }) => buttons[0].callback(null, null, {
+      element: { querySelector: () => ({ value: '' }) }
+    });
+
+    afterEach(() => {
+      foundry.applications.api.DialogV2.wait.mockReset().mockResolvedValue(null);
+      globalThis.Roll.mockReset();
+      jest.restoreAllMocks();
+    });
+
+    it.each([
+      ['servo-arm-astartes', 'servo-arm', 'servo-arm-exceptional', '2d10 + 14'],
+      ['servo-arm-astartes-exceptional', 'servo-arm-exceptional', 'servo-arm', '2d10 + 16'],
+      ['servo-harness-arm-astartes', 'servo-harness', 'servo-harness-exceptional', '2d10 + 14'],
+      ['servo-harness-arm-astartes-exceptional', 'servo-harness-exceptional', 'servo-harness', '2d10 + 16']
+    ])('rolls %s damage from its actor copy in either inventory order', async (weaponName, sourceName, otherName, formula) => {
+      const weapon = weaponSource(weaponName);
+      const source = cyberneticCopy(sourceName);
+      const other = cyberneticCopy(otherName);
+      const dialog = jest.spyOn(foundry.applications.api.DialogV2, 'wait').mockImplementation(submitDamage);
+      const chat = jest.spyOn(FoundryAdapter, 'createChatMessage').mockResolvedValue({});
+      const roll = jest.spyOn(globalThis, 'Roll').mockImplementation(formula => ({
+        evaluate: async () => ({ formula, total: 20, dice: [] })
+      }));
+
+      await CombatHelper.weaponDamageRoll(makeActor([other, source]), weapon, damageOptions);
+      await CombatHelper.weaponDamageRoll(makeActor([source, other]), weapon, damageOptions);
+
+      expect(dialog).toHaveBeenCalledTimes(2);
+      expect(roll.mock.calls).toEqual([[formula], [formula]]);
+      expect(chat.mock.calls.map(([data]) => data.content)).toEqual([
+        expect.stringContaining('Pen 10 · Impact'), expect.stringContaining('Pen 10 · Impact')
+      ]);
+    });
+
+    it.each(['missing', 'unequipped'])('blocks attack and damage when the source is %s', async state => {
+      const weapon = weaponSource('servo-arm-astartes');
+      const source = cyberneticCopy('servo-arm');
+      source.system.equipped = false;
+      const items = [cyberneticCopy('servo-arm-exceptional')];
+      if (state === 'unequipped') items.push(source);
+      const actor = makeActor(items);
+      const notify = jest.spyOn(FoundryAdapter, 'showNotification').mockImplementation(() => {});
+      const dialog = jest.spyOn(foundry.applications.api.DialogV2, 'wait');
+
+      await CombatHelper.weaponAttackDialog(actor, weapon);
+      await CombatHelper.weaponDamageRoll(actor, weapon, damageOptions);
+
+      expect(dialog).not.toHaveBeenCalled();
+      expect(notify.mock.calls).toEqual([
+        ['warn', expect.stringContaining('cybernetic')], ['warn', expect.stringContaining('cybernetic')]
+      ]);
+    });
+
+    it('rechecks the source when the damage dialog is submitted', async () => {
+      const source = cyberneticCopy('servo-arm');
+      const dialog = jest.spyOn(foundry.applications.api.DialogV2, 'wait').mockResolvedValue(null);
+      const notify = jest.spyOn(FoundryAdapter, 'showNotification').mockImplementation(() => {});
+      const roll = jest.spyOn(globalThis, 'Roll');
+
+      await CombatHelper.weaponDamageRoll(makeActor([source]), weaponSource('servo-arm-astartes'), damageOptions);
+      source.system.equipped = false;
+      await submitDamage(dialog.mock.calls[0][0]);
+
+      expect(roll).not.toHaveBeenCalled();
+      expect(notify).toHaveBeenCalledWith('warn', expect.stringContaining('cybernetic'));
+    });
+  });
+
   it('stores a serializable attack result on the attack message', async () => {
     const createMessage = jest.spyOn(FoundryAdapter, 'createChatMessage').mockResolvedValue({});
     try {

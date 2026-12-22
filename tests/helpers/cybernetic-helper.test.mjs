@@ -141,7 +141,7 @@ describe('CyberneticHelper', () => {
       expect(bonus).toBeNull();
     });
 
-    it('should return strength bonus from any equipped strength cybernetic', () => {
+    it('matches the embedded cybernetic referenced by the weapon', () => {
       const servoArm = {
         id: 'cyb1',
         type: 'cybernetic',
@@ -155,7 +155,7 @@ describe('CyberneticHelper', () => {
 
       const weapon = {
         system: {
-          cyberneticSource: 'any-value' // Just needs to be truthy
+          cyberneticSource: servoArm.id
         }
       };
 
@@ -181,7 +181,7 @@ describe('CyberneticHelper', () => {
 
       const weapon = {
         system: {
-          cyberneticSource: 'any-value'
+          cyberneticSource: servoArm.id
         }
       };
 
@@ -207,7 +207,7 @@ describe('CyberneticHelper', () => {
 
       const weapon = {
         system: {
-          cyberneticSource: 'any-value'
+          cyberneticSource: bionicEye.id
         }
       };
 
@@ -217,6 +217,29 @@ describe('CyberneticHelper', () => {
 
       const bonus = CyberneticHelper.getWeaponStrengthBonus(actor, weapon);
       expect(bonus).toBeNull();
+    });
+
+    it('requires an embedded ID when multiple equipped copies share a compendium source', () => {
+      const arm = {
+        id: 'arm-a', type: 'cybernetic',
+        flags: { core: { sourceId: 'Compendium.deathwatch.cybernetics.cyb000000001' } },
+        system: { equipped: true, replacesCharacteristic: 'str', replacementValue: 75, unnaturalMultiplier: 2 }
+      };
+      const otherArm = { ...arm, id: 'arm-b', system: { ...arm.system, replacementValue: 85 } };
+      const actor = { items: [arm, otherArm] };
+
+      expect(CyberneticHelper.getWeaponStrengthBonus(actor, { system: { cyberneticSource: 'cyb000000001' } })).toBeNull();
+      expect(CyberneticHelper.getWeaponStrengthBonus(actor, { system: { cyberneticSource: 'arm-b' } })).toBe(16);
+    });
+
+    it('matches a legacy bare compendium source on an embedded copy', () => {
+      const arm = {
+        id: 'arm-a', _sourceId: 'cyb000000001', type: 'cybernetic',
+        system: { equipped: true, replacesCharacteristic: 'str', replacementValue: 75, unnaturalMultiplier: 2 }
+      };
+      const weapon = { system: { cyberneticSource: 'cyb000000001' } };
+
+      expect(CyberneticHelper.getWeaponStrengthBonus({ items: [arm] }, weapon)).toBe(14);
     });
   });
 

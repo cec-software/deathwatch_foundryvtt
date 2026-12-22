@@ -201,6 +201,27 @@ describe('CharacteristicRoller', () => {
 
       expect(mockRoll.evaluate).toHaveBeenCalled();
       expect(result).toBe(mockRoll);
+      expect(mockRoll.toMessage.mock.calls[0][0].flavor).toContain('Target: 40');
+    });
+
+    it('uses the explicitly selected arm when several are equipped', async () => {
+      mockActor.items = [mockCybernetic, {
+        ...mockCybernetic, id: 'cyb002',
+        system: { ...mockCybernetic.system, replacementValue: 85 }
+      }];
+
+      await CharacteristicRoller.rollCharacteristic('actor123', 'str', { cyberneticId: 'cyb002', skipDialog: true });
+
+      expect(mockRoll.toMessage.mock.calls[0][0].flavor).toContain('Target: 85');
+    });
+
+    it('asks for a specific arm when a macro opts in with several equipped', async () => {
+      mockActor.items = [mockCybernetic, { ...mockCybernetic, id: 'cyb002' }];
+
+      const result = await CharacteristicRoller.rollCharacteristic('actor123', 'str', { useCybernetic: true, skipDialog: true });
+
+      expect(result).toBeNull();
+      expect(mockRoll.evaluate).not.toHaveBeenCalled();
     });
   });
 

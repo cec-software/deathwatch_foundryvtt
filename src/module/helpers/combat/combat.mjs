@@ -443,10 +443,17 @@ export class CombatHelper {
    */
   /* istanbul ignore next */
   static async weaponAttackDialog(actor, weapon, options = {}) {
+    if (weapon.system.cyberneticSource && CyberneticHelper.getWeaponStrengthBonus(actor, weapon) === null) {
+      return this._warnWeaponCybernetic(weapon);
+    }
     const attackType = await this.getWeaponAttackType(weapon);
     if (attackType === 'melee') return MeleeCombatHelper.attackDialog(actor, weapon, options);
     if (attackType === 'flame') return this._flameWeaponRoll(actor, weapon);
     return RangedCombatHelper.attackDialog(actor, weapon, options);
+  }
+
+  static _warnWeaponCybernetic(weapon) {
+    return FoundryAdapter.showNotification('warn', `${weapon.name} requires a single matching equipped cybernetic with a fixed Strength value.`);
   }
 
   /**
@@ -896,6 +903,9 @@ export class CombatHelper {
    */
   /* istanbul ignore next */
   static async weaponDamageRoll(actor, weapon, options = {}) {
+    if (weapon.system.cyberneticSource && CyberneticHelper.getWeaponStrengthBonus(actor, weapon) === null) {
+      return this._warnWeaponCybernetic(weapon);
+    }
     const damageProfile = options.attackResult?.damageProfile;
     const dmg = damageProfile?.formula ?? (weapon.system.effectiveDamage || weapon.system.dmg);
     if (!dmg) return ui.notifications.warn("This weapon has no damage value.");
@@ -984,9 +994,6 @@ export class CombatHelper {
       rangeLabel,
       distance = null
     } = options.attackResult ?? {};
-    // Check if weapon uses cybernetic strength (e.g., servo-arm)
-    const cyberneticStrBonus = CyberneticHelper.getWeaponStrengthBonus(actor, weapon);
-    const strBonus = cyberneticStrBonus !== null ? cyberneticStrBonus : (actor.system.characteristics.str?.mod || 0);
     const recordedTarget = options.attackResult?.targetToken;
     const targetToken = options.targetToken !== undefined
       ? options.targetToken
@@ -1044,6 +1051,11 @@ export class CombatHelper {
         {
           label: "Roll Damage", action: "roll",
           callback: async (event, button, dialog) => {
+            const cyberneticStrBonus = CyberneticHelper.getWeaponStrengthBonus(actor, weapon);
+            if (weapon.system.cyberneticSource && cyberneticStrBonus === null) {
+              return this._warnWeaponCybernetic(weapon);
+            }
+            const strBonus = cyberneticStrBonus ?? actor.system.characteristics[CHARACTERISTICS.STR]?.mod ?? 0;
             const el = dialog.element;
             const attackRollInput = options.attackResult?.roll ?? el.querySelector('#attackRoll').value;
             const targetNumberInput = options.attackResult?.targetNumber ?? el.querySelector('#targetNumber').value;

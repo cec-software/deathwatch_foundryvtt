@@ -151,11 +151,11 @@ Cybernetics can provide characteristic replacements (e.g., servo-arm replaces na
 
 ### Weapon-Cybernetic Linking
 
-A nonempty `weapon.system.cyberneticSource` opts the weapon into cybernetic Strength. The helper takes the first equipped cybernetic that replaces Strength and has a configured value.
+`weapon.system.cyberneticSource` identifies the cybernetic that supplies the weapon's Strength Bonus. It accepts an actor's embedded item ID, a cybernetics compendium UUID, or a legacy bare compendium ID such as `cyb000000001`. Compendium references match the provenance recorded on an actor's copy. If several equipped copies share the same source, set the weapon's reference to the intended embedded item ID.
 
-- The damage roll uses the resulting Strength Bonus when a matching equipped cybernetic exists
-- Example: Servo-arm weapon has `dmg: "2d10"` and `cyberneticSource: "cyb000000001"`
-- When attacking with the weapon, system uses servo-arm's Str 75 (SB 14) instead of character's natural strength
+The linked source must be equipped and supply a fixed Strength. Attack and damage rolls warn and stop when the source is unavailable or ambiguous. Unlinked melee weapons use the actor's Strength Bonus.
+
+The Weapons compendium has separate standalone and harness arm entries in both craftsmanship grades. For harness attacks, use the matching **Astartes Servo-Harness Arm** entry and equip its harness. Each arm has a base profile of `2d10` Impact, Pen 10. The ordinary cybernetic adds 14 and the Exceptional cybernetic adds 16.
 
 ### Characteristic Test Flow
 
@@ -164,7 +164,7 @@ A nonempty `weapon.system.cyberneticSource` opts the weapon into cybernetic Stre
 3. If found, dialog shows source selector:
    - "Natural Strength (40) - Bonus: 4"
    - "Servo-Arm (75, Unnatural x2) - Bonus: 14"
-4. Player selects source, roll proceeds with chosen value
+4. Natural Strength is selected by default. Select the arm when it performs the test. Macros that skip the dialog can pass `cyberneticId`, or use `useCybernetic: true` when exactly one equipped cybernetic replaces the characteristic.
 
 ### Example: Astartes Servo-Arm
 
