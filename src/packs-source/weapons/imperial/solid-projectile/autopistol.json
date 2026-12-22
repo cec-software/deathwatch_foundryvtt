@@ -4,6 +4,7 @@
   "type": "weapon",
   "img": "systems/deathwatch/icons/weapons/autopistol.webp",
   "system": {
+    "weaponModel": "autopistol",
     "book": "Deathwatch Core Rulebook",
     "page": "145",
     "class": "Pistol",

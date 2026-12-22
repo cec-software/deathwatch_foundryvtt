@@ -4,6 +4,7 @@
   "type": "weapon",
   "img": "systems/deathwatch/icons/weapons/powersword.webp",
   "system": {
+    "wieldingHands": "one",
     "book": "Deathwatch Core Rulebook",
     "page": "155",
     "class": "Melee",

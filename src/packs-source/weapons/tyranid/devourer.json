@@ -4,6 +4,7 @@
   "type": "weapon",
   "img": "systems/deathwatch/icons/weapons/tyranid-devourer.webp",
   "system": {
+    "weaponModel": "devourer",
     "book": "Deathwatch Core Rulebook",
     "page": "373",
     "class": "Basic",

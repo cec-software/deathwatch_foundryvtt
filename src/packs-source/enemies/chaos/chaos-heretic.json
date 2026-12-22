@@ -139,6 +139,7 @@
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/autopistol.webp",
       "system": {
+        "weaponModel": "autopistol",
         "class": "Pistol",
         "dmg": "1d10+2",
         "dmgType": "Impact",

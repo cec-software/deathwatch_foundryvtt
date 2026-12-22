@@ -23,7 +23,7 @@ import { EnrichmentHelper } from "./shared/utils/enrichment-helper.mjs";
 import { TemplateCompiler } from "./shared/utils/template-compiler.mjs";
 import { HistoryDialogBuilder } from "./shared/utils/history-dialog-builder.mjs";
 import { AdjustmentDialog } from "./shared/utils/adjustment-dialog.mjs";
-import { detachUpgrade, installMagazine, removeMagazine, selectMagazine } from "./shared/handlers/ammunition-handlers.mjs";
+import { detachUpgrade, installMagazine, installUpgrade, removeMagazine, selectMagazine } from "./shared/handlers/ammunition-handlers.mjs";
 import { contentCopyData, isWorldContentItem, recordedContentIdentity } from "../migrations/content-sources.mjs";
 
 const { HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
@@ -737,26 +737,7 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
     }
     // Handle weapon upgrade drops
     else if (droppedItem.type === 'weapon-upgrade') {
-      const targetItem = this.actor.items.get(targetId);
-      if (!targetItem || targetItem.type !== 'weapon') {
-        ui.notifications.warn('Weapon upgrades can only be attached to weapons.');
-        return;
-      }
-
-      let upgradeItem = droppedItem;
-      if (!droppedItem.parent || droppedItem.parent.id !== this.actor.id) {
-        const imported = await Item.create(contentCopyData(droppedItem), { parent: this.actor });
-        upgradeItem = imported;
-      }
-
-      const currentUpgrades = targetItem.system.attachedUpgrades || [];
-      if (currentUpgrades.find(u => u.id === upgradeItem.id)) {
-        ui.notifications.warn(`${upgradeItem.name} is already attached to ${targetItem.name}.`);
-        return;
-      }
-
-      await targetItem.update({ "system.attachedUpgrades": [...currentUpgrades, { id: upgradeItem.id }] });
-      ui.notifications.info(`${upgradeItem.name} attached to ${targetItem.name}.`);
+      await installUpgrade(this.actor, this.actor.items.get(targetId), droppedItem);
     }
   }
 

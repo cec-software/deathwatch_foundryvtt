@@ -101,6 +101,7 @@ describe('DeathwatchActorSheetV2 - Drop Handlers', () => {
     };
 
     global.foundry = {
+      utils: { escapeHTML: text => text },
       applications: {
         ux: {
           TextEditor: {
@@ -433,6 +434,53 @@ describe('DeathwatchActorSheetV2 - Drop Handlers', () => {
         "system.attachedUpgrades": [{ id: 'upgrade1' }]
       });
       expect(global.ui.notifications.info).toHaveBeenCalledWith('Motion Predictor attached to Bolter.');
+    });
+
+    const upgradeDropPaths = [
+      ['Actor Sheet V2', event => dispatchItemDrop(event)],
+      ['shared handler', event => DropHandlers._onDropItemOnItem(event, mockActor)]
+    ];
+
+    test.each(upgradeDropPaths)('%s rejects a Motion Predictor on a single-shot weapon before importing it', async (_, drop) => {
+      const weapon = mockActor.items.get('weapon123');
+      Object.assign(weapon.system, { class: 'Basic', ammoFamily: 'bolt', rof: 'S/-/-' });
+      mockDroppedItem.system = { key: 'motion-predictor' };
+      Item.create.mockResolvedValue({ id: 'imported', name: mockDroppedItem.name });
+
+      await drop(mockEvent);
+
+      expect(Item.create).not.toHaveBeenCalled();
+      expect(weapon.update).not.toHaveBeenCalled();
+      expect(ui.notifications.warn).toHaveBeenCalledWith(expect.stringMatching(/semi-auto or full-auto/i));
+    });
+
+    test.each(upgradeDropPaths)('%s rejects a second sight and preserves the existing attachment', async (_, drop) => {
+      const weapon = mockActor.items.get('weapon123');
+      Object.assign(weapon.system, { class: 'Basic', ammoFamily: 'bolt', rof: 'S/3/-', attachedUpgrades: ['sight'] });
+      mockActor.items.set('sight', {
+        _id: 'sight', type: 'weapon-upgrade', name: 'Red-Dot Laser Sight', system: { key: 'red-dot-laser-sight' }
+      });
+      mockDroppedItem.system = { key: 'motion-predictor' };
+      Item.create.mockResolvedValue({ id: 'imported', name: mockDroppedItem.name });
+
+      await drop(mockEvent);
+
+      expect(Item.create).not.toHaveBeenCalled();
+      expect(weapon.update).not.toHaveBeenCalled();
+      expect(weapon.system.attachedUpgrades).toEqual(['sight']);
+      expect(ui.notifications.warn).toHaveBeenCalledWith(expect.stringContaining('Red-Dot Laser Sight'));
+    });
+
+    test('cleans up a newly imported upgrade when the attachment update is cancelled', async () => {
+      const weapon = mockActor.items.get('weapon123');
+      weapon.update.mockResolvedValue(undefined);
+      const imported = { id: 'imported', name: mockDroppedItem.name, delete: jest.fn() };
+      Item.create.mockResolvedValue(imported);
+
+      await dispatchItemDrop(mockEvent);
+
+      expect(imported.delete).toHaveBeenCalledTimes(1);
+      expect(ui.notifications.info).not.toHaveBeenCalled();
     });
   });
 });

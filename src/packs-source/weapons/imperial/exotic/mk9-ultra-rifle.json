@@ -4,6 +4,7 @@
   "type": "weapon",
   "img": "systems/deathwatch/icons/weapons/mk9-ultra-rifle.webp",
   "system": {
+    "weaponModel": "needle-sniper-rifle",
     "book": "Rites of Battle",
     "page": "138",
     "class": "Basic",

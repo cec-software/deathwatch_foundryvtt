@@ -9,7 +9,7 @@
 - **[Cover](#cover)**: The GM can assign cover Armour Points by hit location in the ranged damage dialog.
 - **Target Size Modifiers**: Automatic hit modifiers based on target Size trait (Miniscule to Massive)
 - Foundry resolves **weapon qualities** such as Accurate, Tearing, and Melta during attacks. Some qualities, including [Tesla](#gauss-and-tesla), have GM procedures on the item.
-- **Weapon Upgrades**: Attachable modifications (Red-Dot Laser Sight, Telescopic Sight, etc.)
+- **[Weapon Upgrades](#weapon-upgrade-compatibility)**: Attachable modifications such as sights and suspensors
 - **Ammunition Modifiers**: Special ammo types that modify weapon damage, rate of fire, blast radius, and more
 - **Flame Weapons & Powers**: Automatic routing for flame-quality weapons and psychic powers (e.g., Avenger)
   - Attack/Focus Power button rolls damage once and displays in chat (no attack roll needed)
@@ -34,6 +34,12 @@ The active GM can choose **Create family** beside either field. The new family i
 Open **Game Settings → Configure Settings → Deathwatch → Manage Ammo Families** to see the built-in and custom families and their assigned world items. The active GM can create or rename custom families there. Renaming preserves all assignments. To delete a custom family, reassign the items listed for it, then select **Refresh assignments** before deleting the family.
 
 For existing compendium copies, use [Compendium Item Updates](../developer/migration-system.md) to apply the family assignments. The review preserves loaded items and remaining rounds. Previously installed, unclassified loads can still be used during the update. Once both items have a family, a mismatch blocks attacks and suppresses the ammunition's modifiers. Unload the item or correct its family to resolve a mismatch.
+
+## Weapon Upgrade Compatibility
+
+Drop a weapon upgrade onto the weapon in the actor's inventory. For shipped upgrades, Foundry checks the weapon's class, family, model, firing modes, and installed sights as required by the upgrade. A weapon can carry one sight, including a Motion Predictor. A rejected drop displays the reason and leaves the inventory and weapon untouched. Existing attachments stay visible and can be removed from the inventory row.
+
+If a custom weapon or an older copy needs a model-specific upgrade, set **Upgrade compatibility model** in the weapon's **Attributes** tab. For a Dipole Mag-Lock on a melee weapon, use **Handedness** to specify whether the weapon can be wielded one-handed.
 
 ## Weapon Jams and Unjam
 

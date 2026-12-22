@@ -4,6 +4,7 @@
   "type": "weapon",
   "img": "systems/deathwatch/icons/weapons/grenade-launcher.webp",
   "system": {
+    "weaponModel": "auxiliary-grenade-launcher",
     "book": "Deathwatch Core Rulebook",
     "page": "145",
     "class": "n/a",

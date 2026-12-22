@@ -4,6 +4,7 @@
   "type": "weapon",
   "img": "systems/deathwatch/icons/weapons/chainsword.webp",
   "system": {
+    "wieldingHands": "two",
     "book": "Black Crusade",
     "page": "361",
     "class": "Melee",

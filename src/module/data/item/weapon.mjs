@@ -17,6 +17,8 @@ export default class DeathwatchWeapon extends DeathwatchItemBase {
     schema.damage = new fields.StringField({ initial: "1d10", blank: true });
     schema.dmgType = new fields.StringField({ initial: "", blank: true });
     schema.weaponType = new fields.StringField({ initial: "", blank: true });
+    schema.weaponModel = new fields.StringField({ initial: '', blank: true });
+    schema.wieldingHands = new fields.StringField({ initial: '', blank: true, choices: ['', 'one', 'two'] });
     schema.range = new fields.StringField({ initial: "", blank: true });
     schema.rof = new fields.StringField({ initial: "S/-/-", blank: true });
     schema.dmg = new fields.StringField({ initial: "1d10", blank: true });

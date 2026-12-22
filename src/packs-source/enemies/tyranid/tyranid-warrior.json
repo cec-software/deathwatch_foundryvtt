@@ -309,6 +309,7 @@
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-devourer.webp",
       "system": {
+        "weaponModel": "devourer",
         "class": "Basic",
         "dmg": "1d10+6",
         "dmgType": "Rending",

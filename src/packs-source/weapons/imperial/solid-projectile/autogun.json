@@ -4,6 +4,7 @@
   "type": "weapon",
   "img": "systems/deathwatch/icons/weapons/autogun.webp",
   "system": {
+    "weaponModel": "autogun",
     "book": "Deathwatch Core Rulebook",
     "page": "145",
     "class": "Basic",

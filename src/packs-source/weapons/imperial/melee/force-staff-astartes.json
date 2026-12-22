@@ -4,6 +4,7 @@
   "type": "weapon",
   "img": "systems/deathwatch/icons/weapons/force-staff.webp",
   "system": {
+    "wieldingHands": "two",
     "book": "Deathwatch Core Rulebook",
     "page": "155",
     "class": "Melee",
