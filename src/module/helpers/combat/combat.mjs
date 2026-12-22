@@ -800,7 +800,6 @@ export class CombatHelper {
    * - Crushing Blow (+2 melee damage)
    * - Mighty Shot (+2 ranged damage)
    * - Hunter of Aliens (+2 melee damage)
-   * - Scourge of Heretics (+2 melee damage)
    * - Slayer of Daemons (+2 melee damage)
    *
    * @param {Actor} actor - Actor document

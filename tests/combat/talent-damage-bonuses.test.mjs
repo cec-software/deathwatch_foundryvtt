@@ -91,6 +91,31 @@ describe('Talent Damage Bonuses', () => {
   });
 
   describe('CombatHelper.getWeaponDamageBonus', () => {
+    it('keeps Scourge of Heretics situational and removes only its old bundled modifiers', () => {
+      const talent = readTalent('scourge-of-heretics');
+      const customModifier = { _id: 'custom', effectType: 'weapon-damage', modifier: 1 };
+      const legacyCopy = {
+        type: 'talent',
+        system: {
+          modifiers: [
+            { _id: 'scourgehere00001', effectType: 'characteristic', valueAffected: 'ws', modifier: 10 },
+            { _id: 'scourgehere00002', effectType: 'weapon-damage', modifier: 2 },
+            customModifier
+          ]
+        }
+      };
+
+      DeathwatchTalent.migrateData(legacyCopy.system);
+      DeathwatchTalent.migrateData(legacyCopy.system);
+
+      expect(legacyCopy.system.modifiers).toEqual([customModifier]);
+      expect(talent.system.modifiers).toEqual([]);
+      expect(talent.system.description).toContain('<strong>Situational Bonuses</strong>');
+      const actor = { system: { modifiers: [] }, items: [legacyCopy] };
+      expect(CombatHelper.getWeaponDamageBonus(actor, true)).toBe(1);
+      expect(CombatHelper.getWeaponDamageBonus(actor, false)).toBe(1);
+    });
+
     it('scopes existing talent modifiers on load and preserves custom modifiers', () => {
       const items = structuredClone([crushingBlow, mightyShot]);
       for (const item of items) {

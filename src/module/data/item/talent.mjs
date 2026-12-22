@@ -27,6 +27,11 @@ export default class DeathwatchTalent extends DeathwatchItemBase {
   }
 
   static migrateData(source) {
+    if (Array.isArray(source.modifiers)) {
+      source.modifiers = source.modifiers.filter(modifier =>
+        modifier?._id !== "scourgehere00001" && modifier?._id !== "scourgehere00002"
+      );
+    }
     for (const modifier of source.modifiers ?? []) {
       if (modifier.effectType !== EFFECT_TYPES.WEAPON_DAMAGE || modifier.valueAffected) continue;
       if (modifier._id === "crushingblow0001") modifier.valueAffected = "melee";
