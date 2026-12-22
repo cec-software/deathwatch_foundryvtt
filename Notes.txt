@@ -46,6 +46,7 @@ Ammmunition:
 Enemies:
     TODO: add dark eldar
     TODO: add eldar
+    Necron bonuses when applied to reanimation are impossible in the current mechanic.  As the roll happens automatically.
 
 Armor:
     TODO: 163 - Artificer Armor acts like a MIU (CYbernetcis not implemented yet)

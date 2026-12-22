@@ -1,0 +1,25 @@
+{
+  "_id": "wpnnecro00000023",
+  "name": "Voltaic Staff (Ranged)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/voltaic-staff.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "124",
+    "class": "Basic",
+    "dmg": "1d10+10",
+    "dmgType": "Energy",
+    "penetration": "0",
+    "range": "30",
+    "rof": "S/3/5",
+    "clip": "-",
+    "reload": "-",
+    "equipped": false,
+    "attachedQualities": [
+      { "id": "haywire", "value": "1" },
+      { "id": "shocking" }
+    ],
+    "description": "<p><strong>GM resolution:</strong> Necrons are immune to this weapon's Haywire effect.</p>",
+    "modifiers": []
+  }
+}

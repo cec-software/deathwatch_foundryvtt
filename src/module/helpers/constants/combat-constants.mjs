@@ -55,6 +55,8 @@ export const RANGE_MODIFIERS = {
 // Flame weapon quality (Deathwatch Core p. 142)
 export const FLAME_CONE_ANGLE_DEGREES = 30;
 
+export const GAUSS_FURY_FOR_HORDES_SETTING = 'gaussRighteousFuryForHordes';
+
 // Size Hit Modifiers (applied to attacker when targeting creature of this size)
 export const SIZE_HIT_MODIFIERS = {
   "Miniscule": -30,

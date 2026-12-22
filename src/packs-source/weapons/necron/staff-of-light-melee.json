@@ -1,0 +1,22 @@
+{
+  "_id": "wpnnecro00000008",
+  "name": "Staff of Light (Melee)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/staff-of-light.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "121",
+    "class": "Melee",
+    "dmg": "1d10+3",
+    "dmgType": "Impact",
+    "penetration": "6",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "balanced" }, { "id": "power-field" }],
+    "description": "<p>The Overlord can strike and parry with the energized haft of the Staff of Light. Use the separate ranged profile for its energy discharge.</p>",
+    "modifiers": []
+  }
+}

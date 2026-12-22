@@ -1,0 +1,12 @@
+{
+  "_id": "trtnecro00000003",
+  "name": "Ravenous",
+  "type": "trait",
+  "img": "systems/deathwatch/icons/generic/traits.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "134",
+    "description": "<p><strong>GM resolution:</strong> For each melee hit against the swarm, roll 1d100 if the weapon lacks Power Field. Results 01-25 destroy the weapon that hit. Resolve the attack, then update the attacker's inventory. Ranged attacks and Power Field weapons skip this check.</p>",
+    "modifiers": []
+  }
+}

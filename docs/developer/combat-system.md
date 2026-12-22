@@ -12,13 +12,21 @@ The damage roll builds the formula and applies relevant qualities and modifiers.
 
 ## Righteous Fury
 
-Eligible actors can trigger one Fury chain per hit. Use the raw damage dice to detect qualifying results (normally a natural 10, a 9 or 10 with Hellfire, or a natural 5 on Foundry's d5). Confirm once against the recorded attack target number. Volatile and Deathwatch Training against xenos automatically confirm weapon Fury. Roll plain bonus d10s until the first result below 10 and add every bonus die to the hit before mitigation. See [RighteousFuryHelper](../../src/module/helpers/combat/righteous-fury-helper.mjs).
+Eligible actors can trigger one Fury chain per hit. Use the kept raw damage dice to detect qualifying results (normally a natural 10, a 9 or 10 with Hellfire, or a natural 5 on Foundry's d5). Confirm once against the recorded attack target number. Volatile and Deathwatch Training against xenos automatically confirm weapon Fury. Roll plain bonus d10s until the first result below 10 and add every bonus die to the hit before mitigation. See [RighteousFuryHelper](../../src/module/helpers/combat/righteous-fury-helper.mjs).
+
+Standard weapon damage resolves the Gauss quality once per card. Gauss lets ordinary enemies, NPCs and Hordes attempt Fury on a kept natural 9 or 10 on a d10. An enemy or NPC already eligible for Fury automatically confirms with Gauss. Characters use their usual confirmation rules. For the initial trigger, combine Gauss's threshold with any lower threshold already supplied by a weapon or its ammunition. The world setting `deathwatch.gaussRighteousFuryForHordes` defaults to enabled. It controls Gauss for Horde attackers.
 
 Weapon and psychic damage keep evaluated rolls on a single chat message with the hit breakdown. Individual hits store their damage inputs and application state in message flags. The active GM processes apply requests using the original token. GM requests carry only the message ID and hit index, and Foundry supplies the sender identity through the chat document creation hook. With no active GM, the card author must also own the target. The persisted claim protects against repeat application when a connection drops during an update. See [DamageCard](../../src/module/helpers/ui/damage-card.mjs) and [DamageCardActions](../../src/module/chat/damage-card-actions.mjs).
 
 ## Hordes
 
 Hordes track Magnitude lost in `system.wounds.value`. A hit that deals damage after armor and Toughness normally removes one Magnitude. Blast adds its rating in hits, Explosive damage adds one hit on the applicable ranged paths, and melee gets one hit per two degrees of success with a minimum of one on success. Power Field adds one melee hit. Flame uses `ceil(range / 4) + 1d5`. The psychic Horde hit calculation uses effective Psy Rating. A Horde's outgoing damage bonus is one d10 per ten points of remaining Magnitude, capped at two dice. See [HordeCombatHelper](../../src/module/helpers/combat/horde-combat.mjs).
+
+### Necron Reanimation and Regeneration
+
+The active GM processes forward `combatTurnChange` events for the encounter supplied by Foundry. End-of-turn reanimation runs before incoming Regeneration and Horde breaking. Starting combat can run the incoming checks. It has no outgoing turn to resolve. The helper retains eligible defeated combatants and uses their encounter identity when saving recovery outcomes. See [NecronReanimation](../../src/module/helpers/combat/necron-reanimation.mjs).
+
+Each combatant stores separate latest reanimation and Regeneration receipts under `flags.deathwatch.reanimation`. A receipt records the original state, roll, outcome, and intended damage taken before the actor changes. Incomplete receipts can resume after an interruption. Recovery preserves unrelated effects and compares the current wounds and recovery markers with the receipt before applying it. The automation setting can be disabled for manual rolls with equipment bonuses. See [GM recovery instructions](../features/enemies-and-hordes.md#necron-recovery).
 
 ## Psychic Powers
 

@@ -1,0 +1,22 @@
+{
+  "_id": "wpnnecro00000010",
+  "name": "Hyperphase Sword",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/hyperphase-sword.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "121",
+    "class": "Melee",
+    "dmg": "1d10+8",
+    "dmgType": "Energy",
+    "penetration": "6",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "balanced" }, { "id": "power-field" }],
+    "description": "<p>A phase-edged dueling blade that the Overlord can carry in place of a Staff of Light.</p>",
+    "modifiers": []
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "_id": "wpnnecro00000005",
+  "name": "Combat Attachment",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "129",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "2",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "unwieldy" }],
+    "description": "<p>The Immortal's close-combat weapon uses the wielder's Strength Bonus.</p>",
+    "modifiers": []
+  }
+}

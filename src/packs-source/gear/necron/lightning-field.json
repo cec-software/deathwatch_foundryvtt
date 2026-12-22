@@ -1,0 +1,16 @@
+{
+  "_id": "geanecro00000010",
+  "name": "Lightning Field",
+  "type": "gear",
+  "img": "systems/deathwatch/icons/generic/gear.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "124",
+    "equipped": false,
+    "shortDescription": "GM resolution",
+    "description": "<p><strong>GM resolution:</strong> Ranged protection 45, overload 01-05. For melee, roll at rating 75 with the same overload range. A successful melee roll leaves the hit in place and deals 2d10+7 Energy to the attacker's Body with Shocking and Devastating (1). Friendly Necrons within 5 m share the field.</p>",
+    "modifiers": [],
+    "quantity": 1,
+    "stackable": false
+  }
+}

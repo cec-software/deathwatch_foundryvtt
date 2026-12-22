@@ -24,6 +24,7 @@ Modifier-bearing documents store entries in `system.modifiers`. The numeric valu
 ## Effect Types
 
 - `characteristic` — +5 STR, +10 BS, etc. (applied pre-multiplier)
+- `characteristic-bonus` — Adjusts the characteristic bonus, including Unnatural Characteristic multipliers
 - `characteristic-post-multiplier` — Applied after Unnatural Characteristic multiplier
 - `skill` — +10 to Awareness, +20 to Command, etc.
 - `initiative` — Initiative bonus
@@ -55,6 +56,12 @@ Modifier-bearing documents store entries in `system.modifiers`. The numeric valu
 Actor preparation passes an item array to the actor modifier collector. The weapon modifier collector resolves references using `actor.items.get(id)`.
 
 Kroot Physiology suppresses Fieldcraft and Unnatural Perception during actor preparation when worn armour provides more than 3 AP. Individual actors use the highest equipped location AP after armour modifiers. Hordes use `gearArmor`. Natural armour contributes to damage mitigation separately. Older copies of the relevant traits are recognized through their compendium source or original embedded item ID.
+
+### Unnatural Characteristic stacking
+
+`ModifierCollector` groups enabled `characteristic-bonus` modifiers by affected characteristic and modifier name. In each multiplier group, the first modifier sets the multiplier and each additional `xN` contributes `N - 1`. For Unnatural Characteristic, equivalent copies of the shared `x2` modifier therefore produce ×2, ×3, ×4 and so on. Keep the shared modifier name and target on each embedded copy so they group together. The result multiplies the characteristic bonus. See [modifier collection](../../src/module/helpers/character/modifier-collector.mjs) and [pack authoring](compendium.md#author-and-review-stackable-traits).
+
+The [Necron roster regression test](../../tests/data/necron-compendium.test.mjs) verifies that two shared copies of each trait prepare both the Canoptek Spyder and generated C’tan Shard at ×3 while the existing roster checks pin their effective Strength and Toughness bonuses.
 
 ---
 

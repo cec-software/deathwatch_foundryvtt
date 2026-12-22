@@ -7,6 +7,7 @@ import { registerTemplateCleanupHook } from "./template-cleanup.mjs";
 import { handleAmmunitionLoadUpdate } from "../sheets/shared/handlers/ammunition-handlers.mjs";
 import { ErrorHandler } from "../helpers/error-handler.mjs";
 import { FoundryAdapter } from "../helpers/foundry-adapter.mjs";
+import { NecronReanimation } from "../helpers/combat/necron-reanimation.mjs";
 
 /**
  * Registers all runtime hooks for the Deathwatch system.
@@ -93,24 +94,35 @@ export class InitHooks {
   static _registerActiveEffectHooks() {
     // Foundry recalculates the current turn when combatants are deleted.
     let pendingRemovals = Promise.resolve();
-    const removeDeadCombatants = ErrorHandler.wrap(async ({ actorUuid, defeatedStatus }) => {
+    const updateDownedCombatants = ErrorHandler.wrap(async ({ actorUuid, defeatedStatus }) => {
       for (const combat of game.combats) {
+        if (!FoundryAdapter.getUser().isActiveGM) return;
         if (!combat.started) continue;
 
-        const ids = combat.combatants
-          .filter(({ actor }) => actor?.uuid === actorUuid && actor.statuses.has(defeatedStatus))
-          .map(combatant => combatant.id);
-        if (ids.length) await FoundryAdapter.deleteEmbeddedDocuments(combat, 'Combatant', ids);
+        const remove = [];
+        for (const combatant of combat.combatants.filter(({ actor }) => actor?.uuid === actorUuid)) {
+          if (NecronReanimation.shouldRetainCombatant(combatant)) {
+            if (!combatant.isDefeated && !combatant.defeated && combatant.actor.statuses.has('unconscious')) {
+              if (!FoundryAdapter.getUser().isActiveGM) return;
+              await FoundryAdapter.updateDocument(combatant, { defeated: true });
+            }
+          } else if (combatant.actor.statuses.has(defeatedStatus)) {
+            remove.push(combatant.id);
+          }
+        }
+        if (remove.length && FoundryAdapter.getUser().isActiveGM) {
+          await FoundryAdapter.deleteEmbeddedDocuments(combat, 'Combatant', remove);
+        }
       }
-    }, 'Remove dead combatants');
+    }, 'Update downed combatants');
 
-    const queueDeadCombatantRemoval = effect => {
+    const queueDownedCombatants = effect => {
       const actor = effect.parent;
       const defeatedStatus = CONFIG.specialStatusEffects.DEFEATED;
       if (!FoundryAdapter.getUser().isActiveGM || actor?.documentName !== 'Actor'
-        || !effect.active || !effect.statuses.has(defeatedStatus)) return;
+        || !effect.active || !(effect.statuses.has(defeatedStatus) || effect.statuses.has('unconscious'))) return;
 
-      pendingRemovals = pendingRemovals.then(() => removeDeadCombatants({ actorUuid: actor.uuid, defeatedStatus }));
+      pendingRemovals = pendingRemovals.then(() => updateDownedCombatants({ actorUuid: actor.uuid, defeatedStatus }));
       return pendingRemovals;
     };
 
@@ -119,11 +131,11 @@ export class InitHooks {
       if (effect.parent?.documentName === 'Actor') {
         effect.parent.sheet?.render(false);
       }
-      return queueDeadCombatantRemoval(effect);
+      return queueDownedCombatants(effect);
     });
 
     Hooks.on('updateActiveEffect', (effect, changes) => {
-      if (changes.disabled === false || 'statuses' in changes) return queueDeadCombatantRemoval(effect);
+      if (changes.disabled === false || 'statuses' in changes) return queueDownedCombatants(effect);
     });
 
     Hooks.on('deleteActiveEffect', (effect, options, userId) => {

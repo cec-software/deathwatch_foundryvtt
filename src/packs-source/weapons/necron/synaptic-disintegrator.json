@@ -1,0 +1,22 @@
+{
+  "_id": "wpnnecro00000016",
+  "name": "Synaptic Disintegrator",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/synaptic-disintegrator.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "130",
+    "class": "Basic",
+    "dmg": "1d10+7",
+    "dmgType": "Energy",
+    "penetration": "4",
+    "range": "120",
+    "rof": "S/2/-",
+    "clip": "-",
+    "reload": "-",
+    "equipped": false,
+    "attachedQualities": [{ "id": "accurate" }],
+    "description": "<p><strong>GM resolution:</strong> A damaged psyker takes -30 to Focus Power tests for one round. On a damaging Head hit the victim tests Toughness at -20 or suffers 1d10 Intelligence damage and is Stunned for one round.</p>",
+    "modifiers": []
+  }
+}

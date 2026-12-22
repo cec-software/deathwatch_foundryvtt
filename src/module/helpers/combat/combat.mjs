@@ -1,4 +1,4 @@
-import { EFFECT_TYPES, RANGE_MODIFIERS, HIT_LOCATIONS, HIT_LOCATION_RANGES, ROLL_CONSTANTS } from "../constants/index.mjs";
+import { EFFECT_TYPES, RANGE_MODIFIERS, HIT_LOCATIONS, HIT_LOCATION_RANGES, ROLL_CONSTANTS, GAUSS_FURY_FOR_HORDES_SETTING } from "../constants/index.mjs";
 import { CombatDialogHelper } from "./combat-dialog.mjs";
 import { CanvasHelper, FoundryAdapter } from "../foundry-adapter.mjs";
 import { ChatMessageBuilder } from "../ui/chat-message-builder.mjs";
@@ -1093,6 +1093,8 @@ export class CombatHelper {
               : 0;
             const isToxic = await WeaponQualityHelper.hasQuality(weapon, 'toxic');
             const isVolatile = await WeaponQualityHelper.hasQuality(weapon, 'volatile');
+            const gaussEnabled = await WeaponQualityHelper.hasQuality(weapon, 'gauss')
+              && (actor.type !== 'horde' || FoundryAdapter.getSetting('deathwatch', GAUSS_FURY_FOR_HORDES_SETTING) !== false);
             const provenRating = await WeaponQualityHelper.getProvenRating(weapon);
             const isLongOrExtremeRange = rangeLabel === "Long" || rangeLabel === "Extreme";
             const isPowerFist = await WeaponQualityHelper.hasQuality(weapon, 'power-fist');
@@ -1143,7 +1145,7 @@ export class CombatHelper {
 
               const roll = await new Roll(damageFormula).evaluate();
               const fury = await RighteousFuryHelper.resolveHit(roll, {
-                actor, targetNumber, targetActor: targetToken?.actor, isVolatile, furyThreshold
+                actor, targetNumber, targetActor: targetToken?.actor, isVolatile, furyThreshold, gaussEnabled
               });
               hits.push(DamageCard.hit({
                 penetration, location: hitLocations[i], damageType, isPrimitive, isRazorSharp,

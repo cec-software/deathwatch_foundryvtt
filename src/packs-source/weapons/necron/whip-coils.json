@@ -1,0 +1,22 @@
+{
+  "_id": "wpnnecro00000019",
+  "name": "Whip Coils",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/whip-coils.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "133",
+    "class": "Melee",
+    "dmg": "1d10-2",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "flexible" }, { "id": "snare" }],
+    "description": "<p>Attack profile for Whip Coils.</p>",
+    "modifiers": []
+  }
+}

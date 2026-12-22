@@ -15,6 +15,8 @@ The package review can update linked copies in the Items sidebar, on world actor
 
 The updater compares an item's name, image, and definition fields such as its description, book reference, or damage formula. It protects play state such as quantities, equipped status, loaded ammunition, rounds remaining, and attached upgrades. It can also block changes that conflict with that state, such as reducing a magazine's capacity below its remaining rounds.
 
+The review updates existing items. If a bundled actor now uses two copies of a shared trait to replace one older entry, check the full set of traits on the world actor and any unlinked tokens with their own items. Replacing one Unnatural Characteristic ×3 entry with the shared trait requires two copies to keep the ×3 bonus. Confirm the effective multiplier on the actor sheet after the change. See [stacked traits](compendium-packs.md#actor-items-and-stacked-traits).
+
 An interrupted **Apply** saves its selection and progress in the GM-only **Deathwatch Compendium Review Log**. Reopen the review and choose **Resume Apply** while the same system version is installed. If the updater still reports an active reservation after the browser closed unexpectedly, retry after five minutes. If the system version has changed, use a fresh preview to approve changes for that version.
 
 If the preview lists an item under **Unavailable Sources**, choose **Relink Source** and paste the UUID of its replacement in the original Deathwatch compendium. The replacement must have the same item type. The new link appears in a fresh preview, where you can choose which definition changes to apply.
@@ -29,6 +31,7 @@ Both reviews use the recorded source and require the source and copy to have the
 
 1. Edit the shared item under `src/packs-source/`. Keep its `_id` stable so existing world copies can still resolve their source. Keep the bundled actor's `_id` and its embedded item's `_id` stable for the same reason.
 2. For a shared trait, talent, or psychic power embedded in an actor under `src/packs-source/enemies/`, set the embedded item's top-level `_sourceId` to the shared item's bare `_id`. For example, the Lictor's Ambidextrous entry has its own `_id` and uses `_sourceId: "tal00000000011"` to refer to the Ambidextrous talent.
+   Matching weapons and gear can use the same source link. The validator checks that the link resolves. Edit the shared entry and the actor's embedded copy when both need a new image. The embedded copy supplies its own image, rules, and loadout settings.
 3. Run `npm run build:validate` and review the changes it writes to enemy JSON. The sync copies the shared image, description, book, and page when the source supplies them, and syncs the modifier list. A source modifier with a value of `0` keeps the actor's full modifier entry when the modifier `_id` matches. Edit the embedded item directly for other fields, such as a psychic power's range or XP cost. A missing `_sourceId` leaves the entry outside this sync. An unresolved `_sourceId` produces a warning and skips the entry.
 4. Run `npm run build:packs` to validate and compile the updated packs. Include the intended changes to both the shared definitions and enemy JSON in the same contribution.
 

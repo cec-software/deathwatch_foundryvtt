@@ -77,6 +77,16 @@ describe('deathwatch.mjs', () => {
       expect(game.deathwatch.config).toBeDefined();
     });
 
+    it('enables Gauss Righteous Fury for Hordes by default in world settings', () => {
+      expect(game.settings.register).toHaveBeenCalledWith('deathwatch', 'gaussRighteousFuryForHordes',
+        expect.objectContaining({ scope: 'world', config: true, type: Boolean, default: true }));
+    });
+
+    it('enables Necron recovery by default in world settings', () => {
+      expect(game.settings.register).toHaveBeenCalledWith('deathwatch', 'necronReanimationAutomation',
+        expect.objectContaining({ scope: 'world', config: true, type: Boolean, default: true }));
+    });
+
     it('sets initiative formula', () => {
       expect(CONFIG.Combat.initiative.formula).toBe('1d10 + @agBonus + @initiativeBonus');
       expect(CONFIG.Combat.initiative.decimals).toBe(2);

@@ -1,0 +1,461 @@
+{
+  "_id": "enmynecr00000023",
+  "name": "Cryptek Rahkoz",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/necron/cryptek-rahkoz.webp",
+  "system": {
+    "characteristics": {
+      "ws": { "base": 45 },
+      "bs": { "base": 43 },
+      "str": { "base": 48 },
+      "tg": { "base": 55 },
+      "ag": { "base": 25 },
+      "int": { "base": 70 },
+      "per": { "base": 50 },
+      "wil": { "base": 55 },
+      "fs": { "base": 25 }
+    },
+    "wounds": { "base": 35, "max": 35, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
+    "skills": {
+      "speak_language_high_gothic": { "trained": true },
+      "speak_language_low_gothic": { "trained": true },
+      "speak_language_necrontyr": { "trained": true },
+      "awareness": { "trained": true },
+      "deceive": { "trained": true, "mastered": true, "expert": true },
+      "dodge": { "trained": true },
+      "logic": { "trained": true, "mastered": true, "expert": true },
+      "lore_common_deathwatch": { "trained": true, "mastered": true },
+      "lore_common_imperium": { "trained": true, "mastered": true },
+      "lore_common_jericho_reach": { "trained": true, "mastered": true },
+      "lore_scholastic_astromancy": { "trained": true, "mastered": true },
+      "lore_scholastic_chymistry": { "trained": true, "mastered": true },
+      "lore_scholastic_cryptology": { "trained": true, "mastered": true },
+      "lore_scholastic_numerology": { "trained": true, "mastered": true },
+      "scrutiny": { "trained": true, "mastered": true, "expert": true },
+      "tech_use": { "trained": true, "mastered": true, "expert": true }
+    },
+    "psyRating": { "value": 0, "base": 0 },
+    "modifiers": [
+      {
+        "_id": "profile-move",
+        "name": "Published movement profile",
+        "modifier": -1,
+        "type": "trait",
+        "effectType": "movement",
+        "enabled": true
+      }
+    ],
+    "conditions": {},
+    "description": "<p>The court chronomancer starts with his Aeonstave, Chronometron and Timesplinter Cloak.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 117 (PDF p. 118).</p>",
+    "classification": "xenos"
+  },
+  "items": [
+    {
+      "_id": "einecr2300000001",
+      "_sourceId": "trtnecro00000001",
+      "name": "Necron",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "119",
+        "description": "<p>Machine, Undying and From Beyond are tracked as separate traits. A Necron with Regeneration can return after being incapacitated or killed.</p><p><strong>GM resolution:</strong> At the end of each combat turn, roll a Hard (-20) Toughness Test for each eligible downed Necron, applying any Regeneration bonuses. Success leaves it with Wounds remaining equal to its Regeneration rating. A destroyed Horde instead returns with that much Magnitude. On a failure of fewer than three degrees, try again after the next turn. At three or more degrees of failure, the Necron phases out and stops testing.</p><p>Keep awaiting units at their recorded initiative. On a successful recovery test, set damage taken to maximum Wounds or Magnitude minus the Regeneration rating and clear the defeat or incapacitation marker on the actor and the combat tracker. If Foundry removed the combatant, restore it at the recorded initiative. On phase-out, remove its combat tracker entry.</p><p>The active GM can disable Automate Necron Reanimation in Deathwatch settings to apply gear bonuses or resolve recovery manually. Use the manual procedure if no combatant can advance the turn.</p>",
+        "modifiers": [],
+        "key": "necron"
+      }
+    },
+    {
+      "_id": "einecr2300000002",
+      "_sourceId": "trt000000000022",
+      "name": "Machine (8)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>A creature with the Machine trait is fashioned from inorganic materials and is generally more rigourous than fleshy folks. Machines do not breathe, are immune to the effects of a vacuum, extremes of cold, any mind-influencing psychic effect, and their Armour Points apply toward fire damage. Machines are also resilient to injury, having 1 to 5 Armour Points for each location. This number is indicated next to the trait.</p>",
+        "modifiers": [
+          {
+            "_id": "machine-armour-mod",
+            "name": "Machine",
+            "modifier": "8",
+            "type": "trait",
+            "effectType": "armor",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "einecr2300000003",
+      "_sourceId": "trt000000000017",
+      "name": "From Beyond",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "einecr2300000004",
+      "_sourceId": "trt000000000044",
+      "name": "Undying",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>This creature has a strange and ill understood physiology. It cannot be harmed by diseases, poisons, or toxic effects. It has no need to breathe and can survive unaided in a vacuum.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "einecr2300000005",
+      "_sourceId": "trt000000000060",
+      "name": "Size (Hulking)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>This creature is Hulking. Enemies gain +10 to hit it, and it suffers –10 to Concealment. Its base movement is Agility Bonus +1.</p>",
+        "modifiers": [
+          {
+            "_id": "b70df60aff07990c",
+            "name": "Size (Hulking)",
+            "modifier": 1,
+            "type": "trait",
+            "effectType": "movement",
+            "enabled": true
+          },
+          {
+            "_id": "273c48b2d24be279",
+            "name": "Size (Hulking)",
+            "modifier": -10,
+            "type": "trait",
+            "effectType": "skill",
+            "valueAffected": "concealment",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "einecr2300000006",
+      "_sourceId": "trt000000000051",
+      "name": "Unnatural Characteristic (Strength)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Strength Characteristic is unnatural. Each time this trait is gained, double its Strength Bonus. For example, a creature with Strength 41 normally has a 4 Strength Bonus. With this trait, its Strength Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Strength, the Bonus multiplier increases by 1. For example, one selection multiplies the Strength Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics (i.e., if a Space Marine with Unnatural Strength (x2) uses a Powerfist, which doubles the user's Strength Bonus), simply improves the existing multiplier by 1. For a Space Marine using a Powerfist, he would triple his Strength Bonus rather than doubling it and then doubling it again.</p><p>When taking a Skill Test based upon Strength with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "e2a1c8bc5e470bd0",
+            "name": "Unnatural Strength",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "str",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "einecr2300000007",
+      "_sourceId": "trt000000000052",
+      "name": "Unnatural Characteristic (Toughness)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Toughness Characteristic is unnatural. Each time this trait is gained, double its Toughness Bonus. For example, a creature with Toughness 41 normally has a 4 Toughness Bonus. With this trait, its Toughness Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Toughness, the Bonus multiplier increases by 1. For example, one selection multiplies the Toughness Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics simply improve the existing multiplier by 1.</p><p>When taking a Skill Test based upon Toughness with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "265336d1e56cc6ce",
+            "name": "Unnatural Toughness",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "tg",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "einecr2300000008",
+      "_sourceId": "trt000000000031",
+      "name": "Regeneration (7)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>Creatures with this trait heal very quickly. Each round, at the start of its turn, the creature tests Toughness to remove an amount of damage indicated in the parenthesis after the trait. It loses this trait when slain.</p>",
+        "modifiers": [],
+        "key": "regeneration"
+      },
+      "flags": { "deathwatch": { "regenerationRating": 7 } }
+    },
+    {
+      "_id": "einecr2300000009",
+      "_sourceId": "tal00000000040",
+      "name": "Concealed Cavity",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "",
+        "benefit": "Conceal small item in body cavity",
+        "description": "<p>The character's flesh or augmetics conceals a small compartment. This might be a pouch hidden under a flap of flesh or a chamber fitted into a cybernetic enhancement. The character may conceal one small item, no larger than a closed fist, within this cavity. Discovering this compartment requires success on a <b>Difficult (–10) Search Test</b>. If using a medicae scanner or auspex, the Difficulty is reduced to <b>Ordinary (+10)</b>.</p>",
+        "compendiumId": "tal00000000040",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "einecr2300000010",
+      "_sourceId": "tal00000000081",
+      "name": "Exotic Weapon Training (All Necron Weapons)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "117",
+        "prerequisite": "",
+        "benefit": "Use exotic weapon without penalty",
+        "description": "<p><b>Talent Groups:</b> Each exotic weapon</p><p>The character is trained to use a particularly obscure type of weapon, allowing him to use armaments few others have ever seen. Weapons requiring this unique Talent are noted in their armoury descriptions. <b>Weapon Skill or Ballistic Skill Tests used with a weapon that a character does not have training for suffer a –20 penalty.</b></p>",
+        "cost": 500,
+        "compendiumId": "tal00000000081",
+        "modifiers": [],
+        "rankRequired": 3
+      }
+    },
+    {
+      "_id": "einecr2300000011",
+      "_sourceId": "tal00000000252",
+      "name": "Swift Attack",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "127",
+        "prerequisite": "Weapon Skill 35",
+        "benefit": "Make two melee attacks as Full Action",
+        "description": "<p>The character's speed and martial ability allows him to land flurries of blows. <b>As a Full Action, the character may make two melee attacks.</b> If the character has the Two-Weapon Wielder Talent and is wielding two melee weapons, the character gains the advantage of Swift Attack with only one of the weapons, and a single attack with the other. If the character had the Two-Weapon Wielder Talent and is wielding a melee weapon in one hand and a gun in the other, the character gets the advantage of Swift Attack with the melee weapon and a single attack with the gun.</p>",
+        "compendiumId": "tal00000000252",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "einecr2300000012",
+      "_sourceId": "tal00000000039",
+      "name": "Combat Sense",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "PER 40",
+        "benefit": "Use Perception Bonus for Initiative",
+        "description": "<p>The character has the ability to consciously recognise the proddings of his subconscious as it reacts to his preternaturally sharp senses, giving the character an edge that mere speed cannot match. <b>The character may use his Perception Bonus in place of his Agility Bonus when rolling Initiative.</b></p>",
+        "compendiumId": "tal00000000039",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "einecr2300000013",
+      "_sourceId": "tal00000000089",
+      "name": "Foresight",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "118",
+        "prerequisite": "INT 30",
+        "benefit": "+10 to Intelligence Test after study",
+        "description": "<p>Logic and analysis do for the character what Tarot and the bones claim to do for the superstitious masses. By careful consideration of all the possible consequences, and examination of all evidence and information, the character can identify the best path for success. <b>By spending 10 minutes studying or analysing a problem, the character gains a +10 bonus to his next Intelligence Test.</b></p>",
+        "compendiumId": "tal00000000089",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "einecr2300000014",
+      "_sourceId": "tal00000000171",
+      "name": "Paranoia",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "+2 Initiative, GM may secretly test Perception to notice hidden threats",
+        "description": "<p>The character knows that danger lurks behind every corner and knows the galaxy will hit him as soon as he lets his guard down. <b>The character gains a +2 bonus on Initiative rolls, and the GM may secretly test using the character's Perception to notice hidden threats.</b> The price of this eternal vigilance is a twitchy disposition and the inability to relax.</p>",
+        "cost": 500,
+        "compendiumId": "tal00000000171",
+        "modifiers": [
+          {
+            "_id": "paranoia-init-mod",
+            "name": "Paranoia",
+            "modifier": 2,
+            "type": "talent",
+            "effectType": "initiative",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 6
+      }
+    },
+    {
+      "_id": "einecr2300000015",
+      "_sourceId": "tal00000000247",
+      "name": "Step Aside",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "127",
+        "prerequisite": "Agility 40, Dodge",
+        "benefit": "Make one additional Dodge per Round",
+        "description": "<p>The character can sway his body out of the path of an attack, causing it to pass through thin air. <b>The character may make an additional Dodge once per Round. In effect, this gives the character a second Reaction that may only be used to Dodge, allowing two Dodges in a Turn. However, the character may still only attempt a single Dodge against one attack.</b></p>",
+        "compendiumId": "tal00000000247",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "einecr2300000016",
+      "name": "Talented (Logic)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "127",
+        "prerequisite": "",
+        "benefit": "+10 to tests with chosen Skill",
+        "description": "<p>The character has an affinity for a particular Skill. <b>Choose any one of the character's Skills, and gain a +10 bonus to tests made using the Skill.</b></p>",
+        "compendiumId": "tal00000000254",
+        "modifiers": [
+          {
+            "_id": "talent-logic",
+            "name": "Talented (Logic)",
+            "modifier": 10,
+            "type": "talent",
+            "effectType": "skill",
+            "valueAffected": "logic",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "einecr2300000017",
+      "name": "Talented (Tech-Use)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "127",
+        "prerequisite": "",
+        "benefit": "+10 to tests with chosen Skill",
+        "description": "<p>The character has an affinity for a particular Skill. <b>Choose any one of the character's Skills, and gain a +10 bonus to tests made using the Skill.</b></p>",
+        "compendiumId": "tal00000000254",
+        "modifiers": [
+          {
+            "_id": "talent-tech_use",
+            "name": "Talented (Tech-Use)",
+            "modifier": 10,
+            "type": "talent",
+            "effectType": "skill",
+            "valueAffected": "tech_use",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "einecr2300000018",
+      "_sourceId": "wpnnecro00000025",
+      "name": "Aeonstave",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/aeonstave-balanced.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "117",
+        "class": "Melee",
+        "dmg": "1d10+4",
+        "dmgType": "Impact",
+        "penetration": "0",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "attachedQualities": [{ "id": "balanced" }],
+        "description": "<p><strong>GM resolution:</strong> On a hit, even if it inflicts no damage, halve the target's WS, BS, Agility, movement and Perception for 1d5 rounds. It loses one Half Action each round. Attacks against it gain +10 to hit for that duration.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "einecr2300000019",
+      "_sourceId": "geanecro00000005",
+      "name": "Chronometron",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/generic/gear.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "124",
+        "equipped": true,
+        "shortDescription": "GM resolution",
+        "description": "<p><strong>GM resolution:</strong> Attacks against the bearer take -10, and its attacks gain +10. It may reroll one test per turn. Add its Intelligence and Perception Bonuses to initiative.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      }
+    },
+    {
+      "_id": "einecr2300000020",
+      "_sourceId": "geanecro00000014",
+      "name": "Timesplinter Cloak",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/generic/gear.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "124",
+        "equipped": true,
+        "shortDescription": "GM resolution",
+        "description": "<p><strong>GM resolution:</strong> Force field protection 70, overload on 01. When the field stops a melee hit, the attacker must pass an Agility test or be disarmed. At two or more Degrees of Failure, their weapon cannot be retrieved for 1d5 rounds.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      }
+    }
+  ],
+  "prototypeToken": {
+    "name": "Cryptek Rahkoz",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/necron/cryptek-rahkoz.webp"
+    },
+    "bar2": { "attribute": "fatigue" }
+  }
+}

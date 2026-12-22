@@ -1,0 +1,22 @@
+{
+  "_id": "wpnnecro00000024",
+  "name": "Aeonstave",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/aeonstave-balanced.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "124",
+    "class": "Melee",
+    "dmg": "1d10+4",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [],
+    "description": "<p><strong>GM resolution:</strong> On a hit, even if it inflicts no damage, halve the target's WS, BS, Agility, movement and Perception for 1d5 rounds. It loses one Half Action each round. Attacks against it gain +10 to hit for that duration.</p>",
+    "modifiers": []
+  }
+}

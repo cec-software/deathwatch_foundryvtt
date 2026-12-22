@@ -1,0 +1,16 @@
+{
+  "_id": "geanecro00000008",
+  "name": "Gaze of Flame",
+  "type": "gear",
+  "img": "systems/deathwatch/icons/generic/gear.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "123",
+    "equipped": false,
+    "shortDescription": "GM resolution",
+    "description": "<p><strong>GM resolution:</strong> Equipping this option grants Fear (2). Each round, opponents engaged in melee with the bearer test Agility at +0 or catch fire. Fire damage has Felling (1).</p>",
+    "modifiers": [],
+    "quantity": 1,
+    "stackable": false
+  }
+}

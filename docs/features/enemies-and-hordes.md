@@ -8,7 +8,41 @@
 - Batch damage application with collapsible hit-by-hit summary messages
 - Natural Armour system with ignores-natural-armour ammunition support
 - Enemy classification (human/xenos/chaos) for Deathwatch Training integration
-- **70 pre-built enemies** across three factions:
+- **107 pre-built enemies and Hordes** in the Enemies compendium:
   - **Tyranids**: Termagants, Hormagaunts, Warriors, Carnifex, Hive Tyrant, and more
   - **Orks**: Boyz, Sluggas, Nobz, Warboss, Meganobz, and horde variants
   - **Chaos**: 27 enemies including Daemon Princes, Bloodletters, Plaguebearers, Chaos Space Marines, Heretics, Cultists, Horrors, and more
+  - **Necron encounters**: 26 entries from *The Outer Reach*, including a generated C’tan Shard example
+
+## Necron roster and loadouts
+
+Open **Compendium Packs → Enemies** and import the profiles for your encounter. The roster includes Warriors and a Warrior Horde, Immortals, Scarabs and a Scarab Swarm, Spyders, Wraiths, Deathmarks, Lychguard, Destroyers, Flayed Ones, nobles, five Cryptek Harbingers, and named adversaries. All 26 entries have portraits and token art. Duplicate **C’tan Shard (Generated Example)** and use its actor notes to build a different Shard encounter.
+
+Check the actor description before switching its equipment. To give an Immortal its Tesla Carbine, unequip its Gauss Blaster and equip the carbine. A Lychguard can exchange its Warscythe for the paired Hyperphase Sword and Dispersion Shield. For an Overlord using the Gauntlet of Fire, equip both attack profiles and use the one that matches the attack.
+
+## Necron recovery
+
+Necron enemies and Hordes with rated Regeneration stay in the combat tracker when incapacitated or destroyed. Enable **Skip Defeated** to pass over them while they await recovery. At the end of each combat turn, Foundry rolls a **−20 Toughness Test** for every eligible downed Necron under the active GM. The Scarab and Scarab Swarm lack rated Regeneration and follow ordinary defeat handling.
+
+| Reanimation result | Outcome |
+| --- | --- |
+| Success | An individual returns with Wounds remaining equal to its Regeneration rating. A Horde returns at that much Magnitude. The combatant keeps its initiative. |
+| Failure by fewer than three degrees | The combatant stays in the tracker and tries again after the next turn. |
+| Failure by three or more degrees | The combatant phases out. Foundry removes its tracker entry and leaves its token on the scene. |
+
+At the start of its own turn, an injured active Necron rolls an unmodified **Toughness Test** for ordinary Regeneration. On success, an individual recovers Wounds equal to its rating. A Horde recovers its rating plus one for every full 10 points of its current Magnitude, up to its starting Magnitude. Foundry resolves this before checking Horde breaking.
+
+**Automate Necron Reanimation** is enabled by default in **Game Settings → Configure Settings → Deathwatch** and controls both recovery rolls. Before advancing combat when an equipped item modifies recovery, turn off the setting and use the manual procedure in the **Necron** trait. Combatants awaiting recovery stay in the tracker. If no combatant can advance the turn, resolve recovery manually. Re-enable the setting after the encounter. See *The Outer Reach*, PDF pp. 119–120.
+
+## Necron abilities the GM resolves
+
+Open the relevant trait, weapon quality, or gear description during play. Foundry provides the normal attack and damage workflows. [Gauss Righteous Fury and Tesla arcs](combat-system.md#gauss-and-tesla) are described in the combat guide.
+
+| Ability or item | GM procedure |
+| --- | --- |
+| **Ravenous** | After a qualifying melee hit against the Scarab Swarm, roll 1d100. On 01–25, the GM resolves the destruction of the weapon that landed the hit after the attack finishes. Ranged hits and Power Field weapons skip the check. |
+| **Eternal Veteran** | Once per combat, the Immortal spends a Half Action and makes a +0 Logic Test. Success gives Warriors within 50 m +10 BS for one turn. Failure by three or more degrees gives them −10 BS for one turn. A smaller failure has no effect. |
+| **Phylactery** | Spend a Ready Action and track 1d10+5 rounds. Increase Unnatural Toughness by one step and apply the automatic recovery outcome in the item description. Revert the increase at expiry. |
+| **Resurrection Orb** | An eligible Necron within 50 m of the equipped Orb, including its bearer, can reroll a failed Toughness Test once. Use the reroll result. This applies to Regeneration and Reanimation tests. |
+| **Phase Shifter** | Resolve the Protection Rating 45 field without overload. On a melee hit with three or more degrees of success, skip the target’s parry and armour and apply Toughness normally. |
+| **Gauntlet of Fire** | Use the normal Flame workflow for the ranged profile. For a melee hit, follow that profile’s description for ignition, subsequent fire damage, and any WS adjustment. |

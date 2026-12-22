@@ -1,0 +1,22 @@
+{
+  "_id": "wpnnecro00000013",
+  "name": "Gauntlet of Fire (Melee)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/gauntlet-of-fire.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "121",
+    "class": "Melee",
+    "dmg": "1d10+7",
+    "dmgType": "Energy",
+    "penetration": "5",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "tearing" }],
+    "description": "<p><strong>GM resolution:</strong> Resolve ignition on a damaging strike using the normal Flame ignition test. Damage from burning in subsequent rounds has Felling (1). Reduce the difficulty of Weapon Skill tests made with the gauntlet by one step.</p>",
+    "modifiers": []
+  }
+}

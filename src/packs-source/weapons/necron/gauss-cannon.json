@@ -1,0 +1,22 @@
+{
+  "_id": "wpnnecro00000014",
+  "name": "Gauss Cannon",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/gauss-cannon.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "135",
+    "class": "Heavy",
+    "dmg": "1d10+12",
+    "dmgType": "Energy",
+    "penetration": "5",
+    "range": "100",
+    "rof": "S/4/6",
+    "clip": "-",
+    "reload": "-",
+    "equipped": false,
+    "attachedQualities": [{ "id": "gauss" }],
+    "description": "<p>Attack profile for Gauss Cannon.</p>",
+    "modifiers": []
+  }
+}

@@ -130,6 +130,7 @@ DWConfig.Skills = {
     "speak_language_high_gothic": "Speak Language - Hight Gothic",
     "speak_language_kroot": "Speak Language - Kroot",
     "speak_language_low_gothic": "Speak Language - Low Gothic",
+    "speak_language_necrontyr": "Speak Language - Necrontyr",
     "speak_language_ork": "Speak Language - Ork",
     "speak_language_techna_lingua": "Speak Language - Techna-Lingua",
     "speak_language_tau": "Speak Language - Tau",

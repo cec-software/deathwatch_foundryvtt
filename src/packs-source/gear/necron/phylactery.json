@@ -1,0 +1,16 @@
+{
+  "_id": "geanecro00000002",
+  "name": "Phylactery",
+  "type": "gear",
+  "img": "systems/deathwatch/icons/generic/gear.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "121",
+    "equipped": false,
+    "shortDescription": "Temporary self-repair",
+    "description": "<p><strong>GM resolution:</strong> While equipped, spend a Ready Action to release the nanoscarabs and start a 1d10+5-round timer. For that duration increase the bearer&apos;s Unnatural Toughness by one step and treat Regeneration Toughness tests as automatic successes. Use the Regeneration or Reanimation outcome appropriate to the bearer&apos;s current state.</p><p>Track one use per encounter for this item. Revert the temporary Toughness increase when the timer expires.</p>",
+    "modifiers": [],
+    "quantity": 1,
+    "stackable": false
+  }
+}

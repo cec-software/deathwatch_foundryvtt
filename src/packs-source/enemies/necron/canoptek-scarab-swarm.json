@@ -1,0 +1,272 @@
+{
+  "_id": "hordnecr00000002",
+  "name": "Canoptek Scarab Swarm",
+  "type": "horde",
+  "img": "systems/deathwatch/icons/enemies/necron/canoptek-scarab-swarm.webp",
+  "system": {
+    "characteristics": {
+      "ws": { "base": 25 },
+      "bs": { "base": 5 },
+      "str": { "base": 25 },
+      "tg": { "base": 35 },
+      "ag": { "base": 35 },
+      "int": { "base": 10 },
+      "per": { "base": 25 },
+      "wil": { "base": 35 },
+      "fs": { "base": 0 }
+    },
+    "wounds": { "base": 30, "max": 30, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
+    "skills": {
+      "concealment": { "trained": true, "mastered": true },
+      "tech_use": { "trained": true, "mastered": true, "expert": true }
+    },
+    "psyRating": { "value": 0, "base": 0 },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>A mass of Scarabs is dangerous to melee fighters and their equipment.</p><p><strong>Flight:</strong> 6/12/18/36 m by action. The movement computed from Agility and size is ground movement. Fellowship is unlisted in the source. Scarabs lack Regeneration.</p><p><strong>Strange Physiology:</strong> Adjudicate each hit as a Body hit. An individual Scarab is destroyed when damage taken reaches its maximum Wounds.</p><p><strong>Overwhelming:</strong> At Magnitude 20 or higher, add 1d10 to melee damage in addition to ordinary Horde damage dice. Use Ravenous for incoming melee hits.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 134 (PDF p. 135).</p>",
+    "gearArmor": 0,
+    "classification": "xenos"
+  },
+  "items": [
+    {
+      "_id": "hinecr0200000001",
+      "_sourceId": "trt000000000017",
+      "name": "From Beyond",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "hinecr0200000002",
+      "_sourceId": "trt000000000022",
+      "name": "Machine (4)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>A creature with the Machine trait is fashioned from inorganic materials and is generally more rigourous than fleshy folks. Machines do not breathe, are immune to the effects of a vacuum, extremes of cold, any mind-influencing psychic effect, and their Armour Points apply toward fire damage. Machines are also resilient to injury, having 1 to 5 Armour Points for each location. This number is indicated next to the trait.</p>",
+        "modifiers": [
+          {
+            "_id": "machine-armour-mod",
+            "name": "Machine",
+            "modifier": "4",
+            "type": "trait",
+            "effectType": "armor",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "hinecr0200000003",
+      "_sourceId": "trtnecro00000001",
+      "name": "Necron",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "119",
+        "description": "<p>Machine, Undying and From Beyond are tracked as separate traits. A Necron with Regeneration can return after being incapacitated or killed.</p><p><strong>GM resolution:</strong> At the end of each combat turn, roll a Hard (-20) Toughness Test for each eligible downed Necron, applying any Regeneration bonuses. Success leaves it with Wounds remaining equal to its Regeneration rating. A destroyed Horde instead returns with that much Magnitude. On a failure of fewer than three degrees, try again after the next turn. At three or more degrees of failure, the Necron phases out and stops testing.</p><p>Keep awaiting units at their recorded initiative. On a successful recovery test, set damage taken to maximum Wounds or Magnitude minus the Regeneration rating and clear the defeat or incapacitation marker on the actor and the combat tracker. If Foundry removed the combatant, restore it at the recorded initiative. On phase-out, remove its combat tracker entry.</p><p>The active GM can disable Automate Necron Reanimation in Deathwatch settings to apply gear bonuses or resolve recovery manually. Use the manual procedure if no combatant can advance the turn.</p>",
+        "modifiers": [],
+        "key": "necron"
+      }
+    },
+    {
+      "_id": "hinecr0200000004",
+      "_sourceId": "trt000000000044",
+      "name": "Undying",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>This creature has a strange and ill understood physiology. It cannot be harmed by diseases, poisons, or toxic effects. It has no need to breathe and can survive unaided in a vacuum.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "hinecr0200000005",
+      "_sourceId": "tal00000000252",
+      "name": "Swift Attack",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "127",
+        "prerequisite": "Weapon Skill 35",
+        "benefit": "Make two melee attacks as Full Action",
+        "description": "<p>The character's speed and martial ability allows him to land flurries of blows. <b>As a Full Action, the character may make two melee attacks.</b> If the character has the Two-Weapon Wielder Talent and is wielding two melee weapons, the character gains the advantage of Swift Attack with only one of the weapons, and a single attack with the other. If the character had the Two-Weapon Wielder Talent and is wielding a melee weapon in one hand and a gun in the other, the character gets the advantage of Swift Attack with the melee weapon and a single attack with the gun.</p>",
+        "compendiumId": "tal00000000252",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "hinecr0200000006",
+      "_sourceId": "trt000000000008",
+      "name": "Burrower",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>A creature with this trait can move through solid objects by burrowing through them. This trait always includes a number to indicate speed. Such creatures can burrow through soil, rock, sand, and so on, though some (expressed in the creature's entry) can burrow through metal. When a creature burrows, it leaves behind a tunnel. Creatures of one size smaller than the creature that created the tunnel can enter these areas without impediment. There is a 50% chance each round that the tunnel collapses behind the creature.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "hinecr0200000007",
+      "_sourceId": "trt000000000011",
+      "name": "Dark Sight",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>A creature with this trait sees normally even in areas of total darkness, and never takes a penalty for fighting in areas of dim or no lighting.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "hinecr0200000008",
+      "_sourceId": "trt000000000016",
+      "name": "Flyer (6)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>A creature with this trait has the natural ability to fly, whether with broad leathery wings, strange warp energies, or inflatable gas sacs. This trait always includes a number to indicate at what speeds it moves when it flies. For more details on flying, see Chapter VII: Playing the Game.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "hinecr0200000009",
+      "_sourceId": "trt000000000019",
+      "name": "Improved Natural Weapons (Claws and Particle Slicers)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>This creature's attacks are powerful enough to crush plasteel or punch through armour. The creature gains all the benefits of the Natural Weapons Trait, except that its attacks do not count as Primitive.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "hinecr0200000010",
+      "_sourceId": "trt000000000057",
+      "name": "Size (Puny)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>This creature is Puny. Enemies suffer –20 to hit it, and it gains +20 to Concealment. Its base movement is Agility Bonus –2.</p>",
+        "modifiers": [
+          {
+            "_id": "9d9eaca70a26d46c",
+            "name": "Size (Puny)",
+            "modifier": -2,
+            "type": "trait",
+            "effectType": "movement",
+            "enabled": true
+          },
+          {
+            "_id": "782e479890ecc79f",
+            "name": "Size (Puny)",
+            "modifier": 20,
+            "type": "trait",
+            "effectType": "skill",
+            "valueAffected": "concealment",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "hinecr0200000011",
+      "_sourceId": "trt000000000037",
+      "name": "Strange Physiology",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "135",
+        "description": "<p>A creature with this trait has an unusual, alien, or altogether bizarre anatomy. All hits count as Body hits and death results when damage equals or exceeds the creature's Wounds.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "hinecr0200000012",
+      "_sourceId": "wpnnecro00000006",
+      "name": "Claws and Particle Slicers",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/claws-and-particle-slicers.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "134",
+        "class": "Melee",
+        "dmg": "1d10",
+        "dmgType": "Rending",
+        "penetration": "2",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "attachedQualities": [{ "id": "razor-sharp" }, { "id": "tearing" }],
+        "description": "<p>The Scarab uses claws to grip its target and particle slicers to cut into it. The attack adds its Strength Bonus.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "hinecr0200000013",
+      "_sourceId": "trt000000000027",
+      "name": "Overwhelming (Horde)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>The creatures that make up the horde are capable of swarming over enemies and ripping them apart with a thousand cuts. The horde with this trait always rolls an extra 1d10 for damage caused by the horde in close combat as long as it has a magnitude equal to or greater than 20.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "hinecr0200000014",
+      "_sourceId": "trtnecro00000003",
+      "name": "Ravenous",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "134",
+        "description": "<p><strong>GM resolution:</strong> For each melee hit against the swarm, roll 1d100 if the weapon lacks Power Field. Results 01-25 destroy the weapon that hit. Resolve the attack, then update the attacker's inventory. Ranged attacks and Power Field weapons skip this check.</p>",
+        "modifiers": []
+      }
+    }
+  ],
+  "prototypeToken": {
+    "name": "Canoptek Scarab Swarm",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 0.5,
+    "height": 0.5,
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/necron/canoptek-scarab-swarm.webp",
+      "scaleX": 0.5,
+      "scaleY": 0.5
+    },
+    "bar2": { "attribute": "fatigue" }
+  }
+}

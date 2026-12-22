@@ -6,7 +6,7 @@ import { EnrichmentHelper } from "./shared/utils/enrichment-helper.mjs";
 import { TemplateCompiler } from "./shared/utils/template-compiler.mjs";
 import { isWorldContentSource } from '../migrations/content-sources.mjs';
 import { ContentMigrationApp } from '../ui/content-migration-app.mjs';
-import { createAmmoFamily, getAmmoFamilies } from '../helpers/combat/ammo-compatibility.mjs';
+import { createAmmoFamily, getAmmoFamilies, usesUntrackedAmmo } from '../helpers/combat/ammo-compatibility.mjs';
 import { ErrorHandler } from '../helpers/error-handler.mjs';
 
 const { HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
@@ -130,8 +130,9 @@ export class DeathwatchItemSheetV2 extends HandlebarsApplicationMixin(
     }
     if (itemData.type === 'weapon') {
       this._prepareWeaponData(context, actor);
+      context.untrackedAmmo = usesUntrackedAmmo(itemData);
     }
-    if (itemData.type === 'weapon' || itemData.type === 'ammunition') {
+    if ((itemData.type === 'weapon' && !context.untrackedAmmo) || itemData.type === 'ammunition') {
       const selected = itemData.type === 'weapon' ? [itemData.system.ammoFamily] : itemData.system.ammoFamilies;
       const families = getAmmoFamilies();
       // Preserve selections on items imported from a world with different custom families.

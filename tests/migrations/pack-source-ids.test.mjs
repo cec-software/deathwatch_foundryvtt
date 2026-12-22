@@ -6,7 +6,9 @@ test('shipped Item and Actor documents use unique, authored source IDs', () => {
   const root = 'src/packs-source';
   const missingOrDuplicate = [];
   const ids = new Set();
-  for (const pack of readdirSync(root).filter(name => !name.startsWith('_') && !['tables', 'macros'].includes(name))) {
+  const packs = readdirSync(root, { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && !entry.name.startsWith('_') && !['tables', 'macros'].includes(entry.name));
+  for (const { name: pack } of packs) {
     const files = readdirSync(join(root, pack), { recursive: true, withFileTypes: true });
     for (const file of files.filter(entry => entry.isFile() && entry.name.endsWith('.json'))) {
       const path = join(file.parentPath, file.name);

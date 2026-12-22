@@ -23,6 +23,40 @@ function hasRuleItem(actor, type, id, legacyNames) {
  * Deathwatch Core p. 360 and Living Errata v1.1, p. 3.
  */
 export class HordeBreakingHelper {
+  static #checking = new WeakSet();
+
+  static async checkAtTurnStart(combat, combatantId, userId) {
+    const combatant = combat.combatants.get(combatantId);
+    const actor = combatant?.actor;
+    const canCheck = () => game.user.id === userId && game.users?.activeGM?.id === userId
+      && combat.started && combat.combatants.get(combatantId)?.actor === actor;
+    if (actor?.type !== 'horde' || combatant.isDefeated || combatant.defeated || !canCheck()
+        || this.#checking.has(actor)) return;
+
+    this.#checking.add(actor);
+    try {
+      const { combatId, pendingLoss, pendingTurn } = actor.system.hordeBreaking ?? {};
+      const result = this.checkBreaking(actor, combat.id);
+      if (result.autoBreaks) {
+        await this.applyBroken(actor, true);
+      } else if (result.needsTest && await this.promptBreakingTest(actor, result) === null) {
+        return;
+      }
+
+      // Preserve a qualifying loss recorded while the GM was rolling.
+      const latest = actor.system.hordeBreaking;
+      if (canCheck() && combatId === combat.id && pendingLoss &&
+          latest?.combatId === combatId && latest.pendingTurn === pendingTurn && latest.pendingLoss === pendingLoss) {
+        await FoundryAdapter.updateDocument(actor, {
+          'system.hordeBreaking.pendingLoss': 0,
+          'system.hordeBreaking.pendingTurn': ''
+        });
+      }
+    } finally {
+      this.#checking.delete(actor);
+    }
+  }
+
   static getCombatTurn(actor, game, token, combatId) {
     const matches = combat => combat?.started && combat.current?.combatantId
       && combat.combatants.some(combatant => combatant.actor === actor

@@ -1,0 +1,25 @@
+{
+  "_id": "wpnnecro00000020",
+  "name": "Eldritch Lance (Melee)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/eldritch-lance.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "124",
+    "class": "Melee",
+    "dmg": "1d10+4",
+    "dmgType": "Energy",
+    "penetration": "6",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [
+      { "id": "felling", "value": "1" },
+      { "id": "power-field" }
+    ],
+    "description": "<p>Attack profile for Eldritch Lance (Melee).</p>",
+    "modifiers": []
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "_id": "geanecro00000012",
+  "name": "Seismic Crucible",
+  "type": "gear",
+  "img": "systems/deathwatch/icons/generic/gear.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "125",
+    "equipped": false,
+    "shortDescription": "GM resolution",
+    "description": "<p><strong>GM resolution:</strong> Half Action Attack. Choose a point within 50 m and a 5 to 15 m radius. Grounded creatures make a -30 Agility test or fall prone, then a +0 Toughness test or become Stunned for one round. Apply -20 to the Toughness test if the Agility test failed. Treat the area as treacherous terrain for 1d5 rounds.</p>",
+    "modifiers": [],
+    "quantity": 1,
+    "stackable": false
+  }
+}

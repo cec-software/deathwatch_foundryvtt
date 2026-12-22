@@ -1,0 +1,13 @@
+{
+  "_id": "tesla",
+  "name": "Tesla",
+  "type": "weapon-quality",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "119",
+    "key": "tesla",
+    "value": "",
+    "description": "<p><strong>GM resolution:</strong> When a damage die naturally rolls 9 or 10, or the hit incapacitates its target, randomly pick another eligible target within 5 m of that target. The secondary hit lands on the Body without a new attack roll. Roll damage for it separately, applying normal defenses and weapon qualities. Repeat from the new target if that hit triggers another arc. End the chain when a hit fails to trigger or there is no eligible target in range.</p>"
+  }
+}

@@ -105,5 +105,50 @@ describe('RighteousFuryHelper', () => {
       const roll = { total: 22, dice: [{ faces: 10, results: [{ result: 7, count: 10 }] }] };
       expect(await RighteousFuryHelper.resolveHit(roll, { actor, targetNumber: 50 })).toBeNull();
     });
+
+    const warrior = { type: 'enemy', items: [], system: { canRighteousFury: () => false } };
+
+    test.each([35, 95])('an ordinary Gauss attacker rolls confirmation against the attack target (%i)', async check => {
+      const evaluate = jest.spyOn(FoundryAdapter, 'evaluateRoll')
+        .mockResolvedValueOnce({ total: check }).mockResolvedValueOnce(bonusRoll(9));
+      const fury = await RighteousFuryHelper.resolveHit(damageRoll(9), {
+        actor: warrior, targetNumber: 50, gaussEnabled: true
+      });
+
+      expect(fury.confirmation).toMatchObject({ confirmed: check <= 50, targetNumber: 50 });
+      expect(fury.totalDamage).toBe(check <= 50 ? 9 : 0);
+      expect(evaluate.mock.calls).toEqual(check <= 50 ? [['1d100'], ['1d10']] : [['1d100']]);
+    });
+
+    test.each([
+      ['a natural 8', [{ result: 8 }], 10, true],
+      ['a discarded 9', [{ result: 9, active: false, discarded: true }, { result: 8, active: true }], 10, true],
+      ['a raw 8 adjusted to 9', [{ result: 8, count: 9, active: true }], 10, true],
+      ['a d5 rolled at its maximum', [{ result: 5 }], 5, true],
+      ['a natural 10 without Gauss', [{ result: 10 }], 10, false]
+    ])('%s does not grant Fury to the ordinary Warrior', async (_name, results, faces, gaussEnabled) => {
+      const evaluate = jest.spyOn(FoundryAdapter, 'evaluateRoll');
+      const roll = { total: 22, dice: [{ faces, results }] };
+      expect(await RighteousFuryHelper.resolveHit(roll, { actor: warrior, targetNumber: 50, gaussEnabled })).toBeNull();
+      expect(evaluate).not.toHaveBeenCalled();
+    });
+
+    test.each(['npc', 'enemy'])('an already eligible %s auto-confirms Gauss Fury', async type => {
+      const evaluate = jest.spyOn(FoundryAdapter, 'evaluateRoll').mockResolvedValue(bonusRoll(5));
+      const fury = await RighteousFuryHelper.resolveHit(damageRoll(9), {
+        actor: { ...actor, type }, targetNumber: 50, gaussEnabled: true
+      });
+      expect(fury.confirmation).toEqual({ confirmed: true, reason: 'Gauss' });
+      expect(evaluate.mock.calls).toEqual([['1d10']]);
+    });
+
+    test('characters use normal confirmation and preserve an independent lower Fury threshold', async () => {
+      const evaluate = jest.spyOn(FoundryAdapter, 'evaluateRoll').mockResolvedValue({ total: 95 });
+      const fury = await RighteousFuryHelper.resolveHit(damageRoll(8), {
+        actor: { ...actor, type: 'character' }, targetNumber: 50, gaussEnabled: true, furyThreshold: 8
+      });
+      expect(fury.confirmation.confirmed).toBe(false);
+      expect(evaluate.mock.calls).toEqual([['1d100']]);
+    });
   });
 });

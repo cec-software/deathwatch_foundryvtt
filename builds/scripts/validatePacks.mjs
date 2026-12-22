@@ -133,12 +133,12 @@ function validateWeaponQualityIds() {
 }
 
 function syncEmbeddedItems() {
-  const SYNC_DIRS = ['traits', 'talents', 'psychic-powers'];
+  const SOURCE_DIRS = ['traits', 'talents', 'psychic-powers', 'weapons', 'gear'];
   const ACTOR_DIRS = ['enemies'];
 
   // Build lookup of compendium source items by _id
   const lookup = {};
-  for (const dir of SYNC_DIRS) {
+  for (const dir of SOURCE_DIRS) {
     const dirPath = path.join(PACKS_SOURCE, dir);
     if (!fs.existsSync(dirPath)) continue;
     for (const filePath of getAllJsonFiles(dirPath)) {
@@ -168,6 +168,9 @@ function syncEmbeddedItems() {
           continue;
         }
 
+        // Weapon and gear links identify the shared definition without replacing loadout data.
+        if (source.type === 'weapon' || source.type === 'gear') continue;
+
         const fields = [];
         const srcMods = source.system?.modifiers || [];
         const itemMods = item.system?.modifiers || [];
@@ -185,6 +188,10 @@ function syncEmbeddedItems() {
         if (source.system?.description && item.system?.description !== source.system.description) { item.system.description = source.system.description; fields.push('description'); }
         if (source.system?.book && item.system?.book !== source.system.book) { item.system.book = source.system.book; fields.push('book'); }
         if (source.system?.page && item.system?.page !== source.system.page) { item.system.page = source.system.page; fields.push('page'); }
+        if (source.type === 'trait' && source.system?.key && !item.system.key) {
+          item.system.key = source.system.key;
+          fields.push('key');
+        }
         if (source.img && item.img !== source.img) { item.img = source.img; fields.push('img'); }
 
         if (fields.length > 0) {

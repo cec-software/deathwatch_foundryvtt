@@ -1,0 +1,22 @@
+{
+  "_id": "wpnnecro00000030",
+  "name": "Staff of Light (Melee, Cryptek Profile)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/staff-of-light.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "122",
+    "class": "Melee",
+    "dmg": "1d10+1",
+    "dmgType": "Impact",
+    "penetration": "4",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "balanced" }, { "id": "power-field" }],
+    "description": "<p>Attack profile for Staff of Light (Melee).</p>",
+    "modifiers": []
+  }
+}

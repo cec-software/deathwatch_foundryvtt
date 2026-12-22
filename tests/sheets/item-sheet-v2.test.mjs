@@ -66,6 +66,21 @@ describe('DeathwatchItemSheetV2', () => {
     }
   });
 
+  it('shows Untracked on a dash-clip weapon and keeps normal family options on ammo', async () => {
+    Object.defineProperty(sheet, 'isEditable', { value: true });
+    mockItem._source = { system: mockItem.system };
+    Object.assign(mockItem.system, { class: 'Basic', clip: '-', ammoFamily: '' });
+    const weaponContext = await sheet._prepareContext({});
+    expect(weaponContext.untrackedAmmo).toBe(true);
+    expect(weaponContext.ammoFamilyOptions).toBeUndefined();
+
+    mockItem.type = 'ammunition';
+    mockItem.system.ammoFamilies = ['bolt'];
+    const ammoContext = await sheet._prepareContext({});
+    expect(ammoContext.ammoFamilyOptions).toContainEqual({ value: 'bolt', label: 'Bolt' });
+    expect(ammoContext.ammoFamilyOptions).not.toContainEqual(expect.objectContaining({ label: 'Untracked' }));
+  });
+
   describe('_onModifierCreate', () => {
     it('creates new modifier with default values', async () => {
       mockItem.system.modifiers = [];

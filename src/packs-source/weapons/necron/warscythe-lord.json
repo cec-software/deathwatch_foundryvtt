@@ -1,0 +1,26 @@
+{
+  "_id": "wpnnecro00000033",
+  "name": "Warscythe (Lord Profile)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/warscythe.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "121",
+    "class": "Melee",
+    "dmg": "2d10+6",
+    "dmgType": "Energy",
+    "penetration": "9",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [
+      { "id": "felling", "value": "2" },
+      { "id": "power-field" },
+      { "id": "unwieldy" }
+    ],
+    "description": "<p>A long polearm with an energy-sheathed blade. Take it as an alternative to the Staff of Light.</p>",
+    "modifiers": []
+  }
+}

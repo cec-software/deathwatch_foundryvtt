@@ -1,0 +1,354 @@
+{
+  "_id": "enmynecr00000002",
+  "name": "Necron Immortal",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/necron/necron-immortal.webp",
+  "system": {
+    "characteristics": {
+      "ws": { "base": 40 },
+      "bs": { "base": 45 },
+      "str": { "base": 55 },
+      "tg": { "base": 55 },
+      "ag": { "base": 32 },
+      "int": { "base": 35 },
+      "per": { "base": 35 },
+      "wil": { "base": 40 },
+      "fs": { "base": 15 }
+    },
+    "wounds": { "base": 30, "max": 30, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
+    "skills": {
+      "intimidate": { "trained": true, "mastered": true },
+      "logic": { "trained": true, "mastered": true, "expert": true },
+      "speak_language_necrontyr": { "trained": true },
+      "tech_use": { "trained": true, "mastered": true, "expert": true }
+    },
+    "psyRating": { "value": 0, "base": 0 },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>A veteran Necron soldier whose reinforced frame carries a gauss blaster or a Tesla carbine. Use the Eternal Veteran trait when it directs nearby Warriors.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 129 (PDF p. 130).</p>",
+    "classification": "xenos"
+  },
+  "items": [
+    {
+      "_id": "einecr0200000001",
+      "_sourceId": "trt000000000017",
+      "name": "From Beyond",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "einecr0200000002",
+      "_sourceId": "trt000000000022",
+      "name": "Machine (8)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>A creature with the Machine trait is fashioned from inorganic materials and is generally more rigourous than fleshy folks. Machines do not breathe, are immune to the effects of a vacuum, extremes of cold, any mind-influencing psychic effect, and their Armour Points apply toward fire damage. Machines are also resilient to injury, having 1 to 5 Armour Points for each location. This number is indicated next to the trait.</p>",
+        "modifiers": [
+          {
+            "_id": "machine-armour-mod",
+            "name": "Machine",
+            "modifier": "8",
+            "type": "trait",
+            "effectType": "armor",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "einecr0200000003",
+      "_sourceId": "trtnecro00000001",
+      "name": "Necron",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "119",
+        "description": "<p>Machine, Undying and From Beyond are tracked as separate traits. A Necron with Regeneration can return after being incapacitated or killed.</p><p><strong>GM resolution:</strong> At the end of each combat turn, roll a Hard (-20) Toughness Test for each eligible downed Necron, applying any Regeneration bonuses. Success leaves it with Wounds remaining equal to its Regeneration rating. A destroyed Horde instead returns with that much Magnitude. On a failure of fewer than three degrees, try again after the next turn. At three or more degrees of failure, the Necron phases out and stops testing.</p><p>Keep awaiting units at their recorded initiative. On a successful recovery test, set damage taken to maximum Wounds or Magnitude minus the Regeneration rating and clear the defeat or incapacitation marker on the actor and the combat tracker. If Foundry removed the combatant, restore it at the recorded initiative. On phase-out, remove its combat tracker entry.</p><p>The active GM can disable Automate Necron Reanimation in Deathwatch settings to apply gear bonuses or resolve recovery manually. Use the manual procedure if no combatant can advance the turn.</p>",
+        "modifiers": [],
+        "key": "necron"
+      }
+    },
+    {
+      "_id": "einecr0200000004",
+      "_sourceId": "trt000000000044",
+      "name": "Undying",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>This creature has a strange and ill understood physiology. It cannot be harmed by diseases, poisons, or toxic effects. It has no need to breathe and can survive unaided in a vacuum.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "einecr0200000005",
+      "_sourceId": "tal00000000042",
+      "name": "Crack Shot",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "BS 40",
+        "benefit": "+2 Critical Damage",
+        "description": "<p>The character can place his shots where they inflict more harm, at creases, gaps, or joints in armour. <b>When the character's ranged attack causes Critical Damage, add +2 to the Damage.</b></p>",
+        "compendiumId": "tal00000000042",
+        "modifiers": [
+          {
+            "_id": "crackshot0000001",
+            "name": "Crack Shot - Critical Damage",
+            "modifier": 2,
+            "type": "talent",
+            "effectType": "critical-damage",
+            "valueAffected": "ranged",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "einecr0200000006",
+      "_sourceId": "tal00000000081",
+      "name": "Exotic Weapon Training (Gauss, Tesla)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "117",
+        "prerequisite": "",
+        "benefit": "Use exotic weapon without penalty",
+        "description": "<p><b>Talent Groups:</b> Each exotic weapon</p><p>The character is trained to use a particularly obscure type of weapon, allowing him to use armaments few others have ever seen. Weapons requiring this unique Talent are noted in their armoury descriptions. <b>Weapon Skill or Ballistic Skill Tests used with a weapon that a character does not have training for suffer a –20 penalty.</b></p>",
+        "cost": 500,
+        "compendiumId": "tal00000000081",
+        "modifiers": [],
+        "rankRequired": 3
+      }
+    },
+    {
+      "_id": "einecr0200000007",
+      "_sourceId": "tal00000000168",
+      "name": "Mighty Shot",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "Ballistic Skill 40",
+        "benefit": "+2 Damage with ranged weapons",
+        "description": "<p>The character knows the weak points in every armour and material, and has the skill to ensure that his shots land exactly where they do the most damage. <b>The character adds +2 to Damage inflicted with a ranged weapon.</b></p>",
+        "compendiumId": "tal00000000168",
+        "modifiers": [
+          {
+            "_id": "mightyshot000001",
+            "name": "Mighty Shot - Ranged Damage",
+            "modifier": 2,
+            "type": "talent",
+            "effectType": "weapon-damage",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "einecr0200000008",
+      "_sourceId": "trt000000000060",
+      "name": "Size (Hulking)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>This creature is Hulking. Enemies gain +10 to hit it, and it suffers –10 to Concealment. Its base movement is Agility Bonus +1.</p>",
+        "modifiers": [
+          {
+            "_id": "b70df60aff07990c",
+            "name": "Size (Hulking)",
+            "modifier": 1,
+            "type": "trait",
+            "effectType": "movement",
+            "enabled": true
+          },
+          {
+            "_id": "273c48b2d24be279",
+            "name": "Size (Hulking)",
+            "modifier": -10,
+            "type": "trait",
+            "effectType": "skill",
+            "valueAffected": "concealment",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "einecr0200000009",
+      "_sourceId": "trt000000000051",
+      "name": "Unnatural Characteristic (Strength)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Strength Characteristic is unnatural. Each time this trait is gained, double its Strength Bonus. For example, a creature with Strength 41 normally has a 4 Strength Bonus. With this trait, its Strength Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Strength, the Bonus multiplier increases by 1. For example, one selection multiplies the Strength Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics (i.e., if a Space Marine with Unnatural Strength (x2) uses a Powerfist, which doubles the user's Strength Bonus), simply improves the existing multiplier by 1. For a Space Marine using a Powerfist, he would triple his Strength Bonus rather than doubling it and then doubling it again.</p><p>When taking a Skill Test based upon Strength with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "e2a1c8bc5e470bd0",
+            "name": "Unnatural Strength",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "str",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "einecr0200000010",
+      "_sourceId": "trt000000000052",
+      "name": "Unnatural Characteristic (Toughness)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Toughness Characteristic is unnatural. Each time this trait is gained, double its Toughness Bonus. For example, a creature with Toughness 41 normally has a 4 Toughness Bonus. With this trait, its Toughness Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Toughness, the Bonus multiplier increases by 1. For example, one selection multiplies the Toughness Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics simply improve the existing multiplier by 1.</p><p>When taking a Skill Test based upon Toughness with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "265336d1e56cc6ce",
+            "name": "Unnatural Toughness",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "tg",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "einecr0200000011",
+      "_sourceId": "trtnecro00000002",
+      "name": "Eternal Veteran",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "129",
+        "description": "<p><strong>GM resolution:</strong> Once per combat the Immortal can use a Half Action to make a Challenging (+0) Logic Test. On success, Necron Warriors within 50 m gain +10 BS for one turn. On failure by three or more degrees, they instead take -10 BS for one turn. A smaller failure has no effect.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "einecr0200000012",
+      "_sourceId": "wpnnecro00000003",
+      "name": "Gauss Blaster",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/gauss-blaster.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "129",
+        "class": "Basic",
+        "dmg": "2d10+5",
+        "dmgType": "Energy",
+        "penetration": "5",
+        "range": "100",
+        "rof": "S/4/-",
+        "clip": "-",
+        "reload": "-",
+        "equipped": true,
+        "attachedQualities": [{ "id": "gauss" }],
+        "description": "<p>The Immortal's default ranged weapon has no tracked ammunition or reload. See Gauss for Righteous Fury.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "einecr0200000013",
+      "_sourceId": "wpnnecro00000004",
+      "name": "Tesla Carbine",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/tesla-carbine.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "129",
+        "class": "Basic",
+        "dmg": "2d10+3",
+        "dmgType": "Energy",
+        "penetration": "3",
+        "range": "75",
+        "rof": "S/-/-",
+        "clip": "-",
+        "reload": "-",
+        "equipped": false,
+        "attachedQualities": [{ "id": "shocking" }, { "id": "tesla" }],
+        "description": "<p>Alternate ranged loadout for the Immortal. See Tesla for the GM procedure when its discharge arcs.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "einecr0200000014",
+      "_sourceId": "wpnnecro00000005",
+      "name": "Combat Attachment",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+      "system": {
+        "book": "The Outer Reach",
+        "page": "129",
+        "class": "Melee",
+        "dmg": "1d10",
+        "dmgType": "Rending",
+        "penetration": "2",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "attachedQualities": [{ "id": "unwieldy" }],
+        "description": "<p>The Immortal's close-combat weapon uses the wielder's Strength Bonus.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "einecr0200000015",
+      "_sourceId": "trt000000000031",
+      "name": "Regeneration (6)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>Creatures with this trait heal very quickly. Each round, at the start of its turn, the creature tests Toughness to remove an amount of damage indicated in the parenthesis after the trait. It loses this trait when slain.</p>",
+        "modifiers": [],
+        "key": "regeneration"
+      },
+      "flags": { "deathwatch": { "regenerationRating": 6 } }
+    }
+  ],
+  "prototypeToken": {
+    "name": "Necron Immortal",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/necron/necron-immortal.webp"
+    },
+    "bar2": { "attribute": "fatigue" }
+  }
+}

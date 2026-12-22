@@ -1,0 +1,22 @@
+{
+  "_id": "wpnnecro00000018",
+  "name": "Dispersion Shield",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/dispersion-shield.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "131",
+    "class": "Melee",
+    "dmg": "1d10+2",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "defensive" }],
+    "description": "<p><strong>GM resolution:</strong> While equipped, protection 65, overload 01-05. After the shield blocks a ranged hit, it can redirect that shot at an enemy within 25 m using a Standard ranged attack with a -20 BS test.</p>",
+    "modifiers": []
+  }
+}

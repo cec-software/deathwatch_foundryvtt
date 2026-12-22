@@ -1,0 +1,26 @@
+{
+  "_id": "wpnnecro00000021",
+  "name": "Eldritch Lance (Ranged)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/eldritch-lance.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "124",
+    "class": "Basic",
+    "dmg": "2d10+8",
+    "dmgType": "Energy",
+    "penetration": "8",
+    "range": "200",
+    "rof": "S/-/-",
+    "clip": "-",
+    "reload": "-",
+    "equipped": false,
+    "attachedQualities": [
+      { "id": "accurate" },
+      { "id": "felling", "value": "1" },
+      { "id": "volatile" }
+    ],
+    "description": "<p>Attack profile for Eldritch Lance (Ranged).</p>",
+    "modifiers": []
+  }
+}

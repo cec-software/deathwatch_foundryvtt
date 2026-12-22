@@ -1,0 +1,16 @@
+{
+  "_id": "geanecro00000006",
+  "name": "Ether Crystal",
+  "type": "gear",
+  "img": "systems/deathwatch/icons/generic/gear.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "124",
+    "equipped": false,
+    "shortDescription": "GM resolution",
+    "description": "<p><strong>GM resolution:</strong> Sustain the storm with a Full Action each round, including the first. Within the storm, apply -20 to attacks and -30 or more to Perception, and use treacherous terrain at +10. The bearer is unaffected. Each sustained round, a successful Willpower test selects one target plus one per Degree of Success. On a failed Dodge, apply 3d10 Energy with Shocking and Haywire (1). The storm dissipates after 1d5 rounds.</p>",
+    "modifiers": [],
+    "quantity": 1,
+    "stackable": false
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "_id": "gauss",
+  "name": "Gauss",
+  "type": "weapon-quality",
+  "img": "icons/svg/target.svg",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "119",
+    "key": "gauss",
+    "value": "",
+    "description": "<p>A kept natural 9 or 10 on a d10 in the initial damage roll can trigger Righteous Fury. Gauss lets ordinary NPCs, enemies and Hordes attempt confirmation. NPCs and enemies already eligible for Fury confirm automatically. PCs use their usual confirmation rules. Bonus dice chain on a natural 10.</p><p>The standard weapon damage card resolves Gauss. The GM can disable it for Horde attackers in system settings.</p>"
+  }
+}

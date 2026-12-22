@@ -1,0 +1,27 @@
+{
+  "_id": "wpnnecro00000017",
+  "name": "Twin-Linked Particle Beamer",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/twin-linked-particle-beamer.webp",
+  "system": {
+    "book": "The Outer Reach",
+    "page": "132",
+    "class": "Heavy",
+    "dmg": "3d10+8",
+    "dmgType": "Explosive",
+    "penetration": "5",
+    "range": "70",
+    "rof": "S/-/-",
+    "clip": "-",
+    "reload": "-",
+    "equipped": false,
+    "attachedQualities": [
+      { "id": "blast", "value": "4" },
+      { "id": "concussive" },
+      { "id": "reliable" },
+      { "id": "twin-linked" }
+    ],
+    "description": "<p>Attack profile for Twin-Linked Particle Beamer.</p>",
+    "modifiers": []
+  }
+}
