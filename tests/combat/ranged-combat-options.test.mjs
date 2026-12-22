@@ -127,6 +127,79 @@ describe('Ranged Combat with Preset Options', () => {
     }
   });
 
+  describe('Deathwatch Suspensor', () => {
+    const suspensor = JSON.parse(readFileSync(new URL(
+      '../../src/packs-source/weapon-upgrades/deathwatch-suspensor.json', import.meta.url
+    ), 'utf8'));
+
+    function setupSuspensorAttack() {
+      const actor = makeActor();
+      const ammo = { type: 'ammunition', system: { capacity: { value: 12 } }, update: jest.fn() };
+      actor.items = new Map([['ammo', ammo], ['suspensor', suspensor]]);
+      actor.sheet = { render: jest.fn() };
+      const weapon = makeWeapon({ class: 'Heavy', loadedAmmo: 'ammo', attachedUpgrades: [{ id: 'suspensor' }] });
+      weapon.parent = actor;
+      return { actor, weapon };
+    }
+
+    it.each([
+      ['semi-auto', 1, 50, 40],
+      ['full-auto', 2, 60, 30]
+    ])('preserves the full %s bonus while moving only for the upgraded Heavy weapon', async (_mode, rof, bracedTarget, movingTarget) => {
+      const { actor, weapon } = setupSuspensorAttack();
+      const unupgraded = { ...weapon, system: { ...weapon.system, attachedUpgrades: [] } };
+      const basic = { ...weapon, system: { ...weapon.system, class: 'Basic' } };
+      const chat = jest.spyOn(CombatHelper, 'createAttackChatMessage').mockResolvedValue();
+      const tokens = jest.spyOn(CombatHelper, 'getAttackTokens').mockReturnValue({});
+      const originalRoll = global.Roll;
+      global.Roll = jest.fn(() => ({ evaluate: async () => ({ total: 25 }) }));
+
+      try {
+        for (const [firedWeapon, moving, targetNumber] of [
+          [weapon, false, bracedTarget], [weapon, true, bracedTarget],
+          [unupgraded, true, movingTarget], [basic, true, movingTarget]
+        ]) {
+          await RangedCombatHelper.attackDialog(actor, firedWeapon, { skipDialog: true, rof, moving });
+          expect(chat).toHaveBeenCalledTimes(1);
+          expect(chat.mock.lastCall[5].attackResult.targetNumber).toBe(targetNumber);
+          chat.mockClear();
+        }
+      } finally {
+        global.Roll = originalRoll;
+        chat.mockRestore();
+        tokens.mockRestore();
+      }
+    });
+
+    it('shows automatic bracing and Half Action bursts and enables preset movement in the dialog', async () => {
+      const { actor, weapon } = setupSuspensorAttack();
+      const moving = { checked: false, disabled: false };
+      const movingLabel = {};
+      const elements = {
+        '#autoFire': { value: '0', addEventListener: jest.fn() },
+        '#moving': moving,
+        '#movingGroup': { style: {}, querySelector: () => movingLabel },
+        '#movingPenalty': {},
+        '#movingIcon': { classList: { replace: jest.fn() } }
+      };
+      const dialog = jest.spyOn(foundry.applications.api.DialogV2, 'wait').mockImplementation(async ({ content, render }) => {
+        expect(content).toContain('Counts as braced');
+        expect(content).toMatch(/Semi-Auto[^<]*Half Action/);
+        expect(content).toMatch(/Full-Auto[^<]*Half Action/);
+        render(null, { element: { querySelector: selector => elements[selector] ?? null } });
+        expect(moving).toMatchObject({ checked: true, disabled: false });
+        expect(elements['#movingPenalty'].textContent).toBe('(no penalty)');
+      });
+
+      try {
+        await RangedCombatHelper.attackDialog(actor, weapon, { rof: 2, moving: true });
+        expect(dialog).toHaveBeenCalledTimes(1);
+      } finally {
+        dialog.mockRestore();
+      }
+    });
+  });
+
   describe.each([
     ['without a Fire Selector', []],
     ['with a Fire Selector', [{ id: 'selector' }]]

@@ -9,6 +9,11 @@ import { getActorFireSelectorState } from './fire-selector.mjs';
 import { CHARACTERISTICS } from '../constants/characteristic-constants.mjs';
 import { getBlindTestEffect } from '../../data/item/blind.mjs';
 
+async function hasDeathwatchSuspensor(weapon) {
+  return weapon.system.class?.toLowerCase() === 'heavy'
+    && WeaponUpgradeHelper.hasUpgrade(weapon, 'deathwatch-suspensor');
+}
+
 function collectRangedAttackModifiers(actor, weapon, autoFire) {
   const isSingleShot = autoFire === RATE_OF_FIRE_MODIFIERS.SINGLE;
   const isAutoFire = autoFire === RATE_OF_FIRE_MODIFIERS.SEMI_AUTO || autoFire === RATE_OF_FIRE_MODIFIERS.FULL_AUTO;
@@ -326,11 +331,12 @@ export class RangedCombatHelper {
       telescopicRangeMod = 0;
     }
 
+    const applyMovementPenalty = isMoving && !(await hasDeathwatchSuspensor(weapon));
     const { targetNumber, accurateBonus, gyroRangeMod, twinLinkedBonus, movementPenalty } = CombatDialogHelper.buildAttackModifiers({
       bs, bsAdv: 0, aim, autoFire, calledShot,
       rangeMod: telescopicRangeMod, runningTarget,
       miscModifier: miscModifier + upgradeBSBonus,
-      sizeModifier, isAccurate, isInaccurate, isGyroStabilised, isTwinLinked, isMoving
+      sizeModifier, isAccurate, isInaccurate, isGyroStabilised, isTwinLinked, isMoving: applyMovementPenalty
     });
 
     const hasPrematureDetonation = selectorAttack
@@ -586,12 +592,14 @@ export class RangedCombatHelper {
     const hasFullAuto = rofParts[2] && rofParts[2] !== '-' && (!hasAmmoManagement || currentAmmo >= fullAutoRounds);
 
     const weaponClass = weapon.system.class?.toLowerCase() || '';
-    const canMoveWhileFiring = weaponClass === 'pistol' || weaponClass === 'basic';
+    const hasSuspensor = await hasDeathwatchSuspensor(weapon);
+    const canMoveWhileFiring = hasSuspensor || weaponClass === 'pistol' || weaponClass === 'basic';
+    const burstAction = hasSuspensor ? ' · Half Action' : '';
 
     let rofOptions = '';
     if (hasSingle) rofOptions += `<option value="${RATE_OF_FIRE_MODIFIERS.SINGLE}" data-rounds="1">Single (1 round)</option>`;
-    if (hasSemiAuto) rofOptions += `<option value="${RATE_OF_FIRE_MODIFIERS.SEMI_AUTO}" data-rounds="${semiAutoRounds}">Semi-Auto (+${RATE_OF_FIRE_MODIFIERS.SEMI_AUTO}, ${semiAutoRounds} rounds)</option>`;
-    if (hasFullAuto) rofOptions += `<option value="${RATE_OF_FIRE_MODIFIERS.FULL_AUTO}" data-rounds="${fullAutoRounds}">Full-Auto (+${RATE_OF_FIRE_MODIFIERS.FULL_AUTO}, ${fullAutoRounds} rounds)</option>`;
+    if (hasSemiAuto) rofOptions += `<option value="${RATE_OF_FIRE_MODIFIERS.SEMI_AUTO}" data-rounds="${semiAutoRounds}">Semi-Auto (+${RATE_OF_FIRE_MODIFIERS.SEMI_AUTO}, ${semiAutoRounds} rounds)${burstAction}</option>`;
+    if (hasFullAuto) rofOptions += `<option value="${RATE_OF_FIRE_MODIFIERS.FULL_AUTO}" data-rounds="${fullAutoRounds}">Full-Auto (+${RATE_OF_FIRE_MODIFIERS.FULL_AUTO}, ${fullAutoRounds} rounds)${burstAction}</option>`;
 
     const safeWeaponName = Sanitizer.escape(weapon.name);
     const content = `
@@ -613,9 +621,10 @@ export class RangedCombatHelper {
           ${rofOptions}
         </select>
       </div>
+      ${hasSuspensor ? '<p>Deathwatch Suspensor · Counts as braced</p>' : ''}
       <div class="form-group" id="movingGroup" style="display: none;">
-        <label title="Movement penalty info">
-          <i class="far fa-square" id="movingIcon"></i> Move up to ${agBonus}m (loses +10 bonus)
+        <label>
+          <i class="far fa-square" id="movingIcon"></i> Move up to ${agBonus}m <span id="movingPenalty"></span>
           <input type="checkbox" id="moving" name="moving" style="display:none;" />
         </label>
       </div>
@@ -655,59 +664,41 @@ export class RangedCombatHelper {
         const rofSelect = el.querySelector('#autoFire');
         const movingGroup = el.querySelector('#movingGroup');
         const movingCheckbox = el.querySelector('#moving');
-        const movingLabel = movingGroup?.querySelector('label');
+        const movingIcon = el.querySelector('#movingIcon');
+        const movingPenalty = el.querySelector('#movingPenalty');
+        const movingLabel = movingGroup.querySelector('label');
 
         // Function to update checkbox visibility and label
         const updateMovingCheckbox = () => {
           const selectedRoF = parseInt(rofSelect.value);
+          const isSemiAuto = selectedRoF === RATE_OF_FIRE_MODIFIERS.SEMI_AUTO;
+          const isBurst = isSemiAuto || selectedRoF === RATE_OF_FIRE_MODIFIERS.FULL_AUTO;
+          movingGroup.style.display = isBurst ? '' : 'none';
+          movingCheckbox.disabled = !isBurst || !canMoveWhileFiring;
+          movingCheckbox.checked = false;
+          movingIcon.classList.replace('fa-check-square', 'fa-square');
+          if (!isBurst) return;
 
-          if (selectedRoF === RATE_OF_FIRE_MODIFIERS.SEMI_AUTO) {
-            movingGroup.style.display = '';  // Show
-
-            if (canMoveWhileFiring) {
-              movingLabel.innerHTML = `<i class="far fa-square" id="movingIcon"></i> Move up to ${agBonus}m (loses +10 bonus)
-  <input type="checkbox" id="moving" name="moving" style="display:none;" />`;
-              const freshCheckbox = movingGroup.querySelector('#moving');
-              freshCheckbox.disabled = !canMoveWhileFiring;
-              movingLabel.title = 'Semi-Auto: moving cancels the +10 bonus (net modifier: 0)';
-            } else {
-              const reason = weaponClass === 'heavy'
-                ? 'Heavy weapons cannot move while firing auto-fire'
-                : 'Thrown weapons cannot move during auto-fire attacks';
-              movingLabel.innerHTML = `<i class="far fa-square" id="movingIcon"></i> Move up to ${agBonus}m (loses +10 bonus)
-  <input type="checkbox" id="moving" name="moving" style="display:none;" />`;
-              const freshCheckbox = movingGroup.querySelector('#moving');
-              freshCheckbox.disabled = !canMoveWhileFiring;
-              movingLabel.title = reason;
-            }
-          }
-          else if (selectedRoF === RATE_OF_FIRE_MODIFIERS.FULL_AUTO) {
-            movingGroup.style.display = '';  // Show
-
-            if (canMoveWhileFiring) {
-              movingLabel.innerHTML = `<i class="far fa-square" id="movingIcon"></i> Move up to ${agBonus}m (becomes -10 penalty)
-  <input type="checkbox" id="moving" name="moving" style="display:none;" />`;
-              const freshCheckbox = movingGroup.querySelector('#moving');
-              freshCheckbox.disabled = !canMoveWhileFiring;
-              movingLabel.title = 'Full-Auto: moving cancels +20 and adds -10 (net modifier: -10)';
-            } else {
-              const reason = weaponClass === 'heavy'
-                ? 'Heavy weapons cannot move while firing auto-fire'
-                : 'Thrown weapons cannot move during auto-fire attacks';
-              movingLabel.innerHTML = `<i class="far fa-square" id="movingIcon"></i> Move up to ${agBonus}m (becomes -10 penalty)
-  <input type="checkbox" id="moving" name="moving" style="display:none;" />`;
-              const freshCheckbox = movingGroup.querySelector('#moving');
-              freshCheckbox.disabled = !canMoveWhileFiring;
-              movingLabel.title = reason;
-            }
-          }
-          else {
-            movingGroup.style.display = 'none';  // Hide for Single Shot
-            movingCheckbox.checked = false;  // Reset state when hidden
+          if (hasSuspensor) {
+            movingPenalty.textContent = '(no penalty)';
+            movingLabel.title = 'Deathwatch Suspensor removes the penalty for moving while firing';
+          } else if (!canMoveWhileFiring) {
+            movingPenalty.textContent = '(unavailable)';
+            movingLabel.title = weaponClass === 'heavy'
+              ? 'Heavy weapons cannot move while firing bursts'
+              : 'Thrown weapons cannot move while firing bursts';
+          } else if (isSemiAuto) {
+            movingPenalty.textContent = '(loses +10 bonus)';
+            movingLabel.title = 'Semi-Auto: moving cancels the +10 bonus (net modifier: 0)';
+          } else {
+            movingPenalty.textContent = '(becomes -10 penalty)';
+            movingLabel.title = 'Full-Auto: moving cancels +20 and adds -10 (net modifier: -10)';
           }
         };
 
-        // Initial update
+        if (hasOptions && options.rof !== undefined) {
+          rofSelect.value = CombatDialogHelper.mapRofOption(options.rof);
+        }
         updateMovingCheckbox();
 
         // Listen for RoF changes
@@ -738,7 +729,6 @@ export class RangedCombatHelper {
 
         if (hasOptions) {
           if (options.aim !== undefined) el.querySelector('#aim').value = CombatDialogHelper.mapAimOption(options.aim);
-          if (options.rof !== undefined) el.querySelector('#autoFire').value = CombatDialogHelper.mapRofOption(options.rof);
           if (options.calledShot) {
             el.querySelector('#calledShot').checked = true;
             el.querySelector('#calledShotIcon').classList.replace('fa-square', 'fa-check-square');
@@ -752,17 +742,10 @@ export class RangedCombatHelper {
           if (options.miscModifier !== undefined) el.querySelector('#miscModifier').value = options.miscModifier;
 
           // Handle preset moving option
-          if (options.moving) {
-            const movingCb = el.querySelector('#moving');
-            const movingIcon = el.querySelector('#movingIcon');
-            if (movingCb && !movingCb.disabled) {
-              movingCb.checked = true;
-              movingIcon?.classList.replace('fa-square', 'fa-check-square');
-            }
+          if (options.moving && !movingCheckbox.disabled) {
+            movingCheckbox.checked = true;
+            movingIcon.classList.replace('fa-square', 'fa-check-square');
           }
-
-          // Update checkbox visibility after setting presets
-          updateMovingCheckbox();
         }
       },
       buttons: [
