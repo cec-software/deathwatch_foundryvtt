@@ -6,6 +6,7 @@ import { Sanitizer } from "../sanitizer.mjs";
 import { ModifierCollector } from "../character/modifier-collector.mjs";
 import { CHARACTERISTICS } from '../constants/characteristic-constants.mjs';
 import { getBlindTestEffect } from '../../data/item/blind.mjs';
+import { isArmedForMelee } from './unarmed-strike.mjs';
 
 /**
  * Melee combat helper for Weapon Skill tests and close combat attacks.
@@ -60,9 +61,10 @@ export class MeleeCombatHelper {
    * });
    * // Returns: { modifiers: 20, clampedModifiers: 20, targetNumber: 70, defensivePenalty: 0 }
    */
-  static buildMeleeModifiers({ ws = 0, aim = 0, allOut = 0, charge = 0, calledShot = 0, runningTarget = 0, miscModifier = 0, sizeModifier = 0, isDefensive = false } = {}) {
+  static buildMeleeModifiers({ ws = 0, aim = 0, allOut = 0, charge = 0, calledShot = 0, runningTarget = 0, miscModifier = 0, sizeModifier = 0, isDefensive = false, armedOpponentPenalty = 0 } = {}) {
     const defensivePenalty = isDefensive ? -10 : 0;
-    const modifiers = aim + allOut + charge + calledShot + runningTarget + miscModifier + defensivePenalty + sizeModifier;
+    const modifiers = aim + allOut + charge + calledShot + runningTarget + miscModifier
+      + defensivePenalty + sizeModifier + armedOpponentPenalty;
     const clampedModifiers = Math.max(-60, Math.min(60, modifiers));
     const targetNumber = ws + clampedModifiers;
     return { modifiers, clampedModifiers, targetNumber, defensivePenalty };
@@ -154,7 +156,7 @@ export class MeleeCombatHelper {
   static async resolveMeleeAttack(actor, weapon, options) {
     const {
       hitValue, aim, allOut, charge, calledShot, runningTarget, miscModifier,
-      sizeModifier = 0, sizeLabel = '', targetActor = null
+      sizeModifier = 0, sizeLabel = '', targetActor = null, targetArmed = isArmedForMelee(targetActor)
     } = options;
 
     const classification = targetActor?.system?.classification;
@@ -170,8 +172,11 @@ export class MeleeCombatHelper {
       q => (typeof q === 'string' ? q : q.id) === 'defensive'
     ) || false;
 
+    const armedOpponentPenalty = weapon.unarmedTier === 'untrained' && targetArmed
+      ? MELEE_MODIFIERS.UNARMED_VS_ARMED : 0;
     const { targetNumber, defensivePenalty } = MeleeCombatHelper.buildMeleeModifiers({
-      ws: ws + blindPenalty, aim, allOut, charge, calledShot, runningTarget, miscModifier, sizeModifier, isDefensive
+      ws: ws + blindPenalty, aim, allOut, charge, calledShot, runningTarget, miscModifier, sizeModifier, isDefensive,
+      armedOpponentPenalty
     });
 
     const success = hitValue <= targetNumber;
@@ -190,6 +195,7 @@ export class MeleeCombatHelper {
       ws, aim, allOut, charge, calledShot, runningTarget, miscModifier, defensivePenalty, sizeModifier, sizeLabel
     });
     if (blindPenalty) modifierParts.push(`${blindPenalty} Blind`);
+    if (armedOpponentPenalty) modifierParts.push(`${armedOpponentPenalty} Armed Opponent`);
 
     // Build hits breakdown array
     const hitsParts = [];
@@ -274,10 +280,27 @@ export class MeleeCombatHelper {
     const ws = actor.system.characteristics.ws.value || 0;
 
     const safeWeaponName = Sanitizer.escape(weapon.name);
-    const content = `
+    const unarmedTokens = weapon.unarmedTier ? CombatHelper.getAttackTokens(actor) : null;
+    const profile = weapon.unarmedTier ? `
+      <div class="form-group"><label>Weapon Skill</label><span>${ws}</span></div>
+      <div class="form-group">
+        <label>Damage</label>
+        <span>${weapon.system.dmg} + SB Impact${weapon.system.isPrimitive ? ' · Primitive' : ''}</span>
+      </div>
+      ${unarmedTokens.targetActor ? `<div class="form-group"><label>Target</label><span>${Sanitizer.escape(unarmedTokens.targetActor.name)}</span></div>` : ''}
+      ${weapon.unarmedTier === 'untrained' ? `
+        <div class="form-group">
+          <label for="targetArmed">Armed Opponent (${MELEE_MODIFIERS.UNARMED_VS_ARMED} WS)</label>
+          <input type="checkbox" id="targetArmed" ${isArmedForMelee(unarmedTokens.targetActor) ? 'checked' : ''} />
+        </div>
+      ` : ''}
+    ` : `
       <div style="text-align: center; margin-bottom: 10px;">
         <img src="${weapon.img}" alt="${safeWeaponName}" style="max-width: 100px; max-height: 100px; border: none;" />
       </div>
+    `;
+    const content = `
+      ${profile}
       <div class="form-group">
         <label>Aim:</label>
         <select id="aim" name="aim">
@@ -314,9 +337,10 @@ export class MeleeCombatHelper {
       </div>
     `;
 
-    foundry.applications.api.DialogV2.wait({
+    return foundry.applications.api.DialogV2.wait({
       window: { title: `Melee Attack: ${safeWeaponName}` },
       position: { width: 325 },
+      rejectClose: false,
       content: content,
       render: (event, dialog) => {
         const el = dialog.element;
@@ -366,7 +390,7 @@ export class MeleeCombatHelper {
       },
       buttons: [
         {
-          label: "Attack", action: "attack",
+          label: weapon.unarmedTier ? "Roll Attack" : "Attack", action: "attack",
           callback: async (event, button, dialog) => {
             const el = dialog.element;
             const aim = parseInt(el.querySelector('#aim').value) || 0;
@@ -379,12 +403,13 @@ export class MeleeCombatHelper {
             const hitRoll = await new Roll('1d100').evaluate();
             const hitValue = hitRoll.total;
 
-            const { attackerToken, targetToken, targetActor } = CombatHelper.getAttackTokens(actor);
+            const { attackerToken, targetToken, targetActor } = unarmedTokens ?? CombatHelper.getAttackTokens(actor);
+            const targetArmed = weapon.unarmedTier === 'untrained' ? el.querySelector('#targetArmed').checked : undefined;
             const { modifier: sizeModifier, label: sizeLabel } = CombatDialogHelper.getTargetSizeModifier(targetActor);
 
             const result = await MeleeCombatHelper.resolveMeleeAttack(actor, weapon, {
               hitValue, aim, allOut, charge, calledShot, runningTarget, miscModifier,
-              sizeModifier, sizeLabel, targetActor
+              sizeModifier, sizeLabel, targetActor, targetArmed
             });
 
             const { targetNumber, success, degreesOfSuccess, hitsTotal, modifierParts, hitsParts } = result;
@@ -435,7 +460,7 @@ export class MeleeCombatHelper {
 
     const result = await MeleeCombatHelper.resolveMeleeAttack(actor, weapon, {
       hitValue, aim, allOut, charge, calledShot, runningTarget, miscModifier,
-      sizeModifier, sizeLabel, targetActor
+      sizeModifier, sizeLabel, targetActor, targetArmed: options.targetArmed
     });
 
     const { targetNumber, success, degreesOfSuccess, hitsTotal, modifierParts, hitsParts } = result;

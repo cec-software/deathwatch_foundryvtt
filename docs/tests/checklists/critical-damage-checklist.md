@@ -104,19 +104,15 @@
 
 ---
 
-### Talent Modifiers
-**Setup:** Character with talent affecting RF (e.g., "True Grit")  
-**Test:** Check RF threshold  
-**Expected:** Talent modifier applies
+## Special Cases
 
-☐ Character has talent granting RF bonus  
-☐ RF threshold adjusted (e.g., 10 → 12)  
-☐ More likely to trigger RF  
-☐ Chat shows RF threshold in attack breakdown  
+### True Grit
+
+- Start with a character who has True Grit and 4 Wounds remaining.
+- Apply a hit that deals 9 damage after Armour and Toughness. It takes the last 4 Wounds and adds 3 Critical Damage.
+- Apply a second hit that deals 3 damage after Armour and Toughness. It adds 2 Critical Damage. Apply Critical Effect uses the cumulative level of 5.
 
 ---
-
-## Special Cases
 
 ### RF vs. Non-Xenos (Normal Confirmation)
 **Setup:** Marine attacks human/non-xenos enemy  

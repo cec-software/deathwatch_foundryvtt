@@ -14,6 +14,13 @@ import {
 import { getActorFireSelectorState } from '../helpers/combat/fire-selector.mjs';
 import { SkillHelper } from '../helpers/character/skill-helper.mjs';
 
+const UNARMED_STRIKE_ACTION = {
+  id: 'unarmed-strike',
+  name: 'Unarmed Strike',
+  encodedValue: 'unarmed-strike',
+  icon1: '<i class="fas fa-hand-fist"></i>'
+};
+
 function getSelectorAmmoDisplay(actor, weapon) {
   const state = getActorFireSelectorState(weapon, actor);
   if (!state.enabled) return null;
@@ -154,6 +161,9 @@ export function createActionHandler(BaseActionHandler) {
      * @private
      */
     _buildMeleeWeapons(actor) {
+      if (actor.isOwner || game.user.isGM) {
+        this.addAction('meleeWeapons', { ...UNARMED_STRIKE_ACTION });
+      }
       const meleeWeapons = actor.items.filter(
         i => i.type === 'weapon' &&
         i.system.equipped &&
@@ -472,6 +482,9 @@ export function initializeActionHandler(coreModule) {
      * @param {Object} actor - The actor
      */
     _buildMeleeWeapons(actor) {
+      if (actor.isOwner || game.user.isGM) {
+        this.addActions([{ ...UNARMED_STRIKE_ACTION }], { id: 'melee-weapons' });
+      }
       const weapons = this._getWeapons(actor, (cls) =>
         this._isMeleeWeapon(cls)
       );

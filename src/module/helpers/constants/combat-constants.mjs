@@ -26,7 +26,8 @@ export const COMBAT_PENALTIES = {
 // Melee Combat Modifiers
 export const MELEE_MODIFIERS = {
   ALL_OUT_ATTACK: 20,
-  CHARGE: 10
+  CHARGE: 10,
+  UNARMED_VS_ARMED: -20
 };
 
 // Hit Locations (Deathwatch Core p. 243)

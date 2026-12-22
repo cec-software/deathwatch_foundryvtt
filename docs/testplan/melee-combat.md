@@ -125,16 +125,17 @@
 ---
 
 ### MC-08: Unarmed Attack
-**Goal:** Verify unarmed combat (1d5−3 + SB damage)
+**Goal:** Verify Unarmed Strike, talent profiles, and Fatigue
 
-1. **Setup:** Remove all weapons from Test Marine
-2. Perform melee attack (should default to unarmed)
+1. Open **Gear** on a character with no weapons or unarmed talents. Target an enemy with an equipped weapon.
+2. Click **Attack** on **Unarmed Strike**. Verify that **Armed Opponent** starts checked and can be cleared.
+3. Roll a hit, then roll and apply damage from chat. Repeat with Unarmed Warrior and with Unarmed Master.
 
 **Expected:**
-- Attack uses WS
-- Damage: 1d5−3 + Strength Bonus
-- Type: Impact
-- Penetration: 0
+- The untrained strike uses Weapon Skill with −20 when **Armed Opponent** is checked.
+- Damage is 1d5−3 + Strength Bonus, Impact, Pen 0, and Primitive.
+- Unarmed Warrior changes damage to 1d10−3 + Strength Bonus and bypasses the armed opponent penalty. Unarmed Master changes it to 1d10 + Strength Bonus and removes Primitive.
+- An individual target gains 1 Fatigue if positive damage after Armour meets or exceeds its effective Toughness Bonus. At equality the hit adds Fatigue without adding Wounds.
 
 **Pass/Fail:** ____
 

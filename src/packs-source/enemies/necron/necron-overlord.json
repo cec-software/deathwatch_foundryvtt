@@ -318,6 +318,7 @@
             "modifier": 2,
             "type": "talent",
             "effectType": "weapon-damage",
+            "valueAffected": "melee",
             "enabled": true
           }
         ],

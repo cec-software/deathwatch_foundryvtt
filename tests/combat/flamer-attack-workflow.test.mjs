@@ -364,9 +364,7 @@ describe('CombatRouter - Flamer Attack Workflow', () => {
       // Actor with ammo item
       const actorWithAmmo = {
         ...mockActor,
-        items: {
-          get: jest.fn((id) => (id === 'ammo-123' ? mockAmmo : null))
-        },
+        items: new Map([['ammo-123', mockAmmo]]),
         sheet: {
           render: jest.fn()
         }
@@ -411,13 +409,12 @@ describe('CombatRouter - Flamer Attack Workflow', () => {
 
       const actorNoAmmo = {
         ...mockActor,
-        items: {
-          get: jest.fn()
-        },
+        items: new Map(),
         sheet: {
           render: jest.fn()
         }
       };
+      const getAmmo = jest.spyOn(actorNoAmmo.items, 'get');
 
       // Mock game.settings for rollMode
       global.game.settings = {
@@ -433,7 +430,7 @@ describe('CombatRouter - Flamer Attack Workflow', () => {
       await CombatHelper.weaponDamageRoll(actorNoAmmo, flamerNoAmmo, { isFlamerAttack: true });
 
       // Verify no ammo lookup attempted
-      expect(actorNoAmmo.items.get).not.toHaveBeenCalled();
+      expect(getAmmo).not.toHaveBeenCalled();
 
       // Cleanup
       delete global.game.settings;
@@ -466,9 +463,7 @@ describe('CombatRouter - Flamer Attack Workflow', () => {
       const hordeActor = {
         ...mockActor,
         type: 'horde',
-        items: {
-          get: jest.fn((id) => (id === 'ammo-123' ? mockAmmo : null))
-        },
+        items: new Map([['ammo-123', mockAmmo]]),
         sheet: {
           render: jest.fn()
         }
