@@ -8,6 +8,8 @@ The Blind trait and Blinded status automatically fail Ballistic Skill tests and 
 
 The damage roll builds the formula and applies relevant qualities and modifiers. Chat damage controls call the combat helper and actor damage methods. Effective penetration reduces armor to a minimum of zero. Remaining armor and Toughness Bonus reduce damage, with special handling for qualities and cover. For individual actors, wounds beyond maximum can trigger critical effects.
 
+True Grit halves each hit's new Critical Damage, including any attacker critical-damage bonus, and rounds up. Add the reduced amount to the actor's existing Critical Damage to determine the critical effect level.
+
 `WeaponQualityHelper` resolves attached qualities. Their mechanical effects are applied in the attack and damage helpers. For example, Tearing adds a die and drops the lowest die. Accurate provides +10 when aiming and can add up to 2d10 to the first hit of an aimed single shot, at one die per two degrees of success. Melta doubles penetration at a distance strictly below half the weapon's range.
 
 ## Righteous Fury

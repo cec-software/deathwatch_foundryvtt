@@ -5,12 +5,20 @@ import { CombatHelper } from '../../src/module/helpers/combat/combat.mjs';
 import { ChatMessageBuilder } from '../../src/module/helpers/ui/chat-message-builder.mjs';
 import { FoundryAdapter } from '../../src/module/helpers/foundry-adapter.mjs';
 import DeathwatchTalent from '../../src/module/data/item/talent.mjs';
+import DeathwatchCharacter from '../../src/module/data/actor/character.mjs';
 
 const readTalent = name => JSON.parse(readFileSync(
   new URL(`../../src/packs-source/talents/${name}.json`, import.meta.url), 'utf8'
 ));
 const crushingBlow = readTalent('crushing-blow');
 const mightyShot = readTalent('mighty-shot');
+const trueGrit = readTalent('true-grit');
+const legacyTrueGrit = {
+  type: 'talent',
+  name: 'Renamed talent',
+  flags: { core: { sourceId: `Compendium.deathwatch.talents.${trueGrit._id}` } },
+  system: {}
+};
 
 const damageCases = [
   ['neither talent', [], 0, 0],
@@ -429,5 +437,48 @@ describe('Talent Damage Bonuses', () => {
       });
       expect(html).not.toContain('data-critical-damage-bonus');
     });
+  });
+});
+
+describe('True Grit damage application', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it.each([
+    ['damage stays within Wounds', [trueGrit], 5, 4, 0, 9, 0, 0],
+    ['damage exactly fills Wounds', [trueGrit], 6, 4, 2, 10, 0, 0],
+    ['even critical damage', [trueGrit], 6, 8, 0, 12, 2, 2],
+    ['odd critical damage', [trueGrit], 6, 9, 0, 13, 3, 2],
+    ['one point of critical damage', [trueGrit], 10, 1, 0, 11, 1, 0],
+    ['existing critical damage', [trueGrit], 14, 3, 0, 16, 6, 1],
+    ['attacker critical damage bonus', [trueGrit], 8, 3, 2, 12, 2, 1],
+    ['renamed legacy talent', [legacyTrueGrit], 6, 9, 0, 13, 3, 2],
+    ['no True Grit talent', [], 6, 9, 0, 15, 5, 0],
+    ['gear with the same name', [{ ...trueGrit, type: 'gear' }], 6, 9, 0, 15, 5, 0]
+  ])('resolves %s', async (_label, items, previousWounds, damageAfterSoak, bonus, wounds, critical, reduction) => {
+    const target = new DeathwatchCharacter();
+    target.wounds = { value: previousWounds, max: 10 };
+    target.parent = { id: 'target', name: 'Target', items: new Map(items.map((item, index) => [index, item])) };
+    jest.spyOn(target, 'getDefenses').mockReturnValue({
+      armorValue: 5, naturalArmorValue: 0, toughnessBonus: 4, unnaturalToughnessMultiplier: 1
+    });
+    const update = jest.spyOn(FoundryAdapter, 'updateDocument').mockResolvedValue(undefined);
+    const chat = jest.spyOn(FoundryAdapter, 'createChatMessage').mockResolvedValue(undefined);
+    jest.spyOn(FoundryAdapter, 'showNotification').mockImplementation(() => {});
+
+    await target.receiveDamage({
+      damage: damageAfterSoak + 7, penetration: 2, location: 'Body', criticalDamageBonus: bonus
+    });
+
+    expect(update).toHaveBeenCalledWith(target.parent, { 'system.wounds.value': wounds });
+    const [{ content }] = chat.mock.calls[0];
+    if (critical) {
+      expect(content).toContain(`data-critical-damage="${critical}"`);
+    } else {
+      expect(content).not.toContain('Apply Critical Effect');
+    }
+    if (reduction) {
+      expect(content).toContain(`takes <strong style="color: red;">${wounds - previousWounds} wounds`);
+      expect(content).toContain(`${reduction} True Grit reduction`);
+    }
   });
 });

@@ -12,8 +12,10 @@ import { ARMOR_FIELDS_BY_HIT_LOCATION } from '../../helpers/constants/combat-con
 import { isTouchedByTheFates } from '../item/touched-by-the-fates.mjs';
 import { isLegacyBlindedModifier } from '../item/blind.mjs';
 import { DamageCard } from '../../helpers/ui/damage-card.mjs';
+import { recordedContentIdentity } from '../../migrations/content-sources.mjs';
 
 const { fields } = foundry.data;
+const TRUE_GRIT_ID = 'tal00000000261';
 
 /**
  * Base DataModel for all Deathwatch actor types.
@@ -251,11 +253,24 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
     });
 
     if (damageResult.woundsTaken > 0) {
+      const currentWounds = this.wounds.value || 0;
+      const maxWounds = this.wounds.max || 0;
       const { newWounds: baseNewWounds, isCritical, criticalDamage: baseCriticalDamage } = CombatDialogHelper.calculateCriticalDamage(
-        this.wounds.value || 0, damageResult.woundsTaken, this.wounds.max || 0
+        currentWounds, damageResult.woundsTaken, maxWounds
       );
-      const criticalDamage = baseCriticalDamage + (isCritical ? criticalDamageBonus : 0);
-      const newWounds = baseNewWounds + (isCritical ? criticalDamageBonus : 0);
+      const attackBonus = isCritical ? criticalDamageBonus : 0;
+      const hasTrueGrit = isCritical && actor.items && this._getItemsArray().some(item =>
+        item.type === 'talent' && (
+          item.system?.compendiumId === TRUE_GRIT_ID
+          || item._sourceId === TRUE_GRIT_ID
+          || recordedContentIdentity(item) === `Compendium.deathwatch.talents.Item.${TRUE_GRIT_ID}`
+        )
+      );
+      const incomingCriticalDamage = baseCriticalDamage + attackBonus - Math.max(0, currentWounds - maxWounds);
+      const reduction = hasTrueGrit ? incomingCriticalDamage - Math.ceil(incomingCriticalDamage / 2) : 0;
+      const criticalDamage = baseCriticalDamage + attackBonus - reduction;
+      const newWounds = baseNewWounds + attackBonus - reduction;
+      const woundsTaken = reduction > 0 ? newWounds - currentWounds : damageResult.woundsTaken;
 
       options.beforeDamageEffects?.();
       await FoundryAdapter.updateDocument(actor, { "system.wounds.value": newWounds });
@@ -264,9 +279,9 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
         ? `<button class="drain-life-test-btn" data-attacker-id="${attackerActor.id}" data-target-id="${actor.id}">Drain Life: Opposed Willpower Test</button>`
         : '';
       const message = CombatDialogHelper.buildDamageMessage(
-        actor.name, damageResult.woundsTaken, location, damage, defenses.armorValue, penetration,
+        actor.name, woundsTaken, location, damage, defenses.armorValue, penetration,
         damageResult.effectiveArmor, damageResult.effectiveTB, isCritical, criticalDamage, actor.id,
-        damageType, isShocking, isToxic, drainLifeMessage, charDamageEffect, forceWeaponData, tokenInfo, criticalDamageBonus, coverArmorPoints
+        damageType, isShocking, isToxic, drainLifeMessage, charDamageEffect, forceWeaponData, tokenInfo, attackBonus, coverArmorPoints, reduction
       );
 
       const safeActorName = Sanitizer.escape(actor.name);
