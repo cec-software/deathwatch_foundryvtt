@@ -1107,25 +1107,26 @@ export class CombatHelper {
             const isAiming = aimUsed > 0;
             const isSingleShot = numHits === 1;
             const isPrimitive = weapon.system.isPrimitive || false;
-            const isRazorSharp = await WeaponQualityHelper.hasQuality(weapon, 'razor-sharp');
-            const isScatter = await WeaponQualityHelper.hasQuality(weapon, 'scatter');
-            const isShocking = await WeaponQualityHelper.hasQuality(weapon, 'shocking');
-            const isTearing = await WeaponQualityHelper.hasQuality(weapon, 'tearing');
+            const {
+              'razor-sharp': isRazorSharp, scatter: isScatter, shocking: isShocking, tearing: isTearing,
+              volatile: isVolatile, gauss: hasGauss, 'power-fist': isPowerFist,
+              'lightning-claw': isLightningClaw, melta: isMelta
+            } = await WeaponQualityHelper.checkMultipleQualities(weapon, [
+              'razor-sharp', 'scatter', 'shocking', 'tearing', 'volatile', 'gauss', 'power-fist',
+              'lightning-claw', 'melta'
+            ]);
             const tearingBonusDice = isMelee && isTearing
               ? ModifierCollector.collectAllModifiers(actor, actor.items ?? [])
                 .filter(mod => mod.effectType === EFFECT_TYPES.MELEE_TEARING_DICE && mod.enabled !== false)
                 .reduce((highest, mod) => Math.max(highest, parseInt(mod.modifier, 10) || 0), 0)
               : 0;
             const toxicTest = await WeaponQualityHelper.getToxicTest(weapon);
-            const isVolatile = await WeaponQualityHelper.hasQuality(weapon, 'volatile');
-            const gaussEnabled = await WeaponQualityHelper.hasQuality(weapon, 'gauss')
+            const gaussEnabled = hasGauss
               && (actor.type !== 'horde' || FoundryAdapter.getSetting('deathwatch', GAUSS_FURY_FOR_HORDES_SETTING) !== false);
             const provenRating = await WeaponQualityHelper.getProvenRating(weapon);
             const isLongOrExtremeRange = rangeLabel === "Long" || rangeLabel === "Extreme";
-            const isPowerFist = await WeaponQualityHelper.hasQuality(weapon, 'power-fist');
-            const isLightningClaw = await WeaponQualityHelper.isLightningClaw(weapon);
-            const hasLightningClawPair = await WeaponQualityHelper.hasLightningClawPair(actor);
-            const isMelta = await WeaponQualityHelper.isMelta(weapon);
+            const hasLightningClawPair = isLightningClaw && degreesOfSuccess > 0
+              && await WeaponQualityHelper.hasLightningClawPair(actor);
             const weaponRange = damageProfile?.range ?? (parseInt(weapon.system.range) || 0);
             const isMeltaRange = isMelta && distance !== null && weaponRange > 0 && distance < (weaponRange * 0.5);
             const furyThreshold = damageProfile?.furyThreshold ?? this._getFuryThreshold(weapon, actor);

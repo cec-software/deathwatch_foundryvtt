@@ -98,10 +98,11 @@ describe('weapon damage cards', () => {
     const originalGame = global.game;
     const originalRoll = global.Roll;
     const getSetting = jest.fn((_scope, key) => key === 'gaussRighteousFuryForHordes' ? setting : undefined);
+    const getQualityDocument = jest.fn(async id => id === gauss._id ? gauss : null);
     global.game = {
       ...originalGame, user: author, users: { activeGM: playerOwnsTarget ? null : gm },
       settings: { ...originalGame.settings, get: getSetting },
-      packs: new Map([['deathwatch.weapon-qualities', { getDocument: async id => id === gauss._id ? gauss : null }]]),
+      packs: new Map([['deathwatch.weapon-qualities', { getDocument: getQualityDocument }]]),
       scenes: new Map([['scene', { tokens: new Map([[targetToken.id, targetToken]]) }]]),
       messages: new Map()
     };
@@ -151,6 +152,8 @@ describe('weapon damage cards', () => {
       expect(receiveDamage).toHaveBeenCalledTimes(2);
       expect(receiveDamage.mock.calls.map(([hit]) => [hit.damage, hit.penetration]))
         .toEqual([[firstDamage, '5'], [16, '5']]);
+      // Cover checks Blast and Warp Weapon. Resolution checks presence, Toxic, Proven and Devastating.
+      expect(getQualityDocument.mock.calls).toEqual(Array(6).fill([gauss._id]));
     } finally {
       wait.mockRestore();
       evaluate.mockRestore();

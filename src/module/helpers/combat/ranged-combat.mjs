@@ -305,16 +305,15 @@ export class RangedCombatHelper {
     const automaticFailure = getBlindTestEffect(actor, CHARACTERISTICS.BS)?.automaticFailure;
     const roundsFired = CombatDialogHelper.determineRoundsFired(autoFire, rofParts);
 
-    const isAccurate = await WeaponQualityHelper.hasQuality(weapon, 'accurate');
-    const isInaccurate = await WeaponQualityHelper.hasQuality(weapon, 'inaccurate');
-    const isGyroStabilised = await WeaponQualityHelper.hasQuality(weapon, 'gyro-stabilised');
-    const hasOverheats = await WeaponQualityHelper.hasQuality(weapon, 'overheats');
-    const isScatter = await WeaponQualityHelper.hasQuality(weapon, 'scatter');
-    const isStorm = await WeaponQualityHelper.hasQuality(weapon, 'storm');
-    const isTwinLinked = await WeaponQualityHelper.hasQuality(weapon, 'twin-linked');
-    const hasLivingAmmo = await WeaponQualityHelper.hasQuality(weapon, 'living-ammunition');
-    const isUnreliable = await WeaponQualityHelper.hasQuality(weapon, 'unreliable');
-    const hasReliable = await WeaponQualityHelper.hasQuality(weapon, 'reliable');
+    const {
+      accurate: isAccurate, inaccurate: isInaccurate, 'gyro-stabilised': isGyroStabilised,
+      overheats: hasOverheats, scatter: isScatter, storm: isStorm, 'twin-linked': isTwinLinked,
+      'living-ammunition': hasLivingAmmo, unreliable: isUnreliable, reliable: hasReliable,
+      flame: isFlame, 'power-field': hasPowerField
+    } = await WeaponQualityHelper.checkMultipleQualities(weapon, [
+      'accurate', 'inaccurate', 'gyro-stabilised', 'overheats', 'scatter', 'storm', 'twin-linked',
+      'living-ammunition', 'unreliable', 'reliable', 'flame', 'power-field'
+    ]);
 
     const maxHits = RangedCombatHelper.calculateMaxHits(roundsFired, isTwinLinked);
     const isPointBlank = rangeLabel === "Point Blank";
@@ -347,41 +346,20 @@ export class RangedCombatHelper {
     const isThrown = weapon.system.class?.toLowerCase() === 'thrown';
     const jamThreshold = CombatDialogHelper.determineJamThreshold(autoFire, isUnreliable);
     const isJammed = !isHorde && !isThrown && !hasLivingAmmo && hitValue >= jamThreshold;
-    let hitsTotal = isJammed || automaticFailure ? 0 : CombatDialogHelper.calculateHits(
+    const baseHits = isJammed || automaticFailure ? 0 : CombatDialogHelper.calculateHits(
       hitValue, targetNumber, maxHits, autoFire, isScatter, isPointBlank, isStorm, isTwinLinked
     );
-
-    if (targetActor && hitsTotal > 0) {
-      console.log('[RangedCombat] Target actor type:', targetActor.type);
-      console.log('[RangedCombat] Weapon for blast check:', {
-        name: weapon.name,
-        effectiveBlast: weapon.system.effectiveBlast,
-        attachedQualities: weapon.system.attachedQualities
-      });
-
-      const blastValue = await WeaponQualityHelper.getBlastValue(weapon, selectorAttack?.blast);
-      console.log('[RangedCombat] Blast value retrieved:', blastValue);
-
-      const isFlame = await WeaponQualityHelper.hasQuality(weapon, 'flame');
-      const hasPowerField = await WeaponQualityHelper.hasQuality(weapon, 'power-field');
-      const degreesOfSuccess = CombatDialogHelper.calculateDegreesOfSuccess(hitValue, targetNumber);
-
-      console.log('[RangedCombat] Calling calculateHitsReceived with:', {
-        targetType: targetActor.type,
-        baseHits: hitsTotal,
-        blastValue,
-        isFlame,
-        degreesOfSuccess
-      });
-
+    const degreesOfSuccess = isJammed || automaticFailure ? 0 : CombatDialogHelper.calculateDegreesOfSuccess(hitValue, targetNumber);
+    const damageType = selectorAttack?.damage.damageType ?? (weapon.system.dmgType || '');
+    let hitsTotal = baseHits;
+    let blastValue = 0;
+    if (targetActor && baseHits > 0) {
+      blastValue = await WeaponQualityHelper.getBlastValue(weapon, selectorAttack?.blast);
       hitsTotal = targetActor.system.calculateHitsReceived({
-        damageType: selectorAttack?.damage.damageType ?? (weapon.system.dmgType || ''),
-        blastValue, isFlame,
+        damageType, blastValue, isFlame,
         flameRange: selectorAttack?.damage.range ?? (parseInt(weapon.system.effectiveRange || weapon.system.range) || 0),
-        isMelee: false, degreesOfSuccess, hasPowerField, baseHits: hitsTotal
+        isMelee: false, degreesOfSuccess, hasPowerField, baseHits
       });
-
-      console.log('[RangedCombat] Hits after calculateHitsReceived:', hitsTotal);
     }
 
     const isOverheated = hasOverheats && hitValue >= 91;
@@ -394,7 +372,6 @@ export class RangedCombatHelper {
 
     // Build hits breakdown array
     const hitsParts = [];
-    const degreesOfSuccess = isJammed || automaticFailure ? 0 : CombatDialogHelper.calculateDegreesOfSuccess(hitValue, targetNumber);
     const isHordeTarget = targetActor && targetActor.type === 'horde';
     hitsParts.push(automaticFailure ? `Automatic failure: ${automaticFailure}` : `Degrees of Success: ${degreesOfSuccess}`);
 
@@ -407,19 +384,14 @@ export class RangedCombatHelper {
 
     // For horde targets, show detailed breakdown (single or multi-shot)
     if (isHordeTarget && hitsTotal > 0) {
-      // Calculate base hits (before Blast/Explosive bonuses)
-      const baseHitsBeforeHordeCalc = CombatDialogHelper.calculateHits(
-        hitValue, targetNumber, maxHits, autoFire, isScatter, isPointBlank, isStorm, isTwinLinked
-      );
-      hitsParts.push(`Base Hits: ${baseHitsBeforeHordeCalc} (capped at ${maxHits})`);
+      hitsParts.push(`Base Hits: ${baseHits} (capped at ${maxHits})`);
 
       // Check for blast and explosive after horde calculation
-      const blastValue = await WeaponQualityHelper.getBlastValue(weapon, selectorAttack?.blast);
       if (blastValue > 0) {
         hitsParts.push(`Blast [${blastValue}]: +${blastValue}`);
       }
 
-      const isExplosive = weapon.system.dmgType?.toLowerCase() === 'explosive';
+      const isExplosive = damageType.toLowerCase() === 'explosive';
       if (isExplosive) {
         hitsParts.push(`Explosive Damage: +1`);
       }
@@ -504,6 +476,7 @@ export class RangedCombatHelper {
    * @param {number} [options.miscModifier] - Preset misc modifier
    * @param {boolean} [options.skipDialog] - If true, skip dialog and roll immediately
    * @param {Object} [options.targetLocation] - Target pixel coordinates {x, y} for range calculation (used by grenade flow)
+   * @param {boolean} [options.deferScatter=false] - Let the caller roll scatter for impact placement
    * @returns {Promise<Object|null>} The attack result object, or null if cancelled/no attack
    * @example
    * // Standard attack with dialog
@@ -801,6 +774,7 @@ export class RangedCombatHelper {
 
             await this._finalizeAttack(actor, weapon, hitRoll, result, {
               attackerToken, targetToken, aim, autoFire, rangeLabel, hasAmmoManagement, selectorAttack, ammoId,
+              deferScatter: options.deferScatter,
               calledShotLocation: calledShot !== 0 ? el.querySelector('#calledShotLocation').value : null
             });
             attackResult = result;
@@ -886,12 +860,14 @@ export class RangedCombatHelper {
 
     await this._finalizeAttack(actor, weapon, hitRoll, result, {
       attackerToken, targetToken, aim, autoFire, rangeLabel, hasAmmoManagement, selectorAttack, ammoId,
+      deferScatter: options.deferScatter,
       calledShotLocation: calledShot !== 0 ? options.calledShotLocation : null
     });
   }
 
   static async _finalizeAttack(actor, weapon, hitRoll, result, {
-    attackerToken, targetToken, aim, autoFire, rangeLabel, hasAmmoManagement, calledShotLocation, selectorAttack, ammoId
+    attackerToken, targetToken, aim, autoFire, rangeLabel, hasAmmoManagement, calledShotLocation, selectorAttack, ammoId,
+    deferScatter = false
   }) {
     const targetActor = targetToken?.actor;
     let { hitsTotal, isJammed } = result;
@@ -990,7 +966,7 @@ export class RangedCombatHelper {
 
     // Thrown weapon scatter on miss
     const isThrown = weaponClass === 'thrown';
-    if (isThrown && hitsTotal === 0 && !isJammed && !hasPrematureDetonation) {
+    if (!deferScatter && isThrown && hitsTotal === 0 && !isJammed && !hasPrematureDetonation) {
       await RangedCombatHelper.rollScatter(actor, weapon);
     }
   }
