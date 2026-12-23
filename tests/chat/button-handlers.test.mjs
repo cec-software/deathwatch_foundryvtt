@@ -611,6 +611,7 @@ describe('ChatButtonHandlers', () => {
       const clickHandler = mockButton.addEventListener.mock.calls[0][1];
       await clickHandler({ currentTarget: mockButton });
 
+      expect(global.Roll).toHaveBeenCalledTimes(1);
       expect(mockRoll.toMessage).toHaveBeenCalledWith(
         expect.objectContaining({
           flavor: expect.stringContaining('SUCCESS - Not Stunned')
@@ -730,7 +731,11 @@ describe('ChatButtonHandlers', () => {
       );
     });
 
-    it('should roll toxic damage on failure and update wounds', async () => {
+    it.each([
+      ['a rated card', '2d10', '2d10'],
+      ['an older card', undefined, '1d10']
+    ])('rolls Toxic damage on failure from %s and updates wounds', async (_card, formula, expectedFormula) => {
+      if (formula) mockButton.dataset.toxicDamageFormula = formula;
       mockRoll.total = 50;
       mockToxicRoll.total = 7;
 
@@ -751,6 +756,7 @@ describe('ChatButtonHandlers', () => {
       const clickHandler = mockButton.addEventListener.mock.calls[0][1];
       await clickHandler({ currentTarget: mockButton });
 
+      expect(global.Roll).toHaveBeenNthCalledWith(2, expectedFormula);
       expect(mockActor.update).toHaveBeenCalledWith({ 'system.wounds.value': 12 });
       expect(mockRoll.toMessage).toHaveBeenCalledWith(
         expect.objectContaining({

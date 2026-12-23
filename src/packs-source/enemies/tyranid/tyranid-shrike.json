@@ -322,7 +322,6 @@
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-devourer.webp",
       "system": {
-        "weaponModel": "devourer",
         "class": "Basic",
         "dmg": "1d10+9",
         "dmgType": "Rending",
@@ -333,13 +332,14 @@
         "reload": "—",
         "equipped": true,
         "attachedQualities": [
+          { "id": "living-ammunition" },
           { "id": "storm" },
-          { "id": "tearing" },
-          { "id": "living-ammunition" }
+          { "id": "tearing" }
         ],
         "attachedUpgrades": [],
         "description": "<p>A conical lump of flesh that showers its target with a mass of worm-like parasites that burrow through flesh and armour.</p>",
-        "modifiers": []
+        "modifiers": [],
+        "weaponModel": "devourer"
       }
     },
     {
@@ -358,8 +358,8 @@
         "reload": "—",
         "equipped": false,
         "attachedQualities": [
-          { "id": "tearing" },
-          { "id": "living-ammunition" }
+          { "id": "living-ammunition" },
+          { "id": "tearing" }
         ],
         "attachedUpgrades": [],
         "description": "<p>A complex weapon symbiote that shoots maggot-like organisms at targets with a spasm of agonised muscle. Upon striking the target, the squirming projectile disintegrates in a spray of corrosive slime.</p>",

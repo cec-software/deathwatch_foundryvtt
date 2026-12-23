@@ -219,7 +219,7 @@ describe('flameAttack', () => {
       expect(global.ui.notifications.warn).toHaveBeenCalledWith('Select at least one token before clicking Burn.');
     });
 
-    it('processes multiple selected tokens', async () => {
+    it('sends the weapon’s Toxic prompt with the flame attack for each selected target', async () => {
       const mockToken2 = {
         actor: {
           id: 'actor2',
@@ -247,7 +247,7 @@ describe('flameAttack', () => {
       });
       global.foundry.applications.api.DialogV2.wait = waitMock;
 
-      await flameAttack();
+      await flameAttack({ system: { dmg: '1d10+4', attachedQualities: ['flame', 'toxic'] } });
 
       // Manually trigger burn callback to test multi-token iteration
       if (burnCallback) {
@@ -256,6 +256,9 @@ describe('flameAttack', () => {
 
       // Should emit socket for both targets and show notification
       expect(global.game.socket.emit).toHaveBeenCalledTimes(2);
+      for (const [, request] of global.game.socket.emit.mock.calls) {
+        expect(request.toxicTest).toEqual({ damageFormula: '1d10' });
+      }
       expect(global.ui.notifications.info).toHaveBeenCalledWith('Flame attack processed for 2 target(s).');
     });
 

@@ -1,5 +1,6 @@
 import { CombatHelper } from '../helpers/combat/combat.mjs';
 import { FireHelper } from '../helpers/combat/fire-helper.mjs';
+import { WeaponQualityHelper } from '../helpers/combat/weapon-quality-helper.mjs';
 import { handleFlameDodgePrompt } from '../init/socket.mjs';
 
 /**
@@ -26,12 +27,14 @@ export function getRecentFlamerDamageRolls() {
             const actorId = flamerElement.dataset.actorId;
             const actor = game.actors.get(actorId);
             const attackerName = actor?.name || 'Unknown';
+            const toxicTest = message.getFlag?.('deathwatch', 'toxicTest');
 
             results.push({
                 damage,
                 pen,
                 damageType,
-                attackerName
+                attackerName,
+                ...(toxicTest && { toxicTest })
             });
         }
     }
@@ -93,7 +96,7 @@ async function handleHordeFlameAttack(targetActor, targetName, weaponRange, dama
  * @param {Token} sourceToken - Source token for animation
  * @param {Token} targetToken - Target token for animation
  */
-async function handleIndividualFlameAttack(targetActor, targetName, damageFormula, penetration, damageType, sourceToken, targetToken) {
+async function handleIndividualFlameAttack(targetActor, targetName, damageFormula, penetration, damageType, sourceToken, targetToken, toxicTest) {
     // If GM, show dialog directly
     if (game.user.isGM) {
         await handleFlameDodgePrompt({
@@ -102,6 +105,7 @@ async function handleIndividualFlameAttack(targetActor, targetName, damageFormul
             damageFormula,
             penetration,
             damageType,
+            ...(toxicTest && { toxicTest }),
             sourceTokenId: sourceToken?.id,
             targetTokenId: targetToken?.id,
             sceneId: targetToken?.scene?.id || canvas.scene?.id
@@ -115,6 +119,7 @@ async function handleIndividualFlameAttack(targetActor, targetName, damageFormul
             damageFormula,
             penetration,
             damageType,
+            ...(toxicTest && { toxicTest }),
             sourceTokenId: sourceToken?.id,
             targetTokenId: targetToken?.id,
             sceneId: targetToken?.scene?.id || canvas.scene?.id
@@ -139,6 +144,7 @@ export async function flameAttack(weapon = null) {
     let defaultPen = 0;
     let defaultDmgType = 'Energy';
     let defaultRange = 20;
+    let toxicTest = null;
 
     if (weapon) {
         // Weapon takes priority
@@ -146,12 +152,14 @@ export async function flameAttack(weapon = null) {
         defaultPen = weapon.system.effectivePenetration ?? weapon.system.penetration ?? weapon.system.pen ?? 0;
         defaultDmgType = weapon.system.dmgType || 'Energy';
         defaultRange = parseInt(weapon.system.effectiveRange || weapon.system.range) || 20;
+        toxicTest = await WeaponQualityHelper.getToxicTest(weapon);
     } else if (recentRolls.length > 0) {
         // Use most recent roll as default
         const mostRecent = recentRolls[0];
         defaultDamage = mostRecent.damage;
         defaultPen = mostRecent.pen;
         defaultDmgType = mostRecent.damageType;
+        toxicTest = mostRecent.toxicTest;
     }
 
     // Build dropdown options
@@ -204,12 +212,14 @@ ${dropdownOptions}        </select>
                     damageInput.value = '';
                     penInput.value = '0';
                     dmgTypeInput.value = 'Energy';
+                    toxicTest = null;
                 } else {
                     // Populate from selected roll
                     const roll = recentRolls[parseInt(selectedIndex)];
                     damageInput.value = roll.damage;
                     penInput.value = roll.pen;
                     dmgTypeInput.value = roll.damageType;
+                    toxicTest = roll.toxicTest;
                 }
             });
         },
@@ -253,7 +263,7 @@ ${dropdownOptions}        </select>
                         if (isHorde) {
                             await handleHordeFlameAttack(targetActor, targetName, weaponRange, damageFormula, penetration, damageType, sourceToken, targetToken);
                         } else {
-                            await handleIndividualFlameAttack(targetActor, targetName, damageFormula, penetration, damageType, sourceToken, targetToken);
+                            await handleIndividualFlameAttack(targetActor, targetName, damageFormula, penetration, damageType, sourceToken, targetToken, toxicTest);
                         }
                     }
 

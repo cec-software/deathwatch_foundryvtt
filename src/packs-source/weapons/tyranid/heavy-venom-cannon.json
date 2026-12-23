@@ -22,7 +22,7 @@
       { "id": "blast", "value": "5" },
       { "id": "living-ammunition" },
       { "id": "proven", "value": "3" },
-      { "id": "toxic", "value": "1d10" }
+      { "id": "toxic", "formula": "1d10" }
     ],
     "description": "<p>Some larger species of Tyranid use an even larger and more potent species of the Venom Cannon, referred to by Imperial Forces as a Heavy Venom Cannon. It uses an electrostatic charge to shoot highly corrosive crystals coated with a metallic, venomous residue. On impact, the crystals shatter, creating a deadly cloud of fragments.</p>",
     "modifiers": []

@@ -126,8 +126,8 @@
         "attachedQualities": [
           { "id": "devastating", "value": "1" },
           { "id": "gyro-stabilised" },
-          { "id": "twin-linked" },
-          { "id": "tearing" }
+          { "id": "tearing" },
+          { "id": "twin-linked" }
         ],
         "attachedUpgrades": [],
         "description": "<p>Two linked Pulse Carbines that fire simultaneously, increasing the chances of scoring a hit. The coordinated fire of the horde makes these weapons even more deadly.</p>",

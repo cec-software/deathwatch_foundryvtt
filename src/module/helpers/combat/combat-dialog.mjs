@@ -2,6 +2,7 @@ import { AIM_MODIFIERS, RATE_OF_FIRE_MODIFIERS, COMBAT_PENALTIES, SIZE_HIT_MODIF
 import { Sanitizer } from "../sanitizer.mjs";
 import { getActorFireSelectorState } from './fire-selector.mjs';
 import { describeAmmoMismatch, getAmmoCompatibility } from './ammo-compatibility.mjs';
+import { DEFAULT_TOXIC_DAMAGE_FORMULA, TOXIC_PENALTY_PER_WOUND } from '../constants/combat-constants.mjs';
 
 export class CombatDialogHelper {
 
@@ -325,7 +326,7 @@ export class CombatDialogHelper {
     return { newWounds, isCritical, criticalDamage };
   }
 
-  static buildDamageMessage(targetName, woundsTaken, location, damage, armorValue, penetration, effectiveArmor, toughnessBonus, isCritical, criticalDamage, targetId, damageType, isShocking = false, isToxic = false, drainLifeMessage = '', charDamageEffect = null, forceWeaponData = null, tokenInfo = null, criticalDamageBonus = 0, coverArmorPoints = 0, trueGritReduction = 0) {
+  static buildDamageMessage(targetName, woundsTaken, location, damage, armorValue, penetration, effectiveArmor, toughnessBonus, isCritical, criticalDamage, targetId, damageType, isShocking = false, isToxic = false, drainLifeMessage = '', charDamageEffect = null, forceWeaponData = null, tokenInfo = null, criticalDamageBonus = 0, coverArmorPoints = 0, trueGritReduction = 0, toxicTest = null) {
     const safeTargetName = Sanitizer.escape(targetName);
     const safeLocation = Sanitizer.escape(location);
     const safeDamageType = Sanitizer.escape(damageType);
@@ -345,9 +346,13 @@ export class CombatDialogHelper {
       message += `<br><button class="shocking-test-btn" data-actor-id="${targetId}"${tokenData} data-armor-value="${armorValue}" data-stun-rounds="${stunRounds}">Shocking: Roll Toughness Test</button>`;
     }
     
-    if (isToxic && woundsTaken > 0) {
-      const penalty = woundsTaken * 5;
-      message += `<br><button class="toxic-test-btn" data-actor-id="${targetId}"${tokenData} data-penalty="${penalty}">Toxic: Roll Toughness Test (-${penalty})</button>`;
+    if ((isToxic || toxicTest) && woundsTaken > 0) {
+      const fixedPenalty = toxicTest?.fixedPenalty;
+      const penalty = fixedPenalty ?? woundsTaken * TOXIC_PENALTY_PER_WOUND;
+      const modifier = penalty === 0 ? '+0' : `−${penalty}`;
+      const formula = Sanitizer.escape(toxicTest?.damageFormula || DEFAULT_TOXIC_DAMAGE_FORMULA);
+      const extraDamageType = fixedPenalty == null ? 'Impact' : safeDamageType;
+      message += `<br><strong>Toxic</strong> — Roll a Toughness test at ${modifier}. On failure, take ${formula} ${extraDamageType} damage, ignoring Armour and Toughness Bonus.`;
     }
     
     if (forceWeaponData && woundsTaken > 0) {

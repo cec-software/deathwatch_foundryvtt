@@ -12,6 +12,8 @@ True Grit halves each hit's new Critical Damage, including any attacker critical
 
 `WeaponQualityHelper` resolves attached qualities. Their mechanical effects are applied in the attack and damage helpers. For example, Tearing adds a die and drops the lowest die. Accurate provides +10 when aiming and can add up to 2d10 to the first hit of an aimed single shot, at one die per two degrees of success. Melta doubles penetration at a distance strictly below half the weapon's range.
 
+Weapon and psychic damage cards carry the Toxic quality into damage resolution, including flame attacks applied through the Flame Attack macro. When a hit deals Wounds to an individual target, the damage result prompts for a manual Toughness test and shows the extra damage for failure. Bare Toxic and an explicit `formula` use −5 per Wound suffered and deal extra Impact damage on failure, defaulting to `1d10`. A numeric `value` uses the Black Crusade rule, which imposes −10 per rank and deals `1d10` of the hit's damage type on failure. The extra damage bypasses armor and Toughness Bonus. Older items can still use `rating` for a rank or a dice expression in `value` for extra damage.
+
 ## Righteous Fury
 
 Eligible actors can trigger one Fury chain per hit. Use the kept raw damage dice to detect qualifying results (normally a natural 10, a 9 or 10 with Hellfire, or a natural 5 on Foundry's d5). Confirm once against the recorded attack target number. Volatile and Deathwatch Training against xenos automatically confirm weapon Fury. Roll plain bonus d10s until the first result below 10 and add every bonus die to the hit before mitigation. See [RighteousFuryHelper](../../src/module/helpers/combat/righteous-fury-helper.mjs).

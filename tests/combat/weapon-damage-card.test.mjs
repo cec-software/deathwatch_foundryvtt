@@ -8,7 +8,13 @@ import DeathwatchEnemy from '../../src/module/data/actor/enemy.mjs';
 import DeathwatchHorde from '../../src/module/data/actor/horde.mjs';
 
 describe('weapon damage cards', () => {
-  test('publishes one private damage card for a five-hit burst with successful and failed Fury', async () => {
+  test.each([
+    ['explicit Toxic damage', { id: 'toxic', formula: '2d10' }, { damageFormula: '2d10' }],
+    ['unrated Toxic', 'toxic', { damageFormula: '1d10' }],
+    ['numeric Toxic value', { id: 'toxic', value: '2' }, { damageFormula: '1d10', fixedPenalty: 20 }],
+    ['legacy dice value', { id: 'toxic', value: '2d10' }, { damageFormula: '2d10' }],
+    ['legacy Toxic rating', { id: 'toxic', rating: 2 }, { damageFormula: '1d10', fixedPenalty: 20 }]
+  ])('publishes a private five-hit damage card with %s and Fury results', async (_label, quality, toxicTest) => {
     const values = {
       '#attackRoll': '24', '#targetNumber': '50', '#numHits': '5', '#miscDamageModifier': ''
     };
@@ -19,6 +25,10 @@ describe('weapon damage cards', () => {
     const faces = [10, 40, 10, 5, 3, 10, 90, 10, 23, 6, 2];
     const originalRoll = global.Roll;
     const originalUser = game.user;
+    const originalPacks = game.packs;
+    game.packs = new Map([['deathwatch.weapon-qualities', {
+      getDocument: async id => id === 'toxic' ? { system: { key: 'toxic' } } : null
+    }]]);
     ChatMessage.create.mockClear();
     global.Roll = class {
       constructor(formula) { this.formula = formula; }
@@ -34,7 +44,9 @@ describe('weapon damage cards', () => {
     try {
       const actors = { items: [], system: { characteristics: {}, canRighteousFury: () => true } };
       const targetToken = { parent: { id: 'scene' }, id: 'original', actor: { id: 'enemy', name: 'Renegade', type: 'enemy' } };
-      const weapon = { name: 'Boltgun', system: { dmg: '1d10 + 12', class: 'Basic', penetration: 5 } };
+      const weapon = { name: 'Boltgun', system: {
+        dmg: '1d10 + 12', class: 'Basic', penetration: 5, attachedQualities: [quality]
+      } };
       await CombatHelper.weaponDamageRoll(actors, weapon, {
         attackResult: { roll: 24, targetNumber: 50, hits: 5 }, targetToken,
         visibility: { whisper: ['gm'], blind: true }
@@ -48,10 +60,14 @@ describe('weapon damage cards', () => {
       expect(message.content).toContain('22 damage · Fury failed');
       expect(message.content).toContain('<details><summary>Roll details</summary>');
       expect(message.flags.deathwatch.damageCard.hits.map(hit => hit.damage)).toEqual([37, 15, 22, 28, 14]);
+      expect(message.flags.deathwatch.damageCard.hits).toMatchObject(
+        Array(5).fill({ toxicTest })
+      );
       expect(message.rolls).toHaveLength(11);
     } finally {
       global.Roll = originalRoll;
       game.user = originalUser;
+      game.packs = originalPacks;
       wait.mockRestore();
     }
   });

@@ -436,7 +436,6 @@
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/chainsword.webp",
       "system": {
-        "wieldingHands": "one",
         "class": "Melee",
         "dmg": "1d10+2",
         "dmgType": "Rending",
@@ -449,7 +448,8 @@
         "attachedQualities": [{ "id": "balanced" }, { "id": "tearing" }],
         "attachedUpgrades": [],
         "description": "<p>A roaring chainsword, balanced and deadly in melee combat.</p>",
-        "modifiers": []
+        "modifiers": [],
+        "wieldingHands": "one"
       }
     }
   ],

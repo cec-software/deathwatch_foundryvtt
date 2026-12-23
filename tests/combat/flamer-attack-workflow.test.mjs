@@ -234,7 +234,7 @@ describe('CombatRouter - Flamer Attack Workflow', () => {
       delete global.ChatMessage.getSpeaker;
     });
 
-    it('should include penetration value in data attributes', async () => {
+    it('records penetration and the Toxic prompt on flamer damage cards', async () => {
       const CombatHelper = (await import('../../src/module/helpers/combat/combat.mjs')).CombatHelper;
 
       // Mock game.settings for rollMode
@@ -253,6 +253,7 @@ describe('CombatRouter - Flamer Attack Workflow', () => {
         ...mockFlameWeapon,
         system: {
           ...mockFlameWeapon.system,
+          attachedQualities: ['flame', 'toxic'],
           penetration: 6,
           range: 30
         }
@@ -263,6 +264,7 @@ describe('CombatRouter - Flamer Attack Workflow', () => {
       const chatArgs = global.ChatMessage.create.mock.calls[0][0];
       expect(chatArgs.content).toContain('data-flamer-pen="6"');
       expect(chatArgs.content).toContain('data-flamer-range="30"');
+      expect(chatArgs.flags.deathwatch.toxicTest).toEqual({ damageFormula: '1d10' });
 
       // Cleanup
       delete global.game.settings;

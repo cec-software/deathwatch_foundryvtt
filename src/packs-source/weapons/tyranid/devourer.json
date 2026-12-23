@@ -4,7 +4,6 @@
   "type": "weapon",
   "img": "systems/deathwatch/icons/weapons/tyranid-devourer.webp",
   "system": {
-    "weaponModel": "devourer",
     "book": "Deathwatch Core Rulebook",
     "page": "373",
     "class": "Basic",
@@ -20,11 +19,12 @@
     "req": 0,
     "renown": "",
     "attachedQualities": [
+      { "id": "living-ammunition" },
       { "id": "storm" },
-      { "id": "tearing" },
-      { "id": "living-ammunition" }
+      { "id": "tearing" }
     ],
     "description": "<p>A Devourer is a conical lump of flesh that showers its target with a mass of worm-like parasites that burrow through flesh and armour, thus eating the target alive.</p>",
-    "modifiers": []
+    "modifiers": [],
+    "weaponModel": "devourer"
   }
 }

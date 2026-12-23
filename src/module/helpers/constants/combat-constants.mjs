@@ -57,6 +57,9 @@ export const RANGE_MODIFIERS = {
 export const FLAME_CONE_ANGLE_DEGREES = 30;
 
 export const GAUSS_FURY_FOR_HORDES_SETTING = 'gaussRighteousFuryForHordes';
+export const DEFAULT_TOXIC_DAMAGE_FORMULA = '1d10';
+export const TOXIC_PENALTY_PER_WOUND = 5;
+export const TOXIC_PENALTY_PER_RANK = 10;
 
 // Size Hit Modifiers (applied to attacker when targeting creature of this size)
 export const SIZE_HIT_MODIFIERS = {

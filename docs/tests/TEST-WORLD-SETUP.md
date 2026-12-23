@@ -384,6 +384,22 @@ Choose **Run Checks** as the active GM. The check creates and advances an encoun
 
 The encounter and chat results remain available for inspection. Choose **Reset** before rerunning. For manual checks with normal rolls, reset and set up initiative before applying damage. To verify GM handoff, advance manually from a second GM client after the first GM disconnects.
 
+### Toxic Toughness Prompts
+
+Select **Toxic Toughness Prompts**, choose **Load**, then choose **Run Checks** as the active GM. The scene has a test attacker and an unarmoured Marine with Toughness Bonus 5. The scripted check applies five fixed hits through weapon and psychic damage cards. The Plague Sword and Nurgle’s Rot fixtures use simplified damage profiles so the expected results are repeatable.
+
+| Attack | Initial Wounds | Manual Toughness test | Extra damage on failure |
+| --- | ---: | --- | --- |
+| Unrated Toxic | 3 | −15 | `1d10` Impact |
+| Toxic (2d10) | 3 | −15 | `2d10` Impact |
+| Plague Sword (test profile) | 2 | −20 | `1d10` Rending |
+| Absorbed Toxic | 0 | None | None |
+| Nurgle’s Rot (test profile) | 3 | −40 | `1d10` Energy |
+
+The Marine finishes with 11 Wounds taken. The private damage results remain available for the GM to inspect. Choose **Reset** before rerunning.
+
+To check the player view, reset and grant a test player Owner permission on **[Test] Toxic Target Marine**. In a second client, open the Marine’s sheet. As GM, target the Marine, use **Damage** on one of the test weapons with a public roll, then click **Apply Damage**. In the player client, verify that the result names the Marine and shows the modifier. Roll Toughness from the Marine’s sheet and resolve any extra damage manually.
+
 ### Add a scenario
 
 Add a module named after its kebab-case ID under `tools/foundry-test-tools/scenarios/` and register it in `launcher.mjs`. Each scenario defines its title, scene name, fixture roles and positions, and how to create its actors. A scenario may supply `loadSources` for compendium inputs and `check` for scripted assertions. The runner owns scene placement, fixture flags, and cleanup.

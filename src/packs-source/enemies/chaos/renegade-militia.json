@@ -139,7 +139,6 @@
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/autogun.webp",
       "system": {
-        "weaponModel": "autogun",
         "class": "Basic",
         "dmg": "1d10+3",
         "dmgType": "Impact",
@@ -152,7 +151,8 @@
         "attachedQualities": [],
         "attachedUpgrades": [],
         "description": "<p>A common solid-projectile weapon, favored for its reliability and ease of manufacture.</p>",
-        "modifiers": []
+        "modifiers": [],
+        "weaponModel": "autogun"
       }
     },
     {

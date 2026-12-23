@@ -235,7 +235,7 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
     const actor = this.parent;
     const { damage, penetration, location, damageType = 'Impact', felling = 0, isPrimitive = false,
       isRazorSharp = false, degreesOfSuccess = 0, isScatter = false, isLongOrExtremeRange = false,
-      isShocking = false, isToxic = false, hasDrainLife = false, attackerActor = null,
+      isShocking = false, isToxic = false, toxicDamageFormula, toxicTest, hasDrainLife = false, attackerActor = null,
       isMeltaRange = false, charDamageEffect = null, forceWeaponData = null, tokenInfo = null,
       ignoresNaturalArmour = false, ignoresArmourAndToughness = false, criticalDamageBonus = 0 } = options;
 
@@ -287,7 +287,8 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
       const message = CombatDialogHelper.buildDamageMessage(
         actor.name, woundsTaken, location, damage, defenses.armorValue, penetration,
         damageResult.effectiveArmor, damageResult.effectiveTB, isCritical, criticalDamage, actor.id,
-        damageType, isShocking, isToxic, drainLifeMessage, charDamageEffect, forceWeaponData, tokenInfo, attackBonus, coverArmorPoints, reduction
+        damageType, isShocking, isToxic, drainLifeMessage, charDamageEffect, forceWeaponData, tokenInfo, attackBonus, coverArmorPoints, reduction,
+        toxicTest ?? (isToxic ? { damageFormula: toxicDamageFormula } : null)
       );
 
       const safeActorName = Sanitizer.escape(actor.name);

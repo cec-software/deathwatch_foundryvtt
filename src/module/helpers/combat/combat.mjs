@@ -213,7 +213,7 @@ export class CombatHelper {
    * });
    */
   static async createFlamerDamageMessage(actor, weaponName, damageRoll, flameData) {
-    const { damage, penetration, damageType, range, title = 'Flamer' } = flameData;
+    const { damage, penetration, damageType, range, title = 'Flamer', toxicTest } = flameData;
     const safeWeaponName = Sanitizer.escape(weaponName);
     const timestamp = Date.now();
 
@@ -239,6 +239,7 @@ export class CombatHelper {
       speaker: ChatMessage.getSpeaker({ actor }),
       content,
       rolls: [damageRoll],
+      ...(toxicTest && { flags: { deathwatch: { toxicTest } } }),
       rollMode: game.settings.get('core', 'rollMode')
     });
   }
@@ -969,7 +970,8 @@ export class CombatHelper {
         penetration,
         damageType,
         range,
-        title: 'Flamer'
+        title: 'Flamer',
+        toxicTest: await WeaponQualityHelper.getToxicTest(weapon)
       });
 
 
@@ -1114,7 +1116,7 @@ export class CombatHelper {
                 .filter(mod => mod.effectType === EFFECT_TYPES.MELEE_TEARING_DICE && mod.enabled !== false)
                 .reduce((highest, mod) => Math.max(highest, parseInt(mod.modifier, 10) || 0), 0)
               : 0;
-            const isToxic = await WeaponQualityHelper.hasQuality(weapon, 'toxic');
+            const toxicTest = await WeaponQualityHelper.getToxicTest(weapon);
             const isVolatile = await WeaponQualityHelper.hasQuality(weapon, 'volatile');
             const gaussEnabled = await WeaponQualityHelper.hasQuality(weapon, 'gauss')
               && (actor.type !== 'horde' || FoundryAdapter.getSetting('deathwatch', GAUSS_FURY_FOR_HORDES_SETTING) !== false);
@@ -1172,7 +1174,8 @@ export class CombatHelper {
               });
               hits.push(DamageCard.hit({
                 penetration, location: hitLocations[i], damageType, isPrimitive, isRazorSharp,
-                degreesOfSuccess, isScatter, isLongOrExtremeRange, isShocking, isToxic, isMeltaRange,
+                degreesOfSuccess, isScatter, isLongOrExtremeRange, isShocking, isMeltaRange,
+                ...(toxicTest && { toxicTest }),
                 charDamageEffect, forceWeaponData, tokenInfo, magnitudeBonusDamage, ignoresNaturalArmour,
                 criticalDamageBonus, coverArmorPoints: coverByLocation.get(hitLocations[i]) ?? 0,
                 weaponQualities: weapon.system.attachedQualities || [],

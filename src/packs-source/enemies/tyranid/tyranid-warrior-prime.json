@@ -367,7 +367,6 @@
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-devourer.webp",
       "system": {
-        "weaponModel": "devourer",
         "class": "Basic",
         "dmg": "1d10+6",
         "dmgType": "Rending",
@@ -384,7 +383,8 @@
         ],
         "attachedUpgrades": [],
         "description": "<p>A conical lump of flesh that showers its target with a mass of worm-like parasites that burrow through flesh and armour.</p>",
-        "modifiers": []
+        "modifiers": [],
+        "weaponModel": "devourer"
       }
     },
     {

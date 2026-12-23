@@ -473,7 +473,7 @@
         "attachedQualities": [
           { "id": "blast", "value": "6" },
           { "id": "living-ammunition" },
-          { "id": "toxic" }
+          { "id": "toxic", "formula": "1d10" }
         ],
         "attachedUpgrades": [],
         "description": "<p>A massive bio-weapon that fires highly corrosive crystals coated with a metallic, venomous residue. On impact, the crystals shatter, creating a deadly cloud of toxic fragments.</p>",
@@ -498,7 +498,7 @@
         "attachedQualities": [
           { "id": "blast", "value": "6" },
           { "id": "living-ammunition" },
-          { "id": "toxic" }
+          { "id": "toxic", "formula": "1d10" }
         ],
         "attachedUpgrades": [],
         "description": "<p>A massive bio-weapon that fires highly corrosive crystals coated with a metallic, venomous residue. On impact, the crystals shatter, creating a deadly cloud of toxic fragments.</p>",

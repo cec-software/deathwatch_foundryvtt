@@ -8,6 +8,7 @@ import { Validation } from "../helpers/validation.mjs";
 import { Sanitizer } from "../helpers/sanitizer.mjs";
 import { ForceChannel } from "../helpers/combat/force-channel.mjs";
 import { MODIFIER_TYPES } from "../helpers/constants/modifier-constants.mjs";
+import { DEFAULT_TOXIC_DAMAGE_FORMULA } from "../helpers/constants/combat-constants.mjs";
 import { DamageCard } from "../helpers/ui/damage-card.mjs";
 import { DamageCardActions } from "./damage-card-actions.mjs";
 import { createUnarmedStrike } from "../helpers/combat/unarmed-strike.mjs";
@@ -248,7 +249,8 @@ export class ChatButtonHandlers {
       if (success) {
         flavor += '<strong style="color: green;">SUCCESS - No Additional Damage</strong>';
       } else {
-        const toxicRoll = await new Roll('1d10').evaluate();
+        const formula = button.dataset.toxicDamageFormula || DEFAULT_TOXIC_DAMAGE_FORMULA;
+        const toxicRoll = await new Roll(formula).evaluate();
         const toxicDamage = toxicRoll.total;
         flavor += `<strong style="color: red;">FAILED - Takes ${toxicDamage} Impact Damage (ignores armor & TB)</strong>`;
 

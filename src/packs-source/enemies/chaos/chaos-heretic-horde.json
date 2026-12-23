@@ -149,7 +149,6 @@
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/autopistol.webp",
       "system": {
-        "weaponModel": "autopistol",
         "class": "Pistol",
         "dmg": "1d10+2",
         "dmgType": "Impact",
@@ -162,7 +161,8 @@
         "attachedQualities": [],
         "attachedUpgrades": [],
         "description": "<p>A common solid-projectile sidearm, favored by cultists and heretics.</p>",
-        "modifiers": []
+        "modifiers": [],
+        "weaponModel": "autopistol"
       }
     }
   ],

@@ -317,7 +317,7 @@ async function _handleCharacteristicAction(actor, decoded) {
  * @param {Object} data - Socket data
  */
 export async function handleFlameDodgePrompt(data) {
-  const { targetActorId, targetName, damageFormula, penetration, damageType, sourceTokenId, targetTokenId, sceneId } = data;
+  const { targetActorId, targetName, damageFormula, penetration, damageType, sourceTokenId, targetTokenId, sceneId, toxicTest } = data;
 
   // Resolve tokens
   const scene = game.scenes.get(sceneId);
@@ -352,7 +352,7 @@ export async function handleFlameDodgePrompt(data) {
       {
         label: 'Roll Dodge', action: 'roll',
         callback: (event, button, dodgeDialog) =>
-          _handleFlameDodgeRoll(targetActor, targetName, ag, dodgeDialog, damageFormula, penetration, damageType, sourceToken, targetToken)
+          _handleFlameDodgeRoll(targetActor, targetName, ag, dodgeDialog, damageFormula, penetration, damageType, sourceToken, targetToken, toxicTest)
       },
       { label: 'Cancel', action: 'cancel' }
     ]
@@ -363,7 +363,7 @@ export async function handleFlameDodgePrompt(data) {
  * Handle flame dodge roll and subsequent damage/catch fire tests.
  * @private
  */
-async function _handleFlameDodgeRoll(targetActor, targetName, ag, dodgeDialog, damageFormula, penetration, damageType, sourceToken, targetToken) {
+async function _handleFlameDodgeRoll(targetActor, targetName, ag, dodgeDialog, damageFormula, penetration, damageType, sourceToken, targetToken, toxicTest) {
   const dodgeMod = parseInt(dodgeDialog.element.querySelector('#dodgeMod').value) || 0;
   const dodgeRoll = await new Roll('1d100').evaluate();
   const dodgeResult = FireHelper.resolveDodgeFlameTest(ag, dodgeRoll.total, dodgeMod);
@@ -386,7 +386,8 @@ async function _handleFlameDodgeRoll(targetActor, targetName, ag, dodgeDialog, d
       damage, penetration, location, damageType,
       felling: 0, isPrimitive: false, isRazorSharp: false,
       degreesOfSuccess: 0, isScatter: false, isLongOrExtremeRange: false,
-      isShocking: false, isToxic: false, isMeltaRange: false
+      isShocking: false, isToxic: false, isMeltaRange: false,
+      ...(toxicTest && { toxicTest })
     });
 
     // Catch Fire test

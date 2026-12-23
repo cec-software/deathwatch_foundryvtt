@@ -274,6 +274,28 @@ test('the launcher loads Righteous Fury alongside Flamer vs. Orks and removes on
   expect(world.game.actors.size).toBe(4);
 });
 
+test('the Toxic scenario loads a Marine and fixed weapon and psychic attack profiles', async () => {
+  const world = createWorld();
+  await world.run('load', 'toxic-toughness-prompts');
+
+  const [scene] = world.game.scenes.values();
+  const [attacker, marine] = world.game.actors.values();
+  expect(scene.name).toBe('[Test] Toxic Toughness Prompts');
+  expect([...scene.tokens.values()].map(token => [token.actorId, token.actorLink]))
+    .toEqual([[attacker.id, true], [marine.id, true]]);
+  expect(marine.system.characteristics.tg.base).toBe(50);
+  expect([...attacker.items.values()].map(item => [
+    item.type, item.system.dmg ?? item.system.damageFormula, item.system.attachedQualities[0]
+  ])).toEqual([
+    ['weapon', '8', { id: 'toxic' }],
+    ['weapon', '8', { id: 'toxic', formula: '2d10' }],
+    ['weapon', '7', { id: 'toxic', value: '2' }],
+    ['weapon', '5', { id: 'toxic' }],
+    ['psychic-power', '8', { id: 'toxic', value: '4' }]
+  ]);
+  expect(world.notifications.error).not.toHaveBeenCalled();
+});
+
 test('Run Checks requires loaded fixtures for the selected scenario', async () => {
   const world = createWorld();
   await world.run('load');

@@ -468,8 +468,8 @@
         "equipped": true,
         "attachedQualities": [
           { "id": "living-ammunition" },
-          { "id": "twin-linked" },
-          { "id": "tearing" }
+          { "id": "tearing" },
+          { "id": "twin-linked" }
         ],
         "attachedUpgrades": [],
         "description": "<p>Twin deathspitters that shower targets with corrosive, maggot-like organisms that disintegrate in a spray of acidic slime on impact.</p>",

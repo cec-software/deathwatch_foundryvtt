@@ -18,7 +18,7 @@
     "wt": 7,
     "req": 32,
     "renown": "Famed",
-    "attachedQualities": [{ "id": "volatile" }, { "id": "overheats" }],
+    "attachedQualities": [{ "id": "overheats" }, { "id": "volatile" }],
     "description": "<p>These deadly plasma side arms are unique to the Jericho Reach Deathwatch, and few exist even within their hallowed armouries. Like their larger siblings, the Barrage plasma pistols feature a higher rate fo fire at the cost of increased overheating and energy consumption.</p>",
     "modifiers": [],
     "ammoFamily": "plasma"

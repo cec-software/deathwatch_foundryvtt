@@ -151,8 +151,8 @@
         "reload": "—",
         "equipped": true,
         "attachedQualities": [
-          { "id": "tearing" },
-          { "id": "living-ammunition" }
+          { "id": "living-ammunition" },
+          { "id": "tearing" }
         ],
         "attachedUpgrades": [],
         "description": "<p>A Fleshborer is a nest for razor-fanged borer beetles which it ejects towards enemies.</p>",
@@ -198,8 +198,8 @@
         "attachedQualities": [
           { "id": "deadly-snare" },
           { "id": "devastating", "value": "1" },
-          { "id": "living-ammunition" },
-          { "id": "flame" }
+          { "id": "flame" },
+          { "id": "living-ammunition" }
         ],
         "attachedUpgrades": [],
         "description": "<p>A composite creature, like all Tyranid weapons, the Strangleweb fires a spray of sticky mucus at its target, enveloping them in strands of glistening web. Almost immediately the web begins to harden and those covered become enmeshed in a cocoon of constricting fibers which begins to crush them. Those that survive the crushing are left to the mercy of the swarm.</p><p>This weapon uses the Flame Quality rules but does not set anyone on fire.</p>",

@@ -6,6 +6,7 @@ import { DamageCard } from "../ui/damage-card.mjs";
 import { RighteousFuryHelper } from "./righteous-fury-helper.mjs";
 import { Sanitizer } from "../sanitizer.mjs";
 import { CombatHelper } from "./combat.mjs";
+import { WeaponQualityHelper } from "./weapon-quality-helper.mjs";
 
 /**
  * Psychic combat helper for Focus Power Tests, Psy Rating, and Phenomena/Perils.
@@ -687,6 +688,7 @@ export class PsychicCombatHelper {
     const hasFlame = power.system.attachedQualities?.some(q => (typeof q === 'string' ? q : q.id) === 'flame');
     const hasTearing = power.system.attachedQualities?.some(q => (typeof q === 'string' ? q : q.id) === 'tearing');
     const hasTainted = power.system.attachedQualities?.some(q => (typeof q === 'string' ? q : q.id) === 'tainted');
+    const toxicTest = await WeaponQualityHelper.getToxicTest(power);
 
     // Flame quality: create flamer-style chat message for Flame Attack macro consumption
     if (hasFlame) {
@@ -713,7 +715,8 @@ export class PsychicCombatHelper {
         penetration,
         damageType,
         range,
-        title: 'Psychic Flame'
+        title: 'Psychic Flame',
+        toxicTest
       });
 
       return; // Exit early for flame powers
@@ -746,7 +749,8 @@ export class PsychicCombatHelper {
         actor, targetNumber, confirm: () => this.confirmFury(targetNumber, defender)
       });
       hits.push(DamageCard.hit({
-        penetration, damageType, location: 'Body', degreesOfSuccess: dos, tokenInfo
+        penetration, damageType, location: 'Body', degreesOfSuccess: dos, tokenInfo,
+        ...(toxicTest && { toxicTest })
       }, damageRoll, fury, damageRoll.total + damageBonus, discardedRoll ? [discardedRoll] : []));
     }
     await DamageCard.publish(actor, power.name, targetToken, tokenInfo, hits, visibility, {

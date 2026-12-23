@@ -294,8 +294,8 @@
         "reload": "—",
         "equipped": true,
         "attachedQualities": [
-          { "id": "tearing" },
-          { "id": "arm-weapon-mounting" }
+          { "id": "arm-weapon-mounting" },
+          { "id": "tearing" }
         ],
         "attachedUpgrades": [],
         "description": "<p>A sophisticated Tau energy weapon that fires superheated plasma bolts capable of melting through even the thickest armor.</p>",

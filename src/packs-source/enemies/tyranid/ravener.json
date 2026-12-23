@@ -437,7 +437,6 @@
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-devourer.webp",
       "system": {
-        "weaponModel": "devourer",
         "class": "Basic",
         "dmg": "1d10+9",
         "dmgType": "Rending",
@@ -448,13 +447,14 @@
         "reload": "—",
         "equipped": false,
         "attachedQualities": [
+          { "id": "living-ammunition" },
           { "id": "storm" },
-          { "id": "tearing" },
-          { "id": "living-ammunition" }
+          { "id": "tearing" }
         ],
         "attachedUpgrades": [],
         "description": "<p>A conical lump of flesh that showers its target with a mass of worm-like parasites.</p>",
-        "modifiers": []
+        "modifiers": [],
+        "weaponModel": "devourer"
       }
     },
     {
@@ -473,8 +473,8 @@
         "reload": "—",
         "equipped": false,
         "attachedQualities": [
-          { "id": "tearing" },
-          { "id": "living-ammunition" }
+          { "id": "living-ammunition" },
+          { "id": "tearing" }
         ],
         "attachedUpgrades": [],
         "description": "<p>A complex weapon symbiote that shoots maggot-like organisms at targets with a spasm of agonised muscle.</p>",
@@ -497,8 +497,8 @@
         "reload": "—",
         "equipped": false,
         "attachedQualities": [
-          { "id": "twin-linked" },
-          { "id": "living-ammunition" }
+          { "id": "living-ammunition" },
+          { "id": "twin-linked" }
         ],
         "attachedUpgrades": [],
         "description": "<p>Carried in pairs, these weapon beasts fire a sustained volley of razor sharp darts. RoF upgraded to S/2/4 due to Lightning Attack talent. Adds Strength Bonus to damage.</p>",
