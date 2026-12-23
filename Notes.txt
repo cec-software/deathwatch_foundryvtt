@@ -21,7 +21,6 @@ Weapon Qualities:
     TODO: Apply Devastating's rated Magnitude damage per hit against a Horde, including absorbed hits. Keep other bonuses that require penetrating hits separate. Track the additional point of Cohesion damage against squads independently of Wounds (Core Rulebook p. 142).
     TODO: Complete Drain Life after the base hit inflicts damage. Resolve the opposed Willpower test and apply the wielder's extra 1d10 per degree of success as damage that bypasses Armour and Toughness Bonus. Connect the chat button and prevent the extra damage from triggering Drain Life again (Core Rulebook p. 373).
     TODO: Build Deadly Snare on the Snare escape workflow. Keep the source weapon and damage details for the entanglement, apply repeat damage on the target's turn if still trapped after the chance to escape, and stop upon escape (Core Rulebook p. 372).
-    TODO: Use the attached Accurate quality consistently for Aim and damage. Restrict extra damage to aimed single shots from Basic weapons, at 1d10 per two Degrees of Success up to 2d10 (Core Rulebook p. 142).
     TODO: Verify Overheats and Arm Weapon Mounting in combat. Overheats needs the 91+ trigger, arm damage or dropping the weapon, and a cooldown round. Tau battlesuit-mounted weapons retain range and can fire one-handed without the −20 penalty. Preserve their listed ammunition and reload values (Core Rulebook pp. 143 and 156, Living Errata v1.1 p. 7).
 
 Gear:

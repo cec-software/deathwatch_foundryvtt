@@ -127,6 +127,42 @@ describe('Ranged Combat with Preset Options', () => {
     }
   });
 
+  it('records the original shot and weapon profile for an ordinary ranged attack', async () => {
+    setupQualityPack(['accurate']);
+    const actor = makeActor(60);
+    const hellfire = JSON.parse(readFileSync(new URL('../../src/packs-source/ammunition/clip-hellfire.json', import.meta.url)));
+    hellfire.update = jest.fn();
+    const standard = { type: 'ammunition', system: { capacity: { value: 8 } }, update: jest.fn() };
+    actor.items = new Map([[hellfire._id, hellfire], ['standard', standard]]);
+    actor.sheet = { render: jest.fn() };
+    const weapon = makeWeapon({
+      loadedAmmo: hellfire._id, effectivePenetration: 8, attachedQualities: [{ id: 'accurate' }]
+    });
+    const tokens = jest.spyOn(CombatHelper, 'getAttackTokens').mockReturnValue({});
+    const originalRoll = global.Roll;
+    global.Roll = jest.fn(() => ({ evaluate: async () => {
+      Object.assign(weapon.system, { loadedAmmo: 'standard', effectivePenetration: 4, attachedQualities: [] });
+      return { total: 40, render: async () => '' };
+    } }));
+    try {
+      ChatMessage.create.mockClear();
+      await RangedCombatHelper.attackDialog(actor, weapon, { skipDialog: true, aim: 1 });
+      const [{ flags }] = ChatMessage.create.mock.calls.at(-1);
+      expect(flags.deathwatch.attackResult).toMatchObject({
+        fireMode: 'single', effectiveAim: 10, degreesOfSuccess: 4, targetNumber: 80,
+        damageProfile: {
+          weaponClass: 'basic', penetration: 8, qualities: ['accurate'],
+          furyThreshold: 9, ignoresNaturalArmour: true, magnitudeModifierBonus: 1
+        }
+      });
+      expect(hellfire.update).toHaveBeenCalledWith({ 'system.capacity.value': 11 });
+      expect(standard.update).not.toHaveBeenCalled();
+    } finally {
+      global.Roll = originalRoll;
+      tokens.mockRestore();
+    }
+  });
+
   describe('Deathwatch Suspensor', () => {
     const suspensor = JSON.parse(readFileSync(new URL(
       '../../src/packs-source/weapon-upgrades/deathwatch-suspensor.json', import.meta.url

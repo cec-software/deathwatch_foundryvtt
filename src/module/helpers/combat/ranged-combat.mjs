@@ -20,13 +20,18 @@ function collectRangedAttackModifiers(actor, weapon, autoFire) {
   return WeaponModifierCollector.collectWeaponModifiers(weapon, actor, { isSingleShot, isAutoFire });
 }
 
-function captureSelectorAttack(actor, weapon, ammoId, autoFire) {
+async function captureRangedAttack(actor, weapon, autoFire) {
+  const modifiers = collectRangedAttackModifiers(actor, weapon, autoFire);
+  const { devastatingModifierRating, ...damage } = CombatHelper.captureDamageProfile(actor, weapon, modifiers);
+  const qualityProfile = await WeaponQualityHelper.captureDamageQualities(weapon);
   return {
-    ammoId,
-    modifiers: collectRangedAttackModifiers(actor, weapon, autoFire),
-    detonationThreshold: WeaponModifierCollector.collectWeaponModifiers(weapon, actor).prematureDetonation.threshold,
-    blast: weapon.system.effectiveBlast ?? 0,
-    damage: CombatHelper.captureDamageProfile(actor, weapon)
+    modifiers,
+    detonationThreshold: modifiers.prematureDetonation.threshold,
+    damage: {
+      ...damage,
+      ...qualityProfile,
+      devastatingRating: Math.max(devastatingModifierRating, qualityProfile.devastatingRating)
+    }
   };
 }
 
@@ -298,26 +303,24 @@ export class RangedCombatHelper {
     const {
       hitValue, aim, autoFire, calledShot, runningTarget, miscModifier,
       rangeMod, rangeLabel, rofParts,
-      sizeModifier = 0, sizeLabel = '', targetActor = null, isMoving = false, selectorAttack
+      sizeModifier = 0, sizeLabel = '', targetActor = null, isMoving = false, selectorAttack, shot = selectorAttack
     } = options;
 
     const bs = actor.system.characteristics.bs.value || 0;
     const automaticFailure = getBlindTestEffect(actor, CHARACTERISTICS.BS)?.automaticFailure;
     const roundsFired = CombatDialogHelper.determineRoundsFired(autoFire, rofParts);
 
+    const qualityKeys = shot?.damage.qualities ?? await WeaponQualityHelper.getAttachedQualityKeys(weapon);
     const {
-      accurate: isAccurate, inaccurate: isInaccurate, 'gyro-stabilised': isGyroStabilised,
-      overheats: hasOverheats, scatter: isScatter, storm: isStorm, 'twin-linked': isTwinLinked,
-      'living-ammunition': hasLivingAmmo, unreliable: isUnreliable, reliable: hasReliable,
-      flame: isFlame, 'power-field': hasPowerField
-    } = await WeaponQualityHelper.checkMultipleQualities(weapon, [
-      'accurate', 'inaccurate', 'gyro-stabilised', 'overheats', 'scatter', 'storm', 'twin-linked',
-      'living-ammunition', 'unreliable', 'reliable', 'flame', 'power-field'
-    ]);
+      accurate: isAccurate = false, inaccurate: isInaccurate = false, 'gyro-stabilised': isGyroStabilised = false,
+      overheats: hasOverheats = false, scatter: isScatter = false, storm: isStorm = false, 'twin-linked': isTwinLinked = false,
+      'living-ammunition': hasLivingAmmo = false, unreliable: isUnreliable = false, reliable: hasReliable = false,
+      flame: isFlame = false, 'power-field': hasPowerField = false
+    } = Object.fromEntries(qualityKeys.map(key => [key, true]));
 
     const maxHits = RangedCombatHelper.calculateMaxHits(roundsFired, isTwinLinked);
     const isPointBlank = rangeLabel === "Point Blank";
-    const weaponMods = selectorAttack?.modifiers ?? collectRangedAttackModifiers(actor, weapon, autoFire);
+    const weaponMods = shot?.modifiers ?? collectRangedAttackModifiers(actor, weapon, autoFire);
     const upgradeBSBonus = weaponMods.characteristic
       .filter(m => m.valueAffected === 'bs')
       .reduce((sum, m) => sum + (parseInt(m.modifier) || 0), 0);
@@ -331,33 +334,33 @@ export class RangedCombatHelper {
     }
 
     const applyMovementPenalty = isMoving && !(await hasDeathwatchSuspensor(weapon));
-    const { targetNumber, accurateBonus, gyroRangeMod, twinLinkedBonus, movementPenalty } = CombatDialogHelper.buildAttackModifiers({
+    const { targetNumber, accurateBonus, gyroRangeMod, twinLinkedBonus, movementPenalty, effectiveAim } = CombatDialogHelper.buildAttackModifiers({
       bs, bsAdv: 0, aim, autoFire, calledShot,
       rangeMod: telescopicRangeMod, runningTarget,
       miscModifier: miscModifier + upgradeBSBonus,
       sizeModifier, isAccurate, isInaccurate, isGyroStabilised, isTwinLinked, isMoving: applyMovementPenalty
     });
 
-    const hasPrematureDetonation = selectorAttack
-      ? hitValue >= selectorAttack.detonationThreshold
+    const hasPrematureDetonation = shot
+      ? hitValue >= shot.detonationThreshold
       : RangedCombatHelper.checkPrematureDetonation(weapon, actor, hitValue).detonates;
 
     const isHorde = actor.type === 'horde';
-    const isThrown = weapon.system.class?.toLowerCase() === 'thrown';
+    const isThrown = (shot?.damage.weaponClass ?? weapon.system.class?.toLowerCase()) === 'thrown';
     const jamThreshold = CombatDialogHelper.determineJamThreshold(autoFire, isUnreliable);
     const isJammed = !isHorde && !isThrown && !hasLivingAmmo && hitValue >= jamThreshold;
     const baseHits = isJammed || automaticFailure ? 0 : CombatDialogHelper.calculateHits(
       hitValue, targetNumber, maxHits, autoFire, isScatter, isPointBlank, isStorm, isTwinLinked
     );
     const degreesOfSuccess = isJammed || automaticFailure ? 0 : CombatDialogHelper.calculateDegreesOfSuccess(hitValue, targetNumber);
-    const damageType = selectorAttack?.damage.damageType ?? (weapon.system.dmgType || '');
+    const damageType = shot?.damage.damageType ?? (weapon.system.dmgType || '');
     let hitsTotal = baseHits;
     let blastValue = 0;
     if (targetActor && baseHits > 0) {
-      blastValue = await WeaponQualityHelper.getBlastValue(weapon, selectorAttack?.blast);
+      blastValue = shot?.damage.blast ?? await WeaponQualityHelper.getBlastValue(weapon, shot?.blast);
       hitsTotal = targetActor.system.calculateHitsReceived({
         damageType, blastValue, isFlame,
-        flameRange: selectorAttack?.damage.range ?? (parseInt(weapon.system.effectiveRange || weapon.system.range) || 0),
+        flameRange: shot?.damage.range ?? (parseInt(weapon.system.effectiveRange || weapon.system.range) || 0),
         isMelee: false, degreesOfSuccess, hasPowerField, baseHits
       });
     }
@@ -366,7 +369,7 @@ export class RangedCombatHelper {
     const ammoExpended = RangedCombatHelper.calculateAmmoExpenditure(roundsFired, isStorm, isTwinLinked);
 
     const modifierParts = CombatDialogHelper.buildModifierParts(
-      bs, 0, aim, autoFire, calledShot, gyroRangeMod, runningTarget,
+      bs, 0, effectiveAim, autoFire, calledShot, gyroRangeMod, runningTarget,
       miscModifier, accurateBonus, twinLinkedBonus, weaponMods.characteristic, sizeModifier, sizeLabel, movementPenalty
     );
 
@@ -443,7 +446,7 @@ export class RangedCombatHelper {
     hitsParts.push(`<strong>Total: ${hitsTotal} Hit${hitsTotal !== 1 ? 's' : ''}</strong>`);
 
     return {
-      hitValue, targetNumber, hitsTotal, maxHits, roundsFired,
+      hitValue, targetNumber, hitsTotal, maxHits, roundsFired, degreesOfSuccess, effectiveAim,
       isJammed, hasPrematureDetonation, isOverheated,
       hasReliable, ammoExpended, modifierParts, hitsParts,
       isStorm, isTwinLinked, isScatter, isPointBlank,
@@ -517,6 +520,7 @@ export class RangedCombatHelper {
 
     let autoRangeMod = 0;
     let rangeLabel = "Unknown";
+    let distance = null;
     let distanceText = "";
 
     if (attackerToken && (targetToken || options.targetLocation)) {
@@ -530,7 +534,6 @@ export class RangedCombatHelper {
       }
 
       if (weaponRange > 0) {
-        let distance;
         if (options.targetLocation) {
           const pixelDistance = Math.hypot(
             options.targetLocation.x - attackerToken.center.x,
@@ -733,7 +736,6 @@ export class RangedCombatHelper {
             const miscModifier = parseInt(el.querySelector('#miscModifier').value) || 0;
             const isMoving = el.querySelector('#moving')?.checked || false;
 
-            let selectorAttack;
             const currentSelector = getActorFireSelectorState(weapon, actor);
             if (selector.enabled || currentSelector.enabled) {
               if (selector.enabled !== currentSelector.enabled || selector.activeAmmoId !== currentSelector.activeAmmoId) {
@@ -752,14 +754,14 @@ export class RangedCombatHelper {
                 ui.notifications.warn('The rate of fire changed. Reopen the attack dialog.');
                 return;
               }
-              selectorAttack = captureSelectorAttack(actor, weapon, currentSelector.activeAmmoId, autoFire);
             }
             const currentValidation = CombatDialogHelper.validateWeaponForAttack(weapon, actor);
             if (!currentValidation.valid) {
               ui.notifications.warn(currentValidation.message);
               return;
             }
-            const ammoId = selectorAttack?.ammoId ?? weapon.system.loadedAmmo;
+            const ammoId = currentSelector.enabled ? currentSelector.activeAmmoId : weapon.system.loadedAmmo;
+            const shot = await captureRangedAttack(actor, weapon, autoFire);
             const hitRoll = await new Roll('1d100').evaluate();
             const hitValue = hitRoll.total;
 
@@ -769,11 +771,11 @@ export class RangedCombatHelper {
             const result = await RangedCombatHelper.resolveRangedAttack(actor, weapon, {
               hitValue, aim, autoFire, calledShot, runningTarget, miscModifier,
               rangeMod: autoRangeMod, rangeLabel, rofParts,
-              sizeModifier, sizeLabel, targetActor, isMoving, selectorAttack
+              sizeModifier, sizeLabel, targetActor, isMoving, shot
             });
 
             await this._finalizeAttack(actor, weapon, hitRoll, result, {
-              attackerToken, targetToken, aim, autoFire, rangeLabel, hasAmmoManagement, selectorAttack, ammoId,
+              attackerToken, targetToken, aim, autoFire, rangeLabel, distance, hasAmmoManagement, shot, ammoId,
               deferScatter: options.deferScatter,
               calledShotLocation: calledShot !== 0 ? el.querySelector('#calledShotLocation').value : null
             });
@@ -822,6 +824,7 @@ export class RangedCombatHelper {
 
     let autoRangeMod = 0;
     let rangeLabel = "Unknown";
+    let distance = null;
 
     if (attackerToken && targetToken) {
       let weaponRange = 0;
@@ -831,7 +834,7 @@ export class RangedCombatHelper {
         weaponRange = parseInt(weapon.system.effectiveRange || weapon.system.range) || 0;
       }
       if (weaponRange > 0) {
-        const distance = CombatHelper.getTokenDistance(attackerToken, targetToken);
+        distance = CombatHelper.getTokenDistance(attackerToken, targetToken);
         if (distance !== null) {
           const rangeInfo = CombatHelper.calculateRangeModifier(distance, weaponRange);
           autoRangeMod = rangeInfo.modifier;
@@ -841,10 +844,8 @@ export class RangedCombatHelper {
     }
 
     const selector = getActorFireSelectorState(weapon, actor);
-    const selectorAttack = selector.enabled
-      ? captureSelectorAttack(actor, weapon, selector.activeAmmoId, autoFire)
-      : undefined;
-    const ammoId = selectorAttack?.ammoId ?? weapon.system.loadedAmmo;
+    const ammoId = selector.enabled ? selector.activeAmmoId : weapon.system.loadedAmmo;
+    const shot = await captureRangedAttack(actor, weapon, autoFire);
     const hitRoll = await new Roll('1d100').evaluate();
     const hitValue = hitRoll.total;
 
@@ -855,18 +856,18 @@ export class RangedCombatHelper {
       hitValue, aim, autoFire, calledShot, runningTarget, miscModifier,
       rangeMod: autoRangeMod, rangeLabel, rofParts,
       sizeModifier, sizeLabel, targetActor,
-      isMoving, selectorAttack
+      isMoving, shot
     });
 
     await this._finalizeAttack(actor, weapon, hitRoll, result, {
-      attackerToken, targetToken, aim, autoFire, rangeLabel, hasAmmoManagement, selectorAttack, ammoId,
+      attackerToken, targetToken, aim, autoFire, rangeLabel, distance, hasAmmoManagement, shot, ammoId,
       deferScatter: options.deferScatter,
       calledShotLocation: calledShot !== 0 ? options.calledShotLocation : null
     });
   }
 
   static async _finalizeAttack(actor, weapon, hitRoll, result, {
-    attackerToken, targetToken, aim, autoFire, rangeLabel, hasAmmoManagement, calledShotLocation, selectorAttack, ammoId,
+    attackerToken, targetToken, aim, autoFire, rangeLabel, distance, hasAmmoManagement, calledShotLocation, shot, ammoId,
     deferScatter = false
   }) {
     const targetActor = targetToken?.actor;
@@ -876,7 +877,7 @@ export class RangedCombatHelper {
 
     // Flame vs Horde: extra 1d5 hits (requires a roll)
     if (targetActor?.type === 'horde' && hitsTotal > 0) {
-      const isFlame = await WeaponQualityHelper.hasQuality(weapon, 'flame');
+      const isFlame = shot.damage.qualities.includes('flame');
       if (isFlame) {
         const flameRoll = await new Roll('1d5').evaluate();
         hitsTotal += flameRoll.total;
@@ -924,7 +925,7 @@ export class RangedCombatHelper {
       const safeWeaponName = Sanitizer.escape(weapon.name);
       ui.notifications.error(`${safeWeaponName} detonated prematurely!`);
       const armLocation = Math.random() < 0.5 ? "Right Arm" : "Left Arm";
-      const weaponDamage = selectorAttack?.damage.formula ?? (weapon.system.effectiveDamage || weapon.system.dmg);
+      const weaponDamage = shot.damage.formula;
       const damageRoll = await new Roll(weaponDamage).evaluate();
       await CombatHelper.applyDamage(actor, {
         damage: damageRoll.total, penetration: 5,
@@ -943,22 +944,25 @@ export class RangedCombatHelper {
 
     // Create message with data attributes in content area (not just flavor)
     // Determine attack type: grenades/thrown weapons get "grenade", guns get "ranged"
-    const weaponClass = weapon.system.class?.toLowerCase() || '';
+    const weaponClass = shot.damage.weaponClass;
     const isGrenade = weaponClass.includes('thrown') || weaponClass.includes('grenade');
     const attackType = isGrenade ? 'grenade' : 'ranged';
-    const fireMode = autoFire === 0 ? 'single' : autoFire === 10 ? 'semi' : 'full';
+    const fireMode = autoFire === RATE_OF_FIRE_MODIFIERS.SINGLE ? 'single'
+      : autoFire === RATE_OF_FIRE_MODIFIERS.SEMI_AUTO ? 'semi' : 'full';
 
     await CombatHelper.createAttackChatMessage(actor, weapon, hitRoll, flavor, attackType, {
       attackerToken,
       targetToken,
       attackResult: {
-        ...(selectorAttack && { damageProfile: selectorAttack.damage }),
+        damageProfile: shot.damage,
         targetNumber,
         hits: hitsTotal,
         aim,
+        effectiveAim: result.effectiveAim,
+        degreesOfSuccess: result.degreesOfSuccess,
         calledShotLocation: hitsTotal > 0 ? calledShotLocation : null,
         rangeLabel,
-        distance: attackerToken && targetToken ? CombatHelper.getTokenDistance(attackerToken, targetToken) : null
+        distance
       },
       roundsFired: result.roundsFired,
       fireMode

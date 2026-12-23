@@ -9,6 +9,42 @@ import DeathwatchHorde from '../../src/module/data/actor/horde.mjs';
 
 describe('weapon damage cards', () => {
   test.each([
+    ['basic', 'single', 10, 4, '1d10min4 + 2d10'],
+    ['basic', 'single', 20, 2, '1d10min2 + 1d10'],
+    ['basic', 'single', 10, 6, '1d10min6 + 2d10'],
+    ['pistol', 'single', 10, 4, '1d10min4'],
+    ['basic', 'semi', 10, 4, '1d10min4'],
+    ['basic', 'single', 0, 4, '1d10min4']
+  ])('uses the recorded %s %s attack with effective Aim %i and %i DoS', async (weaponClass, fireMode, effectiveAim, degreesOfSuccess, formula) => {
+    const originalRoll = global.Roll;
+    global.Roll = jest.fn(expression => ({
+      formula: expression, evaluate: async function () { return { formula: this.formula, total: 7, dice: [] }; }
+    }));
+    const wait = jest.spyOn(foundry.applications.api.DialogV2, 'wait').mockImplementation(({ buttons }) =>
+      buttons[0].callback(null, null, { element: {
+        querySelector: selector => ({ value: selector === '#numHits' ? '1' : '' }), querySelectorAll: () => []
+      } }));
+    try {
+      await CombatHelper.weaponDamageRoll({ items: [], system: { characteristics: {} } }, {
+        name: 'Changed weapon', system: { class: 'Heavy', dmg: '3d10', range: '40' }
+      }, {
+        attackResult: {
+          roll: 30, targetNumber: 30 + degreesOfSuccess * 10, hits: 1, aim: 10, effectiveAim,
+          fireMode, degreesOfSuccess, distance: 30,
+          damageProfile: { formula: '1d10', weaponClass, range: 100, penetration: 5, qualities: ['accurate', 'melta'] }
+        },
+        targetToken: { id: 'token', parent: { id: 'scene' }, actor: { id: 'target', name: 'Target' } },
+        visibility: { whisper: [] }
+      });
+      expect(global.Roll).toHaveBeenCalledWith(formula);
+      const [message] = ChatMessage.create.mock.calls.at(-1);
+      expect(message.flags.deathwatch.damageCard.hits[0]).toMatchObject({ penetration: 5, isMeltaRange: true });
+    } finally {
+      wait.mockRestore();
+      global.Roll = originalRoll;
+    }
+  });
+  test.each([
     ['explicit Toxic damage', { id: 'toxic', formula: '2d10' }, { damageFormula: '2d10' }],
     ['unrated Toxic', 'toxic', { damageFormula: '1d10' }],
     ['numeric Toxic value', { id: 'toxic', value: '2' }, { damageFormula: '1d10', fixedPenalty: 20 }],

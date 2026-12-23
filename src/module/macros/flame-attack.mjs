@@ -5,8 +5,8 @@ import { handleFlameDodgePrompt } from '../init/socket.mjs';
 
 /**
  * Parse recent chat messages for flamer damage rolls.
- * Looks for messages with data-flamer-damage attributes and returns their data.
- * @returns {Array<{damage: string, pen: number, damageType: string, attackerName: string}>}
+ * Reads flame attack flags, with a fallback for cards created before those flags.
+ * @returns {Array<{damage: string, pen: number, damageType: string, range?: number, attackerName: string}>}
  */
 export function getRecentFlamerDamageRolls() {
     const messages = game.messages.contents.slice(-20); // Last 20 messages
@@ -14,6 +14,17 @@ export function getRecentFlamerDamageRolls() {
 
     for (let i = messages.length - 1; i >= 0; i--) {
         const message = messages[i];
+        const attack = message.getFlag?.('deathwatch', 'flameAttack');
+        if (attack) {
+            const { penetration, damageType, range, toxicTest, devastatingRating } = attack.damageProfile;
+            results.push({
+                damage: String(attack.damage), pen: penetration, damageType, range,
+                attackerName: game.actors.get(attack.actorId)?.name || 'Unknown',
+                ...(toxicTest && { toxicTest }),
+                ...(devastatingRating > 0 && { devastatingRating })
+            });
+            continue;
+        }
         const parser = new DOMParser();
         const doc = parser.parseFromString(message.content, 'text/html');
         const flamerElement = doc.querySelector('[data-flamer-damage]');
@@ -22,6 +33,7 @@ export function getRecentFlamerDamageRolls() {
             const damage = flamerElement.dataset.flamerDamage;
             const pen = parseInt(flamerElement.dataset.flamerPen) || 0;
             const damageType = flamerElement.dataset.flamerType || 'Energy';
+            const range = parseInt(flamerElement.dataset.flamerRange) || 0;
 
             // Retrieve attacker name from actor ID
             const actorId = flamerElement.dataset.actorId;
@@ -34,6 +46,7 @@ export function getRecentFlamerDamageRolls() {
                 damage,
                 pen,
                 damageType,
+                ...(range > 0 && { range }),
                 attackerName,
                 ...(toxicTest && { toxicTest }),
                 ...(devastatingRating > 0 && { devastatingRating })
@@ -165,6 +178,7 @@ export async function flameAttack(weapon = null) {
         defaultDamage = mostRecent.damage;
         defaultPen = mostRecent.pen;
         defaultDmgType = mostRecent.damageType;
+        defaultRange = mostRecent.range || defaultRange;
         toxicTest = mostRecent.toxicTest;
         devastatingRating = mostRecent.devastatingRating;
     }
@@ -210,6 +224,7 @@ ${dropdownOptions}        </select>
             const damageInput = el.querySelector('#flameDamage');
             const penInput = el.querySelector('#flamePen');
             const dmgTypeInput = el.querySelector('#flameDmgType');
+            const rangeInput = el.querySelector('#flameRange');
 
             dropdown?.addEventListener('change', (e) => {
                 const selectedIndex = e.target.value;
@@ -219,6 +234,7 @@ ${dropdownOptions}        </select>
                     damageInput.value = '';
                     penInput.value = '0';
                     dmgTypeInput.value = 'Energy';
+                    rangeInput.value = '20';
                     toxicTest = null;
                     devastatingRating = 0;
                 } else {
@@ -227,6 +243,7 @@ ${dropdownOptions}        </select>
                     damageInput.value = roll.damage;
                     penInput.value = roll.pen;
                     dmgTypeInput.value = roll.damageType;
+                    rangeInput.value = roll.range || 20;
                     toxicTest = roll.toxicTest;
                     devastatingRating = roll.devastatingRating;
                 }

@@ -15,10 +15,15 @@ import { MODIFIER_TYPES } from '../../src/module/helpers/constants/modifier-cons
  * and FoundryAdapter calls.
  */
 describe('ChatButtonHandlers', () => {
-  it('rolls damage using the clicked attack message and its original target', async () => {
+  it.each([
+    ['<div data-fire-mode="single"></div>', undefined, 'single'],
+    ['<div data-fire-mode="single"></div>', 'semi', 'semi'],
+    ['<div></div>', undefined, undefined]
+  ])('rolls damage from the clicked attack using its recorded target and fire mode (%s, %s)', async (content, recordedMode, fireMode) => {
     const attackResult = {
       actorUuid: 'Actor.a', weaponUuid: 'Actor.a.Item.w', hits: 1,
-      roll: 24, targetToken: { sceneId: 's', tokenId: 't' }
+      roll: 24, targetToken: { sceneId: 's', tokenId: 't' },
+      ...(recordedMode && { fireMode: recordedMode })
     };
     const weapon = { uuid: attackResult.weaponUuid, type: 'weapon' };
     const actor = { isOwner: true, items: { find: predicate => predicate(weapon) ? weapon : null } };
@@ -29,9 +34,10 @@ describe('ChatButtonHandlers', () => {
     game.scenes = { get: () => ({ tokens: { get: () => targetToken } }) };
     const damage = jest.spyOn(CombatHelper, 'weaponDamageRoll').mockResolvedValue();
     try {
-      await ChatButtonHandlers._rollAttackDamage({ getFlag: () => attackResult });
+      await ChatButtonHandlers._rollAttackDamage({ content, getFlag: () => attackResult });
       expect(damage).toHaveBeenCalledWith(actor, weapon, {
-        attackResult, targetToken, visibility: { whisper: [], blind: false }
+        attackResult: { ...attackResult, ...(fireMode && { fireMode }) },
+        targetToken, visibility: { whisper: [], blind: false }
       });
     } finally {
       damage.mockRestore();

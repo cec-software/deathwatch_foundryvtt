@@ -25,6 +25,37 @@ export class WeaponQualityHelper {
     return false;
   }
 
+  static async getAttachedQualityKeys(weapon) {
+    const keys = await Promise.all((weapon.system.attachedQualities ?? []).map(quality =>
+      this.getQualityKey(typeof quality === 'string' ? quality : quality.id)
+    ));
+    return [...new Set(keys.filter(Boolean))];
+  }
+
+  static async captureDamageQualities(weapon) {
+    const pack = game.packs?.get('deathwatch.weapon-qualities');
+    const effectiveBlast = weapon.system.effectiveBlast;
+    const entries = await Promise.all((weapon.system.attachedQualities ?? []).map(async quality => {
+      const attachment = typeof quality === 'string' ? { id: quality } : { ...quality };
+      const document = await pack?.getDocument(attachment.id);
+      return { attachment, key: document?.system?.key, value: document?.system?.value };
+    }));
+    const find = key => entries.find(entry => entry.attachment.id === key || entry.key === key);
+    const rating = key => {
+      const entry = find(key);
+      return parseInt(entry?.attachment.value ?? entry?.value) || 0;
+    };
+    const toxic = find('toxic');
+    const qualities = [...new Set(entries.map(entry => entry.key).filter(Boolean))];
+    return {
+      qualities,
+      toxicTest: toxic ? this.#buildToxicTest(toxic.attachment, toxic.value) : null,
+      provenRating: rating('proven'),
+      devastatingRating: rating('devastating'),
+      blast: effectiveBlast || rating('blast')
+    };
+  }
+
   /**
    * Check multiple weapon qualities in a single pass through attachedQualities.
    * Reduces async overhead from 10-15 sequential hasQuality() calls to a single batch operation.
@@ -84,10 +115,15 @@ export class WeaponQualityHelper {
     const quality = await this.#findAttachedQuality(item, 'toxic');
     if (!quality) return null;
 
+    const value = quality.value ?? (String(quality.formula ?? '').trim() ? undefined : await this.getQualityValue(quality.id, 'value'));
+    return this.#buildToxicTest(quality, value);
+  }
+
+  static #buildToxicTest(quality, defaultValue) {
     const formula = String(quality.formula ?? '').trim();
     if (formula) return { damageFormula: formula };
 
-    const value = String(quality.value ?? await this.getQualityValue(quality.id, 'value') ?? '').trim();
+    const value = String(quality.value ?? defaultValue ?? '').trim();
     // Read older items that stored a rank in rating or a damage formula in value.
     const rating = String(quality.rating ?? value).trim();
     if (/^\d+$/.test(rating)) {

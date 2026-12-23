@@ -150,9 +150,10 @@ export class CombatHelper {
       .map(([key, value]) => `${key}="${value}"`)
       .join('\n  ');
 
+    const damageProfile = attackResult?.damageProfile;
     const offerDamage = attackResult?.hits > 0
-      && weapon.system.class?.toLowerCase() !== 'thrown'
-      && (weapon.system.effectiveDamage || weapon.system.dmg);
+      && (damageProfile?.weaponClass ?? weapon.system.class?.toLowerCase()) !== 'thrown'
+      && (damageProfile?.formula ?? (weapon.system.effectiveDamage || weapon.system.dmg));
     const content = `<div class="dw-attack-roll"
   ${dataAttrsString}>
   <div class="attack-flavor">${flavor}</div>
@@ -179,6 +180,10 @@ export class CombatHelper {
               targetNumber: attackResult.targetNumber,
               hits: attackResult.hits,
               aim: attackResult.aim,
+              ...(fireMode && { fireMode }),
+              ...(roundsFired !== undefined && { roundsFired }),
+              ...(attackResult.effectiveAim !== undefined && { effectiveAim: attackResult.effectiveAim }),
+              ...(attackResult.degreesOfSuccess !== undefined && { degreesOfSuccess: attackResult.degreesOfSuccess }),
               calledShotLocation: attackResult.calledShotLocation ?? null,
               rangeLabel: attackResult.rangeLabel ?? null,
               distance: attackResult.distance ?? null,
@@ -190,6 +195,13 @@ export class CombatHelper {
         }
       })
     });
+  }
+
+  static getRecordedAttackResult(message) {
+    const result = message.getFlag('deathwatch', 'attackResult');
+    if (!result || result.fireMode) return result;
+    const fireMode = message.content?.match(/\bdata-fire-mode="(single|semi|full)"/)?.[1];
+    return fireMode ? { ...result, fireMode } : result;
   }
 
   /**
@@ -239,10 +251,11 @@ export class CombatHelper {
       speaker: ChatMessage.getSpeaker({ actor }),
       content,
       rolls: [damageRoll],
-      ...((toxicTest || devastatingRating > 0) && { flags: { deathwatch: {
-        ...(toxicTest && { toxicTest }),
-        ...(devastatingRating > 0 && { devastatingRating })
-      } } }),
+      flags: { deathwatch: { flameAttack: {
+        actorId: actor.id,
+        damage,
+        damageProfile: { penetration, damageType, range, toxicTest: toxicTest ?? null, devastatingRating }
+      } } },
       rollMode: game.settings.get('core', 'rollMode')
     });
   }
@@ -692,18 +705,22 @@ export class CombatHelper {
     return mods.magnitudeBonus.reduce((sum, mod) => sum + (parseInt(mod.modifier) || 0), 0);
   }
 
-  static captureDamageProfile(actor, weapon) {
+  static captureDamageProfile(actor, weapon, modifiers = WeaponModifierCollector.collectWeaponModifiers(weapon, actor)) {
     const system = weapon.system;
+    const characterDamage = modifiers.characteristicDamage;
     return {
+      weaponClass: system.class?.toLowerCase() || '',
       formula: system.effectiveDamage || system.dmg,
       penetration: Number(system.effectivePenetration ?? system.penetration ?? system.pen) || 0,
       damageType: system.dmgType || 'Impact',
       range: parseInt(system.effectiveRange || system.range) || 0,
-      furyThreshold: this._getFuryThreshold(weapon, actor),
-      characteristicDamage: this._getCharacteristicDamageEffect(weapon, actor),
-      magnitudeModifierBonus: this._getMagnitudeModifierBonus(weapon, actor),
-      devastatingModifierRating: this._getDevastatingModifierRating(weapon, actor),
-      ignoresNaturalArmour: this._getIgnoresNaturalArmour(weapon, actor)
+      furyThreshold: parseInt(modifiers.righteousFury[0]?.modifier) || 10,
+      characteristicDamage: characterDamage && {
+        formula: characterDamage.formula, characteristic: characterDamage.characteristic, name: characterDamage.name
+      },
+      magnitudeModifierBonus: modifiers.magnitudeBonus.reduce((sum, mod) => sum + (parseInt(mod.modifier) || 0), 0),
+      devastatingModifierRating: modifiers.devastating.reduce((rating, mod) => Math.max(rating, parseInt(mod.modifier, 10) || 0), 0),
+      ignoresNaturalArmour: modifiers.ignoresNaturalArmor
     };
   }
 
@@ -984,12 +1001,17 @@ export class CombatHelper {
       return;
     }
 
-    const isMelee = weapon.system.class?.toLowerCase().includes('melee');
+    const weaponClass = damageProfile?.weaponClass ?? (weapon.system.class?.toLowerCase() || '');
+    const isMelee = weaponClass.includes('melee');
+    const qualityKeys = damageProfile?.qualities;
     const {
       roll: defaultRoll = '',
       targetNumber: defaultTarget = '',
       hits: defaultHits = 1,
       aim: aimUsed = 0,
+      effectiveAim,
+      fireMode,
+      degreesOfSuccess: attackDegreesOfSuccess,
       calledShotLocation,
       rangeLabel,
       distance = null
@@ -1004,11 +1026,10 @@ export class CombatHelper {
     const visibility = options.visibility ?? DamageCard.visibility();
 
     const isHordeTarget = targetToken?.actor?.type === 'horde';
-    const weaponClass = weapon.system.class?.toLowerCase() || '';
     const canUseCover = targetToken?.actor && !isHordeTarget && !isMelee &&
       !weaponClass.includes('thrown') && !weaponClass.includes('grenade') &&
-      !(await WeaponQualityHelper.getBlastValue(weapon)) &&
-      !(await WeaponQualityHelper.hasQuality(weapon, 'warp-weapon'));
+      !(damageProfile?.blast ?? await WeaponQualityHelper.getBlastValue(weapon)) &&
+      !(qualityKeys?.includes('warp-weapon') ?? await WeaponQualityHelper.hasQuality(weapon, 'warp-weapon'));
     const coverFields = canUseCover ? `
       <details>
         <summary>Cover</summary>
@@ -1075,7 +1096,7 @@ export class CombatHelper {
               }
             }
             let firstHitLocation = "Unknown";
-            let degreesOfSuccess = 0;
+            let degreesOfSuccess = attackDegreesOfSuccess ?? 0;
             let targetNumber = 0;
             
             if (attackRollInput && targetNumberInput) {
@@ -1083,45 +1104,51 @@ export class CombatHelper {
               targetNumber = parseInt(targetNumberInput);
               if (attackRoll >= 1 && attackRoll <= 100) {
                 firstHitLocation = calledShotLocation || this.determineHitLocation(attackRoll);
-                degreesOfSuccess = CombatDialogHelper.calculateDegreesOfSuccess(attackRoll, targetNumber);
+                degreesOfSuccess = attackDegreesOfSuccess ?? CombatDialogHelper.calculateDegreesOfSuccess(attackRoll, targetNumber);
               }
             }
 
             const hitLocations = this.determineMultipleHitLocations(firstHitLocation, numHits);
             const penetration = damageProfile?.penetration ?? weapon.system.effectivePenetration ?? weapon.system.penetration ?? weapon.system.pen ?? 0;
             const damageType = damageProfile?.damageType ?? (weapon.system.dmgType || 'Impact');
-            const isAccurate = weapon.system.isAccurate || false;
-            const isAiming = aimUsed > 0;
-            const isSingleShot = numHits === 1;
             const isPrimitive = weapon.system.isPrimitive || false;
+            const damageQualityKeys = [
+              'accurate', 'inaccurate', 'razor-sharp', 'scatter', 'shocking', 'tearing', 'volatile',
+              'gauss', 'power-fist', 'lightning-claw', 'melta'
+            ];
+            const qualities = qualityKeys
+              ? Object.fromEntries(qualityKeys.map(key => [key, true]))
+              : await WeaponQualityHelper.checkMultipleQualities(weapon, damageQualityKeys);
             const {
+              accurate: isAccurate, inaccurate: isInaccurate,
               'razor-sharp': isRazorSharp, scatter: isScatter, shocking: isShocking, tearing: isTearing,
               volatile: isVolatile, gauss: hasGauss, 'power-fist': isPowerFist,
               'lightning-claw': isLightningClaw, melta: isMelta
-            } = await WeaponQualityHelper.checkMultipleQualities(weapon, [
-              'razor-sharp', 'scatter', 'shocking', 'tearing', 'volatile', 'gauss', 'power-fist',
-              'lightning-claw', 'melta'
-            ]);
+            } = qualities;
             const tearingBonusDice = isMelee && isTearing
               ? ModifierCollector.collectAllModifiers(actor, actor.items ?? [])
                 .filter(mod => mod.effectType === EFFECT_TYPES.MELEE_TEARING_DICE && mod.enabled !== false)
                 .reduce((highest, mod) => Math.max(highest, parseInt(mod.modifier, 10) || 0), 0)
               : 0;
-            const toxicTest = await WeaponQualityHelper.getToxicTest(weapon);
+            const toxicTest = damageProfile && Object.hasOwn(damageProfile, 'toxicTest')
+              ? damageProfile.toxicTest : await WeaponQualityHelper.getToxicTest(weapon);
             const gaussEnabled = hasGauss
               && (actor.type !== 'horde' || FoundryAdapter.getSetting('deathwatch', GAUSS_FURY_FOR_HORDES_SETTING) !== false);
-            const provenRating = await WeaponQualityHelper.getProvenRating(weapon);
+            const provenRating = damageProfile?.provenRating ?? await WeaponQualityHelper.getProvenRating(weapon);
             const isLongOrExtremeRange = rangeLabel === "Long" || rangeLabel === "Extreme";
             const hasLightningClawPair = isLightningClaw && degreesOfSuccess > 0
               && await WeaponQualityHelper.hasLightningClawPair(actor);
-            const weaponRange = damageProfile?.range ?? (parseInt(weapon.system.range) || 0);
+            const weaponRange = damageProfile?.range ?? (parseInt(weapon.system.effectiveRange || weapon.system.range) || 0);
             const isMeltaRange = isMelta && distance !== null && weaponRange > 0 && distance < (weaponRange * 0.5);
             const furyThreshold = damageProfile?.furyThreshold ?? this._getFuryThreshold(weapon, actor);
-            const charDamageEffect = damageProfile ? damageProfile.characteristicDamage : this._getCharacteristicDamageEffect(weapon, actor);
+            const charDamageEffect = damageProfile && Object.hasOwn(damageProfile, 'characteristicDamage')
+              ? damageProfile.characteristicDamage : this._getCharacteristicDamageEffect(weapon, actor);
             const magnitudeBonusDamage = damageProfile?.magnitudeModifierBonus ?? this._getMagnitudeModifierBonus(weapon, actor);
-            const devastatingRating = await this.getDevastatingRating(weapon, actor, damageProfile?.devastatingModifierRating);
+            const devastatingRating = damageProfile?.devastatingRating
+              ?? await this.getDevastatingRating(weapon, actor, damageProfile?.devastatingModifierRating);
             const ignoresNaturalArmour = damageProfile?.ignoresNaturalArmour ?? this._getIgnoresNaturalArmour(weapon, actor);
-            const isForce = weapon.system.attachedQualities?.some(q => (typeof q === 'string' ? q : q.id) === 'force') || false;
+            const isForce = qualityKeys?.includes('force')
+              ?? weapon.system.attachedQualities?.some(q => (typeof q === 'string' ? q : q.id) === 'force');
             const psyRating = actor.system?.psyRating?.value || 0;
             const forceWeaponData = (isForce && psyRating > 0) ? { attackerId: actor.id, attackerUuid: actor.uuid, psyRating } : null;
             const criticalDamageBonus = this.getCriticalDamageBonus(actor, isMelee, weapon.name);
@@ -1135,9 +1162,9 @@ export class CombatHelper {
                 isMelee,
                 strBonus,
                 hitIndex: i,
-                isAccurate,
-                isAiming,
-                isSingleShot,
+                isAccurate: isAccurate && weaponClass === 'basic',
+                isAiming: (effectiveAim ?? (isInaccurate ? 0 : aimUsed)) > 0,
+                isSingleShot: fireMode === 'single',
                 isTearing,
                 tearingBonusDice,
                 provenRating,

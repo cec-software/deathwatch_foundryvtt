@@ -2,7 +2,7 @@
 
 ## Combat Flow
 
-`CombatRouter` dispatches weapon attacks to the ranged or melee helper, or to the dedicated flame or grenade workflow where applicable. The attack helper rolls against the modified characteristic and supplies the result for damage resolution. Damage can also be rolled separately through `CombatHelper.weaponDamageRoll()`.
+`CombatRouter` dispatches weapon attacks to the ranged or melee helper, or to the dedicated flame or grenade workflow where applicable. Standard ranged attacks record the fire mode, effective Aim, degrees of success, range context, and weapon damage profile on the attack card. The profile captures the attached qualities and ammunition effects from the shot. Both the chat button and the weapon damage action read the same record. Older cards use the available attack data and can recover fire mode from their chat markup. Standalone damage uses the current weapon profile.
 
 The Blind trait and Blinded status automatically fail Ballistic Skill tests and apply a single −30 penalty to Weapon Skill tests at resolution. A ranged attack still uses its actual die for weapon mishaps and consumes ammunition as usual. Players handle whether other tests require or benefit from sight using the existing roll controls and table adjudication.
 
@@ -10,9 +10,9 @@ The damage roll builds the formula and applies relevant qualities and modifiers.
 
 True Grit halves each hit's new Critical Damage, including any attacker critical-damage bonus, and rounds up. Add the reduced amount to the actor's existing Critical Damage to determine the critical effect level.
 
-`WeaponQualityHelper` resolves attached qualities. Their mechanical effects are applied in the attack and damage helpers. For example, Tearing adds a die and drops the lowest die. Accurate provides +10 when aiming and can add up to 2d10 to the first hit of an aimed single shot, at one die per two degrees of success. Melta doubles penetration at a distance strictly below half the weapon's range.
+`WeaponQualityHelper` resolves attached qualities. Their mechanical effects are applied in the attack and damage helpers. For example, Tearing adds a die and drops the lowest die. Accurate provides +10 when aiming. An aimed single shot from an Accurate Basic weapon adds one die per two degrees of success, up to 2d10, on the first hit. Melta doubles penetration at a distance strictly below half the weapon's range.
 
-Weapon and psychic damage cards carry the Toxic quality into damage resolution, including flame attacks applied through the Flame Attack macro. When a hit deals Wounds to an individual target, the damage result prompts for a manual Toughness test and shows the extra damage for failure. Bare Toxic and an explicit `formula` use −5 per Wound suffered and deal extra Impact damage on failure, defaulting to `1d10`. A numeric `value` uses the Black Crusade rule, which imposes −10 per rank and deals `1d10` of the hit's damage type on failure. The extra damage bypasses armor and Toughness Bonus. Older items can still use `rating` for a rank or a dice expression in `value` for extra damage.
+Weapon and psychic damage cards carry the Toxic quality into damage resolution. The Flame Attack macro reads the recorded flame damage profile, including Toxic and Devastating, and can also read legacy flame cards. When a hit deals Wounds to an individual target, the damage result prompts for a manual Toughness test and shows the extra damage for failure. Bare Toxic and an explicit `formula` use −5 per Wound suffered and deal extra Impact damage on failure, defaulting to `1d10`. A numeric `value` uses the Black Crusade rule, which imposes −10 per rank and deals `1d10` of the hit's damage type on failure. The extra damage bypasses armor and Toughness Bonus. Older items can still use `rating` for a rank or a dice expression in `value` for extra damage.
 
 ## Righteous Fury
 

@@ -539,6 +539,21 @@ describe('getRecentFlamerDamageRolls', () => {
     ]);
   });
 
+  it('reads a structured flame attack without parsing its chat content', () => {
+    const toxicTest = { damageFormula: '1d10' };
+    global.game.messages.contents = [{
+      content: '<div>Flame damage</div>',
+      getFlag: (_scope, key) => key === 'flameAttack' ? {
+        actorId: 'actor-gaius', damage: 14,
+        damageProfile: { penetration: 6, damageType: 'Energy', range: 30, toxicTest, devastatingRating: 2 }
+      } : undefined
+    }];
+
+    expect(getRecentFlamerDamageRolls()).toEqual([
+      { damage: '14', pen: 6, damageType: 'Energy', range: 30, attackerName: 'Brother Gaius', toxicTest, devastatingRating: 2 }
+    ]);
+  });
+
   it('limits results to most recent 20 messages', () => {
     // Add mock actors for this test
     const mockActors = {};

@@ -78,7 +78,7 @@ export class ChatButtonHandlers {
   }
 
   static async _rollAttackDamage(message) {
-    const attackResult = message.getFlag('deathwatch', 'attackResult');
+    const attackResult = CombatHelper.getRecordedAttackResult(message);
     if (!(attackResult?.hits > 0) || !attackResult.actorUuid) return;
 
     const actor = await fromUuid(attackResult.actorUuid);

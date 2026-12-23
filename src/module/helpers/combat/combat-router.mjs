@@ -51,7 +51,7 @@ export class CombatRouter {
     let latestTimestamp = -Infinity;
     for (const message of game.messages?.contents ?? []) {
       if (!message.isContentVisible || message.timestamp < latestTimestamp) continue;
-      const result = message.getFlag('deathwatch', 'attackResult');
+      const result = CombatHelper.getRecordedAttackResult(message);
       if (!(result?.hits > 0) || result.actorUuid !== actor.uuid || result.weaponUuid !== weapon.uuid) continue;
       if (result.sourceToken?.sceneId !== source?.sceneId || result.sourceToken?.tokenId !== source?.tokenId) continue;
 

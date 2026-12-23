@@ -264,7 +264,9 @@ describe('CombatRouter - Flamer Attack Workflow', () => {
       const chatArgs = global.ChatMessage.create.mock.calls[0][0];
       expect(chatArgs.content).toContain('data-flamer-pen="6"');
       expect(chatArgs.content).toContain('data-flamer-range="30"');
-      expect(chatArgs.flags.deathwatch.toxicTest).toEqual({ damageFormula: '1d10' });
+      expect(chatArgs.flags.deathwatch).toEqual({ flameAttack: expect.objectContaining({
+        damageProfile: expect.objectContaining({ toxicTest: { damageFormula: '1d10' } })
+      }) });
 
       // Cleanup
       delete global.game.settings;
