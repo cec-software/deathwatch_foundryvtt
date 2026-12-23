@@ -193,6 +193,16 @@ export class CombatDialogHelper {
   static validateWeaponForAttack(weapon, actor) {
     const isHorde = actor.type === 'horde';
     const safeWeaponName = Sanitizer.escape(weapon.name);
+    const combat = game.combat;
+    const cooldown = weapon.getFlag?.('deathwatch', 'overheatCooldown');
+
+    if (combat?.started && cooldown?.combatId === combat.id && combat.round < cooldown.readyRound) {
+      return { valid: false, message: `${safeWeaponName} is cooling. It can fire again in round ${cooldown.readyRound}.` };
+    }
+
+    if (weapon.getFlag?.('deathwatch', 'droppedOnOverheat') && !weapon.system.equipped) {
+      return { valid: false, message: `Recover and equip ${safeWeaponName} before firing.` };
+    }
 
     if (!isHorde && weapon.system.jammed) {
       return { valid: false, message: `${safeWeaponName} is jammed! Clear the jam before firing.` };

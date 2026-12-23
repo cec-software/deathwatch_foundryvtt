@@ -23,6 +23,9 @@ export const COMBAT_PENALTIES = {
   RUNNING_TARGET: -20
 };
 
+export const OVERHEAT_THRESHOLD = 91;
+export const OVERHEAT_ROUNDS_UNTIL_READY = 2;
+
 // Melee Combat Modifiers
 export const MELEE_MODIFIERS = {
   ALL_OUT_ATTACK: 20,

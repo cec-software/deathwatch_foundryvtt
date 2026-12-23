@@ -1,4 +1,7 @@
-import { AIM_MODIFIERS, RATE_OF_FIRE_MODIFIERS, COMBAT_PENALTIES, HIT_LOCATIONS } from "../constants/index.mjs";
+import {
+  AIM_MODIFIERS, RATE_OF_FIRE_MODIFIERS, COMBAT_PENALTIES, HIT_LOCATIONS,
+  OVERHEAT_THRESHOLD, OVERHEAT_ROUNDS_UNTIL_READY
+} from '../constants/index.mjs';
 import { CombatDialogHelper } from "./combat-dialog.mjs";
 import { CombatHelper } from "./combat.mjs";
 import { WeaponQualityHelper } from "./weapon-quality-helper.mjs";
@@ -8,6 +11,8 @@ import { Sanitizer } from "../sanitizer.mjs";
 import { getActorFireSelectorState } from './fire-selector.mjs';
 import { CHARACTERISTICS } from '../constants/characteristic-constants.mjs';
 import { getBlindTestEffect } from '../../data/item/blind.mjs';
+import { FoundryAdapter } from '../foundry-adapter.mjs';
+import { DamageCard } from '../ui/damage-card.mjs';
 
 async function hasDeathwatchSuspensor(weapon) {
   return weapon.system.class?.toLowerCase() === 'heavy'
@@ -33,6 +38,12 @@ async function captureRangedAttack(actor, weapon, autoFire) {
       devastatingRating: Math.max(devastatingModifierRating, qualityProfile.devastatingRating)
     }
   };
+}
+
+function getOverheatCooldown() {
+  const combat = game.combat;
+  if (!combat?.started) return null;
+  return { combatId: combat.id, readyRound: combat.round + OVERHEAT_ROUNDS_UNTIL_READY };
 }
 
 /**
@@ -348,11 +359,13 @@ export class RangedCombatHelper {
     const isHorde = actor.type === 'horde';
     const isThrown = (shot?.damage.weaponClass ?? weapon.system.class?.toLowerCase()) === 'thrown';
     const jamThreshold = CombatDialogHelper.determineJamThreshold(autoFire, isUnreliable);
-    const isJammed = !isHorde && !isThrown && !hasLivingAmmo && hitValue >= jamThreshold;
-    const baseHits = isJammed || automaticFailure ? 0 : CombatDialogHelper.calculateHits(
+    const isOverheated = hasOverheats && (hitValue >= OVERHEAT_THRESHOLD || hasPrematureDetonation);
+    const isJammed = !hasOverheats && !isHorde && !isThrown && !hasLivingAmmo && hitValue >= jamThreshold;
+    const misfire = isJammed || isOverheated || automaticFailure;
+    const baseHits = misfire ? 0 : CombatDialogHelper.calculateHits(
       hitValue, targetNumber, maxHits, autoFire, isScatter, isPointBlank, isStorm, isTwinLinked
     );
-    const degreesOfSuccess = isJammed || automaticFailure ? 0 : CombatDialogHelper.calculateDegreesOfSuccess(hitValue, targetNumber);
+    const degreesOfSuccess = misfire ? 0 : CombatDialogHelper.calculateDegreesOfSuccess(hitValue, targetNumber);
     const damageType = shot?.damage.damageType ?? (weapon.system.dmgType || '');
     let hitsTotal = baseHits;
     let blastValue = 0;
@@ -365,7 +378,6 @@ export class RangedCombatHelper {
       });
     }
 
-    const isOverheated = hasOverheats && hitValue >= 91;
     const ammoExpended = RangedCombatHelper.calculateAmmoExpenditure(roundsFired, isStorm, isTwinLinked);
 
     const modifierParts = CombatDialogHelper.buildModifierParts(
@@ -762,6 +774,7 @@ export class RangedCombatHelper {
             }
             const ammoId = currentSelector.enabled ? currentSelector.activeAmmoId : weapon.system.loadedAmmo;
             const shot = await captureRangedAttack(actor, weapon, autoFire);
+            const overheatCooldown = getOverheatCooldown();
             const hitRoll = await new Roll('1d100').evaluate();
             const hitValue = hitRoll.total;
 
@@ -776,7 +789,7 @@ export class RangedCombatHelper {
 
             await this._finalizeAttack(actor, weapon, hitRoll, result, {
               attackerToken, targetToken, aim, autoFire, rangeLabel, distance, hasAmmoManagement, shot, ammoId,
-              deferScatter: options.deferScatter,
+              deferScatter: options.deferScatter, overheatCooldown,
               calledShotLocation: calledShot !== 0 ? el.querySelector('#calledShotLocation').value : null
             });
             attackResult = result;
@@ -846,6 +859,7 @@ export class RangedCombatHelper {
     const selector = getActorFireSelectorState(weapon, actor);
     const ammoId = selector.enabled ? selector.activeAmmoId : weapon.system.loadedAmmo;
     const shot = await captureRangedAttack(actor, weapon, autoFire);
+    const overheatCooldown = getOverheatCooldown();
     const hitRoll = await new Roll('1d100').evaluate();
     const hitValue = hitRoll.total;
 
@@ -861,19 +875,23 @@ export class RangedCombatHelper {
 
     await this._finalizeAttack(actor, weapon, hitRoll, result, {
       attackerToken, targetToken, aim, autoFire, rangeLabel, distance, hasAmmoManagement, shot, ammoId,
-      deferScatter: options.deferScatter,
+      deferScatter: options.deferScatter, overheatCooldown,
       calledShotLocation: calledShot !== 0 ? options.calledShotLocation : null
     });
   }
 
   static async _finalizeAttack(actor, weapon, hitRoll, result, {
     attackerToken, targetToken, aim, autoFire, rangeLabel, distance, hasAmmoManagement, calledShotLocation, shot, ammoId,
-    deferScatter = false
+    deferScatter = false, overheatCooldown
   }) {
     const targetActor = targetToken?.actor;
     let { hitsTotal, isJammed } = result;
     const { targetNumber, hasPrematureDetonation, isOverheated, hasReliable,
             ammoExpended, modifierParts, hitsParts } = result;
+
+    if (isOverheated && overheatCooldown) {
+      await weapon.update({ 'flags.deathwatch.overheatCooldown': overheatCooldown });
+    }
 
     // Flame vs Horde: extra 1d5 hits (requires a roll)
     if (targetActor?.type === 'horde' && hitsTotal > 0) {
@@ -912,7 +930,8 @@ export class RangedCombatHelper {
       actor, weapon, isJammed ? 1 : ammoExpended, hasAmmoManagement, ammoId ?? null
     );
 
-    if (isJammed || hasPrematureDetonation) {
+    const willJam = isJammed || (hasPrematureDetonation && !isOverheated);
+    if (willJam) {
       await weapon.update({
         'system.jammed': true,
         'system.jammedAmmoId': ammoId ?? null,
@@ -939,7 +958,7 @@ export class RangedCombatHelper {
     }
 
     // Post chat message with data attributes for Automated Animations module
-    const label = CombatDialogHelper.buildAttackLabel(weapon.name, targetNumber, hitsTotal, isJammed || hasPrematureDetonation, isOverheated);
+    const label = CombatDialogHelper.buildAttackLabel(weapon.name, targetNumber, hitsTotal, willJam, isOverheated);
     const flavor = CombatDialogHelper.buildAttackFlavor(label, modifierParts, hitsParts);
 
     // Create message with data attributes in content area (not just flavor)
@@ -950,7 +969,7 @@ export class RangedCombatHelper {
     const fireMode = autoFire === RATE_OF_FIRE_MODIFIERS.SINGLE ? 'single'
       : autoFire === RATE_OF_FIRE_MODIFIERS.SEMI_AUTO ? 'semi' : 'full';
 
-    await CombatHelper.createAttackChatMessage(actor, weapon, hitRoll, flavor, attackType, {
+    const attackMessage = await CombatHelper.createAttackChatMessage(actor, weapon, hitRoll, flavor, attackType, {
       attackerToken,
       targetToken,
       attackResult: {
@@ -968,10 +987,62 @@ export class RangedCombatHelper {
       fireMode
     });
 
+    if (isOverheated) {
+      await this._resolveOverheat(actor, weapon, shot.damage, overheatCooldown, attackMessage);
+    }
+
     // Thrown weapon scatter on miss
     const isThrown = weaponClass === 'thrown';
-    if (!deferScatter && isThrown && hitsTotal === 0 && !isJammed && !hasPrematureDetonation) {
+    if (!deferScatter && isThrown && hitsTotal === 0 && !willJam && !isOverheated) {
       await RangedCombatHelper.rollScatter(actor, weapon);
     }
+  }
+
+  static async _resolveOverheat(actor, weapon, damageProfile, cooldown, attackMessage) {
+    const name = Sanitizer.escape(weapon.name);
+    const cooling = cooldown
+      ? `It can fire again in round ${cooldown.readyRound}.`
+      : 'Let it cool for the following round. It can fire in the second round after overheating.';
+    const mounted = damageProfile.qualities.some(key => key === 'mounted' || key === 'arm-weapon-mounting')
+      || await WeaponUpgradeHelper.hasUpgrade(weapon, 'arm-weapon-mounting');
+    const buttons = [
+      { action: 'right', label: 'Right hand', callback: () => 'Right Arm' },
+      { action: 'left', label: 'Left hand', callback: () => 'Left Arm' },
+      { action: 'both', label: 'Two-handed', callback: () => 'both' }
+    ];
+    if (!mounted) buttons.push({ action: 'drop', label: 'Drop weapon', callback: () => 'drop' });
+
+    const choice = await FoundryAdapter.showDialog({
+      window: { title: 'Weapon overheated' },
+      content: `<p>${name} overheated. ${cooling}</p><p>Select how it was fired to resolve the damage${mounted ? '.' : ', or drop it as a Free Action.'}</p>`,
+      rejectClose: false,
+      buttons
+    });
+    const messageData = {
+      speaker: ChatMessage.getSpeaker({ actor }),
+      ...DamageCard.messageVisibility(DamageCard.visibility(attackMessage))
+    };
+    if (choice === 'drop') {
+      await weapon.update({ 'system.equipped': false, 'flags.deathwatch.droppedOnOverheat': true });
+      await ChatMessage.create({ ...messageData, content: `<p>${name} was dropped as a Free Action. ${cooling}</p>` });
+      return;
+    }
+    if (!choice) {
+      const damage = `${Sanitizer.escape(damageProfile.formula)} Energy damage with Penetration 0`;
+      const drop = mounted ? '' : ' Dropping it as a Free Action avoids the damage.';
+      await ChatMessage.create({
+        ...messageData,
+        content: `<p>Resolve the overheat for ${name} at the table. Apply ${damage} to the firing arm or a random arm if fired two-handed.${drop} ${cooling}</p>`
+      });
+      return;
+    }
+
+    const location = choice === 'both' ? (Math.random() < 0.5 ? 'Right Arm' : 'Left Arm') : choice;
+    const damageRoll = await FoundryAdapter.evaluateRoll(damageProfile.formula);
+    await CombatHelper.applyDamage(actor, { damage: damageRoll.total, damageType: 'Energy', penetration: 0, location });
+    await ChatMessage.create({
+      ...messageData, rolls: [damageRoll],
+      content: `<p>${name} overheated and dealt Energy damage to the ${location} with Penetration 0. ${cooling}</p>`
+    });
   }
 }

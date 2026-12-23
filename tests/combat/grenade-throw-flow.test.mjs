@@ -139,6 +139,26 @@ describe('Grenade Throw Flow Integration', () => {
     );
   });
 
+  it('skips scatter, animation and the blast region if a thrown weapon overheats', async () => {
+    GrenadeHelper._setMocks({
+      CanvasTargeting: { selectLocation: async () => ({ x: 500, y: 400 }) },
+      RangedCombatHelper: {
+        attackDialog: async () => ({ hitsTotal: 0, isOverheated: true }),
+        rollScatter: jest.fn()
+      },
+      AnimationHelper: {
+        areAnimationLibrariesAvailable: () => true,
+        playGrenadeAnimation: jest.fn()
+      }
+    });
+
+    await GrenadeHelper.executeGrenadeThrow(mockActor, fragGrenade);
+
+    expect(GrenadeHelper._mocks.RangedCombatHelper.rollScatter).not.toHaveBeenCalled();
+    expect(GrenadeHelper._mocks.AnimationHelper.playGrenadeAnimation).not.toHaveBeenCalled();
+    expect(canvas.scene.createEmbeddedDocuments).not.toHaveBeenCalled();
+  });
+
   it('should skip Region for krak grenade (no blast quality)', async () => {
     GrenadeHelper._setMocks({
       CanvasTargeting: {

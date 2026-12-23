@@ -15,6 +15,16 @@ export class DeathwatchItem extends Item {
     return super.migrateData(source, options);
   }
 
+  async _preUpdate(changed, options, user) {
+    if (await super._preUpdate(changed, options, user) === false) return false;
+    const equipped = changed.system?.equipped ?? changed['system.equipped'];
+    if (this.type === 'weapon' && equipped === true && this.getFlag('deathwatch', 'droppedOnOverheat')) {
+      changed.flags ??= {};
+      changed.flags.deathwatch ??= {};
+      changed.flags.deathwatch['-=droppedOnOverheat'] = null;
+    }
+  }
+
   static async _onDeleteOperation(documents, operation, user) {
     await super._onDeleteOperation(documents, operation, user);
     if (user.id !== game.user.id) return;

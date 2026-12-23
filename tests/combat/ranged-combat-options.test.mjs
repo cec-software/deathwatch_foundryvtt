@@ -84,6 +84,146 @@ describe('Ranged Combat with Preset Options', () => {
     return { actor, weapon, standard, kraken, switchMagazine };
   }
 
+  describe('Overheats', () => {
+    let previousCombat;
+    let impactRoll;
+
+    beforeEach(() => {
+      previousCombat = game.combat;
+      game.combat = { id: 'encounter', started: true, round: 3 };
+      setupQualityPack(['overheats']);
+      impactRoll = { total: 9, toMessage: jest.fn() };
+      jest.spyOn(global, 'Roll').mockImplementation(formula => ({
+        evaluate: async () => formula === '1d100' ? { total: 96 } : impactRoll
+      }));
+      jest.spyOn(CombatHelper, 'getAttackTokens').mockReturnValue({});
+      jest.spyOn(CombatHelper, 'createAttackChatMessage').mockResolvedValue();
+      jest.spyOn(CombatHelper, 'applyDamage').mockResolvedValue();
+    });
+
+    afterEach(() => {
+      game.combat = previousCombat;
+      jest.restoreAllMocks();
+    });
+
+    function makeOverheatingWeapon() {
+      const weapon = makeWeapon({ clip: '—', equipped: true, attachedQualities: [{ id: 'overheats' }] });
+      const flags = new Map();
+      weapon.getFlag = (_scope, key) => flags.get(key);
+      weapon.update = jest.fn(async changes => {
+        for (const [path, value] of Object.entries(changes)) {
+          if (path.startsWith('flags.deathwatch.')) flags.set(path.split('.').at(-1), value);
+          if (path.startsWith('system.')) weapon.system[path.split('.').at(-1)] = value;
+        }
+      });
+      return weapon;
+    }
+
+    it.each([
+      [false, 'left', 'Left Arm'],
+      [true, 'both', 'Right Arm']
+    ])('applies Pen 0 Energy damage to the chosen or random arm (preset %s)', async (skipDialog, choice, location) => {
+      const actor = makeActor();
+      const weapon = makeOverheatingWeapon();
+      jest.spyOn(Math, 'random').mockReturnValue(0.25);
+      jest.spyOn(foundry.applications.api.DialogV2, 'wait').mockImplementation(async ({ buttons }) => {
+        const attack = buttons.find(button => button.action === 'attack');
+        if (attack) {
+          return attack.callback(null, null, {
+            element: { querySelector: () => ({ value: '0', checked: false }) }
+          });
+        }
+        return buttons.find(button => button.action === choice).callback();
+      });
+
+      await RangedCombatHelper.attackDialog(actor, weapon, { skipDialog });
+
+      expect(CombatHelper.applyDamage).toHaveBeenCalledWith(actor, {
+        damage: 9, damageType: 'Energy', penetration: 0, location
+      });
+      expect(global.Roll).toHaveBeenCalledWith('1d10+5');
+      expect(CombatHelper.createAttackChatMessage.mock.lastCall[5].attackResult.hits).toBe(0);
+      expect(weapon.system.jammed).toBeUndefined();
+
+      global.Roll.mockClear();
+      await RangedCombatHelper.attackDialog(actor, weapon);
+      game.combat.round = 4;
+      await RangedCombatHelper.attackDialog(actor, weapon, { skipDialog: true });
+      expect(global.Roll).not.toHaveBeenCalled();
+      expect(CombatDialogHelper.validateWeaponForAttack(weapon, actor).valid).toBe(false);
+      game.combat.round = 5;
+      expect(CombatDialogHelper.validateWeaponForAttack(weapon, actor).valid).toBe(true);
+      game.combat = { id: 'other-encounter', started: true, round: 3 };
+      expect(CombatDialogHelper.validateWeaponForAttack(weapon, actor).valid).toBe(true);
+    });
+
+    it('unequips a dropped weapon without damage and requires recovery after cooldown', async () => {
+      const actor = makeActor();
+      const weapon = makeOverheatingWeapon();
+      jest.spyOn(foundry.applications.api.DialogV2, 'wait').mockImplementation(async ({ buttons }) => (
+        buttons.find(button => button.action === 'drop').callback()
+      ));
+
+      await RangedCombatHelper.attackDialog(actor, weapon, { skipDialog: true });
+
+      expect(CombatHelper.applyDamage).not.toHaveBeenCalled();
+      expect(global.Roll).toHaveBeenCalledTimes(1);
+      expect(weapon.system.equipped).toBe(false);
+      game.combat.round = 5;
+      expect(CombatDialogHelper.validateWeaponForAttack(weapon, actor).message).toMatch(/recover/i);
+      weapon.system.equipped = true;
+      expect(CombatDialogHelper.validateWeaponForAttack(weapon, actor).valid).toBe(true);
+    });
+
+    it('keeps an installed weapon mounted and leaves out-of-combat cooldown to the table', async () => {
+      game.combat = null;
+      setupQualityPack(['overheats', 'arm-weapon-mounting']);
+      const actor = makeActor();
+      const weapon = makeOverheatingWeapon();
+      weapon.system.attachedQualities.push({ id: 'arm-weapon-mounting' });
+      jest.replaceProperty(game, 'user', { ...game.user, id: 'player', isGM: false });
+      CombatHelper.createAttackChatMessage.mockResolvedValue({ whisper: ['gm'], blind: true });
+      jest.spyOn(foundry.applications.api.DialogV2, 'wait').mockImplementation(async ({ buttons }) => {
+        expect(buttons.map(button => button.action)).toEqual(['right', 'left', 'both']);
+        return null;
+      });
+
+      await RangedCombatHelper.attackDialog(actor, weapon, { skipDialog: true });
+
+      expect(weapon.update).not.toHaveBeenCalled();
+      expect(CombatHelper.applyDamage).not.toHaveBeenCalled();
+      expect(ChatMessage.create).toHaveBeenLastCalledWith(expect.objectContaining({
+        whisper: ['gm'],
+        blind: true,
+        content: expect.stringContaining('second round after overheating')
+      }));
+    });
+  });
+
+  it.each([
+    ['plasma-rifle', 90, 0], ['missile-pod', 90, 1], ['burst-cannon', 60, 2]
+  ])('fires the Tau %s at its listed range using untracked ammunition', async (key, range, rof) => {
+    const weapon = JSON.parse(readFileSync(new URL(`../../src/packs-source/weapons/tau/${key}.json`, import.meta.url)));
+    setupQualityPack(['arm-weapon-mounting', 'tearing']);
+    const actor = makeActor();
+    const tokens = jest.spyOn(CombatHelper, 'getAttackTokens').mockReturnValue({
+      attackerToken: {}, targetToken: {}
+    });
+    const distance = jest.spyOn(CombatHelper, 'getTokenDistance').mockReturnValue(range);
+    const chat = jest.spyOn(CombatHelper, 'createAttackChatMessage').mockResolvedValue();
+    const roll = jest.spyOn(global, 'Roll').mockImplementation(() => ({ evaluate: async () => ({ total: 20 }) }));
+    try {
+      await RangedCombatHelper.attackDialog(actor, weapon, { skipDialog: true, rof });
+      expect(weapon.system).toMatchObject({ clip: '—', reload: '—' });
+      expect(chat.mock.lastCall[5].attackResult).toMatchObject({
+        targetNumber: 40 + 10 * rof,
+        damageProfile: { range, qualities: expect.arrayContaining(['arm-weapon-mounting']) }
+      });
+    } finally {
+      for (const spy of [tokens, distance, chat, roll]) spy.mockRestore();
+    }
+  });
+
   it('rejects a stale selector dialog before rolling or deducting ammo', async () => {
     const { actor, weapon, standard, kraken, switchMagazine } = setupSelectorAttack();
     const dialog = jest.spyOn(foundry.applications.api.DialogV2, 'wait').mockImplementation(async ({ buttons }) => {

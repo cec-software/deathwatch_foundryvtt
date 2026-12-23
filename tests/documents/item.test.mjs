@@ -24,6 +24,23 @@ describe('DeathwatchItem', () => {
     });
   });
 
+  it('clears the drop marker on recovery while preserving the cooldown', async () => {
+    const cooldown = { combatId: 'encounter', readyRound: 5 };
+    const changed = { system: { equipped: true }, flags: { deathwatch: { overheatCooldown: cooldown } } };
+    mockItem.getFlag = jest.fn(() => true);
+    const preUpdate = Object.getOwnPropertyDescriptor(Item.prototype, '_preUpdate');
+    Item.prototype._preUpdate = jest.fn();
+    try {
+      await mockItem._preUpdate(changed, {}, game.user);
+      expect(changed.flags.deathwatch).toEqual({
+        overheatCooldown: cooldown, '-=droppedOnOverheat': null
+      });
+    } finally {
+      if (preUpdate) Object.defineProperty(Item.prototype, '_preUpdate', preUpdate);
+      else delete Item.prototype._preUpdate;
+    }
+  });
+
   describe('getRollData', () => {
     it('returns null if no actor', () => {
       mockItem.actor = null;

@@ -59,6 +59,14 @@ The ammo outcomes apply when the jam recorded a round or charge spent.
 
 Unjam applies ammo changes to the original feed, including a backpack supply or the magazine that jammed before you switched the Fire Selector. Losses are limited to the ammo available. For example, a five-round burst jam leaves a full 250-round backpack at 249. Clearing it with one degree of success leaves 245. If the first Unjam attempt instead fails with three degrees of failure, the pack drops to 244 and the weapon stays jammed.
 
+## Overheats
+
+A natural attack roll of **91 or higher** overheats the weapon and scores zero hits. An effect that would jam an Overheats weapon causes it to overheat instead. Otherwise applicable ammo expenditure still uses the selected firing mode.
+
+In the overheat dialog, select the firing hand or **Two-handed**. Foundry rolls the weapon's damage as Energy with Penetration 0 against that arm, choosing an arm at random for two-handed fire. Choose **Drop weapon** to avoid that damage as a Free Action if the weapon can be dropped. Foundry unequips it. Equip the weapon again when the wielder recovers it. Closing the dialog posts the rule in chat for manual resolution.
+
+In tracked combat, the weapon can fire again in the second round after it overheats. For example, a weapon that overheats in round 3 can fire again in round 5. Outside tracked combat, the table tracks cooling.
+
 ## Cover
 
 The GM decides whether cover protects the target from the shooter's angle and how many Armour Points (AP) it provides to each protected location. Foundry walls and scenery serve as visual references for that ruling.

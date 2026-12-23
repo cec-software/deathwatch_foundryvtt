@@ -292,6 +292,13 @@ describe('resolveRangedAttack', () => {
       expect(result.isOverheated).toBe(true);
     });
 
+    it.each([91, 96, 100])('misses and overheats without jamming on %i, even at a high target number', async hitValue => {
+      const result = await RangedCombatHelper.resolveRangedAttack(
+        makeActor(90), overheatsWeapon(), baseOptions({ hitValue, miscModifier: 30 })
+      );
+      expect(result).toMatchObject({ isOverheated: true, isJammed: false, hitsTotal: 0, degreesOfSuccess: 0 });
+    });
+
     it('does not overheat on 90', async () => {
       const result = await RangedCombatHelper.resolveRangedAttack(makeActor(40), overheatsWeapon(), baseOptions({ hitValue: 90 }));
       expect(result.isOverheated).toBe(false);
