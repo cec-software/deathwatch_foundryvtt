@@ -400,6 +400,19 @@ The Marine finishes with 11 Wounds taken. The private damage results remain avai
 
 To check the player view, reset and grant a test player Owner permission on **[Test] Toxic Target Marine**. In a second client, open the Marine’s sheet. As GM, target the Marine, use **Damage** on one of the test weapons with a public roll, then click **Apply Damage**. In the player client, verify that the result names the Marine and shows the modifier. Roll Toughness from the Marine’s sheet and resolve any extra damage manually.
 
+### Devastating
+
+Select **Devastating**, choose **Load**, then choose **Run Checks** as the active GM. The scene includes an attacker with two fixed-damage weapons, a 20-Magnitude Horde, and Marines in Squad Mode and Solo Mode. The targets have Toughness Bonus 5. Both weapons have Devastating (2) and a separate +1 Magnitude bonus that requires penetration.
+
+| Target and hit | Expected outcome |
+| --- | --- |
+| Horde, 3 raw damage | The ordinary hit is absorbed. Devastating removes 2 Magnitude. |
+| Horde, 8 raw damage | The hit removes 4 Magnitude. This includes 1 for penetrating, 1 from the penetration-gated bonus, and 2 from Devastating. The Horde has 14 Magnitude left. |
+| Squad Mode Marine, 3 raw damage | The damage card shows **Devastating: 1 Cohesion damage (apply manually)**. Applying the hit deals zero Wounds. |
+| Solo Mode Marine, 3 raw damage | Applying the hit deals zero Wounds. The card omits the Cohesion notice. |
+
+The checks compare the Cohesion pool and round tracker before and after applying the Marine hits. Use **Reset** before rerunning. The GM can inspect the private cards left in chat.
+
 ### Add a scenario
 
 Add a module named after its kebab-case ID under `tools/foundry-test-tools/scenarios/` and register it in `launcher.mjs`. Each scenario defines its title, scene name, fixture roles and positions, and how to create its actors. A scenario may supply `loadSources` for compendium inputs and `check` for scripted assertions. The runner owns scene placement, fixture flags, and cleanup.

@@ -135,7 +135,7 @@ export class WeaponQualityHelper {
 
   /**
    * Get the Devastating value for a weapon.
-   * Devastating(X) reduces horde magnitude by X per penetrating hit.
+   * Devastating(X) reduces Horde Magnitude by X per hit, even if damage is absorbed.
    * @param {Object} weapon - The weapon item
    * @returns {Promise<number>} Devastating value (e.g., 2 for Devastating(2))
    */

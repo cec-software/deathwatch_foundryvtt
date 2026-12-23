@@ -117,7 +117,7 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
     for (const hit of hits) {
       const { damage, penetration, isPrimitive = false,
         isRazorSharp = false, degreesOfSuccess = 0, isMeltaRange = false,
-        magnitudeBonusDamage = 0, location = 'Body', ignoresNaturalArmour = false } = hit;
+        magnitudeBonusDamage = 0, devastatingRating = 0, location = 'Body', ignoresNaturalArmour = false } = hit;
 
       const armorValue = ignoresNaturalArmour
         ? Math.max(0, baseArmorValue - (this.naturalArmorValue || 0))
@@ -127,9 +127,10 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
         damage, armorValue, penetration, effectiveTB,
         { isPrimitive, isRazorSharp, degreesOfSuccess, isMeltaRange }
       );
-      const lost = baseLost > 0 ? baseLost + magnitudeBonusDamage : 0;
+      const penetrated = baseLost > 0;
+      const lost = devastatingRating + (penetrated ? baseLost + magnitudeBonusDamage : 0);
       totalMagnitudeLost += lost;
-      hitResults.push({ damage, penetration, location, lost });
+      hitResults.push({ damage, penetration, location, lost, penetrated, devastatingRating });
     }
 
     const outcome = totalMagnitudeLost > 0 ? await this._applyMagnitudeLoss(totalMagnitudeLost, combatTurn) : null;
@@ -142,7 +143,12 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
         speaker: FoundryAdapter.getChatSpeaker(actor),
         content: DamageCard.render(chat.title, breakdowns, {
           intro: `${chat.intro}<p>${summary} · Armour ${baseArmorValue} · TB ${effectiveTB}</p>`,
-          outcomes: hitResults.map(hit => hit.lost ? 'Penetrated' : 'Absorbed')
+          outcomes: hitResults.map(hit => {
+            const mitigation = hit.penetrated ? 'Penetrated' : 'Absorbed';
+            return hit.devastatingRating > 0
+              ? `${mitigation} · Devastating +${hit.devastatingRating} Magnitude damage`
+              : mitigation;
+          })
         }),
         rolls: [...chat.rolls, ...breakdowns.flatMap(hit => hit.rolls)],
         ...(chat.psychicDamageTest && { flags: { deathwatch: { psychicDamageTest: chat.psychicDamageTest } } })
@@ -152,15 +158,17 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
     if (outcome) {
       const { newMagnitude, maxMagnitude, destroyed } = outcome;
       const magnitudeBonusDamage = hits[0]?.magnitudeBonusDamage || 0;
+      const devastatingDamage = hitResults.reduce((total, hit) => total + hit.devastatingRating, 0);
 
       let message = `<strong>${actor.name}</strong> takes <strong>${hits.length}</strong> hit${hits.length > 1 ? 's' : ''}, loses <strong style="color: red;">${totalMagnitudeLost} Magnitude</strong> (${newMagnitude}/${maxMagnitude})`;
       message += `<br><em>Armor: ${baseArmorValue} | TB: ${effectiveTB}</em>`;
       if (magnitudeBonusDamage > 0) {
-        message += `<br><em>+${magnitudeBonusDamage} bonus Magnitude per penetrating hit (ammunition/weapon quality)</em>`;
+        message += `<br><em>+${magnitudeBonusDamage} bonus Magnitude per penetrating hit</em>`;
       }
+      if (devastatingDamage > 0) message += `<br><em>Devastating: +${devastatingDamage} Magnitude damage</em>`;
 
       if (hits.length > 1) {
-        const penetrating = hitResults.filter(r => r.lost > 0).length;
+        const penetrating = hitResults.filter(r => r.penetrated).length;
         const absorbed = hitResults.length - penetrating;
         message += `<details style="margin-top:4px;"><summary style="cursor:pointer; font-size:0.85em;">${penetrating} penetrating, ${absorbed} absorbed — click for details</summary>`;
         message += `<table style="width:100%; font-size:0.85em; margin-top:4px; border-collapse:collapse;">`;
@@ -168,7 +176,7 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
         for (let i = 0; i < hitResults.length; i++) {
           const r = hitResults[i];
           const result = r.lost > 0
-            ? `<span style="color:red;">-${r.lost} Mag</span>`
+            ? `<span style="color:red;">-${r.lost} Mag</span>${r.penetrated ? '' : ' (absorbed · Devastating)'}`
             : `<span style="color:gray;">Absorbed</span>`;
           message += `<tr><td>${i + 1}</td><td>${r.damage}</td><td>${r.penetration}</td><td>${result}</td></tr>`;
         }

@@ -1,5 +1,6 @@
 import { FoundryAdapter } from '../foundry-adapter.mjs';
 import { Sanitizer } from '../sanitizer.mjs';
+import { MODES } from '../constants/index.mjs';
 
 export class DamageCard {
   static preserveLegacyScroll() {
@@ -93,12 +94,19 @@ export class DamageCard {
     };
   }
 
-  static render(title, hits, { actionable = false, intro = '', outcomes = [] } = {}) {
+  static devastatingCohesionNotice(target, rating) {
+    return rating > 0 && target?.type === 'character' && target.system.mode === MODES.SQUAD
+      ? 'Devastating: 1 Cohesion damage (apply manually)'
+      : '';
+  }
+
+  static render(title, hits, { actionable = false, intro = '', outcomes = [], target } = {}) {
     const count = hits.length;
     const rows = hits.map(({ options, fury }, index) => {
       const furyLabel = fury ? (fury.confirmed ? ` · Fury +${fury.damage}` : ' · Fury failed') : '';
       const button = actionable ? ` <button type="button" class="dw-apply-hit" data-hit="${index}">Apply Damage</button>` : '';
-      return `<li><strong>${Sanitizer.escape(options.location)}</strong> · ${options.damage} damage${furyLabel}${outcomes[index] ? ` · ${outcomes[index]}` : ''}${button}</li>`;
+      const cohesion = this.devastatingCohesionNotice(target, options.devastatingRating);
+      return `<li><strong>${Sanitizer.escape(options.location)}</strong> · ${options.damage} damage${furyLabel}${outcomes[index] ? ` · ${outcomes[index]}` : ''}${cohesion ? ` · ${cohesion}` : ''}${button}</li>`;
     }).join('');
 
     const details = hits.map(({ options, formula, dice, baseDamage, fury }) => {
@@ -136,7 +144,7 @@ export class DamageCard {
     }
     return this.post({
       speaker: FoundryAdapter.getChatSpeaker(actor),
-      content: this.render(title, hits, { actionable: Boolean(tokenInfo && target), intro }),
+      content: this.render(title, hits, { actionable: Boolean(tokenInfo && target), intro, target }),
       rolls: [...rolls, ...hits.flatMap(hit => hit.rolls)],
       flags: { deathwatch: {
         ...(psychicDamageTest && { psychicDamageTest }),

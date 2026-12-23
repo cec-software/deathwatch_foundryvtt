@@ -292,6 +292,24 @@ describe('flameAttack', () => {
   });
 
   describe('horde flame attack workflow', () => {
+    it('passes the weapon’s Devastating rating on every Horde hit', async () => {
+      mockTargetActor.type = 'horde';
+      global.canvas.tokens.controlled = [mockTargetToken];
+      global.Roll.mockImplementation(() => ({
+        total: 1,
+        evaluate() { return Promise.resolve(this); },
+        toMessage: jest.fn()
+      }));
+      const weapon = { system: { attachedQualities: [{ id: 'devastating', value: '1' }] } };
+
+      await flameAttack(weapon);
+      const [config] = foundry.applications.api.DialogV2.wait.mock.calls[0];
+      await config.buttons.find(button => button.action === 'burn').callback({}, {}, mockDialog);
+
+      const [hits] = mockTargetActor.system.receiveBatchDamage.mock.calls[0];
+      expect(hits.map(hit => hit.devastatingRating)).toEqual([1, 1, 1, 1, 1, 1]);
+    });
+
     it('identifies horde targets correctly', async () => {
       mockTargetActor.type = 'horde';
 

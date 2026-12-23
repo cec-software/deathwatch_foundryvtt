@@ -213,7 +213,7 @@ export class CombatHelper {
    * });
    */
   static async createFlamerDamageMessage(actor, weaponName, damageRoll, flameData) {
-    const { damage, penetration, damageType, range, title = 'Flamer', toxicTest } = flameData;
+    const { damage, penetration, damageType, range, title = 'Flamer', toxicTest, devastatingRating = 0 } = flameData;
     const safeWeaponName = Sanitizer.escape(weaponName);
     const timestamp = Date.now();
 
@@ -239,7 +239,10 @@ export class CombatHelper {
       speaker: ChatMessage.getSpeaker({ actor }),
       content,
       rolls: [damageRoll],
-      ...(toxicTest && { flags: { deathwatch: { toxicTest } } }),
+      ...((toxicTest || devastatingRating > 0) && { flags: { deathwatch: {
+        ...(toxicTest && { toxicTest }),
+        ...(devastatingRating > 0 && { devastatingRating })
+      } } }),
       rollMode: game.settings.get('core', 'rollMode')
     });
   }
@@ -673,32 +676,14 @@ export class CombatHelper {
     return 10;
   }
 
-  /**
-   * Get bonus magnitude damage against hordes from loaded ammo modifiers and weapon qualities.
-   *
-   * Sources of magnitude bonus damage:
-   * 1. Ammo modifiers (e.g., Frag Missiles, Metal Storm rounds)
-   * 2. Devastating weapon quality (Deathwatch Core p. 142)
-   *
-   * This bonus is added to magnitude reduction for each penetrating hit against a horde.
-   *
-   * @param {Item} weapon - Weapon item
-   * @param {Actor} actor - Actor with the weapon (to access loaded ammo)
-   * @returns {Promise<number>} Total bonus magnitude damage per penetrating hit (default: 0)
-   * @example
-   * const bonus = await CombatHelper._getMagnitudeBonusDamage(bolter, actor);
-   * // Returns: 1 if Metal Storm rounds loaded, 0 otherwise
-   * @example
-   * const bonus = await CombatHelper._getMagnitudeBonusDamage(strangler, actor);
-   * // Returns: 2 if weapon has Devastating(2), 0 otherwise
-   * @private
-   */
-  static async _getMagnitudeBonusDamage(weapon, actor, modifierBonus = this._getMagnitudeModifierBonus(weapon, actor)) {
+  static async getDevastatingRating(weapon, actor, modifierRating = this._getDevastatingModifierRating(weapon, actor)) {
+    return Math.max(modifierRating, await WeaponQualityHelper.getDevastatingValue(weapon));
+  }
 
-    // Check Devastating weapon quality
-    const { WeaponQualityHelper } = await import('./weapon-quality-helper.mjs');
-    const devastatingValue = await WeaponQualityHelper.getDevastatingValue(weapon);
-    return modifierBonus + devastatingValue;
+  static _getDevastatingModifierRating(weapon, actor) {
+    if (!actor) return 0;
+    const { devastating } = WeaponModifierCollector.collectWeaponModifiers(weapon, actor);
+    return devastating.reduce((rating, mod) => Math.max(rating, parseInt(mod.modifier, 10) || 0), 0);
   }
 
   static _getMagnitudeModifierBonus(weapon, actor) {
@@ -717,6 +702,7 @@ export class CombatHelper {
       furyThreshold: this._getFuryThreshold(weapon, actor),
       characteristicDamage: this._getCharacteristicDamageEffect(weapon, actor),
       magnitudeModifierBonus: this._getMagnitudeModifierBonus(weapon, actor),
+      devastatingModifierRating: this._getDevastatingModifierRating(weapon, actor),
       ignoresNaturalArmour: this._getIgnoresNaturalArmour(weapon, actor)
     };
   }
@@ -971,7 +957,8 @@ export class CombatHelper {
         damageType,
         range,
         title: 'Flamer',
-        toxicTest: await WeaponQualityHelper.getToxicTest(weapon)
+        toxicTest: await WeaponQualityHelper.getToxicTest(weapon),
+        devastatingRating: await this.getDevastatingRating(weapon, actor)
       });
 
 
@@ -1131,7 +1118,8 @@ export class CombatHelper {
             const isMeltaRange = isMelta && distance !== null && weaponRange > 0 && distance < (weaponRange * 0.5);
             const furyThreshold = damageProfile?.furyThreshold ?? this._getFuryThreshold(weapon, actor);
             const charDamageEffect = damageProfile ? damageProfile.characteristicDamage : this._getCharacteristicDamageEffect(weapon, actor);
-            const magnitudeBonusDamage = await this._getMagnitudeBonusDamage(weapon, actor, damageProfile?.magnitudeModifierBonus);
+            const magnitudeBonusDamage = damageProfile?.magnitudeModifierBonus ?? this._getMagnitudeModifierBonus(weapon, actor);
+            const devastatingRating = await this.getDevastatingRating(weapon, actor, damageProfile?.devastatingModifierRating);
             const ignoresNaturalArmour = damageProfile?.ignoresNaturalArmour ?? this._getIgnoresNaturalArmour(weapon, actor);
             const isForce = weapon.system.attachedQualities?.some(q => (typeof q === 'string' ? q : q.id) === 'force') || false;
             const psyRating = actor.system?.psyRating?.value || 0;
@@ -1178,6 +1166,7 @@ export class CombatHelper {
                 degreesOfSuccess, isScatter, isLongOrExtremeRange, isShocking, isMeltaRange,
                 ...(toxicTest && { toxicTest }),
                 charDamageEffect, forceWeaponData, tokenInfo, magnitudeBonusDamage, ignoresNaturalArmour,
+                ...(devastatingRating > 0 && { devastatingRating }),
                 criticalDamageBonus, coverArmorPoints: coverByLocation.get(hitLocations[i]) ?? 0,
                 weaponQualities: weapon.system.attachedQualities || [],
                 ...(weapon.unarmedTier && { isUnarmed: true })

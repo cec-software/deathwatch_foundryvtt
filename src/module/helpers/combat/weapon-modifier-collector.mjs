@@ -44,6 +44,7 @@ export class WeaponModifierCollector {
       characteristic: [],
       righteousFury: [],
       magnitudeBonus: [],
+      devastating: [],
       characteristicDamage: null,
       damageOverride: null,
       ignoresNaturalArmor: false,
@@ -128,6 +129,9 @@ export class WeaponModifierCollector {
           break;
         case 'magnitude-bonus-damage':
           modifiers.magnitudeBonus.push({ ...mod, source: sourceName });
+          break;
+        case 'weapon-devastating':
+          modifiers.devastating.push({ ...mod, source: sourceName });
           break;
         case 'characteristic-damage':
           // Only set if not already set (first wins, for backward compatibility)

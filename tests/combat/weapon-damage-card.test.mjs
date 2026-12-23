@@ -186,4 +186,36 @@ describe('weapon damage cards', () => {
     expect(content).toContain('Bonus dice 5');
     expect(content).not.toContain('Apply Damage');
   });
+
+  test('applies Devastating to absorbed Horde hits and gates other bonuses on damage', async () => {
+    const horde = new DeathwatchHorde();
+    const actor = { id: 'horde', name: 'Cult Mob', type: 'horde', system: horde, update: jest.fn() };
+    horde.parent = actor;
+    horde.wounds = { value: 0, max: 10 };
+    horde.characteristics = { tg: { baseMod: 3 } };
+    const options = {
+      penetration: 0, damageType: 'Impact', location: 'Body', devastatingRating: 2, magnitudeBonusDamage: 1
+    };
+    const hits = [3, 4].map(total => DamageCard.hit(options, { total }));
+    ChatMessage.create.mockClear();
+
+    await DamageCard.publish({}, 'Devastating weapon', { actor }, null, hits, { whisper: [] });
+
+    expect(actor.update).toHaveBeenCalledWith({ 'system.wounds.value': 6 });
+    const [{ content }] = ChatMessage.create.mock.calls[0];
+    expect(content).toContain('Absorbed · Devastating +2 Magnitude damage');
+    expect(content).toContain('Penetrated · Devastating +2 Magnitude damage');
+  });
+
+  test.each(['squad', 'solo'])('shows manual Cohesion damage only for a %s mode target', async mode => {
+    const actor = { id: 'marine', name: 'Battle-Brother', type: 'character', system: { mode } };
+    const hit = DamageCard.hit({ location: 'Body', damageType: 'Impact', devastatingRating: 3 }, { total: 0 });
+    const notice = 'Devastating: 1 Cohesion damage (apply manually)';
+    ChatMessage.create.mockClear();
+
+    await DamageCard.publish({}, 'Devastating weapon', { actor }, { sceneId: 'scene', tokenId: 'marine' }, [hit], { whisper: [] });
+
+    const [{ content }] = ChatMessage.create.mock.calls[0];
+    expect(content.includes(notice)).toBe(mode === 'squad');
+  });
 });

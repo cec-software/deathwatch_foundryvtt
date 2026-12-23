@@ -11,6 +11,7 @@ import { CombatHelper } from "../helpers/combat/combat.mjs";
 import { CombatRouter } from "../helpers/combat/combat-router.mjs";
 import { ForceChannel } from "../helpers/combat/force-channel.mjs";
 import { ErrorHandler } from "../helpers/error-handler.mjs";
+import { DamageCard } from "../helpers/ui/damage-card.mjs";
 import { CHARACTERISTICS, CHARACTERISTIC_LABELS } from "../helpers/constants/characteristic-constants.mjs";
 
 /**
@@ -317,7 +318,7 @@ async function _handleCharacteristicAction(actor, decoded) {
  * @param {Object} data - Socket data
  */
 export async function handleFlameDodgePrompt(data) {
-  const { targetActorId, targetName, damageFormula, penetration, damageType, sourceTokenId, targetTokenId, sceneId, toxicTest } = data;
+  const { targetName, damageFormula, penetration, damageType, sourceTokenId, targetTokenId, sceneId, toxicTest, devastatingRating } = data;
 
   // Resolve tokens
   const scene = game.scenes.get(sceneId);
@@ -327,8 +328,6 @@ export async function handleFlameDodgePrompt(data) {
   const targetTokenDoc = scene.tokens.get(targetTokenId);
   if (!sourceTokenDoc || !targetTokenDoc) return;
 
-  const sourceToken = sourceTokenDoc.object;
-  const targetToken = targetTokenDoc.object;
   const targetActor = targetTokenDoc.actor;
   if (!targetActor) return;
   const ag = targetActor.system.characteristics?.ag?.value || 0;
@@ -352,7 +351,7 @@ export async function handleFlameDodgePrompt(data) {
       {
         label: 'Roll Dodge', action: 'roll',
         callback: (event, button, dodgeDialog) =>
-          _handleFlameDodgeRoll(targetActor, targetName, ag, dodgeDialog, damageFormula, penetration, damageType, sourceToken, targetToken, toxicTest)
+          _handleFlameDodgeRoll(targetActor, targetName, ag, dodgeDialog, damageFormula, penetration, damageType, { toxicTest, devastatingRating })
       },
       { label: 'Cancel', action: 'cancel' }
     ]
@@ -363,15 +362,16 @@ export async function handleFlameDodgePrompt(data) {
  * Handle flame dodge roll and subsequent damage/catch fire tests.
  * @private
  */
-async function _handleFlameDodgeRoll(targetActor, targetName, ag, dodgeDialog, damageFormula, penetration, damageType, sourceToken, targetToken, toxicTest) {
+async function _handleFlameDodgeRoll(targetActor, targetName, ag, dodgeDialog, damageFormula, penetration, damageType, { toxicTest, devastatingRating }) {
   const dodgeMod = parseInt(dodgeDialog.element.querySelector('#dodgeMod').value) || 0;
   const dodgeRoll = await new Roll('1d100').evaluate();
   const dodgeResult = FireHelper.resolveDodgeFlameTest(ag, dodgeRoll.total, dodgeMod);
   const dodgeFlavor = FireHelper.buildDodgeFlameFlavor(targetName, ag, dodgeResult, dodgeMod);
+  const cohesion = dodgeResult.success ? '' : DamageCard.devastatingCohesionNotice(targetActor, devastatingRating);
 
   await dodgeRoll.toMessage({
     speaker: ChatMessage.getSpeaker({ actor: targetActor }),
-    flavor: dodgeFlavor,
+    flavor: cohesion ? `${dodgeFlavor}<p>${cohesion}</p>` : dodgeFlavor,
     rollMode: game.settings.get('core', 'rollMode')
   });
 
