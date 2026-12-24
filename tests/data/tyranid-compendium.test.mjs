@@ -513,3 +513,66 @@ describe('Tyranid compendium profiles', () => {
     }
   });
 });
+
+describe('Tyranid adventure adversaries', () => {
+  const profiles = [
+    ['vectori-strain-genestealer', 'Ark of Lost Souls', 16, 4, 10],
+    ['vectori-strain-broodlord', 'Ark of Lost Souls', 50, 6, 12],
+    ['beast-of-thule', 'Ark of Lost Souls', 120, 8, 12],
+    ['mahir-leaper', 'Rising Tempest', 9, 5, 10],
+    ['auran-broodlord', 'The Emperor Protects', 80, 8, 16],
+    ['auran-genestealer', 'The Emperor Protects', 20, 6, 12]
+  ];
+
+  test.each(profiles)('%s prepares its adventure profile', (slug, book, wounds, ap, half) => {
+    const actor = readActor(slug);
+    expect(actor.system.description).toContain(book);
+    expect(actor.system.wounds.base).toBe(wounds);
+    const system = prepareEnemy(actor);
+    expect(system.getArmorValue('body')).toBe(ap);
+    expect(system.movement).toMatchObject({ half, full: half * 2, charge: half * 3, run: half * 6 });
+  });
+
+  test('the seven encounter actors have distinct identities', () => {
+    const actors = [...profiles.map(([slug]) => readActor(slug)), readActor('infected-auran-warrior')];
+    expect(new Set(actors.map(actor => actor._id)).size).toBe(7);
+    expect(actors.at(-1).system.classification).toBe('human');
+    expect(actors.at(-1).system.description).toContain('The Emperor Protects');
+    for (const actor of actors) {
+      expect(new Set(actor.items.map(item => item._id)).size).toBe(actor.items.length);
+    }
+  });
+
+  test('adventure abilities stay specific to their profiles', () => {
+    const leaper = readActor('mahir-leaper');
+    expect(leaper.system.skills.concealment.trained).toBe(true);
+    expect(leaper.items.map(item => item.name)).toContain('Talented (Acrobatics)');
+    const lord = readActor('auran-broodlord');
+    expect(prepareEnemy(lord).psyRating.value).toBe(6);
+    expect(lord.items.filter(item => item.type === 'psychic-power').map(item => item.name))
+      .toEqual(['Aura of Despair', 'Hypnotic Gaze', 'Brood Telepathy']);
+    for (const slug of ['vectori-strain-genestealer', 'vectori-strain-broodlord']) {
+      const strain = readActor(slug);
+      expect(strain.items.map(item => item.name)).toContain('Improved Natural Weapons (Rending Claws)');
+      expect(strain.items.some(item => item.type === 'psychic-power')).toBe(false);
+    }
+    expect(readActor('vectori-strain-genestealer').system.description).toContain('Brood Telepathy');
+    expect(readActor('vectori-strain-broodlord').system.description).toContain('Alpha Genestealer');
+  });
+});
+
+test.each([
+  ['vectori-strain-genestealer', 'Rending Claws', 12],
+  ['vectori-strain-broodlord', 'Rending Claws', 16],
+  ['mahir-leaper', 'Scything Talons', 5],
+  ['beast-of-thule', 'Scything Talons', 16],
+  ['beast-of-thule', 'Rending Claws', 14],
+  ['auran-broodlord', 'Claws', 16],
+  ['auran-genestealer', 'Claws', 14],
+  ['auran-broodlord', "Genestealer's Kiss", 7],
+  ['auran-genestealer', "Genestealer's Kiss", 5]
+])('%s resolves printed damage for %s', (slug, weapon, bonus) => {
+  const actor = readActor(slug);
+  prepareEnemy(actor);
+  expect(standardDamage(actor, weapon, '1d10')).toBe(bonus);
+});
