@@ -23,9 +23,18 @@
       "tracking": { "trained": true }
     },
     "psyRating": { "value": 0, "base": 0 },
-    "modifiers": [],
+    "modifiers": [
+      {
+        "_id": "trygonmove000001",
+        "name": "Printed Ground Movement",
+        "modifier": -3,
+        "effectType": "movement",
+        "enabled": true
+      }
+    ],
     "conditions": {},
     "description": "<p>Trygons are extremely heavily armoured by a coat of overlapping scales that covers them from jaws to tail. In addition to offering excellent protection, these specialised scales form an essential part of the Trygon's natural weaponry. The thick armour plates include high concentrations of silicates and as the Trygon moves they become agitated, generating a powerful bio-static charge that is captured by subdermal platelet stacks. The Trygon directs this energy by exhaling an ionised spray from its gills, to prompt a deadly, high-voltage discharge.</p><p>Trygons have two sets of diamond-hard scything talons folded beneath their hood-like carapace that they use with lethal effect in close combat. Driven by a Trygon's size and strength, these wicked blades can easily impale an armoured vehicle or cut an armoured man in two. However, the primary purpose of the Trygon's claws is to allow it to burrow though practically any material at a terrifying rate. These creatures have shown themselves capable of detecting an enemy from below and seem to have a singular fondness for bursting out of the ground beneath them with shocking suddenness.</p><p><strong>Ground Sense:</strong> A Trygon can detect enemies while burrowed, through the vibrations they make. It can easily detect anything in contact with the ground within 15 metres and receives a +10 bonus to tracking prey in constant motion. Large vehicles and similar give greater bonuses.</p><p><strong>Source:</strong> Mark of the Xenos, p. 46</p>",
+    "movementAdjustments": { "charge": 4, "run": 8 },
     "classification": "xenos"
   },
   "items": [

@@ -78,10 +78,11 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
       }
     }
 
-    // Calculate movement from Agility Bonus
-    const agBonus = this.characteristics?.ag?.mod || 0;
+    // Some enemy profiles use the Agility Bonus before bonus modifiers.
+    const agility = this.characteristics?.ag;
+    const agBonus = this.useBaseAgilityBonusForMovement ? agility?.baseMod : agility?.mod;
     if (!this.movement) this.movement = {};
-    ModifierCollector.applyMovementModifiers(this.movement, agBonus, allModifiers);
+    ModifierCollector.applyMovementModifiers(this.movement, agBonus ?? 0, allModifiers, this.movementAdjustments);
 
     return { itemsArray, allModifiers };
   }

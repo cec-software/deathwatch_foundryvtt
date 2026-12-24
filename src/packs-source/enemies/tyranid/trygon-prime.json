@@ -23,9 +23,18 @@
       "tracking": { "trained": true }
     },
     "psyRating": { "value": 0, "base": 0 },
-    "modifiers": [],
+    "modifiers": [
+      {
+        "_id": "trygonprimemove1",
+        "name": "Printed Ground Movement",
+        "modifier": -3,
+        "effectType": "movement",
+        "enabled": true
+      }
+    ],
     "conditions": {},
     "description": "<p>A Trygon Prime can be easily spotted by their elongated jaws and the containment spines running the length of their bodies. These are extended platelet stacks that enable the Trygon Prime to store up even greater charges of bio-electricity. A Trygon Prime is swathed in sheets of lightning whenever it moves, and when it opens its jaws, searing arcs of energy leap forth that leave only charred corpses in their wake.</p><p>The strong synaptic link a Trygon Prime shares with the Hive Mind allows it to dominate lesser Tyranid creatures, including other Trygons, and it will rarely be found without an attendant horde of Termagants and Hormagaunts.</p><p><strong>Ground Sense:</strong> A Trygon Prime can detect enemies while burrowed, through the vibrations they make. It can easily detect anything in contact with the ground within 15 metres and receives a +10 bonus to tracking prey in constant motion. Large vehicles and similar give greater bonuses.</p><p><strong>Source:</strong> Mark of the Xenos, p. 46</p>",
+    "movementAdjustments": { "charge": 4, "run": 8 },
     "classification": "xenos"
   },
   "items": [

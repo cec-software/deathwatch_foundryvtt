@@ -18,7 +18,43 @@ function prepareCharacteristics(actor) {
   return characteristics;
 }
 
+function prepareEnemy(actor) {
+  const system = Object.assign(new DeathwatchEnemy(), actor.system);
+  actor.system = system;
+  system.parent = actor;
+  for (const item of actor.items.filter(item => item.type === 'weapon')) {
+    item.system = Object.assign(new DeathwatchWeapon(), item.system);
+    item.actor = actor;
+    item.system.parent = item;
+  }
+  system.prepareDerivedData();
+  return system;
+}
+
 describe('Tyranid compendium profiles', () => {
+  test.each([
+    ['lictor', 6, 12, 18, 36],
+    ['purestrain-genestealer', 8, 16, 24, 48],
+    ['broodlord', 10, 20, 30, 60],
+    ['trygon', 4, 8, 16, 32],
+    ['trygon-prime', 4, 8, 16, 32],
+    ['tyrant-guard', 6, 12, 18, 36],
+    ['zoanthrope', 3, 6, 9, 24]
+  ])('%s prepares ground movement %i/%i/%i/%i', (slug, half, full, charge, run) => {
+    expect(prepareEnemy(readActor(slug)).movement).toMatchObject({ half, full, charge, run });
+  });
+
+  test('Trygon ground movement still responds to a flat penalty and a run restriction', () => {
+    const actor = readActor('trygon');
+    actor.system.modifiers.push({ name: 'Encumbered', modifier: -1, effectType: 'movement' });
+    const system = prepareEnemy(actor);
+    expect(system.movement).toMatchObject({ half: 3, full: 6, charge: 13, run: 26 });
+
+    system.modifiers.push({ name: 'Restricted', modifier: 'run', effectType: 'movement-restriction' });
+    system.prepareDerivedData();
+    expect(system.movement).toMatchObject({ half: 3, full: 6, charge: 13, run: 'N/A' });
+  });
+
   test.each([
     ['hive-tyrant', 53, 15],
     ['tyranid-warrior', 50, 10],

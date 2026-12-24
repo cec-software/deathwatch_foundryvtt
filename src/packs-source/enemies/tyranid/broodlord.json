@@ -27,6 +27,7 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Genestealer broods are often led by ancient and powerful Genestealers known as Broodlords. Larger and far more powerful than even a Purestrain Genestealer, the Broodlord is the patriarch of its brood, guiding its kin through a combination of brood telepathy and sheer dominance. Its psychic abilities allow it to cloud the minds of its prey, holding them immobile and helpless with its Hypnotic Gaze before tearing them apart with claws that can shear through Terminator armour.</p><p>Broodlords are psykers with a Psy Rating of 5 and access to Tyranid Psychic Powers (select two from Mark of the Xenos, p. 29). In addition, they possess the unique psychic power Hypnotic Gaze (Mark of the Xenos, p. 34).</p><p><strong>Traits:</strong> Dark Sight, Fear 2 (Frightening), Improved Natural Weapons (Rending Claws), Multiple Arms, Natural Armour (6), Unnatural Agility, Unnatural Speed, Unnatural Strength (x3), Unnatural Toughness (x3), Tyranid</p><p><strong>Source:</strong> Mark of the Xenos, p. 39</p>",
+    "useBaseAgilityBonusForMovement": true,
     "classification": "xenos"
   },
   "items": [

@@ -477,7 +477,8 @@ export class ModifierCollector {
    * 1. Base movement = AG Bonus
    * 2. Flat adjustments to the movement bonus (e.g., +1 from Size (Hulking))
    * 3. Movement multipliers (e.g., Quadruped and Unnatural Speed)
-   * 4. Movement restrictions (e.g., Terminator Armor cannot Run)
+   * 4. Per-action adjustments to the standard rates, with a minimum of zero
+   * 5. Movement restrictions (e.g., Terminator Armor cannot Run)
    *
    * Standard movement rates:
    * - Half Action: adjusted movement bonus
@@ -491,6 +492,7 @@ export class ModifierCollector {
    * @param {Object} movement - Actor movement object (half, full, charge, run)
    * @param {number} agBonus - Actor's Agility bonus
    * @param {Object[]} modifiers - Array of modifier objects
+   * @param {{half?: number, full?: number, charge?: number, run?: number}} [adjustments] - Changes to individual action rates
    * @modifies {movement} Updates movement.half, movement.full, movement.charge, movement.run, movement.modifiers
    * @example
    * // Character with AG 45 (AG Bonus 4) and Unnatural Speed x2
@@ -501,7 +503,7 @@ export class ModifierCollector {
    * ModifierCollector.applyMovementModifiers(movement, 4, modifiers);
    * // movement.half = 4, movement.full = 8, movement.charge = 12, movement.run = "N/A"
    */
-  static applyMovementModifiers(movement, agBonus, modifiers) {
+  static applyMovementModifiers(movement, agBonus, modifiers, adjustments = {}) {
     if (!movement) return;
 
     const appliedMods = [];
@@ -525,10 +527,10 @@ export class ModifierCollector {
       }
     }
 
-    movement.half = movementBonus;
-    movement.full = movementBonus * 2;
-    movement.charge = movementBonus * 3;
-    movement.run = movementBonus * 6;
+    movement.half = Math.max(0, movementBonus + (adjustments.half ?? 0));
+    movement.full = Math.max(0, movementBonus * 2 + (adjustments.full ?? 0));
+    movement.charge = Math.max(0, movementBonus * 3 + (adjustments.charge ?? 0));
+    movement.run = Math.max(0, movementBonus * 6 + (adjustments.run ?? 0));
     movement.bonus = bonus;
     movement.modifiers = appliedMods;
 
