@@ -1,5 +1,8 @@
 import { FIRE_SELECTOR_KEY, getFireSelectorState } from '../../../helpers/combat/fire-selector.mjs';
 import { describeAmmoMismatch, getAmmoCompatibility } from '../../../helpers/combat/ammo-compatibility.mjs';
+import { getUpgradeReferenceId, getWeaponUpgradeMismatch } from '../../../helpers/combat/weapon-upgrade-compatibility.mjs';
+import { Sanitizer } from '../../../helpers/sanitizer.mjs';
+import { contentCopyData } from '../../../migrations/content-sources.mjs';
 
 const pending = new WeakMap();
 const loadRequests = new Map();
@@ -179,10 +182,46 @@ export function removeMagazine(actor, weapon, ammoId) {
   });
 }
 
+export async function installUpgrade(actor, weapon, upgrade) {
+  let imported;
+  let attached = false;
+  try {
+    return await serialize(actor, async () => {
+      if (weapon?.type !== 'weapon') return warn('Weapon upgrades can only be attached to weapons.');
+
+      const current = weapon.system.attachedUpgrades ?? [];
+      const isOwned = upgrade.parent === actor || (upgrade.parent?.id && upgrade.parent.id === actor.id);
+      if (isOwned && current.some(ref => getUpgradeReferenceId(ref) === upgrade.id)) {
+        return warn(Sanitizer.html`${upgrade.name} is already attached to ${weapon.name}.`);
+      }
+
+      const mismatch = getWeaponUpgradeMismatch(weapon, upgrade, actor.items);
+      if (mismatch) return warn(Sanitizer.html`Cannot attach ${upgrade.name} to ${weapon.name}. ${mismatch}`);
+
+      if (!isOwned) imported = await Item.create(contentCopyData(upgrade), { parent: actor });
+      const installed = isOwned ? upgrade : imported;
+      if (!installed) return false;
+
+      attached = Boolean(await weapon.update({ 'system.attachedUpgrades': [...current, { id: installed.id }] }));
+      if (!attached) return warn('The weapon update was cancelled.');
+
+      ui.notifications.info(Sanitizer.html`${installed.name} attached to ${weapon.name}.`);
+      return true;
+    });
+  } finally {
+    // Deleting a Fire Selector can invoke detachUpgrade, which uses the same queue.
+    if (imported && !attached) {
+      const inUse = Array.from(actor.items.values()).some(item => item.type === 'weapon'
+        && item.system.attachedUpgrades?.some(ref => getUpgradeReferenceId(ref) === imported.id));
+      if (!inUse) await imported.delete();
+    }
+  }
+}
+
 export function detachUpgrade(actor, weapon, upgradeId, deletedUpgrade) {
   return serialize(actor, async () => {
     const current = weapon.system.attachedUpgrades ?? [];
-    const remaining = current.filter(ref => (ref.id ?? ref) !== upgradeId);
+    const remaining = current.filter(ref => getUpgradeReferenceId(ref) !== upgradeId);
     if (remaining.length === current.length) return false;
     const update = { 'system.attachedUpgrades': remaining };
     const upgrade = deletedUpgrade ?? actor.items.get(upgradeId);

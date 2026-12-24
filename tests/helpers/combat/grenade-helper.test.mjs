@@ -106,7 +106,7 @@ describe('GrenadeHelper', () => {
       await GrenadeHelper.executeGrenadeThrow(mockActor, mockWeapon);
 
       expect(mockRangedCombatHelper.attackDialog).toHaveBeenCalledWith(
-        mockActor, mockWeapon, { targetLocation: { x: 400, y: 300 } }
+        mockActor, mockWeapon, { targetLocation: { x: 400, y: 300 }, deferScatter: true }
       );
     });
 

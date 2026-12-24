@@ -19,9 +19,9 @@
     "req": 0,
     "renown": "Distinguished",
     "attachedQualities": [
-      { "id": "tearing" },
       { "id": "accurate" },
-      { "id": "reliable" }
+      { "id": "reliable" },
+      { "id": "tearing" }
     ],
     "description": "<p>Awarded to Deathwatch Space Marines of any rank for conspicuous gallantry, courage under fire, or actions above and beyond the call of duty, these finely made bolt pistols are as much a sign of status among Deathwatch Space Marines as they are a weapon. Any Space Marine wearing one of these bolt pistols on his person is immediattely recognised as a veteran combatant who has gone above and beyond to protect mankind from ravening xenos. When issued to a deserving Space Marine, his name and deeds are inscribed on the weapon by Deathwatch Techmarine during the awarding ceremony. Each weapon is one of a kind, tailored specifically to the receiving Space Marine, and is his to keep when he returns to his home capter. Many guardian bolt pistols that have not gone to the grave with their owners have found their way back into the Deathwatch armouries. These 'foundling' weapons are never re-issued, instead they are enshrined in the Deathwatch data vaults along with the details of the owner's glorius deeds.</p>",
     "modifiers": [],

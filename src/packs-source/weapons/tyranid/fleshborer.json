@@ -18,7 +18,7 @@
     "wt": 0,
     "req": 0,
     "renown": "",
-    "attachedQualities": [{ "id": "tearing" }, { "id": "living-ammunition" }],
+    "attachedQualities": [{ "id": "living-ammunition" }, { "id": "tearing" }],
     "description": "<p>A Fleshborer is a nest for razor-fanged borer beetles which it ejects towards enemies.</p>",
     "modifiers": []
   }

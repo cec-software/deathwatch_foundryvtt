@@ -130,7 +130,7 @@ const MODIFIER_KEYS = [
 ];
 
 // Quality object key order
-const QUALITY_KEYS = ["id", "value"];
+const QUALITY_KEYS = ["id", "value", "formula"];
 
 // Embedded item top-level keys
 const EMBEDDED_ITEM = ["_id", "_sourceId", "name", "type", "img", "system"];
@@ -181,6 +181,10 @@ function orderQuality(q) {
   return orderKeys(q, QUALITY_KEYS);
 }
 
+function qualityId(quality) {
+  return typeof quality === "string" ? quality : quality.id ?? "";
+}
+
 function orderDocument(doc) {
   const type = doc.type;
   const isEmbedded = !TOP_LEVEL.some(k => k === "items" && k in doc) && doc._id && doc.type;
@@ -209,7 +213,8 @@ function orderDocument(doc) {
 
     // Order attachedQualities
     if (Array.isArray(ordered.system.attachedQualities)) {
-      ordered.system.attachedQualities = ordered.system.attachedQualities.map(orderQuality);
+      ordered.system.attachedQualities = ordered.system.attachedQualities.map(orderQuality)
+        .sort((left, right) => qualityId(left).localeCompare(qualityId(right), "en"));
     }
 
     // Order capacity

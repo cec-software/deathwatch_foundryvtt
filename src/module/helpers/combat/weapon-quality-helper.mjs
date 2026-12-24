@@ -1,13 +1,15 @@
+import { DEFAULT_TOXIC_DAMAGE_FORMULA, TOXIC_PENALTY_PER_RANK } from '../constants/combat-constants.mjs';
+
 export class WeaponQualityHelper {
   static async getQualityKey(qualityId) {
-    const pack = game.packs.get('deathwatch.weapon-qualities');
+    const pack = game.packs?.get('deathwatch.weapon-qualities');
     if (!pack) return null;
     const quality = await pack.getDocument(qualityId);
     return quality?.system?.key || null;
   }
 
   static async getQualityValue(qualityId, field) {
-    const pack = game.packs.get('deathwatch.weapon-qualities');
+    const pack = game.packs?.get('deathwatch.weapon-qualities');
     if (!pack) return null;
     const quality = await pack.getDocument(qualityId);
     return quality?.system?.[field] || null;
@@ -21,6 +23,37 @@ export class WeaponQualityHelper {
       if (key === qualityKey) return true;
     }
     return false;
+  }
+
+  static async getAttachedQualityKeys(weapon) {
+    const keys = await Promise.all((weapon.system.attachedQualities ?? []).map(quality =>
+      this.getQualityKey(typeof quality === 'string' ? quality : quality.id)
+    ));
+    return [...new Set(keys.filter(Boolean))];
+  }
+
+  static async captureDamageQualities(weapon) {
+    const pack = game.packs?.get('deathwatch.weapon-qualities');
+    const effectiveBlast = weapon.system.effectiveBlast;
+    const entries = await Promise.all((weapon.system.attachedQualities ?? []).map(async quality => {
+      const attachment = typeof quality === 'string' ? { id: quality } : { ...quality };
+      const document = await pack?.getDocument(attachment.id);
+      return { attachment, key: document?.system?.key, value: document?.system?.value };
+    }));
+    const find = key => entries.find(entry => entry.attachment.id === key || entry.key === key);
+    const rating = key => {
+      const entry = find(key);
+      return parseInt(entry?.attachment.value ?? entry?.value) || 0;
+    };
+    const toxic = find('toxic');
+    const qualities = [...new Set(entries.map(entry => entry.key).filter(Boolean))];
+    return {
+      qualities,
+      toxicTest: toxic ? this.#buildToxicTest(toxic.attachment, toxic.value) : null,
+      provenRating: rating('proven'),
+      devastatingRating: rating('devastating'),
+      blast: effectiveBlast || rating('blast')
+    };
   }
 
   /**
@@ -61,25 +94,42 @@ export class WeaponQualityHelper {
     return result;
   }
 
-  /**
-   * Extract a numeric value from a weapon quality.
-   * @param {Object} weapon - The weapon item
-   * @param {string} qualityKey - The quality key to search for (e.g., 'blast', 'devastating', 'proven')
-   * @returns {Promise<number>} The quality's numeric value, or 0 if not found
-   * @private
-   */
-  static async _getNumericQualityValue(weapon, qualityKey) {
-    const qualityIds = weapon.system.attachedQualities || [];
-    for (const q of qualityIds) {
-      const id = typeof q === 'string' ? q : q.id;
-      const key = await this.getQualityKey(id);
-      if (key === qualityKey) {
-        const override = typeof q === 'object' ? q.value : undefined;
-        const value = override ?? await this.getQualityValue(id, 'value');
-        return parseInt(value) || 0;
+  static async #findAttachedQuality(item, qualityKey) {
+    for (const quality of item.system.attachedQualities ?? []) {
+      const id = typeof quality === 'string' ? quality : quality.id;
+      if (id === qualityKey || await this.getQualityKey(id) === qualityKey) {
+        return typeof quality === 'string' ? { id } : quality;
       }
     }
-    return 0;
+    return null;
+  }
+
+  static async _getNumericQualityValue(weapon, qualityKey) {
+    const quality = await this.#findAttachedQuality(weapon, qualityKey);
+    if (!quality) return 0;
+    return parseInt(quality.value ?? await this.getQualityValue(quality.id, 'value')) || 0;
+  }
+
+  /** Resolves the Toxic prompt for a weapon or psychic power. */
+  static async getToxicTest(item) {
+    const quality = await this.#findAttachedQuality(item, 'toxic');
+    if (!quality) return null;
+
+    const value = quality.value ?? (String(quality.formula ?? '').trim() ? undefined : await this.getQualityValue(quality.id, 'value'));
+    return this.#buildToxicTest(quality, value);
+  }
+
+  static #buildToxicTest(quality, defaultValue) {
+    const formula = String(quality.formula ?? '').trim();
+    if (formula) return { damageFormula: formula };
+
+    const value = String(quality.value ?? defaultValue ?? '').trim();
+    // Read older items that stored a rank in rating or a damage formula in value.
+    const rating = String(quality.rating ?? value).trim();
+    if (/^\d+$/.test(rating)) {
+      return { damageFormula: DEFAULT_TOXIC_DAMAGE_FORMULA, fixedPenalty: Number(rating) * TOXIC_PENALTY_PER_RANK };
+    }
+    return { damageFormula: value || DEFAULT_TOXIC_DAMAGE_FORMULA };
   }
 
   static async getProvenRating(weapon) {
@@ -121,7 +171,7 @@ export class WeaponQualityHelper {
 
   /**
    * Get the Devastating value for a weapon.
-   * Devastating(X) reduces horde magnitude by X per penetrating hit.
+   * Devastating(X) reduces Horde Magnitude by X per hit, even if damage is absorbed.
    * @param {Object} weapon - The weapon item
    * @returns {Promise<number>} Devastating value (e.g., 2 for Devastating(2))
    */

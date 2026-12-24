@@ -50,6 +50,28 @@
                     <label class="resource-label">Class</label>
                     <input type="text" name="system.class" value="{{system.class}}" />
                 </div>
+                {{#if (eq system.class "Melee")}}
+                <div class="resource">
+                    <label class="resource-label" for="wielding-hands-{{item.uuid}}">Handedness</label>
+                    <select id="wielding-hands-{{item.uuid}}" name="system.wieldingHands">
+                        <option value="" {{#unless system.wieldingHands}}selected{{/unless}}>Unspecified</option>
+                        <option value="one" {{#if (eq system.wieldingHands "one")}}selected{{/if}}>Can be wielded one-handed</option>
+                        <option value="two" {{#if (eq system.wieldingHands "two")}}selected{{/if}}>Requires two hands</option>
+                    </select>
+                </div>
+                {{else}}
+                <div class="resource">
+                    <label class="resource-label" for="weapon-model-{{item.uuid}}">Upgrade compatibility model</label>
+                    <select id="weapon-model-{{item.uuid}}" name="system.weaponModel">
+                        <option value="" {{#unless system.weaponModel}}selected{{/unless}}>Use catalogue source</option>
+                        <option value="auxiliary-grenade-launcher" {{#if (eq system.weaponModel "auxiliary-grenade-launcher")}}selected{{/if}}>Auxiliary Grenade Launcher</option>
+                        <option value="autogun" {{#if (eq system.weaponModel "autogun")}}selected{{/if}}>Autogun</option>
+                        <option value="autopistol" {{#if (eq system.weaponModel "autopistol")}}selected{{/if}}>Autopistol</option>
+                        <option value="needle-sniper-rifle" {{#if (eq system.weaponModel "needle-sniper-rifle")}}selected{{/if}}>Needle Sniper Rifle</option>
+                        <option value="devourer" {{#if (eq system.weaponModel "devourer")}}selected{{/if}}>Tyranid Devourer</option>
+                    </select>
+                </div>
+                {{/if}}
                 <div class="resource">
                     <label class="resource-label">Range</label>
                     <input type="text" name="system.range" value="{{system.range}}" />

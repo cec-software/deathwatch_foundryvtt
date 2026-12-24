@@ -23,6 +23,8 @@ Abilities use embedded `special-ability` items. `CohesionPanel.activateSquadAbil
 
 The qualifying damage check uses at least 10 raw damage from a weapon with Accurate, Blast, or Devastating. The helper also provides a Fear eligibility check. The Cohesion damage prompt offers a Command or Fellowship rally test. Success prevents the loss. Failure or accepting the damage costs 1 Cohesion and marks the round as damaged. Recovery uses `recoverCohesion()`, capped at the pool maximum.
 
+Devastating shows its additional point of Cohesion damage for a target in Squad Mode on the weapon damage card, or on a failed flame dodge result. This notice is independent of Wounds and the qualifying raw damage check. The GM adjudicates and applies the point manually.
+
 ## Source and Tests
 
 - [Cohesion calculations](../../src/module/helpers/cohesion.mjs) and [mode and ability checks](../../src/module/helpers/mode-helper.mjs)

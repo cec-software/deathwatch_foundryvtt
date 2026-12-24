@@ -147,6 +147,20 @@ describe('DeathwatchItemSheetV2', () => {
   });
 
   describe('weapon quality drops', () => {
+    it('stores attached qualities in alphabetical ID order when adding a quality', async () => {
+      mockItem.system.attachedQualities = ['tearing', { id: 'toxic', formula: '1d10' }];
+      foundry.applications.ux.TextEditor.implementation.getDragEventData.mockReturnValueOnce({ type: 'Item' });
+      Item.implementation.fromDropData.mockResolvedValueOnce({
+        id: 'blast', name: 'Blast', type: 'weapon-quality', system: { key: 'blast', value: '5' }
+      });
+
+      await sheet._onDrop({ preventDefault: jest.fn(), stopPropagation: jest.fn() });
+
+      expect(mockItem.update).toHaveBeenCalledWith({
+        'system.attachedQualities': [{ id: 'blast', name: 'Blast', value: '5' }, 'tearing', { id: 'toxic', formula: '1d10' }]
+      });
+    });
+
     it.each([
       ['a compendium quality onto a sidebar weapon', 'tearing', 'tearing', '', false],
       ['a sidebar quality onto an owned weapon', 'world-quality', 'proven', '4', true],

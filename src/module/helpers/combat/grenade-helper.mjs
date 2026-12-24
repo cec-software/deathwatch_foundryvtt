@@ -54,8 +54,8 @@ export class GrenadeHelper {
     if (!targetLocation) return;
 
     const RCH = this._get('RangedCombatHelper');
-    const result = await RCH.attackDialog(actor, weapon, { targetLocation });
-    if (!result) return;
+    const result = await RCH.attackDialog(actor, weapon, { targetLocation, deferScatter: true });
+    if (!result || result.isOverheated) return;
 
     let finalLocation = { ...targetLocation };
 

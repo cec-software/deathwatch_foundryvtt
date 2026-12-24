@@ -176,7 +176,7 @@
         "equipped": true,
         "attachedQualities": [
           { "id": "balanced" },
-          { "id": "toxic", "rating": 2 }
+          { "id": "toxic", "value": "2" }
         ],
         "attachedUpgrades": [],
         "description": "<p>A thick, rusty cleaver imbued with the pestilent power of Nurgle. The blade carries multiple strains of disease and infection.</p>",

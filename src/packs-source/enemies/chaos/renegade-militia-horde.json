@@ -162,7 +162,8 @@
         "attachedQualities": [],
         "attachedUpgrades": [],
         "description": "<p>A common solid-projectile weapon, favored for its reliability and ease of manufacture.</p>",
-        "modifiers": []
+        "modifiers": [],
+        "weaponModel": "autogun"
       }
     },
     {

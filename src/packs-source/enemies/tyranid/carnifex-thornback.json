@@ -456,14 +456,15 @@
         "reload": "—",
         "equipped": true,
         "attachedQualities": [
-          { "id": "twin-linked" },
           { "id": "living-ammunition" },
           { "id": "storm" },
-          { "id": "tearing" }
+          { "id": "tearing" },
+          { "id": "twin-linked" }
         ],
         "attachedUpgrades": [],
         "description": "<p>A Devourer is a conical lump of flesh that showers its target with a mass of worm-like parasites that burrow through flesh and armour, thus eating the target alive. The Thornback variant mounts twin devourers that fire in concert.</p>",
-        "modifiers": []
+        "modifiers": [],
+        "weaponModel": "devourer"
       }
     },
     {

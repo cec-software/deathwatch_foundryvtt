@@ -3,8 +3,12 @@ import flamerVsOrks from './scenarios/flamer-vs-orks.mjs';
 import righteousFury from './scenarios/righteous-fury.mjs';
 import jammingAndUnjam from './scenarios/jamming-and-unjam.mjs';
 import necronReanimation from './scenarios/necron-reanimation.mjs';
+import toxicToughnessPrompts from './scenarios/toxic-toughness-prompts.mjs';
+import devastating from './scenarios/devastating.mjs';
 
-const scenarios = new Map([flamerVsOrks, righteousFury, jammingAndUnjam, necronReanimation].map(scenario => [scenario.id, scenario]));
+const scenarios = new Map([
+  flamerVsOrks, righteousFury, jammingAndUnjam, necronReanimation, toxicToughnessPrompts, devastating
+].map(scenario => [scenario.id, scenario]));
 let running = false;
 
 export async function openLauncher() {

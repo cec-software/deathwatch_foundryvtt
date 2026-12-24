@@ -1,4 +1,5 @@
 import { getFireSelectorState } from '../combat/fire-selector.mjs';
+import { getUpgradeReferenceId } from '../combat/weapon-upgrade-compatibility.mjs';
 
 /**
  * Item type handlers for organizing and preparing items for display
@@ -37,7 +38,7 @@ export class ItemHandlers {
       .filter(q => q);
     item.attachedUpgrades = (item.system.attachedUpgrades || [])
       .map(u => {
-        const upgradeId = typeof u === 'string' ? u : u.id;
+        const upgradeId = getUpgradeReferenceId(u);
         return context.items.find(i => i._id === upgradeId);
       })
       .filter(u => u);

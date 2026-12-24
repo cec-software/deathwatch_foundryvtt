@@ -301,7 +301,8 @@
         "attachedQualities": [],
         "attachedUpgrades": [],
         "description": "<p>A reliable automatic weapon with full-auto capability.</p>",
-        "modifiers": []
+        "modifiers": [],
+        "weaponModel": "autogun"
       }
     },
     {

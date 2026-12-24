@@ -215,7 +215,7 @@ export class DeathwatchItemSheetV2 extends HandlebarsApplicationMixin(
     const qualityIds = Array.isArray(this.item.system.attachedQualities) ? this.item.system.attachedQualities : [];
     const pack = game.packs.get('deathwatch.weapon-qualities');
     context.attachedQualities = qualityIds.map(q => {
-      const { id, name, value } = typeof q === 'string' ? { id: q } : q;
+      const { id, name, value, formula, rating } = typeof q === 'string' ? { id: q } : q;
       if (!id) return null;
       const quality = actor?.items.get(id) ?? pack?.index.get(id) ?? game.items?.get(id);
       if (!name && !quality) return null;
@@ -224,7 +224,7 @@ export class DeathwatchItemSheetV2 extends HandlebarsApplicationMixin(
         name: name ?? quality.name,
         system: {
           key: quality?.system?.key,
-          value: value ?? quality?.system?.value
+          value: formula ?? (id === 'toxic' ? rating ?? value : value) ?? quality?.system?.value
         }
       };
     }).filter(q => q);
@@ -438,7 +438,10 @@ export class DeathwatchItemSheetV2 extends HandlebarsApplicationMixin(
         const newQuality = { id: qualityId, name: droppedItem.name };
         if (value !== undefined && value !== '') newQuality.value = value;
         const qualities = currentQualities.filter(q => (typeof q === 'string' ? q : q.id) !== droppedItem.id);
-        const updated = await this.item.update({ "system.attachedQualities": [...qualities, newQuality] });
+        const qualityIdOf = quality => typeof quality === 'string' ? quality : quality.id ?? '';
+        const attachedQualities = [...qualities, newQuality]
+          .sort((left, right) => qualityIdOf(left).localeCompare(qualityIdOf(right), 'en'));
+        const updated = await this.item.update({ "system.attachedQualities": attachedQualities });
         if (updated?.system.attachedQualities?.some(q => q.id === qualityId)) {
           this.render();
           ui.notifications.info(`${droppedItem.name} attached to ${this.item.name}.`);

@@ -1,6 +1,8 @@
 # Compendium Source Authoring
 
 - **Document situational bonuses in the item description when they need player or GM judgment.** Use the item's **Modifiers** section when the normal workflow identifies the qualifying roll or event, or offers a clear one-roll choice. See [situational bonuses](../../docs/developer/modifiers.md#situational-bonuses).
+- **Keep `attachedQualities` alphabetized by quality ID.** Apply this to standalone items and items embedded on actors. The pack formatter preserves this order.
+- **Use `value` for numeric quality parameters.** For example, Blast (5) uses `{ "id": "blast", "value": "5" }` and Black Crusade Toxic (2) uses `{ "id": "toxic", "value": "2" }`. For Deathwatch Toxic with explicit extra damage, use `{ "id": "toxic", "formula": "1d10" }`. Bare `{ "id": "toxic" }` uses the Deathwatch default.
 
 ## Items on actors
 

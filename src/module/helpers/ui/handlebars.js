@@ -71,7 +71,8 @@ function registerHandlebarsHelpers() {
             if (typeof q === 'object' && q !== null) {
                 const key = q.id || q._id || q.key || "";
                 const name = q.name ?? key.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-                return q.value ? `${name} (${q.value})` : name;
+                const parameter = q.formula ?? (key === 'toxic' ? q.rating ?? q.value : q.value);
+                return parameter != null && parameter !== "" ? `${name} (${parameter})` : name;
             }
             return String(q).replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
         }).filter(Boolean).join(", ");

@@ -57,7 +57,7 @@ describe('Drain Life Weapon Quality', () => {
       expect(message).not.toContain('Drain Life');
     });
 
-    it('includes drain life button with other quality buttons', () => {
+    it('includes the Drain Life button with the Shocking button and Toxic prompt', () => {
       const drainLifeMessage = '<button class="drain-life-test-btn">Drain Life</button>';
       
       const message = CombatDialogHelper.buildDamageMessage(
@@ -79,7 +79,7 @@ describe('Drain Life Weapon Quality', () => {
       );
 
       expect(message).toContain('shocking-test-btn');
-      expect(message).toContain('toxic-test-btn');
+      expect(message).toContain('Roll a Toughness test at −50');
       expect(message).toContain('drain-life-test-btn');
     });
   });

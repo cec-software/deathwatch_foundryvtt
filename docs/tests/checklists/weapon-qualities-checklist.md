@@ -150,14 +150,13 @@
 ---
 
 ### Overheats
-**Setup:** Equip weapon with Overheats quality (e.g., Plasma Gun)  
-**Test:** Fire weapon, roll damage dice  
-**Expected:** If damage dice show 9s, weapon overheats
+Equip a weapon with Overheats, such as a Plasma Gun. Fire it in a tracked encounter with natural attack rolls of 90, 91, and 96.
 
-☐ Damage roll includes two or more 9s  
-☐ System triggers Overheats check  
-☐ Character takes Energy damage (e.g., 1d10)  
-☐ Chat message: "Weapon overheated! User takes [X] damage."  
+- [ ] 90 resolves normally. Both 91 and 96 produce zero hits and an overheat warning.
+- [ ] A shot on 96 shows no jam and offers no Unjam action.
+- [ ] Selecting a firing hand rolls the weapon's damage as Energy with Penetration 0 against that arm. Two-handed fire chooses a random arm.
+- [ ] Dropping the weapon unequips it and avoids the damage. Equip it again once the wielder recovers it.
+- [ ] Both the attack dialog and a preset roll block firing in the current and following round. The weapon can fire two rounds after the mishap.
 
 ---
 
@@ -189,7 +188,7 @@ After testing, verify:
 ☐ Melta increases damage at half range  
 ☐ Vengeful adds magnitude-based damage vs hordes  
 ☐ Razor Sharp increases Penetration  
-☐ Overheats triggers on high damage rolls (9s)  
+☐ Overheats triggers on natural attack rolls of 91 or higher.
 ☐ Force adds Psy Rating to damage when channeled  
 
 ---

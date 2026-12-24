@@ -274,6 +274,28 @@ test('the launcher loads Righteous Fury alongside Flamer vs. Orks and removes on
   expect(world.game.actors.size).toBe(4);
 });
 
+test('the Toxic scenario loads a Marine and fixed weapon and psychic attack profiles', async () => {
+  const world = createWorld();
+  await world.run('load', 'toxic-toughness-prompts');
+
+  const [scene] = world.game.scenes.values();
+  const [attacker, marine] = world.game.actors.values();
+  expect(scene.name).toBe('[Test] Toxic Toughness Prompts');
+  expect([...scene.tokens.values()].map(token => [token.actorId, token.actorLink]))
+    .toEqual([[attacker.id, true], [marine.id, true]]);
+  expect(marine.system.characteristics.tg.base).toBe(50);
+  expect([...attacker.items.values()].map(item => [
+    item.type, item.system.dmg ?? item.system.damageFormula, item.system.attachedQualities[0]
+  ])).toEqual([
+    ['weapon', '8', { id: 'toxic' }],
+    ['weapon', '8', { id: 'toxic', formula: '2d10' }],
+    ['weapon', '7', { id: 'toxic', value: '2' }],
+    ['weapon', '5', { id: 'toxic' }],
+    ['psychic-power', '8', { id: 'toxic', value: '4' }]
+  ]);
+  expect(world.notifications.error).not.toHaveBeenCalled();
+});
+
 test('Run Checks requires loaded fixtures for the selected scenario', async () => {
   const world = createWorld();
   await world.run('load');
@@ -281,6 +303,35 @@ test('Run Checks requires loaded fixtures for the selected scenario', async () =
   await world.run('check', 'righteous-fury');
   expect(world.notifications.warn).toHaveBeenCalledWith(expect.stringContaining('Load or Reset'));
   expect(world.writes).toEqual([]);
+});
+
+test('Devastating loads linked targets in both modes and resets only its own fixtures', async () => {
+  const world = createWorld();
+  await world.run('load');
+  const [otherScene] = world.game.scenes.values();
+  const id = 'devastating';
+  await world.run('load', id);
+
+  const scene = [...world.game.scenes.values()].find(doc => doc.getFlag('deathwatch', 'testScenario').id === id);
+  const fixtures = [...world.game.actors.values()].filter(doc => doc.getFlag('deathwatch', 'testScenario').id === id);
+  const [attacker, horde, squad, solo] = fixtures;
+  expect([...scene.tokens.values()].map(token => [token.actorId, token.actorLink]))
+    .toEqual(fixtures.map(actor => [actor.id, true]));
+  expect(horde).toMatchObject({ type: 'horde', system: { wounds: { base: 20, value: 0 } } });
+  expect([squad.system.mode, solo.system.mode]).toEqual(['squad', 'solo']);
+  expect([horde, squad, solo].map(actor => actor.system.characteristics.tg.base)).toEqual([50, 50, 50]);
+  const weapons = [...attacker.items.values()];
+  expect(weapons.map(weapon => weapon.system.dmg)).toEqual(['3', '8']);
+  for (const weapon of weapons) {
+    expect(weapon.system.attachedQualities).toEqual([{ id: 'devastating', value: '2' }]);
+    expect(weapon.system.modifiers[0]).toMatchObject({ effectType: 'magnitude-bonus-damage', modifier: '1', enabled: true });
+  }
+
+  await world.run('reset', id);
+  expect(world.game.scenes.get(otherScene.id)).toBe(otherScene);
+  expect(world.game.scenes.has(scene.id)).toBe(false);
+  expect(world.game.actors.size).toBe(8);
+  expect(world.notifications.error).not.toHaveBeenCalled();
 });
 
 test('Jamming and Unjam creates and resets a PC with three ready-to-fire bolt feeds', async () => {

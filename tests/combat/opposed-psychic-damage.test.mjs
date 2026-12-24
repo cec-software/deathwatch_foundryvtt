@@ -5,7 +5,10 @@ import { FoundryAdapter } from '../../src/module/helpers/foundry-adapter.mjs';
 describe('opposed psychic damage', () => {
   const power = {
     id: 'power', uuid: 'Actor.psyker.Item.power', name: 'Mind Lance',
-    system: { damageFormula: '1d10+12', damageType: 'Energy', opposed: 'Yes' }
+    system: {
+      damageFormula: '1d10+12', damageType: 'Energy', opposed: 'Yes',
+      attachedQualities: [{ id: 'toxic', value: '4' }]
+    }
   };
   let originalGame;
   let originalFromUuid;
@@ -89,7 +92,7 @@ describe('opposed psychic damage', () => {
       expect(resolution.content).toContain(`Confirmation 22 vs 55 · Defender ${defenderFury} vs 60`);
       expect(resolution.flags.deathwatch.damageCard).toMatchObject({
         tokenInfo: { sceneId: 'scene', tokenId: 'original' },
-        hits: [{ damage }]
+        hits: [{ damage, toxicTest: { damageFormula: '1d10', fixedPenalty: 40 } }]
       });
     }
   });

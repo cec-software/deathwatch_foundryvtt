@@ -375,8 +375,8 @@
         "reload": "Full",
         "equipped": true,
         "attachedQualities": [
-          { "id": "overheats" },
           { "id": "inaccurate" },
+          { "id": "overheats" },
           { "id": "unreliable" }
         ],
         "attachedUpgrades": [],

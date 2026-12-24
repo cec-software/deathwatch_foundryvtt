@@ -376,7 +376,7 @@
         "equipped": true,
         "attachedQualities": [
           { "id": "balanced" },
-          { "id": "toxic", "rating": 4 }
+          { "id": "toxic", "value": "4" }
         ],
         "attachedUpgrades": [],
         "description": "<p>A massive, colossal rusty cleaver wielded by the Great Unclean One. The blade is infused with the vilest diseases of Nurgle and carries multiple deadly infections.</p>",

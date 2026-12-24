@@ -18,7 +18,7 @@
     "wt": 0,
     "req": 0,
     "renown": "",
-    "attachedQualities": [{ "id": "tearing" }, { "id": "arm-weapon-mounting" }],
+    "attachedQualities": [{ "id": "arm-weapon-mounting" }, { "id": "tearing" }],
     "description": "<p>Tau Plasma Rifle</p>",
     "modifiers": []
   }

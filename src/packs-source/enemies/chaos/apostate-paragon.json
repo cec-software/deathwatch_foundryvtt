@@ -230,6 +230,7 @@
         "attachedUpgrades": [],
         "description": "<p>A chainglaive is a two-handed chain weapon with an extended reach, combining the cutting power of a chainblade with the leverage of a polearm. This fearsome weapon is favored by Chaos champions and fallen warriors who have turned their martial prowess to the service of the Dark Gods.</p>",
         "modifiers": [],
+        "wieldingHands": "two",
         "_sourceId": "Compendium.deathwatch.weapons.melee0000000016"
       }
     },

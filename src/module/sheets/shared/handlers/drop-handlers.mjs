@@ -1,5 +1,5 @@
 import { Sanitizer } from '../../../helpers/sanitizer.mjs';
-import { installMagazine } from './ammunition-handlers.mjs';
+import { installMagazine, installUpgrade } from './ammunition-handlers.mjs';
 
 /**
  * Handles drag-and-drop events for actor sheets.
@@ -195,27 +195,7 @@ export class DropHandlers {
    */
   static async _handleWeaponUpgradeDrop(event, actor, droppedItem, targetId = event.currentTarget?.dataset?.itemId) {
     event.stopPropagation();
-
-    const targetItem = actor.items.get(targetId);
-    if (!targetItem || targetItem.type !== 'weapon') {
-      ui.notifications.warn('Weapon upgrades can only be attached to weapons.');
-      return;
-    }
-
-    let upgradeItem = droppedItem;
-    if (!droppedItem.parent || droppedItem.parent.id !== actor.id) {
-      const imported = await Item.create(droppedItem.toObject(), { parent: actor });
-      upgradeItem = imported;
-    }
-
-    const currentUpgrades = targetItem.system.attachedUpgrades || [];
-    if (currentUpgrades.find(u => u.id === upgradeItem.id)) {
-      ui.notifications.warn(`${upgradeItem.name} is already attached to ${targetItem.name}.`);
-      return;
-    }
-
-    await targetItem.update({ "system.attachedUpgrades": [...currentUpgrades, { id: upgradeItem.id }] });
-    ui.notifications.info(`${upgradeItem.name} attached to ${targetItem.name}.`);
+    await installUpgrade(actor, actor.items.get(targetId), droppedItem);
   }
 
   /**

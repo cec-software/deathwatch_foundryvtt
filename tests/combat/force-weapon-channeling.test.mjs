@@ -261,7 +261,7 @@ describe('Force Weapon Channeling', () => {
       expect(message).not.toContain('force-channel-btn');
     });
 
-    it('should include force button alongside shocking and toxic buttons', () => {
+    it('includes the Force and Shocking buttons alongside the Toxic prompt', () => {
       const forceData = { attackerId: 'attacker123', psyRating: 5 };
       const message = CombatDialogHelper.buildDamageMessage(
         'Target', 5, 'Body', 10, 8, 2, 6, 4, false, 0, 'target123', 'Energy',
@@ -269,7 +269,7 @@ describe('Force Weapon Channeling', () => {
       );
 
       expect(message).toContain('shocking-test-btn');
-      expect(message).toContain('toxic-test-btn');
+      expect(message).toContain('Roll a Toughness test at −25');
       expect(message).toContain('force-channel-btn');
     });
   });

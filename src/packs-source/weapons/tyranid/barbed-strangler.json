@@ -20,10 +20,10 @@
     "renown": "",
     "attachedQualities": [
       { "id": "blast", "value": "10" },
+      { "id": "deadly-snare" },
       { "id": "devastating", "value": "2" },
-      { "id": "tearing" },
       { "id": "living-ammunition" },
-      { "id": "deadly-snare" }
+      { "id": "tearing" }
     ],
     "description": "<p>The Barbed Strangler shoots a seed pod the size of a man's fist using muscle contraction along the fleshy barrel of the weapon. Upon impact, the strangler seed-pod grows to maturity in seconds, sending out hooked tendrils to bind and tear at its prey.</p>",
     "modifiers": []

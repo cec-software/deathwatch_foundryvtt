@@ -15,10 +15,15 @@ import { MODIFIER_TYPES } from '../../src/module/helpers/constants/modifier-cons
  * and FoundryAdapter calls.
  */
 describe('ChatButtonHandlers', () => {
-  it('rolls damage using the clicked attack message and its original target', async () => {
+  it.each([
+    ['<div data-fire-mode="single"></div>', undefined, 'single'],
+    ['<div data-fire-mode="single"></div>', 'semi', 'semi'],
+    ['<div></div>', undefined, undefined]
+  ])('rolls damage from the clicked attack using its recorded target and fire mode (%s, %s)', async (content, recordedMode, fireMode) => {
     const attackResult = {
       actorUuid: 'Actor.a', weaponUuid: 'Actor.a.Item.w', hits: 1,
-      roll: 24, targetToken: { sceneId: 's', tokenId: 't' }
+      roll: 24, targetToken: { sceneId: 's', tokenId: 't' },
+      ...(recordedMode && { fireMode: recordedMode })
     };
     const weapon = { uuid: attackResult.weaponUuid, type: 'weapon' };
     const actor = { isOwner: true, items: { find: predicate => predicate(weapon) ? weapon : null } };
@@ -29,9 +34,10 @@ describe('ChatButtonHandlers', () => {
     game.scenes = { get: () => ({ tokens: { get: () => targetToken } }) };
     const damage = jest.spyOn(CombatHelper, 'weaponDamageRoll').mockResolvedValue();
     try {
-      await ChatButtonHandlers._rollAttackDamage({ getFlag: () => attackResult });
+      await ChatButtonHandlers._rollAttackDamage({ content, getFlag: () => attackResult });
       expect(damage).toHaveBeenCalledWith(actor, weapon, {
-        attackResult, targetToken, visibility: { whisper: [], blind: false }
+        attackResult: { ...attackResult, ...(fireMode && { fireMode }) },
+        targetToken, visibility: { whisper: [], blind: false }
       });
     } finally {
       damage.mockRestore();
@@ -611,6 +617,7 @@ describe('ChatButtonHandlers', () => {
       const clickHandler = mockButton.addEventListener.mock.calls[0][1];
       await clickHandler({ currentTarget: mockButton });
 
+      expect(global.Roll).toHaveBeenCalledTimes(1);
       expect(mockRoll.toMessage).toHaveBeenCalledWith(
         expect.objectContaining({
           flavor: expect.stringContaining('SUCCESS - Not Stunned')
@@ -730,7 +737,11 @@ describe('ChatButtonHandlers', () => {
       );
     });
 
-    it('should roll toxic damage on failure and update wounds', async () => {
+    it.each([
+      ['a rated card', '2d10', '2d10'],
+      ['an older card', undefined, '1d10']
+    ])('rolls Toxic damage on failure from %s and updates wounds', async (_card, formula, expectedFormula) => {
+      if (formula) mockButton.dataset.toxicDamageFormula = formula;
       mockRoll.total = 50;
       mockToxicRoll.total = 7;
 
@@ -751,6 +762,7 @@ describe('ChatButtonHandlers', () => {
       const clickHandler = mockButton.addEventListener.mock.calls[0][1];
       await clickHandler({ currentTarget: mockButton });
 
+      expect(global.Roll).toHaveBeenNthCalledWith(2, expectedFormula);
       expect(mockActor.update).toHaveBeenCalledWith({ 'system.wounds.value': 12 });
       expect(mockRoll.toMessage).toHaveBeenCalledWith(
         expect.objectContaining({

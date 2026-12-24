@@ -383,7 +383,8 @@
         ],
         "attachedUpgrades": [],
         "description": "<p>A conical lump of flesh that showers its target with a mass of worm-like parasites that burrow through flesh and armour.</p>",
-        "modifiers": []
+        "modifiers": [],
+        "weaponModel": "devourer"
       }
     },
     {

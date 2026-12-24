@@ -8,7 +8,49 @@ import DeathwatchEnemy from '../../src/module/data/actor/enemy.mjs';
 import DeathwatchHorde from '../../src/module/data/actor/horde.mjs';
 
 describe('weapon damage cards', () => {
-  test('publishes one private damage card for a five-hit burst with successful and failed Fury', async () => {
+  test.each([
+    ['basic', 'single', 10, 4, '1d10min4 + 2d10'],
+    ['basic', 'single', 20, 2, '1d10min2 + 1d10'],
+    ['basic', 'single', 10, 6, '1d10min6 + 2d10'],
+    ['pistol', 'single', 10, 4, '1d10min4'],
+    ['basic', 'semi', 10, 4, '1d10min4'],
+    ['basic', 'single', 0, 4, '1d10min4']
+  ])('uses the recorded %s %s attack with effective Aim %i and %i DoS', async (weaponClass, fireMode, effectiveAim, degreesOfSuccess, formula) => {
+    const originalRoll = global.Roll;
+    global.Roll = jest.fn(expression => ({
+      formula: expression, evaluate: async function () { return { formula: this.formula, total: 7, dice: [] }; }
+    }));
+    const wait = jest.spyOn(foundry.applications.api.DialogV2, 'wait').mockImplementation(({ buttons }) =>
+      buttons[0].callback(null, null, { element: {
+        querySelector: selector => ({ value: selector === '#numHits' ? '1' : '' }), querySelectorAll: () => []
+      } }));
+    try {
+      await CombatHelper.weaponDamageRoll({ items: [], system: { characteristics: {} } }, {
+        name: 'Changed weapon', system: { class: 'Heavy', dmg: '3d10', range: '40' }
+      }, {
+        attackResult: {
+          roll: 30, targetNumber: 30 + degreesOfSuccess * 10, hits: 1, aim: 10, effectiveAim,
+          fireMode, degreesOfSuccess, distance: 30,
+          damageProfile: { formula: '1d10', weaponClass, range: 100, penetration: 5, qualities: ['accurate', 'melta'] }
+        },
+        targetToken: { id: 'token', parent: { id: 'scene' }, actor: { id: 'target', name: 'Target' } },
+        visibility: { whisper: [] }
+      });
+      expect(global.Roll).toHaveBeenCalledWith(formula);
+      const [message] = ChatMessage.create.mock.calls.at(-1);
+      expect(message.flags.deathwatch.damageCard.hits[0]).toMatchObject({ penetration: 5, isMeltaRange: true });
+    } finally {
+      wait.mockRestore();
+      global.Roll = originalRoll;
+    }
+  });
+  test.each([
+    ['explicit Toxic damage', { id: 'toxic', formula: '2d10' }, { damageFormula: '2d10' }],
+    ['unrated Toxic', 'toxic', { damageFormula: '1d10' }],
+    ['numeric Toxic value', { id: 'toxic', value: '2' }, { damageFormula: '1d10', fixedPenalty: 20 }],
+    ['legacy dice value', { id: 'toxic', value: '2d10' }, { damageFormula: '2d10' }],
+    ['legacy Toxic rating', { id: 'toxic', rating: 2 }, { damageFormula: '1d10', fixedPenalty: 20 }]
+  ])('publishes a private five-hit damage card with %s and Fury results', async (_label, quality, toxicTest) => {
     const values = {
       '#attackRoll': '24', '#targetNumber': '50', '#numHits': '5', '#miscDamageModifier': ''
     };
@@ -19,6 +61,10 @@ describe('weapon damage cards', () => {
     const faces = [10, 40, 10, 5, 3, 10, 90, 10, 23, 6, 2];
     const originalRoll = global.Roll;
     const originalUser = game.user;
+    const originalPacks = game.packs;
+    game.packs = new Map([['deathwatch.weapon-qualities', {
+      getDocument: async id => id === 'toxic' ? { system: { key: 'toxic' } } : null
+    }]]);
     ChatMessage.create.mockClear();
     global.Roll = class {
       constructor(formula) { this.formula = formula; }
@@ -34,7 +80,9 @@ describe('weapon damage cards', () => {
     try {
       const actors = { items: [], system: { characteristics: {}, canRighteousFury: () => true } };
       const targetToken = { parent: { id: 'scene' }, id: 'original', actor: { id: 'enemy', name: 'Renegade', type: 'enemy' } };
-      const weapon = { name: 'Boltgun', system: { dmg: '1d10 + 12', class: 'Basic', penetration: 5 } };
+      const weapon = { name: 'Boltgun', system: {
+        dmg: '1d10 + 12', class: 'Basic', penetration: 5, attachedQualities: [quality]
+      } };
       await CombatHelper.weaponDamageRoll(actors, weapon, {
         attackResult: { roll: 24, targetNumber: 50, hits: 5 }, targetToken,
         visibility: { whisper: ['gm'], blind: true }
@@ -48,10 +96,14 @@ describe('weapon damage cards', () => {
       expect(message.content).toContain('22 damage · Fury failed');
       expect(message.content).toContain('<details><summary>Roll details</summary>');
       expect(message.flags.deathwatch.damageCard.hits.map(hit => hit.damage)).toEqual([37, 15, 22, 28, 14]);
+      expect(message.flags.deathwatch.damageCard.hits).toMatchObject(
+        Array(5).fill({ toxicTest })
+      );
       expect(message.rolls).toHaveLength(11);
     } finally {
       global.Roll = originalRoll;
       game.user = originalUser;
+      game.packs = originalPacks;
       wait.mockRestore();
     }
   });
@@ -82,10 +134,11 @@ describe('weapon damage cards', () => {
     const originalGame = global.game;
     const originalRoll = global.Roll;
     const getSetting = jest.fn((_scope, key) => key === 'gaussRighteousFuryForHordes' ? setting : undefined);
+    const getQualityDocument = jest.fn(async id => id === gauss._id ? gauss : null);
     global.game = {
       ...originalGame, user: author, users: { activeGM: playerOwnsTarget ? null : gm },
       settings: { ...originalGame.settings, get: getSetting },
-      packs: new Map([['deathwatch.weapon-qualities', { getDocument: async id => id === gauss._id ? gauss : null }]]),
+      packs: new Map([['deathwatch.weapon-qualities', { getDocument: getQualityDocument }]]),
       scenes: new Map([['scene', { tokens: new Map([[targetToken.id, targetToken]]) }]]),
       messages: new Map()
     };
@@ -135,6 +188,8 @@ describe('weapon damage cards', () => {
       expect(receiveDamage).toHaveBeenCalledTimes(2);
       expect(receiveDamage.mock.calls.map(([hit]) => [hit.damage, hit.penetration]))
         .toEqual([[firstDamage, '5'], [16, '5']]);
+      // Cover checks Blast and Warp Weapon. Resolution checks presence, Toxic, Proven and Devastating.
+      expect(getQualityDocument.mock.calls).toEqual(Array(6).fill([gauss._id]));
     } finally {
       wait.mockRestore();
       evaluate.mockRestore();
@@ -166,5 +221,37 @@ describe('weapon damage cards', () => {
     expect(content).toContain('27 damage · Fury +5');
     expect(content).toContain('Bonus dice 5');
     expect(content).not.toContain('Apply Damage');
+  });
+
+  test('applies Devastating to absorbed Horde hits and gates other bonuses on damage', async () => {
+    const horde = new DeathwatchHorde();
+    const actor = { id: 'horde', name: 'Cult Mob', type: 'horde', system: horde, update: jest.fn() };
+    horde.parent = actor;
+    horde.wounds = { value: 0, max: 10 };
+    horde.characteristics = { tg: { baseMod: 3 } };
+    const options = {
+      penetration: 0, damageType: 'Impact', location: 'Body', devastatingRating: 2, magnitudeBonusDamage: 1
+    };
+    const hits = [3, 4].map(total => DamageCard.hit(options, { total }));
+    ChatMessage.create.mockClear();
+
+    await DamageCard.publish({}, 'Devastating weapon', { actor }, null, hits, { whisper: [] });
+
+    expect(actor.update).toHaveBeenCalledWith({ 'system.wounds.value': 6 });
+    const [{ content }] = ChatMessage.create.mock.calls[0];
+    expect(content).toContain('Absorbed · Devastating +2 Magnitude damage');
+    expect(content).toContain('Penetrated · Devastating +2 Magnitude damage');
+  });
+
+  test.each(['squad', 'solo'])('shows manual Cohesion damage only for a %s mode target', async mode => {
+    const actor = { id: 'marine', name: 'Battle-Brother', type: 'character', system: { mode } };
+    const hit = DamageCard.hit({ location: 'Body', damageType: 'Impact', devastatingRating: 3 }, { total: 0 });
+    const notice = 'Devastating: 1 Cohesion damage (apply manually)';
+    ChatMessage.create.mockClear();
+
+    await DamageCard.publish({}, 'Devastating weapon', { actor }, { sceneId: 'scene', tokenId: 'marine' }, [hit], { whisper: [] });
+
+    const [{ content }] = ChatMessage.create.mock.calls[0];
+    expect(content.includes(notice)).toBe(mode === 'squad');
   });
 });

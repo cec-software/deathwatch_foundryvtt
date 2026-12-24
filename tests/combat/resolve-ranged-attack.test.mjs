@@ -2,6 +2,7 @@ import { jest } from '@jest/globals';
 import { RangedCombatHelper } from '../../src/module/helpers/combat/ranged-combat.mjs';
 import { RATE_OF_FIRE_MODIFIERS, AIM_MODIFIERS } from "../../src/module/helpers/constants/index.mjs";
 import { WeaponQualityHelper } from '../../src/module/helpers/combat/weapon-quality-helper.mjs';
+import DeathwatchHorde from '../../src/module/data/actor/horde.mjs';
 
 function makeActor(bs = 40) {
   return {
@@ -83,6 +84,17 @@ describe('resolveRangedAttack', () => {
     expect(result.isOverheated).toBe(false);
     expect(result.hasPrematureDetonation).toBe(false);
     expect(result.roundsFired).toBe(1);
+  });
+
+  it('resolves all ranged attack qualities with one compendium lookup per attachment', async () => {
+    setupQualityPack(['storm', 'twin-linked']);
+    const pack = game.packs.get('deathwatch.weapon-qualities');
+    const weapon = makeWeapon({ attachedQualities: ['storm', { id: 'twin-linked' }] });
+
+    const result = await RangedCombatHelper.resolveRangedAttack(makeActor(), weapon, baseOptions());
+
+    expect(result).toMatchObject({ targetNumber: 60, hitsTotal: 2, ammoExpended: 4 });
+    expect(pack.getDocument.mock.calls).toEqual([['storm'], ['twin-linked']]);
   });
 
   it('resolves a miss', async () => {
@@ -280,6 +292,13 @@ describe('resolveRangedAttack', () => {
       expect(result.isOverheated).toBe(true);
     });
 
+    it.each([91, 96, 100])('misses and overheats without jamming on %i, even at a high target number', async hitValue => {
+      const result = await RangedCombatHelper.resolveRangedAttack(
+        makeActor(90), overheatsWeapon(), baseOptions({ hitValue, miscModifier: 30 })
+      );
+      expect(result).toMatchObject({ isOverheated: true, isJammed: false, hitsTotal: 0, degreesOfSuccess: 0 });
+    });
+
     it('does not overheat on 90', async () => {
       const result = await RangedCombatHelper.resolveRangedAttack(makeActor(40), overheatsWeapon(), baseOptions({ hitValue: 90 }));
       expect(result.isOverheated).toBe(false);
@@ -459,6 +478,30 @@ describe('resolveRangedAttack', () => {
   });
 
   describe('resolveRangedAttack hitsParts for horde targets', () => {
+    it.each([
+      ['Impact', 'Explosive', 4, true],
+      ['Explosive', 'Impact', 3, false]
+    ])('uses the selected magazine damage type (%s weapon, %s magazine) in the Horde breakdown', async (weaponType, magazineType, hitsTotal, explosive) => {
+      const weapon = makeWeapon({ dmgType: weaponType, attachedQualities: [{ id: 'blast', value: 2 }] });
+      const blast = jest.spyOn(WeaponQualityHelper, 'getBlastValue');
+      try {
+        const result = await RangedCombatHelper.resolveRangedAttack(makeActor(), weapon, baseOptions({
+          targetActor: { type: 'horde', system: new DeathwatchHorde() },
+          selectorAttack: {
+            modifiers: { characteristic: [] }, detonationThreshold: Infinity, blast: 2,
+            damage: { damageType: magazineType, range: 100 }
+          }
+        }));
+
+        expect(result.hitsTotal).toBe(hitsTotal);
+        expect(result.hitsParts.includes('Explosive Damage: +1')).toBe(explosive);
+        expect(result.hitsParts).toContain('Blast [2]: +2');
+        expect(blast).toHaveBeenCalledTimes(1);
+      } finally {
+        blast.mockRestore();
+      }
+    });
+
     it('generates hitsParts for horde with blast and explosive bonuses', async () => {
       setupQualityPack(['blast']);
       const actor = makeActor(60);
@@ -496,6 +539,7 @@ describe('resolveRangedAttack', () => {
       expect(result.hitsParts.some(p => p.includes('Blast [2]'))).toBe(true);
       expect(result.hitsParts.some(p => p.includes('Explosive'))).toBe(true);
       expect(result.hitsParts[result.hitsParts.length - 1]).toContain('Total: 6');
+      expect(WeaponQualityHelper.getBlastValue).toHaveBeenCalledTimes(1);
     });
 
     it('does not show blast bonus when blast value is 0', async () => {

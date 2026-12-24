@@ -1,11 +1,12 @@
 import { CombatHelper } from '../helpers/combat/combat.mjs';
 import { FireHelper } from '../helpers/combat/fire-helper.mjs';
+import { WeaponQualityHelper } from '../helpers/combat/weapon-quality-helper.mjs';
 import { handleFlameDodgePrompt } from '../init/socket.mjs';
 
 /**
  * Parse recent chat messages for flamer damage rolls.
- * Looks for messages with data-flamer-damage attributes and returns their data.
- * @returns {Array<{damage: string, pen: number, damageType: string, attackerName: string}>}
+ * Reads flame attack flags, with a fallback for cards created before those flags.
+ * @returns {Array<{damage: string, pen: number, damageType: string, range?: number, attackerName: string}>}
  */
 export function getRecentFlamerDamageRolls() {
     const messages = game.messages.contents.slice(-20); // Last 20 messages
@@ -13,6 +14,17 @@ export function getRecentFlamerDamageRolls() {
 
     for (let i = messages.length - 1; i >= 0; i--) {
         const message = messages[i];
+        const attack = message.getFlag?.('deathwatch', 'flameAttack');
+        if (attack) {
+            const { penetration, damageType, range, toxicTest, devastatingRating } = attack.damageProfile;
+            results.push({
+                damage: String(attack.damage), pen: penetration, damageType, range,
+                attackerName: game.actors.get(attack.actorId)?.name || 'Unknown',
+                ...(toxicTest && { toxicTest }),
+                ...(devastatingRating > 0 && { devastatingRating })
+            });
+            continue;
+        }
         const parser = new DOMParser();
         const doc = parser.parseFromString(message.content, 'text/html');
         const flamerElement = doc.querySelector('[data-flamer-damage]');
@@ -21,17 +33,23 @@ export function getRecentFlamerDamageRolls() {
             const damage = flamerElement.dataset.flamerDamage;
             const pen = parseInt(flamerElement.dataset.flamerPen) || 0;
             const damageType = flamerElement.dataset.flamerType || 'Energy';
+            const range = parseInt(flamerElement.dataset.flamerRange) || 0;
 
             // Retrieve attacker name from actor ID
             const actorId = flamerElement.dataset.actorId;
             const actor = game.actors.get(actorId);
             const attackerName = actor?.name || 'Unknown';
+            const toxicTest = message.getFlag?.('deathwatch', 'toxicTest');
+            const devastatingRating = message.getFlag?.('deathwatch', 'devastatingRating');
 
             results.push({
                 damage,
                 pen,
                 damageType,
-                attackerName
+                ...(range > 0 && { range }),
+                attackerName,
+                ...(toxicTest && { toxicTest }),
+                ...(devastatingRating > 0 && { devastatingRating })
             });
         }
     }
@@ -47,10 +65,10 @@ export function getRecentFlamerDamageRolls() {
  * @param {string} damageFormula - Damage formula (e.g., "1d10+4")
  * @param {number} penetration - Armor penetration value
  * @param {string} damageType - Damage type (e.g., "Energy")
- * @param {Token} sourceToken - Source token for animation
- * @param {Token} targetToken - Target token for animation
+ * @param {Token} targetToken - Target token
+ * @param {number} devastatingRating - Magnitude damage per hit from Devastating
  */
-async function handleHordeFlameAttack(targetActor, targetName, weaponRange, damageFormula, penetration, damageType, sourceToken, targetToken) {
+async function handleHordeFlameAttack(targetActor, targetName, weaponRange, damageFormula, penetration, damageType, targetToken, devastatingRating) {
     const staticHits = Math.ceil(weaponRange / 4);
     const flameRoll = await new Roll('1d5').evaluate();
     const totalHits = staticHits + flameRoll.total;
@@ -63,7 +81,9 @@ async function handleHordeFlameAttack(targetActor, targetName, weaponRange, dama
     const hordeHitResults = [];
     for (let i = 0; i < totalHits; i++) {
         const roll = await new Roll(damageFormula).evaluate();
-        hordeHitResults.push({ damage: roll.total, penetration, location: 'Body', damageType });
+        hordeHitResults.push({ damage: roll.total, penetration, location: 'Body', damageType,
+            ...(devastatingRating > 0 && { devastatingRating })
+        });
     }
     await targetActor.system.receiveBatchDamage(hordeHitResults, targetToken?.document);
 }
@@ -93,7 +113,7 @@ async function handleHordeFlameAttack(targetActor, targetName, weaponRange, dama
  * @param {Token} sourceToken - Source token for animation
  * @param {Token} targetToken - Target token for animation
  */
-async function handleIndividualFlameAttack(targetActor, targetName, damageFormula, penetration, damageType, sourceToken, targetToken) {
+async function handleIndividualFlameAttack(targetActor, targetName, damageFormula, penetration, damageType, sourceToken, targetToken, qualities) {
     // If GM, show dialog directly
     if (game.user.isGM) {
         await handleFlameDodgePrompt({
@@ -102,6 +122,7 @@ async function handleIndividualFlameAttack(targetActor, targetName, damageFormul
             damageFormula,
             penetration,
             damageType,
+            ...qualities,
             sourceTokenId: sourceToken?.id,
             targetTokenId: targetToken?.id,
             sceneId: targetToken?.scene?.id || canvas.scene?.id
@@ -115,6 +136,7 @@ async function handleIndividualFlameAttack(targetActor, targetName, damageFormul
             damageFormula,
             penetration,
             damageType,
+            ...qualities,
             sourceTokenId: sourceToken?.id,
             targetTokenId: targetToken?.id,
             sceneId: targetToken?.scene?.id || canvas.scene?.id
@@ -139,6 +161,8 @@ export async function flameAttack(weapon = null) {
     let defaultPen = 0;
     let defaultDmgType = 'Energy';
     let defaultRange = 20;
+    let toxicTest = null;
+    let devastatingRating = 0;
 
     if (weapon) {
         // Weapon takes priority
@@ -146,12 +170,17 @@ export async function flameAttack(weapon = null) {
         defaultPen = weapon.system.effectivePenetration ?? weapon.system.penetration ?? weapon.system.pen ?? 0;
         defaultDmgType = weapon.system.dmgType || 'Energy';
         defaultRange = parseInt(weapon.system.effectiveRange || weapon.system.range) || 20;
+        toxicTest = await WeaponQualityHelper.getToxicTest(weapon);
+        devastatingRating = await CombatHelper.getDevastatingRating(weapon, weapon.actor);
     } else if (recentRolls.length > 0) {
         // Use most recent roll as default
         const mostRecent = recentRolls[0];
         defaultDamage = mostRecent.damage;
         defaultPen = mostRecent.pen;
         defaultDmgType = mostRecent.damageType;
+        defaultRange = mostRecent.range || defaultRange;
+        toxicTest = mostRecent.toxicTest;
+        devastatingRating = mostRecent.devastatingRating;
     }
 
     // Build dropdown options
@@ -195,6 +224,7 @@ ${dropdownOptions}        </select>
             const damageInput = el.querySelector('#flameDamage');
             const penInput = el.querySelector('#flamePen');
             const dmgTypeInput = el.querySelector('#flameDmgType');
+            const rangeInput = el.querySelector('#flameRange');
 
             dropdown?.addEventListener('change', (e) => {
                 const selectedIndex = e.target.value;
@@ -204,12 +234,18 @@ ${dropdownOptions}        </select>
                     damageInput.value = '';
                     penInput.value = '0';
                     dmgTypeInput.value = 'Energy';
+                    rangeInput.value = '20';
+                    toxicTest = null;
+                    devastatingRating = 0;
                 } else {
                     // Populate from selected roll
                     const roll = recentRolls[parseInt(selectedIndex)];
                     damageInput.value = roll.damage;
                     penInput.value = roll.pen;
                     dmgTypeInput.value = roll.damageType;
+                    rangeInput.value = roll.range || 20;
+                    toxicTest = roll.toxicTest;
+                    devastatingRating = roll.devastatingRating;
                 }
             });
         },
@@ -251,9 +287,12 @@ ${dropdownOptions}        </select>
                         const isHorde = targetActor.type === 'horde';
 
                         if (isHorde) {
-                            await handleHordeFlameAttack(targetActor, targetName, weaponRange, damageFormula, penetration, damageType, sourceToken, targetToken);
+                            await handleHordeFlameAttack(targetActor, targetName, weaponRange, damageFormula, penetration, damageType, targetToken, devastatingRating);
                         } else {
-                            await handleIndividualFlameAttack(targetActor, targetName, damageFormula, penetration, damageType, sourceToken, targetToken);
+                            await handleIndividualFlameAttack(targetActor, targetName, damageFormula, penetration, damageType, sourceToken, targetToken, {
+                                ...(toxicTest && { toxicTest }),
+                                ...(devastatingRating > 0 && { devastatingRating })
+                            });
                         }
                     }
 

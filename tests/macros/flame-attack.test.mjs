@@ -219,7 +219,7 @@ describe('flameAttack', () => {
       expect(global.ui.notifications.warn).toHaveBeenCalledWith('Select at least one token before clicking Burn.');
     });
 
-    it('processes multiple selected tokens', async () => {
+    it('sends the weapon’s Toxic prompt with the flame attack for each selected target', async () => {
       const mockToken2 = {
         actor: {
           id: 'actor2',
@@ -247,7 +247,7 @@ describe('flameAttack', () => {
       });
       global.foundry.applications.api.DialogV2.wait = waitMock;
 
-      await flameAttack();
+      await flameAttack({ system: { dmg: '1d10+4', attachedQualities: ['flame', 'toxic'] } });
 
       // Manually trigger burn callback to test multi-token iteration
       if (burnCallback) {
@@ -256,6 +256,9 @@ describe('flameAttack', () => {
 
       // Should emit socket for both targets and show notification
       expect(global.game.socket.emit).toHaveBeenCalledTimes(2);
+      for (const [, request] of global.game.socket.emit.mock.calls) {
+        expect(request.toxicTest).toEqual({ damageFormula: '1d10' });
+      }
       expect(global.ui.notifications.info).toHaveBeenCalledWith('Flame attack processed for 2 target(s).');
     });
 
@@ -289,6 +292,24 @@ describe('flameAttack', () => {
   });
 
   describe('horde flame attack workflow', () => {
+    it('passes the weapon’s Devastating rating on every Horde hit', async () => {
+      mockTargetActor.type = 'horde';
+      global.canvas.tokens.controlled = [mockTargetToken];
+      global.Roll.mockImplementation(() => ({
+        total: 1,
+        evaluate() { return Promise.resolve(this); },
+        toMessage: jest.fn()
+      }));
+      const weapon = { system: { attachedQualities: [{ id: 'devastating', value: '1' }] } };
+
+      await flameAttack(weapon);
+      const [config] = foundry.applications.api.DialogV2.wait.mock.calls[0];
+      await config.buttons.find(button => button.action === 'burn').callback({}, {}, mockDialog);
+
+      const [hits] = mockTargetActor.system.receiveBatchDamage.mock.calls[0];
+      expect(hits.map(hit => hit.devastatingRating)).toEqual([1, 1, 1, 1, 1, 1]);
+    });
+
     it('identifies horde targets correctly', async () => {
       mockTargetActor.type = 'horde';
 
@@ -515,6 +536,21 @@ describe('getRecentFlamerDamageRolls', () => {
     expect(result).toEqual([
       { damage: '1d10+8', pen: 10, damageType: 'Energy', attackerName: 'Brother Marcus' },
       { damage: '1d10+4', pen: 6, damageType: 'Energy', attackerName: 'Brother Gaius' }
+    ]);
+  });
+
+  it('reads a structured flame attack without parsing its chat content', () => {
+    const toxicTest = { damageFormula: '1d10' };
+    global.game.messages.contents = [{
+      content: '<div>Flame damage</div>',
+      getFlag: (_scope, key) => key === 'flameAttack' ? {
+        actorId: 'actor-gaius', damage: 14,
+        damageProfile: { penetration: 6, damageType: 'Energy', range: 30, toxicTest, devastatingRating: 2 }
+      } : undefined
+    }];
+
+    expect(getRecentFlamerDamageRolls()).toEqual([
+      { damage: '14', pen: 6, damageType: 'Energy', range: 30, attackerName: 'Brother Gaius', toxicTest, devastatingRating: 2 }
     ]);
   });
 

@@ -1,5 +1,6 @@
 import { jest } from '@jest/globals';
 import { GrenadeHelper } from '../../src/module/helpers/combat/grenade-helper.mjs';
+import { RangedCombatHelper } from '../../src/module/helpers/combat/ranged-combat.mjs';
 
 describe('Grenade Throw Flow Integration', () => {
   let mockActor;
@@ -138,6 +139,26 @@ describe('Grenade Throw Flow Integration', () => {
     );
   });
 
+  it('skips scatter, animation and the blast region if a thrown weapon overheats', async () => {
+    GrenadeHelper._setMocks({
+      CanvasTargeting: { selectLocation: async () => ({ x: 500, y: 400 }) },
+      RangedCombatHelper: {
+        attackDialog: async () => ({ hitsTotal: 0, isOverheated: true }),
+        rollScatter: jest.fn()
+      },
+      AnimationHelper: {
+        areAnimationLibrariesAvailable: () => true,
+        playGrenadeAnimation: jest.fn()
+      }
+    });
+
+    await GrenadeHelper.executeGrenadeThrow(mockActor, fragGrenade);
+
+    expect(GrenadeHelper._mocks.RangedCombatHelper.rollScatter).not.toHaveBeenCalled();
+    expect(GrenadeHelper._mocks.AnimationHelper.playGrenadeAnimation).not.toHaveBeenCalled();
+    expect(canvas.scene.createEmbeddedDocuments).not.toHaveBeenCalled();
+  });
+
   it('should skip Region for krak grenade (no blast quality)', async () => {
     GrenadeHelper._setMocks({
       CanvasTargeting: {
@@ -157,6 +178,53 @@ describe('Grenade Throw Flow Integration', () => {
     await GrenadeHelper.executeGrenadeThrow(mockActor, krakGrenade);
 
     expect(global.canvas.scene.createEmbeddedDocuments).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['grenade throw with blast placement', true],
+    ['standalone ranged attack', false]
+  ])('rolls and posts scatter once on a miss for a %s', async (_label, placeBlast) => {
+    GrenadeHelper._setMocks({
+      CanvasTargeting: { selectLocation: async () => ({ x: 500, y: 400 }) },
+      RangedCombatHelper,
+      AnimationHelper: { areAnimationLibrariesAvailable: () => false }
+    });
+    mockActor.items = new Map();
+    fragGrenade.system.clip = '-';
+    game.user.targets = { first: () => null };
+    game.packs = new Map();
+    game.settings = { get: () => 'publicroll' };
+    const draw = jest.fn()
+      .mockResolvedValueOnce({ results: [{ name: 'Right' }] })
+      .mockResolvedValue({ results: [{ name: 'Left' }] });
+    game.tables = { getName: () => ({ draw }) };
+    Roll.mockImplementation(formula => ({
+      evaluate: async () => ({ total: formula === '1d100' ? 95 : 3, render: async () => '' })
+    }));
+    const dialog = jest.spyOn(foundry.applications.api.DialogV2, 'wait').mockImplementation(({ buttons }) =>
+      buttons[0].callback(null, null, { element: {
+        querySelector: () => ({ value: '0', checked: false })
+      } }));
+
+    try {
+      if (placeBlast) await GrenadeHelper.executeGrenadeThrow(mockActor, fragGrenade);
+      else await RangedCombatHelper.attackDialog(mockActor, fragGrenade, { targetLocation: { x: 500, y: 400 } });
+
+      expect(draw).toHaveBeenCalledTimes(1);
+      const scatterCards = ChatMessage.create.mock.calls.filter(([message]) => message.content.includes('Thrown Weapon Scatter'));
+      expect(scatterCards).toHaveLength(1);
+      expect(scatterCards[0][0].content).toContain('3m right');
+      if (placeBlast) {
+        expect(canvas.scene.createEmbeddedDocuments).toHaveBeenCalledWith('Region', [expect.objectContaining({
+          shapes: [expect.objectContaining({ x: 600, y: 400 })]
+        })]);
+      } else {
+        expect(canvas.scene.createEmbeddedDocuments).not.toHaveBeenCalled();
+      }
+    } finally {
+      dialog.mockRestore();
+      Roll.mockReset();
+    }
   });
 
   it('should work without animation libraries', async () => {

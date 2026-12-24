@@ -20,6 +20,7 @@
     "renown": "",
     "attachedQualities": [{ "id": "balanced" }, { "id": "tearing" }],
     "description": "<p>The Chainsword has served many a Battle-Brother during his time in an Assault Squad. These weapons generally have a flat carapace containing the chain with only the forward curved section open where the spinning chain teeth can bite into flesh and bone.</p>",
-    "modifiers": []
+    "modifiers": [],
+    "wieldingHands": "one"
   }
 }

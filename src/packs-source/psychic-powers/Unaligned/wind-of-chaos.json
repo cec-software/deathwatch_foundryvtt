@@ -20,8 +20,8 @@
     "attachedQualities": [
       { "id": "felling", "value": "2" },
       { "id": "tainted" },
-      { "id": "warp-weapon" },
-      { "id": "tearing" }
+      { "id": "tearing" },
+      { "id": "warp-weapon" }
     ]
   }
 }
