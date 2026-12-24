@@ -1,14 +1,25 @@
 import { readFileSync } from 'node:fs';
 import DeathwatchEnemy from '../../src/module/data/actor/enemy.mjs';
+import DeathwatchHorde from '../../src/module/data/actor/horde.mjs';
 import DeathwatchWeapon from '../../src/module/data/item/weapon.mjs';
 import { ModifierCollector } from '../../src/module/helpers/character/modifier-collector.mjs';
+import { SkillHelper } from '../../src/module/helpers/character/skill-helper.mjs';
 import { CombatDialogHelper } from '../../src/module/helpers/combat/combat-dialog.mjs';
 import { CombatHelper } from '../../src/module/helpers/combat/combat.mjs';
+import { HordeBreakingHelper } from '../../src/module/helpers/combat/horde-breaking.mjs';
 import { ItemListPreparer } from '../../src/module/sheets/shared/data-preparers/item-list-preparer.mjs';
 
-function readActor(slug) {
-  const url = new URL(`../../src/packs-source/enemies/tyranid/${slug}.json`, import.meta.url);
+function readPackEntry(path) {
+  const url = new URL(`../../src/packs-source/${path}.json`, import.meta.url);
   return JSON.parse(readFileSync(url, 'utf8'));
+}
+
+function readActor(slug) {
+  return readPackEntry(`enemies/tyranid/${slug}`);
+}
+
+function getWeapon(actor, name) {
+  return actor.items.find(item => item.type === 'weapon' && item.name === name);
 }
 
 function prepareCharacteristics(actor) {
@@ -19,7 +30,8 @@ function prepareCharacteristics(actor) {
 }
 
 function prepareEnemy(actor) {
-  const system = Object.assign(new DeathwatchEnemy(), actor.system);
+  const Model = actor.type === 'horde' ? DeathwatchHorde : DeathwatchEnemy;
+  const system = Object.assign(new Model(), actor.system);
   actor.system = system;
   system.parent = actor;
   for (const item of actor.items.filter(item => item.type === 'weapon')) {
@@ -29,6 +41,22 @@ function prepareEnemy(actor) {
   }
   system.prepareDerivedData();
   return system;
+}
+
+function standardDamage(actor, name, dice) {
+  const weapon = getWeapon(actor, name).system;
+  const isMelee = weapon.class === 'Melee';
+  const formula = CombatDialogHelper.buildDamageFormula({
+    baseDmg: weapon.effectiveDamage || weapon.dmg,
+    degreesOfSuccess: 0,
+    isMelee,
+    strBonus: actor.system.characteristics.str.mod,
+    hitIndex: 0,
+    weaponDamageBonus: CombatHelper.getWeaponDamageBonus(actor, isMelee)
+  }).replace(/\s+/g, '').replace(/\+-(?=\d)/g, '-');
+  expect(formula).toMatch(new RegExp(`^${dice}(?:[+-]\\d+)*$`));
+  const offsets = formula.slice(dice.length).match(/[+-]\d+/g) ?? [];
+  return offsets.map(Number).reduce((sum, value) => sum + value, 0);
 }
 
 describe('Tyranid compendium profiles', () => {
@@ -125,24 +153,109 @@ describe('Tyranid compendium profiles', () => {
     ['lictor', 'Rending Claws', 12]
   ])('%s %s resolves to 1d10+%i on a standard hit', (slug, name, expectedBonus) => {
     const actor = readActor(slug);
-    const characteristics = prepareCharacteristics(actor);
-    const weapon = actor.items.find(item => item.type === 'weapon' && item.name === name);
-    const system = Object.assign(new DeathwatchWeapon(), weapon.system);
-    weapon.system = system;
-    weapon.actor = actor;
-    system.parent = weapon;
-    system._applyOwnModifiers();
+    prepareEnemy(actor);
+    expect(standardDamage(actor, name, '1d10')).toBe(expectedBonus);
+  });
 
-    const formula = CombatDialogHelper.buildDamageFormula({
-      baseDmg: system.effectiveDamage || system.dmg,
-      degreesOfSuccess: 0,
-      isMelee: true,
-      strBonus: characteristics.str.mod,
-      hitIndex: 0,
-      weaponDamageBonus: CombatHelper.getWeaponDamageBonus(actor, true)
-    }).replace(/\s+/g, '').replace(/\+-(?=\d)/g, '-');
-    expect(formula).toMatch(/^1d10(?:[+-]\d+)+$/);
-    const bonus = formula.slice('1d10'.length).match(/[+-]\d+/g).map(Number).reduce((sum, value) => sum + value, 0);
-    expect(bonus).toBe(expectedBonus);
+  test.each([
+    ['hormagaunt', 'Scything Talons', '1d10', 5, 'Rending'],
+    ['hormagaunt-horde', 'Scything Talons', '1d10', 5, 'Rending'],
+    ...['termagant', 'termagant-horde', 'gargoyle', 'gargoyle-horde'].flatMap(slug => [
+      [slug, 'Fleshborer', '1d10', 5, 'Rending'],
+      [slug, 'Teeth and Claws', '1d10', 3, 'Rending']
+    ]),
+    ...['ripper-swarm', 'ripper-swarm-horde', 'spinespitter', 'spinespitter-horde'].map(slug =>
+      [slug, 'Mandibles', '1d5', 3, 'Rending']
+    ),
+    ['carnifex-bile-beast', 'Rending Claws', '1d10', 18, 'Rending'],
+    ['ravener', 'Scything Talons', '1d10', 14, 'Rending'],
+    ['ravener', 'Rending Claws', '1d10', 12, 'Rending'],
+    ['ravener', 'Spine Fists', '1d10', 12, 'Rending'],
+    ['tyranid-shrike', 'Devourer', '1d10', 6, 'Rending'],
+    ['ravener', 'Devourer', '1d10', 6, 'Rending'],
+    ...['tyranid-warrior', 'tyranid-shrike', 'ravener'].map(slug =>
+      [slug, 'Deathspitter', '1d10', 6, 'Energy']
+    )
+  ])('%s %s has published base damage %s+%i %s', (slug, name, dice, offset, type) => {
+    const actor = readActor(slug);
+    prepareEnemy(actor);
+    expect(standardDamage(actor, name, dice)).toBe(offset);
+    expect(getWeapon(actor, name).system.dmgType).toBe(type);
+  });
+
+  test('Ravener has the published weapon options, senses and Swim training', () => {
+    const actor = readActor('ravener');
+    const system = prepareEnemy(actor);
+    expect(actor.items.filter(item => item.type === 'weapon' && item.system.equipped).map(item => item.name))
+      .toEqual(['Scything Talons']);
+    expect(getWeapon(actor, 'Rending Claws').system.attachedQualities).toContainEqual({ id: 'razor-sharp' });
+    const fists = getWeapon(actor, 'Spine Fists').system;
+    expect(fists).toMatchObject({ range: '20', rof: 'S/2/4', penetration: '2' });
+    expect(fists.attachedQualities.map(quality => quality.id)).not.toContain('twin-linked');
+    expect(SkillHelper.calculateSkillTarget(system.skills.swim, system.characteristics)).toBe(system.characteristics.str.value + 10);
+    expect(actor.items.filter(item => item.name.startsWith('Heightened Senses')).map(item => item.name).sort()).toEqual([
+      'Heightened Senses (Sight)', 'Heightened Senses (Smell)', 'Heightened Senses (Sound)'
+    ]);
+    expect(getWeapon(readActor('tyranid-shrike'), 'Devourer').system.rof.split('/').at(-1)).toBe('6');
+  });
+
+  test('Tyranid Warrior Prime carries two optional Boneswords with separate embedded IDs', () => {
+    const boneswords = readActor('tyranid-warrior-prime').items.filter(item => item.name === 'Bonesword');
+    const shared = readPackEntry('weapons/tyranid/melee/bonesword');
+    expect(boneswords).toHaveLength(2);
+    expect(new Set(boneswords.map(item => item._id)).size).toBe(2);
+    for (const item of boneswords) {
+      expect(item).toMatchObject({ _sourceId: shared._id, system: { equipped: false } });
+    }
+  });
+
+  test.each(['termagant', 'termagant-horde'])('%s has two optional Fleshborer replacements', slug => {
+    const actor = readActor(slug);
+    expect(getWeapon(actor, 'Fleshborer').system.equipped).toBe(true);
+    for (const name of ['Spike Rifle', 'Strangleweb']) {
+      expect(getWeapon(actor, name)?.system.equipped).toBe(false);
+    }
+  });
+
+  test.each(['ripper-swarm-horde', 'spinespitter-horde'])('%s has the published Horde traits and Tearing attacks', slug => {
+    const actor = readActor(slug);
+    expect(actor.items.map(item => item.name)).toEqual(expect.arrayContaining([
+      'Rampage (Horde)', 'Relentless (Horde)', 'Overwhelming (Horde)', 'Swift Attack'
+    ]));
+    for (const path of ['traits/rampage-horde', 'traits/relentless-horde']) {
+      const shared = readPackEntry(path);
+      expect(actor.items.find(item => item.name === shared.name)?._sourceId).toBe(shared._id);
+    }
+    for (const item of actor.items.filter(item => item.type === 'weapon')) {
+      expect(item.system.attachedQualities).toContainEqual({ id: 'tearing' });
+    }
+    const system = prepareEnemy(actor);
+    expect(system.movement).toMatchObject({ charge: 'N/A', run: 'N/A' });
+    system.wounds.value = 25;
+    expect(HordeBreakingHelper.checkBreaking(actor).shouldCheck).toBe(false);
+  });
+
+  test.each(['termagant-horde', 'gargoyle-horde'])('%s lacks Overwhelming', slug => {
+    expect(readActor(slug).items.map(item => item.name)).not.toContain('Overwhelming (Horde)');
+  });
+
+  test.each(['hormagaunt-horde', 'termagant-horde', 'gargoyle-horde', 'ripper-swarm-horde', 'spinespitter-horde'])(
+    '%s defaults to Magnitude 30', slug => {
+      expect(readActor(slug).system.wounds).toMatchObject({ base: 30, max: 30, value: 0 });
+    }
+  );
+
+  test('Carnifex and Venomspitter use their specific blast profiles', () => {
+    const plasma = getWeapon(readActor('carnifex'), 'Bio-Plasma').system;
+    expect(plasma).toMatchObject({ dmg: '3d10+10', dmgType: 'Energy', range: '30', penetration: '9' });
+    expect(plasma.attachedQualities).toEqual(expect.arrayContaining([
+      { id: 'blast', value: '5' }, { id: 'living-ammunition' }
+    ]));
+    const cannons = readActor('carnifex-venomspitter').items.filter(item => item.name === 'Heavy Venom Cannon');
+    expect(cannons).toHaveLength(2);
+    expect(new Set(cannons.map(item => item._id)).size).toBe(2);
+    for (const item of cannons) {
+      expect(item.system.attachedQualities).toContainEqual({ id: 'blast', value: '6' });
+    }
   });
 });

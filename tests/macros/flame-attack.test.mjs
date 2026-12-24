@@ -1,5 +1,6 @@
 import { jest } from '@jest/globals';
 import { flameAttack, getRecentFlamerDamageRolls } from '../../src/module/macros/flame-attack.mjs';
+import { handleFlameDodgePrompt } from '../../src/module/init/socket.mjs';
 import * as CombatHelperModule from '../../src/module/helpers/combat/combat.mjs';
 import * as FireHelperModule from '../../src/module/helpers/combat/fire-helper.mjs';
 
@@ -136,6 +137,7 @@ describe('flameAttack', () => {
       }
     };
     global.foundry = {
+      utils: { escapeHTML: text => text },
       applications: {
         api: {
           DialogV2: {
@@ -325,6 +327,53 @@ describe('flameAttack', () => {
   });
 
   describe('individual flame attack workflow', () => {
+    async function rollDodge(overrides = {}) {
+      await handleFlameDodgePrompt({
+        sceneId: 'scene1', sourceTokenId: 'token1', targetTokenId: 'token2',
+        targetName: mockTargetActor.name, damageFormula: '1d10', damageType: 'Impact', penetration: 0,
+        ...overrides
+      });
+      const [dialog] = foundry.applications.api.DialogV2.wait.mock.calls[0];
+      await dialog.buttons.find(button => button.action === 'roll').callback({}, {}, mockDialog);
+    }
+
+    it('applies Strangleweb Impact damage and posts the GM instructions without rolling to catch fire', async () => {
+      await rollDodge({ canIgnite: false, deadlySnare: true });
+
+      expect(CombatHelper.applyDamage).toHaveBeenCalledWith(mockTargetActor, expect.objectContaining({
+        damage: 50, damageType: 'Impact', penetration: 0
+      }));
+      expect(Roll.mock.calls.map(([formula]) => formula)).toEqual(['1d100', '1d10', '1d100']);
+      expect(FireHelper.resolveCatchFireTest).not.toHaveBeenCalled();
+      expect(mockTargetActor.setCondition).not.toHaveBeenCalled();
+      const content = Roll.mock.results[1].value.toMessage.mock.calls[0][0].flavor;
+      expect(content).toContain('Deadly Snare');
+      expect(content).toContain('Agility Test');
+      expect(content).toContain('Strength');
+      expect(content).toContain('1d10 Impact');
+      expect(content).toContain('Escaping ends the effect');
+    });
+
+    it('skips damage and the Snare prompt when a target dodges Strangleweb', async () => {
+      FireHelper.resolveDodgeFlameTest.mockReturnValue({ success: true });
+      await rollDodge({ canIgnite: false, deadlySnare: true });
+
+      expect(CombatHelper.applyDamage).not.toHaveBeenCalled();
+      expect(Roll).toHaveBeenCalledTimes(1);
+      expect(mockTargetActor.setCondition).not.toHaveBeenCalled();
+    });
+
+    it.each([[true, true], [true, false], [undefined, false]])(
+      'runs a catch-fire test with canIgnite %s and test success %s', async (canIgnite, success) => {
+        FireHelper.resolveCatchFireTest.mockReturnValue({ success });
+        await rollDodge(canIgnite === undefined ? {} : { canIgnite });
+
+        expect(FireHelper.resolveCatchFireTest).toHaveBeenCalledTimes(1);
+        if (success) expect(mockTargetActor.setCondition).not.toHaveBeenCalled();
+        else expect(mockTargetActor.setCondition).toHaveBeenCalledWith('on-fire', true);
+      }
+    );
+
     it('identifies individual targets correctly', async () => {
       mockTargetActor.type = 'character';
 
@@ -340,6 +389,36 @@ describe('flameAttack', () => {
   });
 
   describe('damage source dropdown', () => {
+    it('routes the selected Strangleweb card and clears its effects when switching to an older card', async () => {
+      mockTargetToken.id = 'token1';
+      mockTargetToken.scene = { id: 'scene1' };
+      const profile = { penetration: 0, damageType: 'Impact', range: 30 };
+      for (const damageProfile of [profile, { ...profile, formula: '1d10', canIgnite: false, deadlySnare: true }]) {
+        game.messages.contents.push({ getFlag: () => ({ actorId: 'actor-gaius', damage: 7, damageProfile }) });
+      }
+      const inputs = new Map(['#flameDamage', '#flamePen', '#flameDmgType', '#flameRange'].map(id => [id, { value: '' }]));
+      const dropdown = { addEventListener: jest.fn() };
+      const element = { querySelector: id => id === '#damageSource' ? dropdown : inputs.get(id) };
+
+      await flameAttack();
+      const [dialog] = foundry.applications.api.DialogV2.wait.mock.calls[0];
+      dialog.render(null, { element });
+      const [, change] = dropdown.addEventListener.mock.calls[0];
+      const burn = dialog.buttons.find(button => button.action === 'burn').callback;
+      change({ target: { value: '0' } });
+      await burn(null, null, { element });
+      change({ target: { value: '1' } });
+      await burn(null, null, { element });
+
+      expect(game.socket.emit.mock.calls[0][1]).toMatchObject({
+        damageFormula: '1d10', canIgnite: false, deadlySnare: true
+      });
+      const [, olderRequest] = game.socket.emit.mock.calls[1];
+      expect(olderRequest.damageFormula).toBe('7');
+      expect(olderRequest.canIgnite).toBeUndefined();
+      expect(olderRequest.deadlySnare).toBeUndefined();
+    });
+
     it('includes damage source dropdown in dialog', async () => {
       const waitMock = jest.fn().mockResolvedValue(null);
       global.foundry.applications.api.DialogV2.wait = waitMock;
@@ -577,5 +656,18 @@ describe('getRecentFlamerDamageRolls', () => {
     // Most recent should be last message (index 29), reverse order
     expect(result[0].damage).toBe('1d10+29');
     expect(result[19].damage).toBe('1d10+10');
+  });
+
+  it('reads the Strangleweb roll formula and effects from a saved card', () => {
+    global.game.messages.contents = [{
+      getFlag: () => ({ actorId: 'actor-gaius', damage: 7, damageProfile: {
+        formula: '1d10', penetration: 0, damageType: 'Impact', range: 30,
+        canIgnite: false, deadlySnare: true, devastatingRating: 1
+      } })
+    }];
+
+    expect(getRecentFlamerDamageRolls()).toEqual([expect.objectContaining({
+      damage: '1d10', canIgnite: false, deadlySnare: true, devastatingRating: 1
+    })]);
   });
 });

@@ -26,7 +26,7 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>The Bile-Beast is a Carnifex variant that exudes a constant cloud of noxious fumes from the dorsal chimneys on its back. Armed with twin deathspitters and vicious close-combat bio-weapons, it wades into the enemy wreathed in toxic smoke, choking and poisoning anything that draws near while tearing apart those foolish enough to stand their ground.</p><p><strong>Spore Cysts:</strong> Fat spores bloated with vile pathogens develop in the creature's carapace before breaking free and floating away. On any turn the Carnifex can take a Challenging (+0) Toughness Test as a Free Action to create a Virus grenade (3d10 I; Pen 0; Blast (2), Toxic) that drifts 1d5 metres per turn towards the loudest noise in the vicinity (randomly if indeterminate). If the Toughness Test is failed, the Carnifex suffers 1d10 damage per degree of failure with no reduction for Toughness Bonus or armour.</p><p><strong>Dorsal Chimneys:</strong> Non-Tyranid creatures within 60 metres of a Bile-Beast must pass a Challenging (+0) Toughness Test each turn or suffer one level of fatigue even if in fully sealed armour. Characters and NPC's in unsealed armour take a Hard (–20) Toughness Test instead. The belching dorsal chimneys also generate a smoke cloud that covers everything within 15 metres of the Bile-Beast.</p><p><strong>Traits:</strong> Brutal Charge, Dark Sight, Dorsal Chimneys, Fear 3 (Horrifying), Improved Natural Weapons (Scything Talons), Multiple Arms, Natural Armour (10), Regeneration (5), Size (Massive), Spore Cysts, Sturdy, Unnatural Strength (×3), Unnatural Toughness (×2), Tyranid</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 370</p>",
+    "description": "<p>The Bile-Beast is a Carnifex variant that exudes a constant cloud of noxious fumes from the dorsal chimneys on its back. Armed with twin deathspitters and vicious close-combat bio-weapons, it wades into the enemy wreathed in toxic smoke, choking and poisoning anything that draws near while tearing apart those foolish enough to stand their ground.</p><p><strong>Spore Cysts:</strong> Fat spores bloated with vile pathogens develop in the creature's carapace before breaking free and floating away. On any turn the Carnifex can take a Challenging (+0) Toughness Test as a Free Action to create a Virus grenade (3d10 I; Pen 0; Blast (2), Toxic) that drifts 1d5 metres per turn towards the loudest noise in the vicinity (randomly if indeterminate). If the Toughness Test is failed, the Carnifex suffers 1d10 damage per degree of failure with no reduction for Toughness Bonus or armour.</p><p><strong>Dorsal Chimneys:</strong> Non-Tyranid creatures within 60 metres of a Bile-Beast must pass a Challenging (+0) Toughness Test each turn or suffer one level of fatigue even if in fully sealed armour. Characters and NPC's in unsealed armour take a Hard (–20) Toughness Test instead. The belching dorsal chimneys also generate a smoke cloud that covers everything within 15 metres of the Bile-Beast.</p><p><strong>Traits:</strong> Brutal Charge, Dark Sight, Dorsal Chimneys, Fear 3 (Horrifying), Improved Natural Weapons (Scything Talons), Multiple Arms, Natural Armour (10), Regeneration (5), Size (Massive), Spore Cysts, Sturdy, Unnatural Strength (×3), Unnatural Toughness (×2), Tyranid</p><p><strong>Toughness Bonus:</strong> The printed profile gives Toughness 65, Unnatural Toughness (×2), and TB 18. Use TB 12, calculated from the printed Toughness and multiplier.</p><p><strong>Weapon Profile:</strong> Use the Bile-Beast’s Deathspitters at 1d10+6 E and their listed qualities. The generic Living Errata Deathspitter gives 1d10+12 E (PDF p. 12).</p><p><strong>Source:</strong> Mark of the Xenos, pp. 31–32</p>",
     "classification": "xenos"
   },
   "items": [
@@ -453,6 +453,7 @@
     },
     {
       "_id": "eityranid0800026",
+      "_sourceId": "tyranid000000003",
       "name": "Deathspitters",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-deathspitter.webp",
@@ -478,12 +479,13 @@
     },
     {
       "_id": "eityranid0800027",
+      "_sourceId": "tyranid000000011",
       "name": "Rending Claws",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-rending-claws.webp",
       "system": {
         "class": "Melee",
-        "dmg": "1d10",
+        "dmg": "1d10-3",
         "dmgType": "Rending",
         "penetration": "3",
         "range": "",

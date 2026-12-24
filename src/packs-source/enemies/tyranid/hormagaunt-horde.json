@@ -27,7 +27,7 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>A seething mass of Hormagaunts, bounding forward on powerful legs to overwhelm the enemy through sheer numbers. Each creature is a fast-moving assault organism armed with razor-sharp scything talons.</p><p><strong>Magnitude:</strong> 30</p><p><strong>Traits:</strong> Tyranid, Natural Armour (2), Natural Weapons, Instinctive Behaviour (Feed), Unnatural Speed</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 369</p>",
+    "description": "<p>A seething mass of Hormagaunts, bounding forward on powerful legs to overwhelm the enemy through sheer numbers. Each creature is a fast-moving assault organism armed with razor-sharp scything talons.</p><p><strong>Magnitude:</strong> 30</p><p><strong>Traits:</strong> Tyranid, Natural Armour (3), Improved Natural Weapons (Scything Talons), Instinctive Behaviour (Feed), Unnatural Speed</p><p><strong>Optional Biomorph:</strong> The GM may give the Hormagaunt Toxic (1d10) on its natural attacks.</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 371</p>",
     "gearArmor": 0,
     "classification": "xenos"
   },
@@ -175,12 +175,13 @@
     },
     {
       "_id": "hityranid0100010",
+      "_sourceId": "tyranid000000010",
       "name": "Scything Talons",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-scything-talons.webp",
       "system": {
         "class": "Melee",
-        "dmg": "1d10+3",
+        "dmg": "1d10+2",
         "dmgType": "Rending",
         "penetration": "3",
         "range": "",

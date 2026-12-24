@@ -60,7 +60,9 @@ The damage card offers a single channel attempt after a Force weapon deals wound
 1. Roll a flame weapon attack to post a flame damage card without a Ballistic Skill test. The flame power path posts the same card after a successful Focus Power Test. Weapon attacks consume one round where ammunition tracking applies.
 2. Select the tokens in the affected area. The Macros pack's **Templates** folder provides Region placement macros to help mark the area.
 3. Run **Flame Attack** from the Macros pack. It offers the most recent flame cards found among the last 20 chat messages and supports manual input. The selected card supplies damage, penetration, and damage type. The dialog has a separate range input for Horde hit calculations.
-4. Click **Burn** to process the selected tokens. Individual targets get a GM-side Agility dodge dialog. A failed dodge resolves damage and a separate Agility test to catch fire. Hordes receive a batch of `ceil(range / 4) + 1d5` damage rolls.
+4. Click **Burn** to process the selected tokens. Individual targets get a GM-side Agility dodge dialog. A failed dodge resolves damage. Ordinary flame hits then make a separate Agility test to catch fire. Hordes receive a batch of `ceil(range / 4) + 1d5` damage rolls.
+
+Strangleweb uses the same cone and dodge procedure. Its flame card retains the weapon formula and marks ignition as disabled. A failed dodge deals the hit's Impact damage and posts Deadly Snare instructions for the GM to resolve, including the initial Agility test, the escape options, and the damage to apply on each turn the target remains trapped. The Horde path applies Devastating (1) to each hit. Earlier cards without an ignition flag use the ordinary Catch Fire test.
 
 The card exposes `data-flamer-damage`, `data-flamer-pen`, `data-flamer-type`, `data-flamer-range`, `data-actor-id`, `data-weapon-name`, and `data-timestamp`. See the [Flame Attack macro implementation](../../src/module/macros/flame-attack.mjs).
 

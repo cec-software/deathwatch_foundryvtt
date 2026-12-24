@@ -11,6 +11,7 @@ import { CombatHelper } from "../helpers/combat/combat.mjs";
 import { CombatRouter } from "../helpers/combat/combat-router.mjs";
 import { ForceChannel } from "../helpers/combat/force-channel.mjs";
 import { ErrorHandler } from "../helpers/error-handler.mjs";
+import { Sanitizer } from "../helpers/sanitizer.mjs";
 import { DamageCard } from "../helpers/ui/damage-card.mjs";
 import { CHARACTERISTICS, CHARACTERISTIC_LABELS } from "../helpers/constants/characteristic-constants.mjs";
 
@@ -318,7 +319,8 @@ async function _handleCharacteristicAction(actor, decoded) {
  * @param {Object} data - Socket data
  */
 export async function handleFlameDodgePrompt(data) {
-  const { targetName, damageFormula, penetration, damageType, sourceTokenId, targetTokenId, sceneId, toxicTest, devastatingRating } = data;
+  const { targetName, damageFormula, penetration, damageType, sourceTokenId, targetTokenId, sceneId,
+    toxicTest, devastatingRating, canIgnite = true, deadlySnare = false } = data;
 
   // Resolve tokens
   const scene = game.scenes.get(sceneId);
@@ -331,9 +333,10 @@ export async function handleFlameDodgePrompt(data) {
   const targetActor = targetTokenDoc.actor;
   if (!targetActor) return;
   const ag = targetActor.system.characteristics?.ag?.value || 0;
+  const title = canIgnite ? '🔥 Dodge Flame' : 'Dodge Web';
 
   const dodgeContent = `
-    <div style="margin-bottom: 8px;"><strong>🔥 Dodge Flame: ${targetName}</strong></div>
+    <div style="margin-bottom: 8px;"><strong>${title}: ${Sanitizer.escape(targetName)}</strong></div>
     <div class="form-group">
       <label>AG: ${ag}</label>
     </div>
@@ -344,14 +347,16 @@ export async function handleFlameDodgePrompt(data) {
   `;
 
   // GM sees dodge dialog
-  foundry.applications.api.DialogV2.wait({
-    window: { title: `🔥 Dodge Flame: ${targetName}` },
+  return foundry.applications.api.DialogV2.wait({
+    window: { title: `${title}: ${targetName}` },
     content: dodgeContent,
+    rejectClose: false,
     buttons: [
       {
         label: 'Roll Dodge', action: 'roll',
         callback: (event, button, dodgeDialog) =>
-          _handleFlameDodgeRoll(targetActor, targetName, ag, dodgeDialog, damageFormula, penetration, damageType, { toxicTest, devastatingRating })
+          _handleFlameDodgeRoll(targetActor, targetName, ag, dodgeDialog, damageFormula, penetration, damageType,
+            { toxicTest, devastatingRating, canIgnite, deadlySnare })
       },
       { label: 'Cancel', action: 'cancel' }
     ]
@@ -362,11 +367,12 @@ export async function handleFlameDodgePrompt(data) {
  * Handle flame dodge roll and subsequent damage/catch fire tests.
  * @private
  */
-async function _handleFlameDodgeRoll(targetActor, targetName, ag, dodgeDialog, damageFormula, penetration, damageType, { toxicTest, devastatingRating }) {
+async function _handleFlameDodgeRoll(targetActor, targetName, ag, dodgeDialog, damageFormula, penetration, damageType,
+  { toxicTest, devastatingRating, canIgnite, deadlySnare }) {
   const dodgeMod = parseInt(dodgeDialog.element.querySelector('#dodgeMod').value) || 0;
   const dodgeRoll = await new Roll('1d100').evaluate();
   const dodgeResult = FireHelper.resolveDodgeFlameTest(ag, dodgeRoll.total, dodgeMod);
-  const dodgeFlavor = FireHelper.buildDodgeFlameFlavor(targetName, ag, dodgeResult, dodgeMod);
+  const dodgeFlavor = FireHelper.buildDodgeFlameFlavor(Sanitizer.escape(targetName), ag, dodgeResult, dodgeMod, canIgnite);
   const cohesion = dodgeResult.success ? '' : DamageCard.devastatingCohesionNotice(targetActor, devastatingRating);
 
   await dodgeRoll.toMessage({
@@ -390,10 +396,25 @@ async function _handleFlameDodgeRoll(targetActor, targetName, ag, dodgeDialog, d
       ...(toxicTest && { toxicTest })
     });
 
+    if (deadlySnare) {
+      const repeatDamage = `${Sanitizer.escape(damageFormula)} ${Sanitizer.escape(damageType)}`;
+      await damageRoll.toMessage({
+        speaker: ChatMessage.getSpeaker({ actor: targetActor }),
+        flavor: `<p><strong>Deadly Snare — ${Sanitizer.escape(targetName)}</strong></p>
+          <p>GM: Roll an Agility Test for the target. On failure, it is immobilised and counts as Helpless.</p>
+          <p>On each trapped turn, the target may test Strength to break the strands or Agility to slip free.
+          If it is still trapped after the attempt or does not attempt to escape, apply ${repeatDamage}
+          damage again (Pen ${Sanitizer.escape(penetration)}, normal armour and Toughness). Escaping ends the effect.</p>`,
+        rollMode: game.settings.get('core', 'rollMode')
+      });
+    }
+
+    if (!canIgnite) return;
+
     // Catch Fire test
     const catchFireRoll = await new Roll('1d100').evaluate();
     const catchResult = FireHelper.resolveCatchFireTest(ag, catchFireRoll.total);
-    const catchFlavor = FireHelper.buildCatchFireFlavor(targetName, ag, catchResult);
+    const catchFlavor = FireHelper.buildCatchFireFlavor(Sanitizer.escape(targetName), ag, catchResult);
 
     if (!catchResult.success) {
       await targetActor.setCondition('on-fire', true);

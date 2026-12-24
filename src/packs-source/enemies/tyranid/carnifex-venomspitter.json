@@ -26,7 +26,7 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>The Venomspitter is a Carnifex variant optimised for long-range biological warfare. Equipped with twin heavy venom cannons, it saturates the battlefield with corrosive, toxic crystals that shatter on impact. Fat spores bloated with vile pathogens develop in its carapace, drifting toward the enemy and bursting in clouds of lethal virus.</p><p><strong>Spore Cysts:</strong> Fat spores bloated with vile pathogens develop in the creature's carapace before breaking free and floating away. On any turn the Carnifex can take a Challenging (+0) Toughness Test as a Free Action to create a Virus grenade (3d10 I; Pen 0; Blast (2), Toxic) that drifts 1d5 metres per turn towards the loudest noise in the vicinity (randomly if indeterminate). If the Toughness Test is failed, the Carnifex suffers 1d10 damage per degree of failure with no reduction for Toughness Bonus or armour.</p><p><strong>Traits:</strong> Brutal Charge, Dark Sight, Fear 3 (Horrifying), Improved Natural Weapons (Scything Talons), Multiple Arms, Natural Armour (10), Regeneration (5), Size (Massive), Spore Cysts, Sturdy, Unnatural Strength (×3), Unnatural Toughness (×2), Tyranid</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 370</p>",
+    "description": "<p>The Venomspitter is a Carnifex variant optimised for long-range biological warfare. Equipped with twin heavy venom cannons, it saturates the battlefield with corrosive, toxic crystals that shatter on impact. Fat spores bloated with vile pathogens develop in its carapace, drifting toward the enemy and bursting in clouds of lethal virus.</p><p><strong>Spore Cysts:</strong> Fat spores bloated with vile pathogens develop in the creature's carapace before breaking free and floating away. On any turn the Carnifex can take a Challenging (+0) Toughness Test as a Free Action to create a Virus grenade (3d10 I; Pen 0; Blast (2), Toxic) that drifts 1d5 metres per turn towards the loudest noise in the vicinity (randomly if indeterminate). If the Toughness Test is failed, the Carnifex suffers 1d10 damage per degree of failure with no reduction for Toughness Bonus or armour.</p><p><strong>Traits:</strong> Brutal Charge, Dark Sight, Fear 3 (Horrifying), Improved Natural Weapons (Scything Talons), Multiple Arms, Natural Armour (10), Regeneration (5), Size (Massive), Spore Cysts, Sturdy, Unnatural Strength (×3), Unnatural Toughness (×2), Tyranid</p><p><strong>Toughness Bonus:</strong> The printed profile gives Toughness 65, Unnatural Toughness (×2), and TB 18. Use TB 12, calculated from the printed Toughness and multiplier.</p><p><strong>Weapon Profile:</strong> Use two distinct Heavy Venom Cannons with Blast (6), as listed for the Venomspitter on p. 32. The generic Living Errata table (PDF p. 12) gives Blast (5).</p><p><strong>Source:</strong> Mark of the Xenos, pp. 31–32</p>",
     "classification": "xenos"
   },
   "items": [
@@ -457,6 +457,7 @@
     },
     {
       "_id": "eityranid0700026",
+      "_sourceId": "tyranid000000007",
       "name": "Heavy Venom Cannon",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-venom-cannon.webp",
@@ -482,6 +483,7 @@
     },
     {
       "_id": "eityranid0700027",
+      "_sourceId": "tyranid000000007",
       "name": "Heavy Venom Cannon",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-venom-cannon.webp",

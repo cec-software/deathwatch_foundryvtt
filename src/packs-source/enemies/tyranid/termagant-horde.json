@@ -27,7 +27,7 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>A chittering swarm of Termagants, the most numerous of Tyranid bioforms. Each creature carries a living Fleshborer weapon that fires borer beetles at the enemy. While individually fragile, their overwhelming numbers and ranged firepower make them deadly.</p><p><strong>Magnitude:</strong> 30</p><p><strong>Traits:</strong> Tyranid, Natural Armour (3), Improved Natural Weapons (Teeth and Claws), Instinctive Behaviour (Lurk), Dark Sight</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 369</p>",
+    "description": "<p>A chittering swarm of Termagants, the most numerous of Tyranid bioforms. Each creature carries a living Fleshborer weapon that fires borer beetles at the enemy. While individually fragile, their overwhelming numbers and ranged firepower make them deadly.</p><p><strong>Magnitude:</strong> 30</p><p><strong>Traits:</strong> Tyranid, Natural Armour (3), Improved Natural Weapons (Teeth and Claws), Instinctive Behaviour (Lurk), Dark Sight</p><p><strong>Fleshborer Profile:</strong> This profile uses 1d10+5 R for the Fleshborer. The generic Living Errata weapon table (PDF p. 12) gives 1d10+9 R.</p><p><strong>Optional Biomorph and Loadout:</strong> The GM may add Toxic (1d10) to the natural attacks and Fleshborer. For a replacement ranged weapon, unequip the Fleshborer and equip either the Spike Rifle or the Strangleweb. Keep the other replacement unequipped.</p><p><strong>Source:</strong> Deathwatch Core Rulebook, pp. 371–372. Spike Rifle and Strangleweb: Mark of the Xenos, pp. 28–29.</p>",
     "gearArmor": 0,
     "classification": "xenos"
   },
@@ -123,26 +123,14 @@
       }
     },
     {
-      "_id": "hityranid0200007",
-      "_sourceId": "trt000000000027",
-      "name": "Overwhelming (Horde)",
-      "type": "trait",
-      "img": "systems/deathwatch/icons/generic/traits.webp",
-      "system": {
-        "book": "Core Rulebook",
-        "page": "133",
-        "description": "<p>The creatures that make up the horde are capable of swarming over enemies and ripping them apart with a thousand cuts. The horde with this trait always rolls an extra 1d10 for damage caused by the horde in close combat as long as it has a magnitude equal to or greater than 20.</p>",
-        "modifiers": []
-      }
-    },
-    {
       "_id": "hityranid0200008",
+      "_sourceId": "tyranid000000005",
       "name": "Fleshborer",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-fleshborer.webp",
       "system": {
         "class": "Basic",
-        "dmg": "1d10+9",
+        "dmg": "1d10+5",
         "dmgType": "Rending",
         "penetration": "3",
         "range": "20",
@@ -166,7 +154,7 @@
       "img": "systems/deathwatch/icons/weapons/tyranid-scything-talons.webp",
       "system": {
         "class": "Melee",
-        "dmg": "1d10+3",
+        "dmg": "1d10",
         "dmgType": "Rending",
         "penetration": "3",
         "range": "",
@@ -181,7 +169,34 @@
       }
     },
     {
+      "_id": "hityranid0200011",
+      "_sourceId": "tyranid000000012",
+      "name": "Spike Rifle",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/tyranid-spike-rifle.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "28",
+        "class": "Basic",
+        "dmg": "1d10+4",
+        "dmgType": "Rending",
+        "penetration": "0",
+        "range": "80",
+        "rof": "S/-/-",
+        "clip": "—",
+        "reload": "—",
+        "equipped": false,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [{ "id": "living-ammunition" }],
+        "description": "<p>Essentially a long tube of muscle, the spike rifle fires a short harpoon-like bone into its targets over a considerable distance. Razor sharp and fired with great force, the spike is able to punch through light armour and even right through unarmoured targets. Once embedded in flesh it becomes very difficult to remove as it has tiny barbs which dig into the victim, holding it in place.</p><p>Spike Rifles are usually carried by Termagants (see Deathwatch page 371) and these creatures may replace their Fleshborer with a Spike Rifle should the GM choose.</p>",
+        "modifiers": []
+      }
+    },
+    {
       "_id": "hityranid0200010",
+      "_sourceId": "tyranid000000014",
       "name": "Strangleweb",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-strangleweb.webp",
@@ -202,7 +217,7 @@
           { "id": "living-ammunition" }
         ],
         "attachedUpgrades": [],
-        "description": "<p>A composite creature, like all Tyranid weapons, the Strangleweb fires a spray of sticky mucus at its target, enveloping them in strands of glistening web. Almost immediately the web begins to harden and those covered become enmeshed in a cocoon of constricting fibers which begins to crush them. Those that survive the crushing are left to the mercy of the swarm.</p><p>This weapon uses the Flame Quality rules but does not set anyone on fire.</p>",
+        "description": "<p>A composite creature, like all Tyranid weapons, the Strangleweb fires a spray of sticky mucus at its target, enveloping them in strands of glistening web. Almost immediately the web begins to harden and those covered become enmeshed in a cocoon of constricting fibers which begins to crush them. Those that survive the crushing are left to the mercy of the swarm.</p><p>This weapon uses the Flame Quality rules without a Catch Fire Test.</p><p>After a hit, the resolved card gives the GM the Deadly Snare procedure. The GM handles the Snare and escape tests and applies repeat damage on turns when the target remains trapped.</p>",
         "modifiers": []
       }
     }

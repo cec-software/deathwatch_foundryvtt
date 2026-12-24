@@ -4,8 +4,8 @@
   "type": "psychic-power",
   "img": "systems/deathwatch/icons/psychic-powers/tyranid.webp",
   "system": {
-    "book": "Mark of the Xenos",
-    "page": "30",
+    "book": "Deathwatch Core Rulebook",
+    "page": "370",
     "key": "the-horror",
     "range": "75 metres",
     "sustained": "No",

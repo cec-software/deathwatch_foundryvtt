@@ -61,6 +61,7 @@ export class FireHelper {
    * @param {number} ag - Agility value
    * @param {number} roll - d100 roll result
    * @param {number} [miscMod=0] - Misc modifier from GM
+   * @param {boolean} [canIgnite=true] - Whether this is an ordinary flame hit
    * @returns {{ targetNumber: number, success: boolean }}
    */
   static resolveExtinguishTest(ag, roll, miscMod = 0) {
@@ -98,15 +99,17 @@ export class FireHelper {
    * @param {number} [miscMod=0] - Misc modifier
    * @returns {string} HTML flavor
    */
-  static buildDodgeFlameFlavor(name, ag, result, miscMod = 0) {
-    let flavor = `<strong>\uD83D\uDD25 Dodge Flame \u2014 ${name}</strong><br>`;
+  static buildDodgeFlameFlavor(name, ag, result, miscMod = 0, canIgnite = true) {
+    const title = canIgnite ? '\uD83D\uDD25 Dodge Flame' : 'Dodge Web';
+    const hazard = canIgnite ? 'flames' : 'web';
+    let flavor = `<strong>${title} \u2014 ${name}</strong><br>`;
     flavor += `Target: ${result.targetNumber} (AG ${ag}`;
     if (miscMod !== 0) flavor += ` ${miscMod >= 0 ? '+' : ''}${miscMod} Misc`;
     flavor += `)<br>`;
     if (result.success) {
-      flavor += '<strong style="color: green;">SUCCESS \u2014 Dodged the flames!</strong>';
+      flavor += `<strong style="color: green;">SUCCESS \u2014 Dodged the ${hazard}!</strong>`;
     } else {
-      flavor += '<strong style="color: red;">FAILED \u2014 Hit by flames!</strong>';
+      flavor += `<strong style="color: red;">FAILED \u2014 Hit by ${canIgnite ? 'flames' : 'the web'}!</strong>`;
     }
     return flavor;
   }

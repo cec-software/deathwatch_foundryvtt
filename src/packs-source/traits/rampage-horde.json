@@ -1,0 +1,13 @@
+{
+  "_id": "trt000000000072",
+  "name": "Rampage (Horde)",
+  "type": "trait",
+  "img": "systems/deathwatch/icons/generic/traits.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "135",
+    "description": "<p>After each original melee attack that hits, the GM may roll a follow-up melee attack against the same target at −10. On another hit, repeat at −20, then −30, increasing the penalty by 10 each time until an attack misses or the GM stops. A hit can trigger a follow-up even if it deals no damage. Start a separate sequence for each original attack, including attacks from paired weapons, Swift Attack, and Lightning Attack.</p>",
+    "modifiers": [],
+    "key": "rampage-horde"
+  }
+}

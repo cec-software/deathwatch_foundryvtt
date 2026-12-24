@@ -26,7 +26,7 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>The Thornback is a Carnifex variant optimised for ranged bio-warfare. Where the standard Carnifex relies on massive scything talons, the Thornback is equipped with twin devourers and a stranglethorn cannon, allowing it to saturate entire areas with living ammunition. Its body exudes a potent toxin that poisons anything that comes into contact with it.</p><p><strong>Traits:</strong> Brutal Charge, Dark Sight, Fear 3 (Horrifying), Improved Natural Weapons (Scything Talons), Multiple Arms, Natural Armour (10), Regeneration (5), Size (Massive), Sturdy, Toxic (1d10), Unnatural Strength (×3), Unnatural Toughness (×2), Tyranid</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 370</p>",
+    "description": "<p>The Thornback is a Carnifex variant optimised for ranged bio-warfare. Where the standard Carnifex relies on massive scything talons, the Thornback is equipped with twin devourers and a stranglethorn cannon, allowing it to saturate entire areas with living ammunition. Its body exudes a potent toxin that poisons anything that comes into contact with it.</p><p><strong>Traits:</strong> Brutal Charge, Dark Sight, Fear 3 (Horrifying), Improved Natural Weapons (Scything Talons), Multiple Arms, Natural Armour (10), Regeneration (5), Size (Massive), Sturdy, Toxic (1d10), Unnatural Strength (×3), Unnatural Toughness (×2), Tyranid</p><p><strong>Toughness Bonus:</strong> The printed profile gives Toughness 65, Unnatural Toughness (×2), and TB 18. Use TB 12, calculated from the printed Toughness and multiplier.</p><p><strong>Weapon Profile:</strong> This profile uses the Devourer at 1d10+6 R and –/–/6. The generic Living Errata table (PDF p. 12) gives 1d10+9 R.</p><p><strong>Source:</strong> Mark of the Xenos, pp. 31–32</p>",
     "classification": "xenos"
   },
   "items": [
@@ -442,6 +442,7 @@
     },
     {
       "_id": "eityranid0600025",
+      "_sourceId": "tyranid000000004",
       "name": "Devourer",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-devourer.webp",
@@ -469,6 +470,7 @@
     },
     {
       "_id": "eityranid0600026",
+      "_sourceId": "tyranid000000002",
       "name": "Stranglethorn Cannon",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-stranglethorn-cannon.webp",

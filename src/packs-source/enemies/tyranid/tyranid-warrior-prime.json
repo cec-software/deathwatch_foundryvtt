@@ -25,7 +25,7 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>Tyranid Warrior Primes are an evolution of the Tyranid Warrior genus with elevated intelligence and a stronger link to the Hive Mind. In function, they take on the role of commanders and captains within the swarm, overseeing sections of the battlefield and directing strike forces of warriors. When close to a more powerful synapse creature they will defer their control, acting as lieutenants and sergeants, often personally leading broods.</p><p><strong>Alpha Warrior:</strong> When in the presence of other Tyranid Warriors, a Tyranid Warrior Prime may enhance their coordination in battle and make them even more efficient killers, granting them a +10 on all melee attack rolls and an extra Reaction each turn. This ability works automatically and affects all Tyranid Warriors within synapse range of the Tyranid Warrior Prime (Willpower Bonus × 10m = 50m).</p><p><strong>Tyranid Psyker (Optional):</strong> Tyranid Warrior Primes sometimes exhibit psychic powers if their link to the Hive Mind is strong enough. A GM can give a Tyranid Warrior Prime a Psy Rating of 3 and access to up to three Tyranid Psychic Powers.</p><p><strong>Source:</strong> Mark of the Xenos, p. 46</p>",
+    "description": "<p>Tyranid Warrior Primes are an evolution of the Tyranid Warrior genus with elevated intelligence and a stronger link to the Hive Mind. In function, they take on the role of commanders and captains within the swarm, overseeing sections of the battlefield and directing strike forces of warriors. When close to a more powerful synapse creature they will defer their control, acting as lieutenants and sergeants, often personally leading broods.</p><p><strong>Alpha Warrior:</strong> When in the presence of other Tyranid Warriors, a Tyranid Warrior Prime may enhance their coordination in battle and make them even more efficient killers, granting them a +10 on all melee attack rolls and an extra Reaction each turn. This ability works automatically and affects all Tyranid Warriors within synapse range of the Tyranid Warrior Prime (Willpower Bonus × 10m = 50m).</p><p><strong>Tyranid Psyker (Optional):</strong> Tyranid Warrior Primes sometimes exhibit psychic powers if their link to the Hive Mind is strong enough. A GM can give a Tyranid Warrior Prime a Psy Rating of 3 and access to up to three Tyranid Psychic Powers.</p><p><strong>Optional Biomorphs:</strong> The GM may choose Adrenal Glands (Furious Assault), Toxin Sacs (Toxic (1d10) on melee and ranged attacks), or Regeneration (2).</p><p><strong>Loadout:</strong> For an alternate melee set, unequip the Scything Talons and equip either Rending Claws, both Boneswords, or one Bonesword and the Lashwhip. To replace the Devourer, unequip it and equip either the Deathspitter or Spinefists.</p><p><strong>Weapon Profiles:</strong> This profile uses the Devourer at 1d10+6 R and –/–/6. The generic Living Errata table (PDF p. 12) gives 1d10+9 R. This profile uses 1d10+6 E for the Deathspitter. The generic Living Errata table (PDF p. 12) gives 1d10+12 E. The Prime’s Spinefists use the profile’s 20 m range, S/2/–, 1d10+12 R, and Pen 2.</p><p><strong>Source:</strong> Mark of the Xenos, pp. 47–48</p>",
     "classification": "xenos"
   },
   "items": [
@@ -321,6 +321,29 @@
     },
     {
       "_id": "eityranid1900017",
+      "_sourceId": "tyranid000000008",
+      "name": "Bonesword",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/tyranid-bonesword.webp",
+      "system": {
+        "class": "Melee",
+        "dmg": "1d10+2",
+        "dmgType": "Rending",
+        "penetration": "6",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": false,
+        "attachedQualities": [{ "id": "drain-life" }],
+        "attachedUpgrades": [],
+        "description": "<p>A psychically-charged blade of living bone that drains the life force of those it strikes.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid1900022",
+      "_sourceId": "tyranid000000008",
       "name": "Bonesword",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-bonesword.webp",

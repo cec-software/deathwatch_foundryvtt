@@ -26,7 +26,7 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>The Carnifex is a living engine of destruction, a monstrous creature of immense size and power. Standing taller than a Dreadnought, the Carnifex is one of the most feared Tyranid bioforms on the battlefield. Its massive scything talons can slice through ceramite armour with ease, and its bio-plasma attack can melt through fortifications. Carnifexes are often found at the forefront of Tyranid assaults, smashing through defensive lines and crushing all resistance.</p><p><strong>Traits:</strong> Brutal Charge, Dark Sight, Fear 3 (Horrifying), Improved Natural Weapons (Scything Talons), Multiple Arms, Natural Armour (10), Regeneration (5), Size (Massive), Sturdy, Unnatural Strength (×3), Unnatural Toughness (×2), Tyranid</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 370</p>",
+    "description": "<p>The Carnifex is a living engine of destruction, a monstrous creature of immense size and power. Standing taller than a Dreadnought, the Carnifex is one of the most feared Tyranid bioforms on the battlefield. Its massive scything talons can slice through ceramite armour with ease, and its bio-plasma attack can melt through fortifications. Carnifexes are often found at the forefront of Tyranid assaults, smashing through defensive lines and crushing all resistance.</p><p><strong>Traits:</strong> Brutal Charge, Dark Sight, Fear 3 (Horrifying), Improved Natural Weapons (Scything Talons), Multiple Arms, Natural Armour (10), Regeneration (5), Size (Massive), Sturdy, Unnatural Strength (×3), Unnatural Toughness (×2), Tyranid</p><p><strong>Toughness Bonus:</strong> The printed profile gives Toughness 65, Unnatural Toughness (×2), and TB 18. Use TB 12, calculated from the printed Toughness and multiplier.</p><p><strong>Optional Loadout:</strong> The GM may exchange Swift Attack for a ranged Tyranid weapon. Remove Swift Attack and add the chosen weapon from the Weapons compendium.</p><p><strong>Source:</strong> Mark of the Xenos, pp. 31–32</p>",
     "classification": "xenos"
   },
   "items": [
@@ -445,6 +445,7 @@
     },
     {
       "_id": "eityranid0500025",
+      "_sourceId": "tyranid000000010",
       "name": "Scything Talons",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-scything-talons.webp",
@@ -484,7 +485,7 @@
           { "id": "living-ammunition" }
         ],
         "attachedUpgrades": [],
-        "description": "<p>A superheated ball of plasma generated within the Carnifex's body and expelled at devastating force. The bio-plasma detonates on impact, engulfing the target area in white-hot energy.</p>",
+        "description": "<p>A superheated ball of plasma generated within the Carnifex's body and expelled at devastating force. The bio-plasma detonates on impact, engulfing the target area in white-hot energy.</p><p>Use the printed 30 m, 3d10+10 E, Pen 9, and Blast (5). The Carnifex weapon row omits Living Ammunition. Foundry includes it to apply the Core Rulebook’s general rule for ranged Tyranid weapons (p. 373).</p>",
         "modifiers": []
       }
     }

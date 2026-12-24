@@ -27,7 +27,7 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>Hormagaunts are fast-moving Tyranid assault organisms. They bound forward on powerful legs, leaping over obstacles to close with the enemy and tear them apart with their scything talons. They are among the most numerous of Tyranid bioforms and are often the first wave of a Tyranid assault.</p><p><strong>Traits:</strong> Tyranid, Natural Armour (2), Natural Weapons, Instinctive Behaviour (Feed), Unnatural Speed</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 369</p>",
+    "description": "<p>Hormagaunts are fast-moving Tyranid assault organisms. They bound forward on powerful legs, leaping over obstacles to close with the enemy and tear them apart with their scything talons. They are among the most numerous of Tyranid bioforms and are often the first wave of a Tyranid assault.</p><p><strong>Traits:</strong> Tyranid, Natural Armour (3), Improved Natural Weapons (Scything Talons), Instinctive Behaviour (Feed), Unnatural Speed</p><p><strong>Optional Biomorph:</strong> The GM may give the Hormagaunt Toxic (1d10) on its natural attacks.</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 371</p>",
     "classification": "xenos"
   },
   "items": [
@@ -174,12 +174,13 @@
     },
     {
       "_id": "eityranid0100010",
+      "_sourceId": "tyranid000000010",
       "name": "Scything Talons",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-scything-talons.webp",
       "system": {
         "class": "Melee",
-        "dmg": "1d10+3",
+        "dmg": "1d10+2",
         "dmgType": "Rending",
         "penetration": "3",
         "range": "",

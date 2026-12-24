@@ -347,6 +347,17 @@ Keep any documents you wish to retain outside the generated scene. Reset and Rem
 4. Move one of the Orks, apply a condition, and start a test encounter. Run **Reset** and check the original positions, clear conditions, full fuel, and empty encounter state. Run **Remove** and confirm only the generated scenario is gone.
 5. If a player role can execute script macros in the test world, confirm the macro rejects that role before offering any setup action.
 
+### Strangleweb and Deadly Snare
+
+Choose **Load**, then **Run Checks** as the active GM with the scene open. The check fires the Termagant's Strangleweb and the Marine's Astartes Flamer through the normal weapon attack route and feeds their saved chat cards into **Flame Attack**. It verifies the individual Deadly Snare prompt and skipped ignition, the Horde's Devastating (1) loss for each hit, and normal flamer ignition. The outside-cone control stays untouched. Choose **Reset** before repeating.
+
+For the visual and GM checks, start from a fresh scenario.
+
+1. Control the Termagant and target **Web Target** to its east. Run **Flamer Template** from the Macros compendium with a range of 30 m. The individual and Horde should be inside the 30° cone, with **Outside the Cone** clearly beyond it.
+2. Attack from the Termagant's sheet, select the individual and Horde tokens, and apply the Strangleweb card with **Flame Attack**. Resolve the individual dodge at its default Agility 0 so it fails. Check the `1d10` Impact damage and Deadly Snare instructions. The Horde should lose Magnitude through Devastating (1). Check that the chat has no Catch Fire test for either hit.
+3. Resolve the printed **Deadly Snare** instructions as GM. Use a failed initial Agility result and track the immobilised, Helpless target. On a trapped turn, use a failed Strength or Agility escape result and apply `1d10` Impact, Pen 0, with normal armour and Toughness. Use a successful escape result on a later turn and end the effect. Check that turn changes alone apply no repeat damage.
+4. Fire the Marine's Flamer at **Flamer Target** and apply that card. The target's Agility 0 makes both tests fail, so it gains **On Fire**. To check a successful Catch Fire test, raise its Agility to 100 and use a dodge modifier of −100. Clear its existing condition before that check.
+
 ### Righteous Fury
 
 Select **Righteous Fury**, choose **Load**, then choose **Run Checks** as the active GM. The scenario uses a player character as the attacker. If you already loaded an earlier version with an NPC attacker, choose **Reset** to replace it. A scripted five-hit burst uses the production weapon damage workflow. The check expects one private card with five damage actions, totals of 37, 15, 22, 28, and 14, and eleven saved rolls. It attempts to apply the first hit concurrently and again after completion, then checks that the target took exactly 37 wounds and the row reads **Applied**.

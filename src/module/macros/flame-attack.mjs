@@ -16,12 +16,14 @@ export function getRecentFlamerDamageRolls() {
         const message = messages[i];
         const attack = message.getFlag?.('deathwatch', 'flameAttack');
         if (attack) {
-            const { penetration, damageType, range, toxicTest, devastatingRating } = attack.damageProfile;
+            const { penetration, damageType, range, toxicTest, devastatingRating, canIgnite, deadlySnare, formula } = attack.damageProfile;
             results.push({
-                damage: String(attack.damage), pen: penetration, damageType, range,
+                damage: formula ?? String(attack.damage), pen: penetration, damageType, range,
                 attackerName: game.actors.get(attack.actorId)?.name || 'Unknown',
                 ...(toxicTest && { toxicTest }),
-                ...(devastatingRating > 0 && { devastatingRating })
+                ...(devastatingRating > 0 && { devastatingRating }),
+                ...(canIgnite === false && { canIgnite }),
+                ...(deadlySnare && { deadlySnare })
             });
             continue;
         }
@@ -147,9 +149,7 @@ async function handleIndividualFlameAttack(targetActor, targetName, damageFormul
 }
 
 /**
- * GM macro for flame weapon attacks. Opens a dialog for damage/pen,
- * GM targets a token and clicks Burn. Applies damage, rolls catch fire
- * Agility test, and applies On Fire status if failed.
+ * GM macro for applying flame or web damage to selected tokens.
  * @param {Item} [weapon=null] - Optional weapon item to pre-fill dialog values
  */
 export async function flameAttack(weapon = null) {
@@ -163,6 +163,7 @@ export async function flameAttack(weapon = null) {
     let defaultRange = 20;
     let toxicTest = null;
     let devastatingRating = 0;
+    let flameEffects = {};
 
     if (weapon) {
         // Weapon takes priority
@@ -172,6 +173,7 @@ export async function flameAttack(weapon = null) {
         defaultRange = parseInt(weapon.system.effectiveRange || weapon.system.range) || 20;
         toxicTest = await WeaponQualityHelper.getToxicTest(weapon);
         devastatingRating = await CombatHelper.getDevastatingRating(weapon, weapon.actor);
+        flameEffects = CombatHelper.getFlameHitEffects(weapon);
     } else if (recentRolls.length > 0) {
         // Use most recent roll as default
         const mostRecent = recentRolls[0];
@@ -181,6 +183,7 @@ export async function flameAttack(weapon = null) {
         defaultRange = mostRecent.range || defaultRange;
         toxicTest = mostRecent.toxicTest;
         devastatingRating = mostRecent.devastatingRating;
+        flameEffects = { canIgnite: mostRecent.canIgnite, deadlySnare: mostRecent.deadlySnare };
     }
 
     // Build dropdown options
@@ -214,9 +217,10 @@ ${dropdownOptions}        </select>
       </div>
     `;
 
-    foundry.applications.api.DialogV2.wait({
+    return foundry.applications.api.DialogV2.wait({
         window: { title: '🔥 Flame Attack' },
         content,
+        rejectClose: false,
         render: (event, dialog) => {
             // Add change listener to dropdown
             const el = dialog.element;
@@ -237,6 +241,7 @@ ${dropdownOptions}        </select>
                     rangeInput.value = '20';
                     toxicTest = null;
                     devastatingRating = 0;
+                    flameEffects = {};
                 } else {
                     // Populate from selected roll
                     const roll = recentRolls[parseInt(selectedIndex)];
@@ -246,6 +251,7 @@ ${dropdownOptions}        </select>
                     rangeInput.value = roll.range || 20;
                     toxicTest = roll.toxicTest;
                     devastatingRating = roll.devastatingRating;
+                    flameEffects = { canIgnite: roll.canIgnite, deadlySnare: roll.deadlySnare };
                 }
             });
         },
@@ -290,6 +296,7 @@ ${dropdownOptions}        </select>
                             await handleHordeFlameAttack(targetActor, targetName, weaponRange, damageFormula, penetration, damageType, targetToken, devastatingRating);
                         } else {
                             await handleIndividualFlameAttack(targetActor, targetName, damageFormula, penetration, damageType, sourceToken, targetToken, {
+                                ...flameEffects,
                                 ...(toxicTest && { toxicTest }),
                                 ...(devastatingRating > 0 && { devastatingRating })
                             });
