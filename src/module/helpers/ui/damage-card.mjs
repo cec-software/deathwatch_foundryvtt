@@ -116,6 +116,7 @@ export class DamageCard {
         return result.active ? face : `${face} dropped`;
       }).join(', ')})`).join(', ');
       const cover = options.coverArmorPoints ? ` · Cover ${options.coverArmorPoints} AP` : '';
+      const armor = options.ignoreArmor ? 'Ignores armour' : `Pen ${options.penetration}${cover}`;
       const base = `${Sanitizer.escape(formula)}${baseDice ? ` [${baseDice}]` : ''} = ${baseDamage}`;
       let confirmation = '';
       if (fury) {
@@ -124,17 +125,17 @@ export class DamageCard {
         if (fury.defender) confirmation += ` · Defender ${fury.defender.value} vs ${fury.defender.target}`;
         if (fury.bonusDice.length) confirmation += ` · Bonus dice ${fury.bonusDice.join(', ')}`;
       }
-      return `<li><strong>${Sanitizer.escape(options.location)}</strong> · ${base}<br>Pen ${options.penetration} · ${Sanitizer.escape(options.damageType)}${cover}${confirmation ? `<br>${confirmation}` : ''}</li>`;
+      return `<li><strong>${Sanitizer.escape(options.location)}</strong> · ${base}<br>${armor} · ${Sanitizer.escape(options.damageType)}${confirmation ? `<br>${confirmation}` : ''}</li>`;
     }).join('');
 
     return `<div class="dw-damage-card"><strong>${Sanitizer.escape(title)} · ${count} hit${count === 1 ? '' : 's'}</strong>${intro}
       <ol>${rows}</ol><details><summary>Roll details</summary><ol>${details}</ol></details></div>`;
   }
 
-  static async publish(actor, name, targetToken, tokenInfo, hits, visibility, { intro = '', rolls = [], psychicDamageTest } = {}) {
+  static async publish(actor, name, targetToken, tokenInfo, hits, visibility, { intro = '', rolls = [], psychicDamageTest, deferHorde = false } = {}) {
     const target = targetToken?.actor;
     const title = [name, target?.name].filter(Boolean).join(' · ');
-    if (target?.type === 'horde' && hits.length) {
+    if (target?.type === 'horde' && hits.length && !deferHorde) {
       const batch = hits.map(({ options, ...breakdown }) => ({
         ...options,
         breakdown: { ...breakdown, rolls: breakdown.rolls.map(roll => JSON.stringify(roll)) }

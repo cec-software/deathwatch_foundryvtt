@@ -240,10 +240,12 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
       isMeltaRange = false, charDamageEffect = null, forceWeaponData = null, tokenInfo = null,
       ignoresNaturalArmour = false, ignoresArmourAndToughness = false, criticalDamageBonus = 0 } = options;
 
-    const coverArmorPoints = ignoresArmourAndToughness ? 0 : Validation.requireNonNegativeInt(options.coverArmorPoints ?? 0, "Cover AP");
+    const ignoreArmor = options.ignoreArmor === true;
+    const coverArmorPoints = ignoreArmor || ignoresArmourAndToughness
+      ? 0 : Validation.requireNonNegativeInt(options.coverArmorPoints ?? 0, "Cover AP");
     const defenses = this.getDefenses(location);
     let effectiveArmorValue = defenses.armorValue;
-    if (ignoresArmourAndToughness) effectiveArmorValue = 0;
+    if (ignoreArmor || ignoresArmourAndToughness) effectiveArmorValue = 0;
     else if (ignoresNaturalArmour) effectiveArmorValue = Math.max(0, effectiveArmorValue - defenses.naturalArmorValue);
     const damageResult = CombatDialogHelper.calculateDamageResult({
       damage, penetration, felling, isPrimitive, isRazorSharp, degreesOfSuccess,
@@ -286,7 +288,7 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
         ? `<button class="drain-life-test-btn" data-attacker-id="${attackerActor.id}" data-target-id="${actor.id}">Drain Life: Opposed Willpower Test</button>`
         : '';
       const message = CombatDialogHelper.buildDamageMessage(
-        actor.name, woundsTaken, location, damage, defenses.armorValue, penetration,
+        actor.name, woundsTaken, location, damage, ignoreArmor ? 0 : defenses.armorValue, penetration,
         damageResult.effectiveArmor, damageResult.effectiveTB, isCritical, criticalDamage, actor.id,
         damageType, isShocking, isToxic, drainLifeMessage, charDamageEffect, forceWeaponData, tokenInfo, attackBonus, coverArmorPoints, reduction,
         toxicTest ?? (isToxic ? { damageFormula: toxicDamageFormula } : null)
@@ -320,7 +322,7 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
         FoundryAdapter.showNotification('info', `${safeActorName}'s armor absorbs all damage!`);
       }
       const message = CombatDialogHelper.buildArmorAbsorbMessage(
-        actor.name, location, damage, defenses.armorValue, penetration, damageResult.effectiveTB, coverArmorPoints
+        actor.name, location, damage, ignoreArmor ? 0 : defenses.armorValue, penetration, damageResult.effectiveTB, coverArmorPoints
       );
       const messageData = {
         content: message + fatigueMessage,

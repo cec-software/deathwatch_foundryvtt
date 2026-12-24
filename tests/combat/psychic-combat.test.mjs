@@ -3,6 +3,174 @@ import { jest } from '@jest/globals';
 import { PsychicCombatHelper } from '../../src/module/helpers/combat/psychic-combat.mjs';
 import { POWER_LEVELS } from "../../src/module/helpers/constants/index.mjs";
 import { FoundryAdapter } from '../../src/module/helpers/foundry-adapter.mjs';
+import { DamageCard } from '../../src/module/helpers/ui/damage-card.mjs';
+import { CohesionHelper } from '../../src/module/helpers/cohesion.mjs';
+
+describe('Core Hive Tyrant powers', () => {
+  const source = JSON.parse(readFileSync('src/packs-source/enemies/tyranid/hive-tyrant.json', 'utf8'));
+  let tyrant, secondTyrant, originalCombat, originalTokens, dialog, post, roll;
+
+  function token(id, distance, actor = { items: [] }) {
+    actor.id ??= id;
+    return { id, name: id, actor, center: { x: distance }, document: { id, parent: { id: 'scene' } } };
+  }
+
+  function caster(id) {
+    const flags = {};
+    const actor = {
+      id, uuid: `Actor.${id}`, type: 'enemy', items: source.items,
+      _stats: { compendiumSource: `Compendium.deathwatch.enemies.Actor.${source._id}` },
+      system: { characteristics: { wil: { value: 70 } }, psyRating: { value: 4 } },
+      getFlag: (_scope, key) => flags[key],
+      setFlag: async (_scope, key, value) => { flags[key] = value; }
+    };
+    actor.token = { object: token(id, 0, actor) };
+    return actor;
+  }
+
+  function power(key) {
+    return source.items.find(item => item.system.key === key);
+  }
+
+  function choose(action, values = []) {
+    dialog.mockImplementationOnce(async ({ buttons }) => {
+      const button = buttons.find(button => button.action === action);
+      return button?.callback?.(null, null, {
+        element: {
+          querySelector: () => ({ value: values[0] }),
+          querySelectorAll: () => values.map(value => ({ value }))
+        }
+      }) ?? action;
+    });
+  }
+
+  beforeEach(() => {
+    originalCombat = game.combat;
+    originalTokens = canvas.tokens.placeables;
+    tyrant = caster('tyrant');
+    secondTyrant = caster('another-tyrant');
+    secondTyrant._stats = {};
+    secondTyrant.flags = source.flags;
+    game.combat = { id: 'combat', started: true, round: 1, turn: 0, combatant: { actor: tyrant } };
+    canvas.tokens.placeables = [tyrant.token.object];
+    jest.spyOn(canvas.grid, 'measurePath').mockImplementation(([from, to]) => ({ distance: Math.abs(from.x - to.x) }));
+    dialog = jest.spyOn(foundry.applications.api.DialogV2, 'wait').mockClear();
+    post = jest.spyOn(DamageCard, 'post').mockResolvedValue({});
+    roll = jest.spyOn(FoundryAdapter, 'evaluateRoll').mockImplementation(async formula => ({ formula, total: 14, dice: [] }));
+  });
+
+  afterEach(() => {
+    game.combat = originalCombat;
+    canvas.tokens.placeables = originalTokens;
+    jest.restoreAllMocks();
+  });
+
+  test('cancelling leaves the turn available and each Tyrant gets its own automatic cast', async () => {
+    const backlash = jest.spyOn(PsychicCombatHelper, 'handlePhenomenaAndFatigue');
+    choose('cancel');
+    await PsychicCombatHelper.focusPowerDialog(tyrant, power('the-horror'));
+    expect(post).not.toHaveBeenCalled();
+
+    choose('cast');
+    await PsychicCombatHelper.focusPowerDialog(tyrant, power('the-horror'));
+    await PsychicCombatHelper.focusPowerDialog(tyrant, power('psychic-scream'));
+    expect(post).toHaveBeenCalledTimes(1);
+    expect(dialog).toHaveBeenCalledTimes(2);
+    expect(roll).not.toHaveBeenCalled();
+    expect(backlash).not.toHaveBeenCalled();
+
+    game.combat.turn = 1;
+    game.combat.combatant = { actor: secondTyrant };
+    choose('cast');
+    await PsychicCombatHelper.focusPowerDialog(secondTyrant, power('the-horror'));
+    expect(post).toHaveBeenCalledTimes(2);
+
+    game.combat.round = 2;
+    game.combat.turn = 0;
+    game.combat.combatant = { actor: tyrant };
+    choose('cast');
+    await PsychicCombatHelper.focusPowerDialog(tyrant, power('the-horror'));
+    expect(post).toHaveBeenCalledTimes(3);
+  });
+
+  test('Scream previews eligible targets and records one armour-bypassing head hit for each', async () => {
+    canvas.tokens.placeables.push(
+      token('at-boundary', 20),
+      token('horde', 15, { type: 'horde', items: [] }),
+      token('out-of-range', 21),
+      token('machine', 10, { items: [{ type: 'trait', name: 'Machine (5)' }] }),
+      token('daemon', 10, { items: [{ type: 'trait', name: 'Daemonic' }] })
+    );
+    choose('cast', ['at-boundary', 'horde']);
+    await PsychicCombatHelper.focusPowerDialog(tyrant, power('psychic-scream'));
+
+    const { content } = dialog.mock.calls[0][0];
+    expect(content).toContain('at-boundary');
+    expect(content).not.toMatch(/out-of-range|machine|daemon/i);
+    expect(roll.mock.calls).toEqual([['1d10+8'], ['1d10+8']]);
+    expect(post).toHaveBeenCalledTimes(2);
+    expect(post.mock.calls[0][0]).toMatchObject({
+      flags: { deathwatch: { damageCard: {
+        targetId: 'at-boundary',
+        hits: [{ location: 'Head', damage: 14, damageType: 'Impact', ignoreArmor: true }]
+      } } }
+    });
+    expect(post.mock.calls[0][0].content).toMatch(/Shocking.*Toughness.*30.*1d5 rounds/);
+    expect(post.mock.calls[1][0].flags.deathwatch.damageCard.targetId).toBe('horde');
+  });
+
+  test('an ordinary Tyranid using the same power retains the Focus Power dialog', async () => {
+    const ordinary = { ...tyrant, _stats: {}, id: 'ordinary-tyranid', uuid: 'Actor.ordinary-tyranid' };
+    choose('cancel');
+    await PsychicCombatHelper.focusPowerDialog(ordinary, power('psychic-scream'));
+    expect(dialog.mock.calls[0][0].content).toContain('powerLevel');
+    expect(post).not.toHaveBeenCalled();
+  });
+
+  test('the Core Tyrant uses the standard Focus Power dialog for an unlinked power with the same name', async () => {
+    const original = power('psychic-scream');
+    const unlinked = { name: original.name, type: original.type, system: original.system };
+    choose('cancel');
+    await PsychicCombatHelper.focusPowerDialog(tyrant, unlinked);
+    expect(dialog.mock.calls[0][0].content).toContain('powerLevel');
+    expect(post).not.toHaveBeenCalled();
+  });
+
+  test('Catalyst lets the GM select a single in-range Tyranid Horde without a turn lock outside combat', async () => {
+    game.combat = null;
+    canvas.tokens.placeables.push(
+      token('qualifying-horde', 75, { type: 'horde', items: [{ type: 'trait', name: 'Tyranid' }] }),
+      token('far-horde', 76, { type: 'horde', items: [{ type: 'trait', name: 'Tyranid' }] }),
+      token('other-horde', 10, { type: 'horde', items: [] })
+    );
+    for (let i = 0; i < 2; i++) {
+      choose('cast', ['qualifying-horde']);
+      await PsychicCombatHelper.focusPowerDialog(tyrant, power('catalyst'));
+    }
+    const { content } = dialog.mock.calls[0][0];
+    expect(content).toContain('qualifying-horde');
+    expect(content).not.toMatch(/far-horde|other-horde/);
+    expect(roll.mock.calls).toEqual([['1d10+10'], ['1d10+10']]);
+    expect(post.mock.calls[0][0].content).toMatch(/qualifying-horde.*14 Magnitude.*start/);
+    expect(post).toHaveBeenCalledTimes(2);
+  });
+
+  test('The Horror deducts one Cohesion per marked Kill-team failure and lists NPC panic', async () => {
+    canvas.tokens.placeables.push(
+      token('brother-one', 75, { type: 'character', items: [] }),
+      token('brother-two', 65, { type: 'character', items: [] }),
+      token('guardsman', 20, { type: 'npc', items: [] }),
+      token('gaunt', 10, { type: 'enemy', items: [{ type: 'trait', name: 'Tyranid' }] }),
+      token('marine-npc', 10, { type: 'enemy', items: [], _stats: { compendiumSource: 'Compendium.deathwatch.enemies.Actor.enmychaos0000002' } })
+    );
+    const applyCohesion = jest.spyOn(CohesionHelper, 'applyCohesionDamage').mockResolvedValue();
+    choose('cast', ['brother-one', 'brother-two', 'guardsman']);
+    await PsychicCombatHelper.focusPowerDialog(tyrant, power('the-horror'));
+    expect(dialog.mock.calls[0][0].content).not.toMatch(/gaunt|marine-npc/);
+    expect(applyCohesion).toHaveBeenCalledWith(2);
+    expect(post.mock.calls[0][0].content).toMatch(/guardsman.*flees in panic/);
+  });
+});
 
 describe('PsychicCombatHelper', () => {
   beforeEach(() => {
