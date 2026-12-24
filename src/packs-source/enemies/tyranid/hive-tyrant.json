@@ -8,7 +8,7 @@
       "ws": { "base": 78 },
       "bs": { "base": 33 },
       "str": { "base": 60 },
-      "tg": { "base": 53 },
+      "tg": { "base": 43 },
       "ag": { "base": 45 },
       "int": { "base": 45 },
       "per": { "base": 49 },
@@ -25,7 +25,7 @@
     "psyRating": { "value": 8, "base": 8 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>The Master of the battle-swarm, the Hive Tyrant is a massively built and powerful creature which serves in some part as a 'leader' of the Tyranid attack on the ground. Akin in power to a living tank, able to rip through armour plate like wet paper and wreak indiscriminate slaughter, they are also incredibly fast and lithe. Some may even possess wings and extreme biomorphic mutations, often taking the place of unwholesome weapons which may burn or strangle their victims at range. Each is also a powerful psychic node for the greater Tyranid Hive Mind, not merely providing the swarm with a strategic focus and overriding purpose, but also harnessing the Hive Mind's raw power offensively to drive fragile human minds insane with fear and burn out the brains of enemy psykers who would match their paltry powers against it.</p><p><strong>Death Shock:</strong> When a Hive Tyrant is slain, its death sends a shockwave through the Hive Mind. All Tyranid Creatures within synapse range (Willpower Bonus x 10 metres) that do not have the Fearless Talent or Synapse Creature Trait will automatically break and flee as quickly as they can (this effect overrides the effects of Instinctive Behaviour in this instance). Any Tyranid Creature with the Fearless or Synapse Creature Trait must pass a Challenging (+0) Willpower Test or be stunned for one round.</p><p><strong>Traits:</strong> Brutal Charge, Dark Sight, Fear 4 (Terrifying), Natural Armour (10), Multiple Arms, Unnatural Strength (x3), Unnatural Toughness (x3), Improved Natural Weapons (Scything Talons), Shadow in the Warp, Size (Massive), Synapse Creature, Tyranid</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 369</p>",
+    "description": "<p>The Master of the battle-swarm, the Hive Tyrant is a massively built and powerful creature which serves in some part as a 'leader' of the Tyranid attack on the ground. Akin in power to a living tank, able to rip through armour plate like wet paper and wreak indiscriminate slaughter, they are also incredibly fast and lithe. Some may even possess wings and extreme biomorphic mutations, often taking the place of unwholesome weapons which may burn or strangle their victims at range. Each is also a powerful psychic node for the greater Tyranid Hive Mind, not merely providing the swarm with a strategic focus and overriding purpose, but also harnessing the Hive Mind's raw power offensively to drive fragile human minds insane with fear and burn out the brains of enemy psykers who would match their paltry powers against it.</p><p><strong>Death Shock:</strong> When a Hive Tyrant is slain, its death sends a shockwave through the Hive Mind. All Tyranid Creatures within synapse range (Willpower Bonus x 10 metres) that do not have the Fearless Talent or Synapse Creature Trait will automatically break and flee as quickly as they can (this effect overrides the effects of Instinctive Behaviour in this instance). Any Tyranid Creature with the Fearless or Synapse Creature Trait must pass a Challenging (+0) Willpower Test or be stunned for one round.</p><p><strong>Traits:</strong> Brutal Charge, Dark Sight, Fear 4 (Terrifying), Natural Armour (10), Multiple Arms, Unnatural Strength (x3), Unnatural Toughness (x3), Improved Natural Weapons (Scything Talons), Shadow in the Warp, Size (Massive), Synapse Creature, Touched by the Fates (2), Tyranid</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 369</p>",
     "classification": "xenos"
   },
   "items": [
@@ -63,18 +63,29 @@
     },
     {
       "_id": "eityranid1100003",
-      "_sourceId": "tal00000000055",
+      "_sourceId": "tal00000000044",
       "name": "Crushing Blow",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
       "system": {
         "book": "DeathWatch Core Rulebook",
-        "page": "116",
-        "prerequisite": "Strength 40",
+        "page": "115",
+        "prerequisite": "STR 40",
         "benefit": "+2 melee damage",
-        "description": "<p>The character's will or faith can sustain him when his flesh fails. <b>He ignores the effects of injury, Fatigue, and Stunning during combat.</b> This Talent does not prevent the Damage, but allows the character to temporarily ignore its effects for the duration of the combat. Death still affects him normally.</p>",
-        "compendiumId": "tal00000000055",
-        "modifiers": []
+        "description": "<p>The character has the ability to focus his entire body into close combat attacks. <b>The character adds +2 to damage inflicted in melee.</b></p>",
+        "compendiumId": "tal00000000044",
+        "modifiers": [
+          {
+            "_id": "crushingblow0001",
+            "name": "Crushing Blow - Melee Damage",
+            "modifier": 2,
+            "type": "talent",
+            "effectType": "weapon-damage",
+            "valueAffected": "melee",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
       }
     },
     {
@@ -481,13 +492,27 @@
       }
     },
     {
+      "_id": "eityranid1100027",
+      "_sourceId": "trt000000000041",
+      "name": "Touched by the Fates (2)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "135",
+        "description": "<p>The NPC has a number of Fate Points shown in parentheses after the trait. He may use these Fate Points in exactly the same way as Player Characters and may even 'burn' a Fate Point to survive death and destruction at the GM's discretion. The rules for Righteous Fury also apply to this NPC.</p>",
+        "modifiers": [],
+        "key": "touched-by-the-fates"
+      }
+    },
+    {
       "_id": "eityranid1100023",
       "name": "Scything Talons",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-scything-talons.webp",
       "system": {
         "class": "Melee",
-        "dmg": "1d10+4",
+        "dmg": "1d10+2",
         "dmgType": "Rending",
         "penetration": "3",
         "range": "",

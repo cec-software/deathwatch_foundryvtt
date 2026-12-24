@@ -8,9 +8,9 @@
       "ws": { "base": 55 },
       "bs": { "base": 30 },
       "str": { "base": 60 },
-      "tg": { "base": 50 },
+      "tg": { "base": 40 },
       "ag": { "base": 44 },
-      "int": { "base": 22 },
+      "int": { "base": 20 },
       "per": { "base": 35 },
       "wil": { "base": 50 },
       "fs": { "base": 0 }

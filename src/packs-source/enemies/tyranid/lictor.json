@@ -8,7 +8,7 @@
       "ws": { "base": 65 },
       "bs": { "base": 0 },
       "str": { "base": 65 },
-      "tg": { "base": 40 },
+      "tg": { "base": 30 },
       "ag": { "base": 40 },
       "int": { "base": 25 },
       "per": { "base": 45 },
@@ -135,18 +135,29 @@
     },
     {
       "_id": "eityranid1300007",
-      "_sourceId": "tal00000000055",
+      "_sourceId": "tal00000000044",
       "name": "Crushing Blow",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
       "system": {
         "book": "DeathWatch Core Rulebook",
-        "page": "116",
-        "prerequisite": "Strength 40",
+        "page": "115",
+        "prerequisite": "STR 40",
         "benefit": "+2 melee damage",
-        "description": "<p>The character's will or faith can sustain him when his flesh fails. <b>He ignores the effects of injury, Fatigue, and Stunning during combat.</b> This Talent does not prevent the Damage, but allows the character to temporarily ignore its effects for the duration of the combat. Death still affects him normally.</p>",
-        "compendiumId": "tal00000000055",
-        "modifiers": []
+        "description": "<p>The character has the ability to focus his entire body into close combat attacks. <b>The character adds +2 to damage inflicted in melee.</b></p>",
+        "compendiumId": "tal00000000044",
+        "modifiers": [
+          {
+            "_id": "crushingblow0001",
+            "name": "Crushing Blow - Melee Damage",
+            "modifier": 2,
+            "type": "talent",
+            "effectType": "weapon-damage",
+            "valueAffected": "melee",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
       }
     },
     {
@@ -598,7 +609,7 @@
       "img": "systems/deathwatch/icons/weapons/tyranid-scything-talons.webp",
       "system": {
         "class": "Melee",
-        "dmg": "1d10+2",
+        "dmg": "1d10",
         "dmgType": "Rending",
         "penetration": "3",
         "range": "",
@@ -619,7 +630,7 @@
       "img": "systems/deathwatch/icons/weapons/tyranid-rending-claws.webp",
       "system": {
         "class": "Melee",
-        "dmg": "1d10",
+        "dmg": "1d10-2",
         "dmgType": "Rending",
         "penetration": "5",
         "range": "",

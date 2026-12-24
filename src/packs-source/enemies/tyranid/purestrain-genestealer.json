@@ -8,7 +8,7 @@
       "ws": { "base": 65 },
       "bs": { "base": 0 },
       "str": { "base": 45 },
-      "tg": { "base": 40 },
+      "tg": { "base": 30 },
       "ag": { "base": 40 },
       "int": { "base": 35 },
       "per": { "base": 60 },
