@@ -1,0 +1,407 @@
+{
+  "_id": "enmytyranid00025",
+  "name": "Hive Guard",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/tyranid/hive-guard.webp",
+  "system": {
+    "characteristics": {
+      "ws": { "base": 40 },
+      "bs": { "base": 52 },
+      "str": { "base": 62 },
+      "tg": { "base": 64 },
+      "ag": { "base": 25 },
+      "int": { "base": 25 },
+      "per": { "base": 45 },
+      "wil": { "base": 45 },
+      "fs": { "base": 0 }
+    },
+    "wounds": { "base": 46, "max": 46, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
+    "skills": {
+      "awareness": { "trained": true },
+      "climb": { "trained": true },
+      "concealment": { "trained": true },
+      "swim": { "trained": true }
+    },
+    "modifiers": [
+      {
+        "_id": "eityranid2599001",
+        "name": "Printed Ground Movement",
+        "modifier": 3,
+        "effectType": "movement",
+        "enabled": true
+      }
+    ],
+    "conditions": {},
+    "description": "<p>This sentry defends capillary towers and spore chimneys with guided cannon fire. A Hardened Carapace gives AP 6 at every location. The printed ground movement is 6/12/18/36.</p><p>The actor’s Impaler Cannon applies Mighty Shot once and resolves at the printed 2d10+5 R. The standalone cannon lists its printed damage.</p><p><strong>Elite.</strong> Source The Jericho Reach, pp. 179–180.</p>",
+    "classification": "xenos"
+  },
+  "items": [
+    {
+      "_id": "eityranid2500001",
+      "_sourceId": "tal00000000002",
+      "name": "Fearless",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "118",
+        "prerequisite": "",
+        "benefit": "Immune to Fear and Pinning",
+        "description": "<p>Through hard experience with horrifying situations, fear no longer commands the character's actions. <b>The character is immune to the effects of Fear and Pinning</b>, but disengaging from combat or backing down from a fight requires a successful Willpower Test.</p>",
+        "cost": 1000,
+        "compendiumId": "tal00000000002",
+        "modifiers": [],
+        "rankRequired": 7
+      }
+    },
+    {
+      "_id": "eityranid2500002",
+      "_sourceId": "tal00000000154",
+      "name": "Marksman",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "122",
+        "prerequisite": "Ballistic Skill 35",
+        "benefit": "No penalties for long or extended range",
+        "description": "<p>The character's steady hand and eagle eye allows him to keep crosshairs steady on any target, regardless of range. <b>Distance is no protection against the character's marksmanship, and he suffers no penalties for Ballistic Skill Tests at long or extended range.</b></p>",
+        "compendiumId": "tal00000000154",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eityranid2500003",
+      "_sourceId": "tal00000000168",
+      "name": "Mighty Shot",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "Ballistic Skill 40",
+        "benefit": "+2 Damage with ranged weapons",
+        "description": "<p>The character knows the weak points in every armour and material, and has the skill to ensure that his shots land exactly where they do the most damage. <b>The character adds +2 to Damage inflicted with a ranged weapon.</b></p>",
+        "compendiumId": "tal00000000168",
+        "modifiers": [
+          {
+            "_id": "mightyshot000001",
+            "name": "Mighty Shot - Ranged Damage",
+            "modifier": 2,
+            "type": "talent",
+            "effectType": "weapon-damage",
+            "valueAffected": "ranged",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eityranid2500004",
+      "_sourceId": "tal00000000246",
+      "name": "Stalwart Defence",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "126",
+        "prerequisite": "Adeptus Astartes",
+        "benefit": "Spend a Fate Point for one Parry per successful strike, -2 Damage, and no enemy outnumbering bonus",
+        "description": "<p>The Battle-Brother stands immovable and indomitable, as if he were made of rock and iron against which foes break like water against a cliff. <b>The Battle-Brother may spend a Fate Point as a Full Action to adopt a Stalwart Defence. While adopting this condition, the Battle-Brother may not move and may not Dodge. He may Parry each successful strike once, even if this exceeds his normal number of Reactions. Reduce all Damage he suffers by 2. Furthermore, the character's enemies gain no benefits for outnumbering the Battle-Brother in close combat. These effects last until the Battle-Brother chooses to end his Stalwart Defence or until he is rendered incapable of fighting.</b></p>",
+        "compendiumId": "tal00000000246",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eityranid2500005",
+      "_sourceId": "tal00000000255",
+      "name": "Target Selection",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "127",
+        "prerequisite": "Ballistic Skill 50",
+        "benefit": "Shoot into melee with no penalty",
+        "description": "<p>The character's dread gaze marks out his chosen victim, and not even the riotous confusion of close combat interferes. <b>The character may shoot into melee with no penalty.</b></p>",
+        "compendiumId": "tal00000000255",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eityranid2500006",
+      "_sourceId": "trt000000000011",
+      "name": "Dark Sight",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>A creature with this trait sees normally even in areas of total darkness, and never takes a penalty for fighting in areas of dim or no lighting.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2500007",
+      "_sourceId": "trt000000000013",
+      "name": "Fear 2 (Frightening)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "131",
+        "description": "<p>A creature with this trait has an unnerving appearance. The fear of it always has an associated rating (1–4) to reflect just how awful the creature is to behold. See page 277 for the effects of Fear on Space Marines.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2500008",
+      "_sourceId": "trt000000000021",
+      "name": "Instinctive Behaviour (Lurk)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>A Tyranid creature with this trait will be reduced to acting according to their instincts if they are separated from the controlling presence of the Hive Mind. In effect, this means that any encounter in which creatures with this trait are not accompanied by a Tyranid creature with the Synapse Creature trait (see page 135 in this chapter), they will behave in a particular way. The creature's instinctive behaviour is noted in parentheses and has the following effects:</p><p><strong>Feed:</strong> The creature's instinct is to feed on flesh, blood, and bone and its hunger can never be sated. The creature will try to find and attack any living, biological, non-Tyranid creature and eat them. In this state, the creature gains the Fearless and Frenzy talents. The same applies to a Horde with this trait not under the influence of a synapse creature.</p><p><strong>Lurk:</strong> The creature's instincts are to find shelter from attack, to hide and survive. It will try to flee and find shelter in whatever way the situation allows. In a starship, for example, it may scuttle into the ducting system. When confronted, the creature's aim is to try to escape and will only attack if left no avenue for escape or in order to survive. If a Horde with this trait is not under the influence of a synapse creature, it will automatically break (see Breaking a Horde on page 360 of this chapter).</p><p><strong>Stalk:</strong> The creature's instinct is to remain unseen, to find prey, slay it, feed, and then resume its hunt for others. In this state, the creature gains the Stealth (Ag) +10 skill. It will not attack enemies unless it can take them by surprise or outnumbers them. Having made a kill, the creature briefly feeds before fleeing. A horde with this trait automatically breaks (see Breaking a Horde on page 360 of this chapter), with individual creatures scattering to find shadows from which to begin their hunt.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2500009",
+      "_sourceId": "trt000000000025",
+      "name": "Natural Armour (6)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>This creature has a naturally tough hide or an exoskeleton, affording it some protection against attacks. This trait always includes a numeric value to indicate how many Armour Points the creature gains to all locations.</p>",
+        "modifiers": [
+          {
+            "_id": "natural-armour-mod",
+            "name": "Natural Armour",
+            "modifier": 6,
+            "type": "trait",
+            "effectType": "armor",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eityranid2500010",
+      "_sourceId": "trt000000000026",
+      "name": "Natural Weapons (Teeth and Claws)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>This creature has sharp claws, teeth, spines or some other natural weapon with which it can slice and dice its foes. It counts as being armed even when not wielding weapons. Its attacks deal 1d10 points of damage plus its Strength Bonus. The creature may make attacks with its Natural Weapons using its Weapon Skill, though it cannot parry with its natural weapons, nor can it be disarmed—unless, of course, you hack off its limbs! Natural weapons always count as Primitive.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2500011",
+      "_sourceId": "trt000000000049",
+      "name": "Unnatural Senses (30 m)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature can perceive its surroundings using senses other than sight or hearing, using special organs, fine hairs, or some other disturbing trait to make itself aware of what's around it. This trait always includes a range, usually 15 metres.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2500012",
+      "_sourceId": "trt000000000052",
+      "name": "Unnatural Toughness",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Toughness Characteristic is unnatural. Each time this trait is gained, double its Toughness Bonus. For example, a creature with Toughness 41 normally has a 4 Toughness Bonus. With this trait, its Toughness Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Toughness, the Bonus multiplier increases by 1. For example, one selection multiplies the Toughness Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics simply improve the existing multiplier by 1.</p><p>When taking a Skill Test based upon Toughness with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "265336d1e56cc6ce",
+            "name": "Unnatural Toughness",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "tg",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eityranid2500013",
+      "_sourceId": "trt000000000052",
+      "name": "Unnatural Toughness",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Toughness Characteristic is unnatural. Each time this trait is gained, double its Toughness Bonus. For example, a creature with Toughness 41 normally has a 4 Toughness Bonus. With this trait, its Toughness Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Toughness, the Bonus multiplier increases by 1. For example, one selection multiplies the Toughness Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics simply improve the existing multiplier by 1.</p><p>When taking a Skill Test based upon Toughness with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "265336d1e56cc6ce",
+            "name": "Unnatural Toughness",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "tg",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eityranid2500014",
+      "_sourceId": "trt000000000060",
+      "name": "Size (Hulking)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>This creature is Hulking. Enemies gain +10 to hit it, and it suffers –10 to Concealment. Its base movement is Agility Bonus +1.</p>",
+        "modifiers": [
+          {
+            "_id": "b70df60aff07990c",
+            "name": "Size (Hulking)",
+            "modifier": 1,
+            "type": "trait",
+            "effectType": "movement",
+            "enabled": true
+          },
+          {
+            "_id": "273c48b2d24be279",
+            "name": "Size (Hulking)",
+            "modifier": -10,
+            "type": "trait",
+            "effectType": "skill",
+            "valueAffected": "concealment",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eityranid2500015",
+      "_sourceId": "trt000000000043",
+      "name": "Tyranid",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature is a species of Tyranid; the all consuming alien race ruled by the will of the Hive Mind that links and controls all Tyranids. Tyranids are immune to all of the effects of the following: pinning, mind-affecting Psychic Powers, warp-based powers that affect the mind, cold, heat, diseases, and poisons, including the effects of weapons with the Toxic Quality.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2500016",
+      "_sourceId": "tyranid000000016",
+      "name": "Impaler Cannon",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/tyranid-impaler-cannon.webp",
+      "system": {
+        "book": "The Jericho Reach",
+        "page": "180",
+        "class": "Heavy",
+        "dmg": "2d10+3",
+        "dmgType": "Rending",
+        "penetration": "8",
+        "range": "100",
+        "rof": "S/2/-",
+        "clip": "—",
+        "reload": "—",
+        "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [
+          { "id": "accurate" },
+          { "id": "felling", "value": "1" },
+          { "id": "living-ammunition" },
+          { "id": "razor-sharp" }
+        ],
+        "description": "<p>A living shard guides the cannon’s bony projectile. Apply the wielder’s Limited Synapse Creature rules when selecting a target and determining shooting modifiers.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2500017",
+      "_sourceId": "tyranid000000015",
+      "name": "Teeth and Claws",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/tyranid-claws.webp",
+      "system": {
+        "book": "The Jericho Reach",
+        "page": "180",
+        "class": "Melee",
+        "dmg": "1d10-3",
+        "dmgType": "Rending",
+        "penetration": "3",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [{ "id": "primitive" }],
+        "description": "<p>Resolve a strike with these natural weapons using the creature’s prepared Strength Bonus and its profile’s penetration and qualities.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2500018",
+      "name": "Limited Synapse Creature",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "The Jericho Reach",
+        "page": "180",
+        "description": "<p>The Hive Guard can fire at targets in weapon range without seeing them directly. When determining its shooting modifier, ignore penalties for long and extreme range, prone targets, targets in melee, and fog, mist, shadow or darkness.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2500019",
+      "name": "Stalwart Defence Fate Points",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "The Jericho Reach",
+        "page": "180",
+        "description": "<p>Track two Fate Points for this Hive Guard. It may spend them only to activate Stalwart Defence.</p>",
+        "modifiers": []
+      }
+    }
+  ],
+  "prototypeToken": {
+    "name": "Hive Guard",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/tyranid/hive-guard.webp"
+    }
+  }
+}

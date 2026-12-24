@@ -1,0 +1,657 @@
+{
+  "_id": "enmytyranid00029",
+  "name": "Tervigon",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/tyranid/tervigon.webp",
+  "system": {
+    "characteristics": {
+      "ws": { "base": 38 },
+      "bs": { "base": 38 },
+      "str": { "base": 60 },
+      "tg": { "base": 55 },
+      "ag": { "base": 15 },
+      "int": { "base": 40 },
+      "per": { "base": 35 },
+      "wil": { "base": 65 },
+      "fs": { "base": 0 }
+    },
+    "wounds": { "base": 180, "max": 180, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
+    "skills": {
+      "awareness": { "trained": true },
+      "climb": { "trained": true },
+      "swim": { "trained": true }
+    },
+    "psyRating": { "value": 6, "base": 6 },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>The Tervigon carries a brood of gestating Termagants under a Bonded Exoskeleton (AP 10 all). It advances on all limbs and can rear up in close combat.</p><p>The GM may apply one melee biomorph. Unequip Claws and Teeth and either equip Scything Talons and add Lightning Attack, or equip Crushing Claws and add Flesh Render. Update the named Improved Natural Weapons trait to match. Only these two alternatives allow use of Ambidextrous and Two-Weapon Wielder as the profile describes.</p><p>Other optional biomorphs are Adrenal Glands (Furious Assault), Toxin Sacs (Toxic 1d10), and Regeneration (5). The Tervigon knows Dominion. Add Onslaught or Catalyst from the Tyranid psychic power compendium at the GM’s discretion.</p><p>Use the usual Tyranid Focus Power procedure. If a cast would cause Psychic Phenomena or Perils of the Warp, it instead fails and the Tervigon takes 1d10 Energy damage ignoring Armour and Toughness Bonus.</p><p><strong>Master.</strong> Source The Jericho Reach, pp. 190–191.</p>",
+    "classification": "xenos"
+  },
+  "items": [
+    {
+      "_id": "eityranid2900001",
+      "_sourceId": "tal00000000011",
+      "name": "Ambidextrous",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "113",
+        "prerequisite": "Ag 30",
+        "benefit": "Use either hand equally well",
+        "description": "<p>This Talent does not represent true ambidexterity so much as sufficient training with both hands to make the distinction moot. The character may use either hand equally well for any task, and does not suffer the <b>–20 penalty for actions using his off hand</b>.</p><p>Special: When combined with a Two-Weapon Wielder Talent, the penalty for making attacks with both weapons in the same turn drops to –10.</p>",
+        "cost": 0,
+        "compendiumId": "tal00000000011",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eityranid2900002",
+      "_sourceId": "tal00000000038",
+      "name": "Combat Master",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "WS 30",
+        "benefit": "Opponents gain no bonuses for outnumbering",
+        "description": "<p>The character's weapon seems to be everywhere at once, keeping many more opponents at bay in close combat than would seem possible. <b>Opponents fighting the character in hand-to-hand combat gain no bonuses for outnumbering him.</b></p>",
+        "compendiumId": "tal00000000038",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eityranid2900003",
+      "_sourceId": "tal00000000044",
+      "name": "Crushing Blow",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "STR 40",
+        "benefit": "+2 melee damage",
+        "description": "<p>The character has the ability to focus his entire body into close combat attacks. <b>The character adds +2 to damage inflicted in melee.</b></p>",
+        "compendiumId": "tal00000000044",
+        "modifiers": [
+          {
+            "_id": "crushingblow0001",
+            "name": "Crushing Blow - Melee Damage",
+            "modifier": 2,
+            "type": "talent",
+            "effectType": "weapon-damage",
+            "valueAffected": "melee",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eityranid2900004",
+      "_sourceId": "tal00000000002",
+      "name": "Fearless",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "118",
+        "prerequisite": "",
+        "benefit": "Immune to Fear and Pinning",
+        "description": "<p>Through hard experience with horrifying situations, fear no longer commands the character's actions. <b>The character is immune to the effects of Fear and Pinning</b>, but disengaging from combat or backing down from a fight requires a successful Willpower Test.</p>",
+        "cost": 1000,
+        "compendiumId": "tal00000000002",
+        "modifiers": [],
+        "rankRequired": 7
+      }
+    },
+    {
+      "_id": "eityranid2900005",
+      "_sourceId": "tal00000000127",
+      "name": "Heightened Senses (Sight)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "120",
+        "prerequisite": "PER 30",
+        "benefit": "+10 to tests specifically involving sight",
+        "description": "<p>Either genetics or augmetics have made one of the character’s senses are superior to others. When the character gains this Talent, select one of the five senses. The character gains a <b>+10 bonus to any tests specifically involving this sense</b>. Thus, Heightened Senses (Sight) would apply to an Awareness Test to see a distant flock of shale crows, but <b>not to a Ballistic Skill Test or a Weapon Skill Test simply because the character is using his eyes</b>.</p>",
+        "cost": 0,
+        "compendiumId": "tal00000000127",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eityranid2900006",
+      "_sourceId": "tal00000000129",
+      "name": "Heightened Senses (Sound)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "120",
+        "prerequisite": "PER 30",
+        "benefit": "+10 to Awareness Tests involving sound",
+        "description": "<p>Either genetics or augmetics have made one of the character's senses are superior to others. When the character gains this Talent, select one of the five senses. The character gains a <b>+10 bonus to any tests specifically involving this sense</b>. Thus, Heightened Senses (Sound) would apply to an Awareness Test to hear distant footsteps, but <b>not to a Ballistic Skill Test or a Weapon Skill Test simply because the character is using his ears</b>.</p>",
+        "cost": 0,
+        "compendiumId": "tal00000000129",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eityranid2900007",
+      "_sourceId": "tal00000000128",
+      "name": "Heightened Senses (Smell)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "120",
+        "prerequisite": "PER 30",
+        "benefit": "+10 to Awareness Tests involving smell",
+        "description": "<p>Either genetics or augmetics have made one of the character's senses are superior to others. When the character gains this Talent, select one of the five senses. The character gains a <b>+10 bonus to any tests specifically involving this sense</b>. Thus, Heightened Senses (Smell) would apply to an Awareness Test to detect a faint odor, but <b>not to a Ballistic Skill Test or a Weapon Skill Test simply because the character is using his nose</b>.</p>",
+        "compendiumId": "tal00000000128",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eityranid2900008",
+      "_sourceId": "tal00000000130",
+      "name": "Heightened Senses (Taste)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "120",
+        "prerequisite": "PER 30",
+        "benefit": "+10 to Awareness Tests involving taste",
+        "description": "<p>Either genetics or augmetics have made one of the character's senses are superior to others. When the character gains this Talent, select one of the five senses. The character gains a <b>+10 bonus to any tests specifically involving this sense</b>. Thus, Heightened Senses (Taste) would apply to an Awareness Test to detect poison in food, but <b>not to a Ballistic Skill Test or a Weapon Skill Test simply because the character is using his tongue</b>.</p>",
+        "compendiumId": "tal00000000130",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eityranid2900009",
+      "_sourceId": "tal00000000131",
+      "name": "Heightened Senses (Touch)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "120",
+        "prerequisite": "PER 30",
+        "benefit": "+10 to Awareness Tests involving touch",
+        "description": "<p>Either genetics or augmetics have made one of the character's senses are superior to others. When the character gains this Talent, select one of the five senses. The character gains a <b>+10 bonus to any tests specifically involving this sense</b>. Thus, Heightened Senses (Touch) would apply to an Awareness Test to feel vibrations or textures, but <b>not to a Ballistic Skill Test or a Weapon Skill Test simply because the character is using his hands</b>.</p>",
+        "compendiumId": "tal00000000131",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eityranid2900010",
+      "_sourceId": "tal00000000263",
+      "name": "Two-Weapon Wielder (Melee)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "128",
+        "prerequisite": "Weapon Skill 35, Agility 35",
+        "benefit": "Attack with two melee weapons as Full Action with -20 penalty",
+        "description": "<p>Years of training allow the character to use a weapon in each hand when needed. <b>When armed with two weapons of the same type, the character may spend a Full Action to attack with both. Both tests made to attack with the weapons suffer a –20 penalty (see Chapter VIII: Combat for more details on fighting with two weapons). The character must possess Two-Weapon Wielder (Melee) and Two-Weapon Wielder (Ballistic) if he wishes to use a gun and hand weapon with this Talent.</b></p>",
+        "compendiumId": "tal00000000263",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eityranid2900011",
+      "_sourceId": "tal00000000252",
+      "name": "Swift Attack",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "127",
+        "prerequisite": "Weapon Skill 35",
+        "benefit": "Make two melee attacks as Full Action",
+        "description": "<p>The character's speed and martial ability allows him to land flurries of blows. <b>As a Full Action, the character may make two melee attacks.</b> If the character has the Two-Weapon Wielder Talent and is wielding two melee weapons, the character gains the advantage of Swift Attack with only one of the weapons, and a single attack with the other. If the character had the Two-Weapon Wielder Talent and is wielding a melee weapon in one hand and a gun in the other, the character gets the advantage of Swift Attack with the melee weapon and a single attack with the gun.</p>",
+        "compendiumId": "tal00000000252",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eityranid2900012",
+      "_sourceId": "trt000000000003",
+      "name": "Auto-Stabilised",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>The creature always counts as braced when firing heavy weapons and may fire on semi- or full-automatic as a Half Action.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2900013",
+      "_sourceId": "trt000000000011",
+      "name": "Dark Sight",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>A creature with this trait sees normally even in areas of total darkness, and never takes a penalty for fighting in areas of dim or no lighting.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2900014",
+      "_sourceId": "trt000000000013",
+      "name": "Fear 4 (Terrifying)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "131",
+        "description": "<p>A creature with this trait has an unnerving appearance. The fear of it always has an associated rating (1–4) to reflect just how awful the creature is to behold. See page 277 for the effects of Fear on Space Marines.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2900015",
+      "_sourceId": "trt000000000025",
+      "name": "Natural Armour (10)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>This creature has a naturally tough hide or an exoskeleton, affording it some protection against attacks. This trait always includes a numeric value to indicate how many Armour Points the creature gains to all locations.</p>",
+        "modifiers": [
+          {
+            "_id": "natural-armour-mod",
+            "name": "Natural Armour",
+            "modifier": 10,
+            "type": "trait",
+            "effectType": "armor",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eityranid2900016",
+      "_sourceId": "trt000000000024",
+      "name": "Multiple Arms",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>This creature has more than one pair of arms. It increases its Toughness Characteristic by +10 and gains a +10 bonus on Strength Tests involving movement such as Climb and Swim. Finally, the creature may use the Multiple Attack action to gain two attacks on its turn. If the creature also has the Swift or Lightning Attack Talent, this trait increases the number of attacks they make with a multiple attack action by +1.</p>",
+        "modifiers": [
+          {
+            "_id": "29dcf414f9344eb5",
+            "name": "Multiple Arms",
+            "modifier": 10,
+            "type": "trait",
+            "effectType": "characteristic",
+            "valueAffected": "tg",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eityranid2900017",
+      "_sourceId": "trt000000000051",
+      "name": "Unnatural Strength",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Strength Characteristic is unnatural. Each time this trait is gained, double its Strength Bonus. For example, a creature with Strength 41 normally has a 4 Strength Bonus. With this trait, its Strength Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Strength, the Bonus multiplier increases by 1. For example, one selection multiplies the Strength Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics (i.e., if a Space Marine with Unnatural Strength (x2) uses a Powerfist, which doubles the user's Strength Bonus), simply improves the existing multiplier by 1. For a Space Marine using a Powerfist, he would triple his Strength Bonus rather than doubling it and then doubling it again.</p><p>When taking a Skill Test based upon Strength with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "e2a1c8bc5e470bd0",
+            "name": "Unnatural Strength",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "str",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eityranid2900018",
+      "_sourceId": "trt000000000052",
+      "name": "Unnatural Toughness",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Toughness Characteristic is unnatural. Each time this trait is gained, double its Toughness Bonus. For example, a creature with Toughness 41 normally has a 4 Toughness Bonus. With this trait, its Toughness Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Toughness, the Bonus multiplier increases by 1. For example, one selection multiplies the Toughness Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics simply improve the existing multiplier by 1.</p><p>When taking a Skill Test based upon Toughness with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "265336d1e56cc6ce",
+            "name": "Unnatural Toughness",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "tg",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eityranid2900019",
+      "_sourceId": "trt000000000052",
+      "name": "Unnatural Toughness",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Toughness Characteristic is unnatural. Each time this trait is gained, double its Toughness Bonus. For example, a creature with Toughness 41 normally has a 4 Toughness Bonus. With this trait, its Toughness Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Toughness, the Bonus multiplier increases by 1. For example, one selection multiplies the Toughness Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics simply improve the existing multiplier by 1.</p><p>When taking a Skill Test based upon Toughness with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "265336d1e56cc6ce",
+            "name": "Unnatural Toughness",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "tg",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eityranid2900020",
+      "_sourceId": "trt000000000053",
+      "name": "Unnatural Willpower",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Willpower Characteristic is unnatural. Each time this trait is gained, double its Willpower Bonus. For example, a creature with Willpower 41 normally has a 4 Willpower Bonus. With this trait, its Willpower Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Willpower, the Bonus multiplier increases by 1. For example, one selection multiplies the Willpower Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics simply improve the existing multiplier by 1.</p><p>When taking a Skill Test based upon Willpower with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "14e869745110baab",
+            "name": "Unnatural Willpower",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "wil",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eityranid2900021",
+      "_sourceId": "trt000000000019",
+      "name": "Improved Natural Weapons (Claws and Teeth)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>This creature's attacks are powerful enough to crush plasteel or punch through armour. The creature gains all the benefits of the Natural Weapons Trait, except that its attacks do not count as Primitive.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2900022",
+      "_sourceId": "trt000000000032",
+      "name": "Shadow in the Warp (Tyranid)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>The Tyranid creature floods the warp around them with the all enveloping cloud of interference which is the signature of the Hive Mind. Any non-Tyranid psyker that attempts to use a psychic power within a range equal to the creature's Willpower in metres suffer a –20 penalty to their tests to use psychic powers (see pages 185 in Chapter VI: Psychic Powers).</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2900023",
+      "_sourceId": "trt000000000061",
+      "name": "Size (Massive)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>This creature is Massive. Enemies gain +30 to hit it, and it suffers –30 to Concealment. Its base movement is Agility Bonus +3.</p>",
+        "modifiers": [
+          {
+            "_id": "fb6cf4eab4c7408c",
+            "name": "Size (Massive)",
+            "modifier": 3,
+            "type": "trait",
+            "effectType": "movement",
+            "enabled": true
+          },
+          {
+            "_id": "5ccb70d838bd26e3",
+            "name": "Size (Massive)",
+            "modifier": -30,
+            "type": "trait",
+            "effectType": "skill",
+            "valueAffected": "concealment",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eityranid2900024",
+      "_sourceId": "trt000000000039",
+      "name": "Synapse Creature (Tyranid)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "135",
+        "description": "<p>A Tyranid creature with this trait is a node from which the controlling and unifying presence of the Hive Mind guides the actions of other Tyranids. The presence of a synapse creature in an encounter grants the Fearless talent to all other Tyranid creatures and also suppresses the effects of the Instinctive Behaviour Trait in those creatures that possess it (see page 132 in this chapter for more details). If an exact range for this effect is needed, it can be considered equal to the creature's Willpower Bonus x10 metres.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2900025",
+      "_sourceId": "trt000000000043",
+      "name": "Tyranid",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature is a species of Tyranid; the all consuming alien race ruled by the will of the Hive Mind that links and controls all Tyranids. Tyranids are immune to all of the effects of the following: pinning, mind-affecting Psychic Powers, warp-based powers that affect the mind, cold, heat, diseases, and poisons, including the effects of weapons with the Toxic Quality.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2900026",
+      "_sourceId": "tyranid000000022",
+      "name": "Stinger Salvo",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/tyranid-stinger-salvo.webp",
+      "system": {
+        "book": "The Jericho Reach",
+        "page": "176, 191",
+        "class": "Basic",
+        "dmg": "2d10+3",
+        "dmgType": "Rending",
+        "penetration": "6",
+        "range": "50",
+        "rof": "-/-/12",
+        "clip": "—",
+        "reload": "—",
+        "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [
+          { "id": "living-ammunition" },
+          { "id": "razor-sharp" },
+          { "id": "tearing" },
+          { "id": "toxic" }
+        ],
+        "description": "<p>The creature launches a volley of poisoned spines from its carapace. Living Ammunition applies the Tyranid rule for unlimited ammunition and immunity to jams (Deathwatch Core Rulebook, p. 372).</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2900027",
+      "_sourceId": "tyranid000000015",
+      "name": "Claws and Teeth",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/tyranid-claws.webp",
+      "system": {
+        "book": "The Jericho Reach",
+        "page": "190",
+        "class": "Melee",
+        "dmg": "1d10",
+        "dmgType": "Rending",
+        "penetration": "3",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [],
+        "description": "<p>Resolve a strike with these natural weapons using the creature’s prepared Strength Bonus and its profile’s penetration and qualities.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2900028",
+      "_sourceId": "tyranid000000010",
+      "name": "Scything Talons",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/tyranid-scything-talons.webp",
+      "system": {
+        "book": "The Jericho Reach",
+        "page": "190",
+        "class": "Melee",
+        "dmg": "1d10+2",
+        "dmgType": "Rending",
+        "penetration": "3",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": false,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [],
+        "description": "<p>Scything Talons are razor-edged claws of fused chitin and serrated bone used to stab and slash.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2900029",
+      "_sourceId": "tyranid000000026",
+      "name": "Crushing Claws",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/tyranid-crushing-claws.webp",
+      "system": {
+        "book": "The Jericho Reach",
+        "page": "190",
+        "class": "Melee",
+        "dmg": "1d10+4",
+        "dmgType": "Rending",
+        "penetration": "6",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": false,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [{ "id": "tearing" }],
+        "description": "<p>These foreclaws replace the Tervigon’s ordinary claws and teeth. The source prints “Scything Talons” in the attack line under Crushing Claws, but the heading and associated trait identify this as the Crushing Claws option.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2900030",
+      "_sourceId": "psy00000000061",
+      "name": "Dominion",
+      "type": "psychic-power",
+      "img": "systems/deathwatch/icons/psychic-powers/tyranid.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "29",
+        "key": "dominion",
+        "range": "Special",
+        "sustained": "Yes",
+        "action": "Half",
+        "opposed": "No",
+        "cost": 0,
+        "class": "Tyranid",
+        "description": "<p>The Tyranid creature reaches into the depths of the Hive Mind and strengthens its links to the indomitable alien will, projecting a blanket of control and purpose through its synapse to all Tyranid bio-forms nearby. While this power is in effect, the Tyranid creature's Synapse range (see Deathwatch page 135) is doubled. In addition, the hardened resolve of the Hive Mind gives both the creature and all other creatures with the Tyranid Trait affected by the power +10 to all Willpower tests for its duration.</p>"
+      }
+    },
+    {
+      "_id": "eityranid2900031",
+      "name": "Spawn Termagants",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "The Jericho Reach",
+        "page": "191",
+        "description": "<p>Once per turn as a Free Action, roll 2d10. Create a Termagant Horde with the rolled Magnitude, or add that much Magnitude to an existing Horde if one is already present. If the dice show a double, complete that spawn and then stop using this ability until the Tervigon consumes and digests fresh biomass.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2900032",
+      "name": "Brood Progenitor",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "The Jericho Reach",
+        "page": "191",
+        "description": "<p>A Termagant Horde with any member within 15 m may use the Tervigon’s Willpower instead of its own and gains the Tervigon’s Adrenal Gland and Toxin Sac benefits if present. When the Tervigon dies, immediately inflict 2d10 Magnitude damage on every Termagant Horde with a member within 15 m.</p>",
+        "modifiers": []
+      }
+    }
+  ],
+  "prototypeToken": {
+    "name": "Tervigon",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 3,
+    "height": 3,
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/tyranid/tervigon.webp"
+    }
+  }
+}

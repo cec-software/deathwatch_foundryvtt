@@ -1,0 +1,404 @@
+{
+  "_id": "enmytyranid00026",
+  "name": "Biovore",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/tyranid/biovore.webp",
+  "system": {
+    "characteristics": {
+      "ws": { "base": 35 },
+      "bs": { "base": 40 },
+      "str": { "base": 40 },
+      "tg": { "base": 35 },
+      "ag": { "base": 15 },
+      "int": { "base": 10 },
+      "per": { "base": 40 },
+      "wil": { "base": 35 },
+      "fs": { "base": 0 }
+    },
+    "wounds": { "base": 40, "max": 40, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
+    "skills": {
+      "awareness": { "trained": true, "mastered": true },
+      "swim": { "trained": true }
+    },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>This living artillery organism saturates the field with drifting mines. Its Hardened Carapace gives AP 6 at every location.</p><p>The fragmentation launcher is equipped by default. For a bio-acid or poison load, unequip Spore Mine Launcher and equip the corresponding alternate. Use only the selected launcher’s Blast radius, damage, penetration and qualities.</p><p><strong>Elite.</strong> Source The Jericho Reach, pp. 184–186.</p>",
+    "classification": "xenos"
+  },
+  "items": [
+    {
+      "_id": "eityranid2600001",
+      "_sourceId": "tal00000000039",
+      "name": "Combat Sense",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "PER 40",
+        "benefit": "Use Perception Bonus for Initiative",
+        "description": "<p>The character has the ability to consciously recognise the proddings of his subconscious as it reacts to his preternaturally sharp senses, giving the character an edge that mere speed cannot match. <b>The character may use his Perception Bonus in place of his Agility Bonus when rolling Initiative.</b></p>",
+        "compendiumId": "tal00000000039",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eityranid2600002",
+      "_sourceId": "trt000000000003",
+      "name": "Auto-Stabilised",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>The creature always counts as braced when firing heavy weapons and may fire on semi- or full-automatic as a Half Action.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2600003",
+      "_sourceId": "trt000000000011",
+      "name": "Dark Sight",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>A creature with this trait sees normally even in areas of total darkness, and never takes a penalty for fighting in areas of dim or no lighting.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2600004",
+      "_sourceId": "trt000000000013",
+      "name": "Fear 2 (Frightening)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "131",
+        "description": "<p>A creature with this trait has an unnerving appearance. The fear of it always has an associated rating (1–4) to reflect just how awful the creature is to behold. See page 277 for the effects of Fear on Space Marines.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2600005",
+      "_sourceId": "trt000000000019",
+      "name": "Improved Natural Weapons (Claws and Teeth)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>This creature's attacks are powerful enough to crush plasteel or punch through armour. The creature gains all the benefits of the Natural Weapons Trait, except that its attacks do not count as Primitive.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2600006",
+      "_sourceId": "trt000000000021",
+      "name": "Instinctive Behaviour (Lurk)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>A Tyranid creature with this trait will be reduced to acting according to their instincts if they are separated from the controlling presence of the Hive Mind. In effect, this means that any encounter in which creatures with this trait are not accompanied by a Tyranid creature with the Synapse Creature trait (see page 135 in this chapter), they will behave in a particular way. The creature's instinctive behaviour is noted in parentheses and has the following effects:</p><p><strong>Feed:</strong> The creature's instinct is to feed on flesh, blood, and bone and its hunger can never be sated. The creature will try to find and attack any living, biological, non-Tyranid creature and eat them. In this state, the creature gains the Fearless and Frenzy talents. The same applies to a Horde with this trait not under the influence of a synapse creature.</p><p><strong>Lurk:</strong> The creature's instincts are to find shelter from attack, to hide and survive. It will try to flee and find shelter in whatever way the situation allows. In a starship, for example, it may scuttle into the ducting system. When confronted, the creature's aim is to try to escape and will only attack if left no avenue for escape or in order to survive. If a Horde with this trait is not under the influence of a synapse creature, it will automatically break (see Breaking a Horde on page 360 of this chapter).</p><p><strong>Stalk:</strong> The creature's instinct is to remain unseen, to find prey, slay it, feed, and then resume its hunt for others. In this state, the creature gains the Stealth (Ag) +10 skill. It will not attack enemies unless it can take them by surprise or outnumbers them. Having made a kill, the creature briefly feeds before fleeing. A horde with this trait automatically breaks (see Breaking a Horde on page 360 of this chapter), with individual creatures scattering to find shadows from which to begin their hunt.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2600007",
+      "_sourceId": "trt000000000024",
+      "name": "Multiple Arms",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>This creature has more than one pair of arms. It increases its Toughness Characteristic by +10 and gains a +10 bonus on Strength Tests involving movement such as Climb and Swim. Finally, the creature may use the Multiple Attack action to gain two attacks on its turn. If the creature also has the Swift or Lightning Attack Talent, this trait increases the number of attacks they make with a multiple attack action by +1.</p>",
+        "modifiers": [
+          {
+            "_id": "29dcf414f9344eb5",
+            "name": "Multiple Arms",
+            "modifier": 10,
+            "type": "trait",
+            "effectType": "characteristic",
+            "valueAffected": "tg",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eityranid2600008",
+      "_sourceId": "trt000000000025",
+      "name": "Natural Armour (6)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>This creature has a naturally tough hide or an exoskeleton, affording it some protection against attacks. This trait always includes a numeric value to indicate how many Armour Points the creature gains to all locations.</p>",
+        "modifiers": [
+          {
+            "_id": "natural-armour-mod",
+            "name": "Natural Armour",
+            "modifier": 6,
+            "type": "trait",
+            "effectType": "armor",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eityranid2600009",
+      "_sourceId": "trt000000000033",
+      "name": "Size (Enormous)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>This creature is Enormous. Enemies gain +20 to hit it, and it suffers –20 to Concealment. Its base movement is Agility Bonus +2.</p>",
+        "modifiers": [
+          {
+            "_id": "f944ed87cd28be1d",
+            "name": "Size (Enormous)",
+            "modifier": 2,
+            "type": "trait",
+            "effectType": "movement",
+            "enabled": true
+          },
+          {
+            "_id": "f71f6a2270313730",
+            "name": "Size (Enormous)",
+            "modifier": -20,
+            "type": "trait",
+            "effectType": "skill",
+            "valueAffected": "concealment",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eityranid2600010",
+      "_sourceId": "trt000000000038",
+      "name": "Sturdy",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "135",
+        "description": "<p>Sturdy creatures are hard to move and thus gain a +20 bonus to tests made to resist grappling and uses of the Takedown Talent.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2600011",
+      "_sourceId": "trt000000000051",
+      "name": "Unnatural Strength",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Strength Characteristic is unnatural. Each time this trait is gained, double its Strength Bonus. For example, a creature with Strength 41 normally has a 4 Strength Bonus. With this trait, its Strength Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Strength, the Bonus multiplier increases by 1. For example, one selection multiplies the Strength Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics (i.e., if a Space Marine with Unnatural Strength (x2) uses a Powerfist, which doubles the user's Strength Bonus), simply improves the existing multiplier by 1. For a Space Marine using a Powerfist, he would triple his Strength Bonus rather than doubling it and then doubling it again.</p><p>When taking a Skill Test based upon Strength with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "e2a1c8bc5e470bd0",
+            "name": "Unnatural Strength",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "str",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eityranid2600012",
+      "_sourceId": "trt000000000052",
+      "name": "Unnatural Toughness",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Toughness Characteristic is unnatural. Each time this trait is gained, double its Toughness Bonus. For example, a creature with Toughness 41 normally has a 4 Toughness Bonus. With this trait, its Toughness Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Toughness, the Bonus multiplier increases by 1. For example, one selection multiplies the Toughness Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics simply improve the existing multiplier by 1.</p><p>When taking a Skill Test based upon Toughness with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "265336d1e56cc6ce",
+            "name": "Unnatural Toughness",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "tg",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eityranid2600013",
+      "_sourceId": "trt000000000043",
+      "name": "Tyranid",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature is a species of Tyranid; the all consuming alien race ruled by the will of the Hive Mind that links and controls all Tyranids. Tyranids are immune to all of the effects of the following: pinning, mind-affecting Psychic Powers, warp-based powers that affect the mind, cold, heat, diseases, and poisons, including the effects of weapons with the Toxic Quality.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2600014",
+      "_sourceId": "tyranid000000017",
+      "name": "Spore Mine Launcher",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/tyranid-spore-mine-launcher.webp",
+      "system": {
+        "book": "The Jericho Reach",
+        "page": "186",
+        "class": "Heavy",
+        "dmg": "2d10+6",
+        "dmgType": "Explosive",
+        "penetration": "8",
+        "range": "300",
+        "rof": "S/-/-",
+        "clip": "—",
+        "reload": "—",
+        "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [
+          { "id": "blast", "value": "8" },
+          { "id": "devastating", "value": "2" },
+          { "id": "living-ammunition" },
+          { "id": "tearing" }
+        ],
+        "description": "<p>This launcher uses fragmentation spores by default. On a miss, scatter 2d10 metres. Detonate if a non-Tyranid is within the mine's Blast radius. Otherwise, leave a drifting mine and follow Living Bombs (The Jericho Reach, p. 186). Living Ammunition applies the Tyranid rule for unlimited ammunition and immunity to jams (Deathwatch Core Rulebook, p. 372).</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2600015",
+      "_sourceId": "tyranid000000015",
+      "name": "Teeth and Claws",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/tyranid-claws.webp",
+      "system": {
+        "book": "The Jericho Reach",
+        "page": "186",
+        "class": "Melee",
+        "dmg": "1d10",
+        "dmgType": "Rending",
+        "penetration": "3",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [],
+        "description": "<p>Resolve a strike with these natural weapons using the creature’s prepared Strength Bonus and its profile’s penetration and qualities.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2600016",
+      "_sourceId": "tyranid000000018",
+      "name": "Spore Mine Launcher (Bio-acid)",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/tyranid-spore-mine-launcher.webp",
+      "system": {
+        "book": "The Jericho Reach",
+        "page": "186",
+        "class": "Heavy",
+        "dmg": "2d10+10",
+        "dmgType": "Energy",
+        "penetration": "12",
+        "range": "300",
+        "rof": "S/-/-",
+        "clip": "—",
+        "reload": "—",
+        "equipped": false,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [
+          { "id": "blast", "value": "4" },
+          { "id": "devastating", "value": "1" },
+          { "id": "living-ammunition" },
+          { "id": "tearing" }
+        ],
+        "description": "<p>This profile replaces the normal mine with a corrosive spore. On a miss, scatter 2d10 metres. Detonate if a non-Tyranid is within the mine's Blast radius. Otherwise, leave a drifting mine and follow Living Bombs (The Jericho Reach, p. 186). Living Ammunition applies the Tyranid rule for unlimited ammunition and immunity to jams (Deathwatch Core Rulebook, p. 372).</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2600017",
+      "_sourceId": "tyranid000000019",
+      "name": "Spore Mine Launcher (Poison)",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/tyranid-spore-mine-launcher.webp",
+      "system": {
+        "book": "The Jericho Reach",
+        "page": "186",
+        "class": "Heavy",
+        "dmg": "2d10+2",
+        "dmgType": "Explosive",
+        "penetration": "10",
+        "range": "300",
+        "rof": "S/-/-",
+        "clip": "—",
+        "reload": "—",
+        "equipped": false,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [
+          { "id": "blast", "value": "6" },
+          { "id": "devastating", "value": "1" },
+          { "id": "living-ammunition" },
+          { "id": "toxic" }
+        ],
+        "description": "<p>This profile replaces the normal mine with a poison spore. On a miss, scatter 2d10 metres. Detonate if a non-Tyranid is within the mine's Blast radius. Otherwise, leave a drifting mine and follow Living Bombs (The Jericho Reach, p. 186). Living Ammunition applies the Tyranid rule for unlimited ammunition and immunity to jams (Deathwatch Core Rulebook, p. 372).</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2600018",
+      "name": "Living Bombs",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "The Jericho Reach",
+        "page": "186",
+        "description": "<p>When a shot with the launcher misses, use the scattering diagram (Deathwatch Core Rulebook, p. 248) and roll 2d10 metres of displacement. If a non-Tyranid is within the selected mine’s Blast radius at the new point, resolve the explosion there as a hit.</p><p>Otherwise, place an unexploded mine. Each turn have it drift 1d5 metres in a random direction. Detonate it when a non-Tyranid is within its Blast radius. A successful ranged attack against the mine at +0 can also detonate it. A field of mines drifts in groups of three to six, with each group detonating together.</p>",
+        "modifiers": []
+      }
+    }
+  ],
+  "prototypeToken": {
+    "name": "Biovore",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 2,
+    "height": 2,
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/tyranid/biovore.webp"
+    }
+  }
+}

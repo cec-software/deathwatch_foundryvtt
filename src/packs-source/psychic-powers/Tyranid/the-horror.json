@@ -13,6 +13,6 @@
     "opposed": "No",
     "cost": 0,
     "class": "Tyranid",
-    "description": "<p>The Tyranid psyker may unleash a wave of horror that gnaws at the resolve of its enemies. This power may be used to target a Kill-team within 75 metres. Each member of the Kill-team within the range of this power must take a Willpower Test with a -30 modifier. The Kill-team takes one point of cohesion damage per member that fails this test. All other non-Tyranid (and non-Space Marine) NPCs within range of the Hive Tyrant must pass a fear-based Willpower Test with a -30 modifier or flee in panic.</p>"
+    "description": "<p>The Tyranid psyker may unleash a wave of horror that gnaws at the resolve of its enemies. This power may be used to target a Kill-team within 75 metres. Each member of the Kill-team within the range of this power must take a Willpower Test with a -30 modifier. The Kill-team takes one point of cohesion damage per member that fails this test. All other non-Tyranid (and non-Space Marine) NPCs within range of the psyker must pass a fear-based Willpower Test with a -30 modifier or flee in panic.</p>"
   }
 }

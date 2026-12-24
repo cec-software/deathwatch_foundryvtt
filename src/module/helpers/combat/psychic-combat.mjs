@@ -187,12 +187,15 @@ export class PsychicCombatHelper {
    * @param {boolean} success
    * @param {number} dos - Degrees of success (0 if failed)
    * @param {number} roll - The d100 result
+   * @param {boolean} [backlash] - The Hive Mind cancels the power regardless of the test result.
    * @returns {string} HTML label
    */
-  static buildFocusPowerLabel(powerName, targetNumber, effectivePR, powerLevel, success, dos, roll) {
+  static buildFocusPowerLabel(powerName, targetNumber, effectivePR, powerLevel, success, dos, roll, backlash = false) {
     const levelLabel = POWER_LEVEL_LABELS[powerLevel] || powerLevel;
     let resultText;
-    if (roll >= FOCUS_POWER_AUTO_FAILURE) {
+    if (backlash) {
+      resultText = '<strong style="color: red;">FAILED (Hive Mind backlash)</strong>';
+    } else if (roll >= FOCUS_POWER_AUTO_FAILURE) {
       resultText = '<strong style="color: red;">FAILED (Automatic failure: 91+)</strong>';
     } else if (success) {
       resultText = `<strong style="color: green;">SUCCESS</strong> (${dos} Degree${dos !== 1 ? "s" : ""} of Success)`;
@@ -583,11 +586,12 @@ export class PsychicCombatHelper {
             const hitRoll = await FoundryAdapter.evaluateRoll("1d100");
             const roll = hitRoll.total;
             const autoFail = roll >= FOCUS_POWER_AUTO_FAILURE;
-            const success = !autoFail && roll <= targetNumber;
+            const effects = this.checkPsychicEffects(roll, powerLevel);
+            const backlash = effects.phenomena && this.isTyranidPsyker(actor);
+            const success = !autoFail && roll <= targetNumber && !backlash;
             const dos = success ? CombatDialogHelper.calculateDegreesOfSuccess(roll, targetNumber) : 0;
 
-            const effects = this.checkPsychicEffects(roll, powerLevel);
-            const label = this.buildFocusPowerLabel(power.name, targetNumber, effectivePR, powerLevel, success, dos, roll);
+            const label = this.buildFocusPowerLabel(power.name, targetNumber, effectivePR, powerLevel, success, dos, roll, backlash);
             const phenomenaLine = this.buildPhenomenaLine(effects, powerLevel);
             const flavor = this.buildFocusPowerFlavor(label, modifierParts, phenomenaLine);
 

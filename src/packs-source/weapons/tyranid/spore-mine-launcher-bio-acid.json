@@ -1,0 +1,30 @@
+{
+  "_id": "tyranid000000018",
+  "name": "Spore Mine Launcher (Bio-acid)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/tyranid-spore-mine-launcher.webp",
+  "system": {
+    "book": "The Jericho Reach",
+    "page": "186",
+    "class": "Heavy",
+    "dmg": "2d10+10",
+    "dmgType": "Energy",
+    "penetration": "12",
+    "range": "300",
+    "rof": "S/-/-",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [
+      { "id": "blast", "value": "4" },
+      { "id": "devastating", "value": "1" },
+      { "id": "living-ammunition" },
+      { "id": "tearing" }
+    ],
+    "description": "<p>This profile replaces the normal mine with a corrosive spore. On a miss, scatter 2d10 metres. Detonate if a non-Tyranid is within the mine's Blast radius. Otherwise, leave a drifting mine and follow Living Bombs (The Jericho Reach, p. 186). Living Ammunition applies the Tyranid rule for unlimited ammunition and immunity to jams (Deathwatch Core Rulebook, p. 372).</p>",
+    "modifiers": []
+  }
+}

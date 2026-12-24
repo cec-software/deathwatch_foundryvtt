@@ -269,13 +269,14 @@
     },
     {
       "_id": "eityranid2200026",
+      "_sourceId": "trtTyrWarpField1",
       "name": "Warp Field",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
       "system": {
-        "book": "Mark of the Xenos",
-        "page": "53",
-        "description": "<p>When an attack would hit the Zoanthrope while its Warp Field is active, roll 1d100 before resolving damage. On 01–65, the field stops the hit against the Zoanthrope. On 66–100, resolve the hit normally. A roll of 01–05 also overloads the field after it stops that hit.</p><p>While the field is overloaded, it offers no protection. The Zoanthrope can spend a Full Action to restore it. The field reactivates at the start of its following turn.</p>",
+        "book": "The Jericho Reach",
+        "page": "195",
+        "description": "<p>Before resolving a hit against the creature, roll 1d100 if the field is active. On 01–65 it stops the hit. On 66–100 apply the hit normally. On 01–05 the field overloads after stopping the hit.</p><p>While overloaded the field offers no protection. Spend a Full Action to restore it. Protection resumes at the start of its following turn.</p><p><strong>Sources:</strong> Mark of the Xenos, p. 53 and The Jericho Reach, p. 195.</p>",
         "modifiers": []
       }
     },
@@ -455,7 +456,7 @@
         "opposed": "No",
         "cost": 0,
         "class": "Tyranid",
-        "description": "<p>The Tyranid psyker may unleash a wave of horror that gnaws at the resolve of its enemies. This power may be used to target a Kill-team within 75 metres. Each member of the Kill-team within the range of this power must take a Willpower Test with a -30 modifier. The Kill-team takes one point of cohesion damage per member that fails this test. All other non-Tyranid (and non-Space Marine) NPCs within range of the Hive Tyrant must pass a fear-based Willpower Test with a -30 modifier or flee in panic.</p>"
+        "description": "<p>The Tyranid psyker may unleash a wave of horror that gnaws at the resolve of its enemies. This power may be used to target a Kill-team within 75 metres. Each member of the Kill-team within the range of this power must take a Willpower Test with a -30 modifier. The Kill-team takes one point of cohesion damage per member that fails this test. All other non-Tyranid (and non-Space Marine) NPCs within range of the psyker must pass a fear-based Willpower Test with a -30 modifier or flee in panic.</p>"
       }
     },
     {

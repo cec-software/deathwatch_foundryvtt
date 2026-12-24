@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import DeathwatchEnemy from '../../src/module/data/actor/enemy.mjs';
 import DeathwatchHorde from '../../src/module/data/actor/horde.mjs';
 import DeathwatchWeapon from '../../src/module/data/item/weapon.mjs';
@@ -8,6 +8,41 @@ import { CombatDialogHelper } from '../../src/module/helpers/combat/combat-dialo
 import { CombatHelper } from '../../src/module/helpers/combat/combat.mjs';
 import { HordeBreakingHelper } from '../../src/module/helpers/combat/horde-breaking.mjs';
 import { ItemListPreparer } from '../../src/module/sheets/shared/data-preparers/item-list-preparer.mjs';
+import { CHARACTERISTICS } from '../../src/module/helpers/constants/characteristic-constants.mjs';
+import { HIT_LOCATIONS } from '../../src/module/helpers/constants/combat-constants.mjs';
+
+const { WS, BS, STR, TG, AG, INT, PER, WIL, FS } = CHARACTERISTICS;
+const PROFILE_CHARACTERISTICS = [WS, BS, STR, TG, AG, INT, PER, WIL, FS];
+
+const PUBLISHED_PROFILES = [
+  { slug: 'dagon-overlord', tier: 'Master', pages: '33–34', characteristics: [81, 35, 65, 63, 45, 45, 49, 70, 0],
+    wounds: 180, armour: 10, movement: [7, 14, 21, 42],
+    weapon: ['Scything Talons', '1d10', 22, 'Rending', 3] },
+  { slug: 'harpy', tier: 'Master', pages: '174–176', characteristics: [32, 55, 50, 50, 42, 15, 42, 30, 0],
+    wounds: 95, armour: 6, movement: [4, 8, 12, 24],
+    weapon: ['Twin-Linked Stranglethorn Cannons', '2d10', 10, 'Impact', 3] },
+  { slug: 'hive-guard', tier: 'Elite', pages: '179–180', characteristics: [40, 52, 62, 64, 25, 25, 45, 45, 0],
+    wounds: 46, armour: 6, movement: [6, 12, 18, 36],
+    weapon: ['Impaler Cannon', '2d10', 5, 'Rending', 8] },
+  { slug: 'biovore', tier: 'Elite', pages: '184–186', characteristics: [35, 40, 40, 45, 15, 10, 40, 35, 0],
+    wounds: 40, armour: 6, movement: [3, 6, 9, 18],
+    weapon: ['Spore Mine Launcher', '2d10', 6, 'Explosive', 8] },
+  { slug: 'pyrovore', tier: 'Elite', pages: '186–187', characteristics: [40, 30, 45, 45, 15, 10, 35, 35, 0],
+    wounds: 45, armour: 6, movement: [3, 6, 9, 18],
+    weapon: ['Flamespurt', '2d10', 5, 'Energy', 8] },
+  { slug: 'mawloc', tier: 'Master', pages: '187–189', characteristics: [38, 0, 60, 60, 40, 15, 25, 45, 0],
+    wounds: 160, armour: 10, movement: [4, 8, 16, 32],
+    weapon: ['Claws and Teeth', '1d10', 23, 'Rending', 5] },
+  { slug: 'tervigon', tier: 'Master', pages: '190–191', characteristics: [38, 38, 60, 65, 15, 40, 35, 65, 0],
+    wounds: 180, armour: 10, movement: [4, 8, 12, 24],
+    weapon: ['Stinger Salvo', '2d10', 3, 'Rending', 6] },
+  { slug: 'mycetic-spore', tier: 'Elite', pages: '192–193', characteristics: [22, 24, 60, 60, 10, 10, 40, 30, 0],
+    wounds: 52, armour: 6, movement: ['N/A', 'N/A', 'N/A', 'N/A'],
+    weapon: ['Ripper Tentacles', '1d10', 6, 'Rending', 0] },
+  { slug: 'malanthrope', tier: 'Master', pages: '194–195', characteristics: [62, 36, 62, 64, 35, 38, 42, 54, 0],
+    wounds: 124, armour: 10, movement: [4, 8, 12, 24],
+    weapon: ['Toxic Tendrils', '1d10', 16, 'Rending', 3] }
+];
 
 function readPackEntry(path) {
   const url = new URL(`../../src/packs-source/${path}.json`, import.meta.url);
@@ -58,6 +93,122 @@ function standardDamage(actor, name, dice) {
   const offsets = formula.slice(dice.length).match(/[+-]\d+/g) ?? [];
   return offsets.map(Number).reduce((sum, value) => sum + value, 0);
 }
+
+describe('Dagon Overlord and Jericho Reach profiles', () => {
+  test.each(PUBLISHED_PROFILES)('$slug prepares its published profile', ({
+    slug, tier, pages, characteristics, wounds, armour, movement, weapon
+  }) => {
+    const actor = readActor(slug);
+    const system = prepareEnemy(actor);
+    const book = slug === 'dagon-overlord' ? 'Mark of the Xenos' : 'The Jericho Reach';
+    expect(actor.type).toBe('enemy');
+    expect(actor.img).toBe(`systems/deathwatch/icons/enemies/tyranid/${slug}.webp`);
+    expect(actor.prototypeToken.texture.src).toBe(actor.img);
+    expect(existsSync(new URL(`../../src/icons/enemies/tyranid/${slug}.webp`, import.meta.url))).toBe(true);
+    expect(system.description).toContain(book);
+    expect(system.description).toContain(pages);
+    expect(system.description).toMatch(new RegExp(tier, 'i'));
+    expect(PROFILE_CHARACTERISTICS.map(key => system.characteristics[key].value)).toEqual(characteristics);
+    expect(system.wounds).toMatchObject({ max: wounds, value: 0 });
+    for (const location of HIT_LOCATIONS) {
+      expect(system.getArmorValue(location)).toBe(armour);
+    }
+    const [half, full, charge, run] = movement;
+    expect(system.movement).toMatchObject({ half, full, charge, run });
+
+    const [name, dice, offset, dmgType, penetration] = weapon;
+    const preparedWeapon = getWeapon(actor, name)?.system;
+    expect(preparedWeapon?.dmgType).toBe(dmgType);
+    expect(Number(preparedWeapon?.effectivePenetration ?? preparedWeapon?.penetration)).toBe(penetration);
+    expect(standardDamage(actor, name, dice)).toBe(offset);
+  });
+
+  test('actors and embedded items have unique IDs and valid source links', () => {
+    const actors = PUBLISHED_PROFILES.map(({ slug }) => readActor(slug));
+    const actorIds = actors.map(actor => actor._id);
+    expect(new Set(actorIds).size).toBe(actors.length);
+
+    const sourceUrl = new URL('../../src/packs-source/', import.meta.url);
+    const sources = new Map();
+    for (const pack of ['traits', 'talents', 'psychic-powers', 'weapons', 'gear']) {
+      for (const filename of readdirSync(new URL(`${pack}/`, sourceUrl), { recursive: true })) {
+        if (!filename.endsWith('.json')) continue;
+        const source = readPackEntry(`${pack}/${filename.replaceAll('\\', '/').slice(0, -5)}`);
+        sources.set(source._id, source.type);
+      }
+    }
+
+    for (const actor of actors) {
+      expect(actor._id).toMatch(/^[a-z0-9]{16}$/i);
+      expect(new Set(actor.items.map(item => item._id)).size).toBe(actor.items.length);
+      for (const item of actor.items) {
+        expect(item._id).toMatch(/^[a-z0-9]{16}$/i);
+        if (item.type !== 'trait') expect(item._sourceId).toBeTruthy();
+        if (item._sourceId) {
+          expect({ sourceId: item._sourceId, type: sources.get(item._sourceId) })
+            .toEqual({ sourceId: item._sourceId, type: item.type });
+        }
+      }
+    }
+  });
+
+  test('Dagon Overlord has the standard Tyranid powers and its own Death Shock rule', () => {
+    const actor = readActor('dagon-overlord');
+    const powers = actor.items.filter(item => item.type === 'psychic-power');
+    expect(powers.map(item => item.name).sort()).toEqual([
+      'Catalyst', 'Dominion', 'Leech Essence', 'Onslaught', 'Paroxysm', 'Psychic Scream', 'The Horror'
+    ]);
+    expect(powers.every(item => item._sourceId)).toBe(true);
+    // The standard Focus Power damage card would hit a single target in the Body.
+    const scream = powers.find(item => item.name === 'Psychic Scream');
+    expect(scream.system.damageFormula).toBeFalsy();
+    expect(scream.system.description).toMatch(/20 metres.*Head.*1d10\+8.*Shocking/i);
+    const deathShock = actor.items.find(item => item.type === 'trait' && item.name === 'Death Shock');
+    expect(deathShock?.system.description).toMatch(/Willpower/i);
+    expect(deathShock.system.description).toMatch(/stun/i);
+  });
+
+  test('Biovore has three launcher profiles with only the default equipped', () => {
+    const actor = readActor('biovore');
+    const profiles = actor.items.filter(item => item.type === 'weapon' && item.name.includes('Spore Mine Launcher'));
+    expect(profiles).toHaveLength(3);
+    expect(profiles.filter(item => item.system.equipped).map(item => item.name)).toEqual(['Spore Mine Launcher']);
+    expect(profiles.map(item => Number(item.system.penetration)).sort((a, b) => a - b)).toEqual([8, 10, 12]);
+  });
+
+  test.each([
+    ['harpy', ['Twin-Linked Heavy Venom Cannons', 'Cluster Spines']],
+    ['tervigon', ['Scything Talons', 'Crushing Claws']]
+  ])('%s keeps alternate weapons unequipped on import', (slug, options) => {
+    const actor = readActor(slug);
+    const unequipped = actor.items.filter(item => item.type === 'weapon' && !item.system.equipped);
+    expect(unequipped.map(item => item.name).sort()).toEqual([...options].sort());
+  });
+
+  test('Warp Field is shared by the Malanthrope and Zoanthrope', () => {
+    const field = readPackEntry('traits/warp-field');
+    for (const slug of ['malanthrope', 'zoanthrope']) {
+      const trait = readActor(slug).items.find(item => item.name === 'Warp Field');
+      expect(trait?._sourceId).toBe(field._id);
+      expect(trait.system.description).toBe(field.system.description);
+    }
+  });
+
+  test.each([
+    ['mawloc', 'Subterranean Ambush', /burrow/i],
+    ['tervigon', 'Spawn Termagants', /2d10/i],
+    ['tervigon', 'Brood Progenitor', /2d10/i],
+    ['mycetic-spore', 'Plummeting Spore', /100\s*AUs?/i],
+    ['mycetic-spore', 'Brutal Impact', /4d10\s*\+\s*6/i],
+    ['mycetic-spore', 'Limited Sentience', /non[^a-z]*Tyranid/i]
+  ])('%s exposes %s as a rule on its sheet', (slug, name, rule) => {
+    const actor = readActor(slug);
+    const context = { items: actor.items };
+    ItemListPreparer.prepare(context, actor);
+    const item = context.traits.find(trait => trait.name === name);
+    expect(item?.system.description).toMatch(rule);
+  });
+});
 
 describe('Tyranid compendium profiles', () => {
   test.each([

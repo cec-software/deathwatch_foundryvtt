@@ -1139,6 +1139,39 @@ describe('PsychicCombatHelper', () => {
       expect(options.flavor).toContain('Automatic failure: 91+');
     });
 
+    it.each([
+      ['a Tyranid psyker', [{ type: 'trait', name: 'Tyranid' }], false],
+      ['another psyker', [], true]
+    ])('resolves an otherwise successful unfettered double for %s', async (_caster, items, manifests) => {
+      mockActor.items = items;
+      mockPower.system.damageFormula = '1d10';
+      mockWait.mockImplementation(async ({ buttons }) => {
+        const focus = buttons.find(button => button.action === 'focus');
+        const values = { '#powerLevel': POWER_LEVELS.UNFETTERED, '#miscModifier': '0', '#wpBonus': '20' };
+        const element = { querySelector: selector => ({ value: values[selector] }) };
+        await focus.callback(null, null, { element });
+      });
+      FoundryAdapter.evaluateRoll = jest.fn()
+        .mockResolvedValueOnce({ total: 22, render: async () => '<div>Roll: 22</div>' });
+      const damage = jest.spyOn(PsychicCombatHelper, '_rollPsychicDamage').mockResolvedValue();
+
+      try {
+        await PsychicCombatHelper.focusPowerDialog(mockActor, mockPower);
+
+        expect(mockCreateChatMessage).toHaveBeenCalledTimes(Number(manifests));
+        expect(damage).toHaveBeenCalledTimes(Number(manifests));
+        if (!manifests) {
+          expect(FoundryAdapter.sendRollToChat).toHaveBeenCalledWith(
+            expect.objectContaining({ total: 22 }), expect.objectContaining({ flavor: expect.stringContaining('Hive Mind backlash') })
+          );
+        }
+        expect(PsychicCombatHelper.handlePhenomenaAndFatigue)
+          .toHaveBeenCalledWith({ phenomena: true, fatigue: false }, false, '', mockActor);
+      } finally {
+        damage.mockRestore();
+      }
+    });
+
     it('gracefully handles missing source/target tokens (empty strings in metadata)', async () => {
       // Arrange
       mockPower.system.key = 'smite';

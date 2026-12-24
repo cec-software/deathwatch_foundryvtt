@@ -1,0 +1,30 @@
+{
+  "_id": "tyranid000000016",
+  "name": "Impaler Cannon",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/tyranid-impaler-cannon.webp",
+  "system": {
+    "book": "The Jericho Reach",
+    "page": "180",
+    "class": "Heavy",
+    "dmg": "2d10+5",
+    "dmgType": "Rending",
+    "penetration": "8",
+    "range": "100",
+    "rof": "S/2/-",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [
+      { "id": "accurate" },
+      { "id": "felling", "value": "1" },
+      { "id": "living-ammunition" },
+      { "id": "razor-sharp" }
+    ],
+    "description": "<p>A living shard guides the cannon’s bony projectile. Apply the wielder’s Limited Synapse Creature rules when selecting a target and determining shooting modifiers.</p>",
+    "modifiers": []
+  }
+}

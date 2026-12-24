@@ -1,0 +1,30 @@
+{
+  "_id": "tyranid000000022",
+  "name": "Stinger Salvo",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/tyranid-stinger-salvo.webp",
+  "system": {
+    "book": "The Jericho Reach",
+    "page": "176, 191",
+    "class": "Basic",
+    "dmg": "2d10+3",
+    "dmgType": "Rending",
+    "penetration": "6",
+    "range": "50",
+    "rof": "-/-/12",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [
+      { "id": "living-ammunition" },
+      { "id": "razor-sharp" },
+      { "id": "tearing" },
+      { "id": "toxic" }
+    ],
+    "description": "<p>The creature launches a volley of poisoned spines from its carapace. Living Ammunition applies the Tyranid rule for unlimited ammunition and immunity to jams (Deathwatch Core Rulebook, p. 372).</p>",
+    "modifiers": []
+  }
+}

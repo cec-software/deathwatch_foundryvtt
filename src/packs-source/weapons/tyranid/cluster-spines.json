@@ -1,0 +1,28 @@
+{
+  "_id": "tyranid000000024",
+  "name": "Cluster Spines",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/tyranid-cluster-spines.webp",
+  "system": {
+    "book": "The Jericho Reach",
+    "page": "176",
+    "class": "Basic",
+    "dmg": "1d10+14",
+    "dmgType": "Explosive",
+    "penetration": "3",
+    "range": "50",
+    "rof": "-/-/4",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [
+      { "id": "blast", "value": "3" },
+      { "id": "living-ammunition" }
+    ],
+    "description": "<p>These spines break apart on impact and scatter fragments over the surrounding area. Living Ammunition applies the Tyranid rule for unlimited ammunition and immunity to jams (Deathwatch Core Rulebook, p. 372).</p>",
+    "modifiers": []
+  }
+}

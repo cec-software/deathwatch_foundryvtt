@@ -1,0 +1,25 @@
+{
+  "_id": "tyranid000000021",
+  "name": "Flamespurt",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/tyranid-flamespurt.webp",
+  "system": {
+    "book": "The Jericho Reach",
+    "page": "187",
+    "class": "Heavy",
+    "dmg": "2d10+5",
+    "dmgType": "Energy",
+    "penetration": "8",
+    "range": "30",
+    "rof": "S/-/-",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [{ "id": "flame" }, { "id": "living-ammunition" }],
+    "description": "<p>A dorsal symbiote covers the target area with burning fluid. The symbiote may fire while its host is Stunned or Grappled. Living Ammunition applies the Tyranid rule for unlimited ammunition and immunity to jams (Deathwatch Core Rulebook, p. 372).</p>",
+    "modifiers": []
+  }
+}
