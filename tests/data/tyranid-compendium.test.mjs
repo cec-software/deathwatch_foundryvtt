@@ -94,6 +94,79 @@ function standardDamage(actor, name, dice) {
   return offsets.map(Number).reduce((sum, value) => sum + value, 0);
 }
 
+describe('Jericho Reach large organisms and living structures', () => {
+  test.each([
+    ['harridan', 'Harridan', '177–178'],
+    ['tyrannofex', 'Tyrannofex', '181–183'],
+    ['brood-nest', 'Brood Nest', '196–197'],
+    ['hierophant', 'Hierophant', '198–201'],
+    ['hierodule', 'Hierodule', '202'],
+    ['what-lies-beneath', 'What Lies Beneath', '204–206']
+  ])('%s has a sourced enemy profile and portrait', (slug, name, pages) => {
+    const actor = readActor(slug);
+    expect(actor.type).toBe('enemy');
+    expect(actor.name).toContain(name);
+    expect(actor.system.description).toContain('The Jericho Reach');
+    expect(actor.system.description).toContain(pages);
+    expect(actor.img).toBe(`systems/deathwatch/icons/enemies/tyranid/${slug}.webp`);
+    expect(actor.prototypeToken.texture.src).toBe(actor.img);
+    expect(existsSync(new URL(`../../src/icons/enemies/tyranid/${slug}.webp`, import.meta.url))).toBe(true);
+  });
+
+  test.each(['harridan', 'tyrannofex', 'hierophant', 'hierodule'])('%s occupies four squares per side and applies its size modifiers', slug => {
+    const actor = readActor(slug);
+    expect(actor.prototypeToken).toMatchObject({ width: 4, height: 4 });
+    const size = actor.items.find(item => item.name.startsWith('Size ('));
+    expect(size.system.modifiers).toEqual(expect.arrayContaining([
+      expect.objectContaining({ effectType: 'movement', modifier: 4, enabled: true }),
+      expect.objectContaining({ valueAffected: 'concealment', modifier: -40, enabled: true })
+    ]));
+  });
+
+  test('Brood Nest embeds its spawning rules', () => {
+    const nest = readActor('brood-nest');
+    const spawn = nest.items.find(item => item.name === 'Spawn Ripper');
+    expect(spawn.system.page).toBe('219');
+    expect(spawn.system.description).toMatch(/one Ripper each turn.*attacks.*immediately/i);
+    expect(prepareEnemy(nest).movement).toMatchObject({ half: 'N/A', full: 'N/A', charge: 'N/A', run: 'N/A' });
+  });
+
+  test.each([
+    ['harridan', 175, 6, [1, 1, 2, 4], 'Scything Talons', 20],
+    ['tyrannofex', 128, 10, [6, 12, 18, 24], 'Teeth and Claws', 27],
+    ['hierophant', 220, 12, [8, 16, 24, 48], 'Lash Whips', 39],
+    ['hierodule', 180, 12, [7, 14, 21, 42], 'Scything Talons', 26],
+    ['what-lies-beneath', 160, 10, [4, 8, 16, 32], 'Scything Talons', 20]
+  ])('%s prepares its Wounds, armour, movement and melee damage', (slug, wounds, armour, movement, name, offset) => {
+    const actor = readActor(slug);
+    const system = prepareEnemy(actor);
+    expect(system.wounds.max).toBe(wounds);
+    for (const location of HIT_LOCATIONS) expect(system.getArmorValue(location)).toBe(armour);
+    const [half, full, charge, run] = movement;
+    expect(system.movement).toMatchObject({ half, full, charge, run });
+    expect(standardDamage(actor, name, '1d10')).toBe(offset);
+  });
+
+  test('Harridan flies at 20 and the Hierophant carries two paired guns', () => {
+    expect(readActor('harridan').items.map(item => item.name)).toContain('Flyer (20)');
+    const guns = readActor('hierophant').items.filter(item => item.name === 'Twin-Linked Biocannon');
+    expect(guns).toHaveLength(2);
+    for (const gun of guns) expect(gun.system.attachedQualities).toContainEqual({ id: 'twin-linked' });
+  });
+
+  test('What Lies Beneath has its own wound pool and psychic rating', () => {
+    const system = prepareEnemy(readActor('what-lies-beneath'));
+    expect(system.wounds.max).toBe(160);
+    expect(system.psyRating.value).toBe(5);
+  });
+
+  test('Hierophant retains its printed Strength and Toughness', () => {
+    const system = prepareEnemy(readActor('hierophant'));
+    expect(system.characteristics[STR].value).toBe(90);
+    expect(system.characteristics[TG].value).toBe(84);
+  });
+});
+
 describe('Dagon Overlord and Jericho Reach profiles', () => {
   test.each(PUBLISHED_PROFILES)('$slug prepares its published profile', ({
     slug, tier, pages, characteristics, wounds, armour, movement, weapon
@@ -124,7 +197,10 @@ describe('Dagon Overlord and Jericho Reach profiles', () => {
   });
 
   test('actors and embedded items have unique IDs and valid source links', () => {
-    const actors = PUBLISHED_PROFILES.map(({ slug }) => readActor(slug));
+    const actors = [
+      ...PUBLISHED_PROFILES.map(({ slug }) => readActor(slug)),
+      ...['harridan', 'tyrannofex', 'brood-nest', 'hierophant', 'hierodule', 'what-lies-beneath'].map(readActor)
+    ];
     const actorIds = actors.map(actor => actor._id);
     expect(new Set(actorIds).size).toBe(actors.length);
 
@@ -187,7 +263,7 @@ describe('Dagon Overlord and Jericho Reach profiles', () => {
 
   test('Warp Field is shared by the Malanthrope and Zoanthrope', () => {
     const field = readPackEntry('traits/warp-field');
-    for (const slug of ['malanthrope', 'zoanthrope']) {
+    for (const slug of ['malanthrope', 'zoanthrope', 'hierophant']) {
       const trait = readActor(slug).items.find(item => item.name === 'Warp Field');
       expect(trait?._sourceId).toBe(field._id);
       expect(trait.system.description).toBe(field.system.description);

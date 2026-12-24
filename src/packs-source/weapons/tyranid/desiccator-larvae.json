@@ -1,0 +1,29 @@
+{
+  "_id": "tyranid000000034",
+  "name": "Desiccator Larvae",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/tyranid-stinger-salvo.webp",
+  "system": {
+    "book": "The Jericho Reach",
+    "page": "182",
+    "class": "Basic",
+    "dmg": "1d10+1",
+    "dmgType": "Impact",
+    "penetration": "2",
+    "range": "15",
+    "rof": "-/-/12",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [
+      { "id": "felling", "value": "2" },
+      { "id": "living-ammunition" },
+      { "id": "tearing" }
+    ],
+    "description": "<p>Alternative Thorax Swarm.</p>",
+    "modifiers": []
+  }
+}

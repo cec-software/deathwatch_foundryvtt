@@ -664,6 +664,16 @@ describe('getTargetSizeModifier', () => {
     expect(result.label).toBe('Target Size (Enormous)');
   });
 
+  it.each([
+    ['Immense', 40],
+    ['Gargantuan', 40],
+    ['Monumental', 50],
+    ['Titanic', 60]
+  ])('applies the printed hit modifier for %s', (size, modifier) => {
+    const actor = { items: [{ type: 'trait', name: `Size (${size})` }] };
+    expect(CombatDialogHelper.getTargetSizeModifier(actor).modifier).toBe(modifier);
+  });
+
   it('returns +30 for Massive', () => {
     const actor = { items: [{ type: 'trait', name: 'Size (Massive)' }] };
     const result = CombatDialogHelper.getTargetSizeModifier(actor);

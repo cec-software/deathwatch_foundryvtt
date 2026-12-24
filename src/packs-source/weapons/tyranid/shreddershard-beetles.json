@@ -1,0 +1,29 @@
+{
+  "_id": "tyranid000000035",
+  "name": "Shreddershard Beetles",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/tyranid-stinger-salvo.webp",
+  "system": {
+    "book": "The Jericho Reach",
+    "page": "182",
+    "class": "Basic",
+    "dmg": "2d10+5",
+    "dmgType": "Impact",
+    "penetration": "5",
+    "range": "10",
+    "rof": "-/-/6",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [
+      { "id": "living-ammunition" },
+      { "id": "scatter" },
+      { "id": "tearing" }
+    ],
+    "description": "<p>Alternative Thorax Swarm.</p>",
+    "modifiers": []
+  }
+}

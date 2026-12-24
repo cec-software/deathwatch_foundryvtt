@@ -1,0 +1,23 @@
+{
+  "_id": "tyranid000000036",
+  "name": "Claw Stomp",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/tyranid-claws.webp",
+  "system": {
+    "book": "The Jericho Reach",
+    "page": "200–201",
+    "class": "Melee",
+    "dmg": "1d10+1",
+    "dmgType": "Rending",
+    "penetration": "4",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "devastating", "value": "8" }],
+    "attachedUpgrades": [],
+    "description": "<p>Drive a pointed foot into a creature or object beneath the titan.</p>",
+    "modifiers": []
+  }
+}

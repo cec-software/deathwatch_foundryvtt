@@ -1,0 +1,105 @@
+{
+  "_id": "enmytyranid00034",
+  "name": "Brood Nest",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/tyranid/brood-nest.webp",
+  "system": {
+    "characteristics": {
+      "ws": { "base": 0 },
+      "bs": { "base": 0 },
+      "str": { "base": 0 },
+      "tg": { "base": 0 },
+      "ag": { "base": 0 },
+      "int": { "base": 0 },
+      "per": { "base": 0 },
+      "wil": { "base": 0 },
+      "fs": { "base": 0 }
+    },
+    "wounds": { "base": 1, "max": 1, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
+    "skills": {},
+    "modifiers": [
+      {
+        "_id": "eityranid3499000",
+        "name": "Immobile Brood Nest",
+        "modifier": "half",
+        "effectType": "movement-restriction",
+        "enabled": true
+      },
+      {
+        "_id": "eityranid3499001",
+        "name": "Immobile Brood Nest",
+        "modifier": "full",
+        "effectType": "movement-restriction",
+        "enabled": true
+      },
+      {
+        "_id": "eityranid3499002",
+        "name": "Immobile Brood Nest",
+        "modifier": "charge",
+        "effectType": "movement-restriction",
+        "enabled": true
+      },
+      {
+        "_id": "eityranid3499003",
+        "name": "Immobile Brood Nest",
+        "modifier": "run",
+        "effectType": "movement-restriction",
+        "enabled": true
+      }
+    ],
+    "conditions": {},
+    "description": "<p>Set base Wounds before resolving damage. The starting 1 Wound is a placeholder for a single destructible section. The book assigns no fixed Wounds or Armour to the entire nest.</p><p>Use Concealed Entrance when the Kill-team crosses the surface. Resolve Spawn Ripper each turn until the trapped Marines escape.</p><p>Source The Jericho Reach, pp. 196–197 and 219.</p>",
+    "classification": "xenos"
+  },
+  "items": [
+    {
+      "_id": "eityranid3400001",
+      "name": "Living Structure",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "The Jericho Reach",
+        "page": "196–197",
+        "description": "<p>Use a token per underground node. Incubators keep mature organisms dormant until the nest is threatened or the Hive Mind calls for reserves. Select the brood for each node before play.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid3400002",
+      "name": "Spawn Ripper",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "The Jericho Reach",
+        "page": "219",
+        "description": "<p>In Belly of the Beast, spawn one Ripper each turn a Battle-Brother remains inside. It attacks him immediately. Use the Ripper on p. 236. Resolve climbing in near darkness (Core Rulebook, pp. 206, 247).</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid3400003",
+      "name": "Concealed Entrance",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "The Jericho Reach",
+        "page": "219",
+        "description": "<p>Each Marine tests Awareness at −30. On failure test Agility at −30. Failing both drops the Marine into a shaft with a 30 m climb to the surface. Passing either test avoids the fall.</p>",
+        "modifiers": []
+      }
+    }
+  ],
+  "prototypeToken": {
+    "name": "Brood Nest",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 3,
+    "height": 3,
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/tyranid/brood-nest.webp"
+    }
+  }
+}

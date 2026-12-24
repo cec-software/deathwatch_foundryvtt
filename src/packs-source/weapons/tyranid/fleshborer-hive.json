@@ -1,0 +1,25 @@
+{
+  "_id": "tyranid000000031",
+  "name": "Fleshborer Hive",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/tyranid-stinger-salvo.webp",
+  "system": {
+    "book": "The Jericho Reach",
+    "page": "182",
+    "class": "Heavy",
+    "dmg": "1d10+5",
+    "dmgType": "Rending",
+    "penetration": "3",
+    "range": "50",
+    "rof": "-/-/15",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [{ "id": "living-ammunition" }, { "id": "tearing" }],
+    "description": "<p>Replaces Acid Spray.</p>",
+    "modifiers": []
+  }
+}
