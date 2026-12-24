@@ -268,6 +268,18 @@
       }
     },
     {
+      "_id": "eityranid2200026",
+      "name": "Warp Field",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "53",
+        "description": "<p>When an attack would hit the Zoanthrope while its Warp Field is active, roll 1d100 before resolving damage. On 01–65, the field stops the hit against the Zoanthrope. On 66–100, resolve the hit normally. A roll of 01–05 also overloads the field after it stops that hit.</p><p>While the field is overloaded, it offers no protection. The Zoanthrope can spend a Full Action to restore it. The field reactivates at the start of its following turn.</p>",
+        "modifiers": []
+      }
+    },
+    {
       "_id": "eityranid2200015",
       "name": "Teeth and Claws",
       "type": "weapon",
@@ -368,25 +380,6 @@
         "cost": 0,
         "class": "Tyranid",
         "description": "<p>The Tyranid creature reaches into the depths of the Hive Mind and strengthens its links to the indomitable alien will, projecting a blanket of control and purpose through its synapse to all Tyranid bio-forms nearby. While this power is in effect, the Tyranid creature's Synapse range (see Deathwatch page 135) is doubled. In addition, the hardened resolve of the Hive Mind gives both the creature and all other creatures with the Tyranid Trait affected by the power +10 to all Willpower tests for its duration.</p>"
-      }
-    },
-    {
-      "_id": "eityranid2200020",
-      "_sourceId": "psy00000000059",
-      "name": "Hypnotic Gaze",
-      "type": "psychic-power",
-      "img": "systems/deathwatch/icons/psychic-powers/tyranid.webp",
-      "system": {
-        "book": "Mark of the Xenos",
-        "page": "29",
-        "key": "hypnotic-gaze",
-        "range": "10 metres",
-        "sustained": "Yes",
-        "action": "Half",
-        "opposed": "Yes",
-        "cost": 0,
-        "class": "Tyranid",
-        "description": "<p>The Broodlord can use its powerful gaze to snare the mind of a nearby warrior, holding it immobile and helpless as long as its stare remains unbroken. The Broodlord can affect a single enemy with this power, provided it can make eye contact with its intended target. If the target succumbs to the power, it is then held immobile (counts as being Helpless) until it can break free by winning an Opposed Willpower Test at the start of any of its turns, or the Broodlord's gaze is somehow broken.</p>"
       }
     },
     {

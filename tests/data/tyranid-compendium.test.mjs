@@ -108,6 +108,33 @@ describe('Tyranid compendium profiles', () => {
     expect(prepareCharacteristics(readActor(slug)).int.value).toBe(20);
   });
 
+  test.each([
+    ['venomthrope', 'Spore Cloud', /10 m.*Toxic Miasma.*−30.*shooting/i],
+    ['venomthrope', 'Toxic Miasma', /Lash Whips.*−30.*Toughness Test.*2d10.*ignores Armour and Toughness Bonus/i],
+    ['zoanthrope', 'Warp Field', /1d100.*65.*01–05.*Full Action.*start of its following turn/i]
+  ])('%s lists %s as a rule item on the actor sheet', (slug, name, rules) => {
+    const actor = readActor(slug);
+    const context = { items: actor.items };
+    ItemListPreparer.prepare(context, actor);
+
+    const trait = context.traits.find(item => item.name === name);
+    expect(trait).toMatchObject({
+      _id: expect.stringMatching(/^[a-z0-9]{16}$/i),
+      type: 'trait',
+      system: { description: expect.stringMatching(rules) }
+    });
+    expect(actor.items.filter(item => item._id === trait._id)).toHaveLength(1);
+  });
+
+  test('Zoanthrope has Warp Blast and Warp Lance and omits the Broodlord’s Hypnotic Gaze', () => {
+    const powers = readActor('zoanthrope').items.filter(item => item.type === 'psychic-power');
+    expect(powers).toEqual(expect.arrayContaining([
+      expect.objectContaining({ name: 'Warp Blast', _sourceId: 'psy00000000067' }),
+      expect.objectContaining({ name: 'Warp Lance', _sourceId: 'psy00000000068' })
+    ]));
+    expect(powers).not.toContainEqual(expect.objectContaining({ _sourceId: 'psy00000000059' }));
+  });
+
   test.each(['trygon', 'trygon-prime'])('%s has Tyranid and Unnatural Toughness ×2', slug => {
     const actor = readActor(slug);
     expect(actor.items).toContainEqual(expect.objectContaining({

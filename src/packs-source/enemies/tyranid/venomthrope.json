@@ -249,6 +249,31 @@
       }
     },
     {
+      "_id": "eityranid2100014",
+      "name": "Spore Cloud",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "51",
+        "description": "<p>Non-Tyranids exposed within 10 m of the Venomthrope are subject to Toxic Miasma. On exposure, make a Very Hard (−30) Toughness Test. On failure, take 2d10 damage that ignores Armour and Toughness Bonus. All shooting attacks against the Venomthrope take a −30 penalty. The aura marks the cloud's extent for the GM.</p>",
+        "modifiers": [],
+        "key": "venomthrope-spore-cloud"
+      }
+    },
+    {
+      "_id": "eityranid2100015",
+      "name": "Toxic Miasma",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "51",
+        "description": "<p>When the Venomthrope hits a creature with its Lash Whips, or a creature is exposed through Spore Cloud, have that creature make a Very Hard (−30) Toughness Test. On failure, it takes 2d10 damage that ignores Armour and Toughness Bonus. Success prevents the poison damage.</p>",
+        "modifiers": []
+      }
+    },
+    {
       "_id": "eityranid2100013",
       "name": "Lash Whips",
       "type": "weapon",
