@@ -1,0 +1,18 @@
+{
+  "_id": "ff5dd98a24e430c3",
+  "name": "Communion Helm",
+  "type": "gear",
+  "img": "systems/deathwatch/icons/gear/communion-helm.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "27",
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "shortDescription": "Tool",
+    "description": "<p>The Strain Leader can speak Tau and use the helm as a micro-bead. A Stingwing brood relies on this link to coordinate with Tau allies.</p>",
+    "modifiers": [],
+    "quantity": 1,
+    "stackable": false
+  }
+}

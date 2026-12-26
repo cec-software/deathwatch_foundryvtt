@@ -1,0 +1,134 @@
+{
+  "_id": "a6d33cf65ab7b55e",
+  "name": "Medical Drone",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/tau/medical-drone.webp",
+  "system": {
+    "characteristics": {
+      "ws": { "base": 20 },
+      "bs": { "base": 20 },
+      "str": { "base": 20 },
+      "tg": { "base": 40 },
+      "ag": { "base": 40 },
+      "int": { "base": 15 },
+      "per": { "base": 25 },
+      "wil": { "base": 20 },
+      "fs": { "base": 10 }
+    },
+    "wounds": { "base": 15, "max": 15, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
+    "skills": {
+      "acrobatics": { "trained": true },
+      "awareness": { "trained": true },
+      "dodge": { "trained": true }
+    },
+    "psyRating": { "value": 0, "base": 0 },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>Carries an injector and five doses of pain suppressant.</p><p><strong>Slaved Devotion.</strong> Stay within 2 metres of the owner. After the owner dies, another Tau with a drone controller can take command with a –30 Tech-Use test.</p><p><strong>Source:</strong> Mark of the Xenos, p. 12</p>",
+    "classification": "xenos"
+  },
+  "items": [
+    {
+      "_id": "834d62f3e415aa43",
+      "_sourceId": "tal00000000002",
+      "name": "Fearless",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "118",
+        "prerequisite": "",
+        "benefit": "Immune to Fear and Pinning",
+        "description": "<p>Through hard experience with horrifying situations, fear no longer commands the character's actions. <b>The character is immune to the effects of Fear and Pinning</b>, but disengaging from combat or backing down from a fight requires a successful Willpower Test.</p>",
+        "compendiumId": "tal00000000002",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "d391e40d5697ab74",
+      "_sourceId": "trt000000000016",
+      "name": "Flyer (12)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>A creature with this trait has the natural ability to fly, whether with broad leathery wings, strange warp energies, or inflatable gas sacs. This trait always includes a number to indicate at what speeds it moves when it flies. For more details on flying, see Chapter VII: Playing the Game.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "d8598282f0fd6502",
+      "_sourceId": "trt000000000022",
+      "name": "Machine (5)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>A creature with the Machine trait is fashioned from inorganic materials and is generally more rigourous than fleshy folks. Machines do not breathe, are immune to the effects of a vacuum, extremes of cold, any mind-influencing psychic effect, and their Armour Points apply toward fire damage. Machines are also resilient to injury, having 1 to 5 Armour Points for each location. This number is indicated next to the trait.</p>",
+        "modifiers": [
+          {
+            "_id": "machine-armour-mod",
+            "name": "Machine",
+            "modifier": "5",
+            "type": "trait",
+            "effectType": "armor",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "0ca4c6e590e8128f",
+      "_sourceId": "injector0000001",
+      "name": "Injector",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/gear/injector.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "173",
+        "equipped": true,
+        "wt": 0,
+        "req": 3,
+        "renown": "",
+        "shortDescription": "Consumeable",
+        "description": "<p>Injectors carried by the Adeptus Astartes are usually hyposprays that require helmets to be removed so that skin contact can be made. An injector can hold a single dose of any drug (or toxin), which a character may administer as a Full Action. An injector may be used on an unwilling target through standard melee combat rules as though it were a weapon, but the injector itself deals no Damage and cannot penetrate armour.</p>",
+        "quantity": 1,
+        "stackable": true
+      }
+    },
+    {
+      "_id": "f0bcf7ea06c8e2b4",
+      "_sourceId": "painsupress0001",
+      "name": "Pain Suppressant",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/gear/pain-supression.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "173",
+        "equipped": true,
+        "wt": 0,
+        "req": 10,
+        "renown": "",
+        "shortDescription": "Consumeable",
+        "description": "<p>The same chemical is found in most Astartes power armour injectors and allows a character to ignore Critical Effects for 1d10 Rounds. Additional doses are often carried in nartheciums, and may also be used in the Sacraments of Renewal to refill power armour injectors with a <b>Routine (+10) Tech-Use Test</b>.</p>",
+        "quantity": 5,
+        "stackable": true
+      }
+    }
+  ],
+  "prototypeToken": {
+    "name": "Medical Drone",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/tau/medical-drone.webp"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "_id": "ae61c46841d0d130",
+  "name": "Micro-bead",
+  "type": "gear",
+  "img": "systems/deathwatch/icons/gear/micro-bead.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "12",
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "shortDescription": "Tool",
+    "description": "<p>A personal communicator used for squad orders and short-range transmissions.</p>",
+    "modifiers": [],
+    "quantity": 1,
+    "stackable": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "_id": "b78016d6b8c95017",
+  "name": "Hatred (Tyranids)",
+  "type": "talent",
+  "img": "systems/deathwatch/icons/talents/hatred-tyranids.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "9",
+    "prerequisite": "",
+    "benefit": "+10 WS against Xenos in melee",
+    "description": "<p>Gain +10 to Weapon Skill tests against Tyranids in melee.</p>",
+    "cost": 500,
+    "compendiumId": "b78016d6b8c95017",
+    "modifiers": [],
+    "rankRequired": 2
+  }
+}

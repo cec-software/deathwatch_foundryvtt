@@ -1,0 +1,322 @@
+{
+  "_id": "fc0abbc2654589d0",
+  "name": "Vespid Stingwing Horde",
+  "type": "horde",
+  "img": "systems/deathwatch/icons/enemies/tau/vespid-stingwing-horde.webp",
+  "system": {
+    "characteristics": {
+      "ws": { "base": 35 },
+      "bs": { "base": 45 },
+      "str": { "base": 30 },
+      "tg": { "base": 45 },
+      "ag": { "base": 60 },
+      "int": { "base": 25 },
+      "per": { "base": 30 },
+      "wil": { "base": 30 },
+      "fs": { "base": 15 }
+    },
+    "wounds": { "base": 300, "max": 300, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
+    "skills": {
+      "acrobatics": { "trained": true },
+      "awareness": { "trained": true },
+      "dodge": { "trained": true, "mastered": true },
+      "speak_language_tau": { "trained": true },
+      "survival": { "trained": true }
+    },
+    "psyRating": { "value": 0, "base": 0 },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>Troops. Movement 4/8/12/28. Flyer (10). Chitin provides 3 AP everywhere. Unnatural Senses cover visible, infrared and ultraviolet light. The claws use Rending because the profile omits the damage type. Each Stingwing has 15 Wounds. Designate one Strain Leader with the Communion Helm. While conscious the leader maintains coordination. After the leader dies, test Willpower every turn starting at Trivial (+60) and worsening by 10 each turn to –60. Success allows normal actions. On failure the GM chooses erratic behaviour such as flight or attacking allies. See p. 27.</p><p><strong>Specialist tests:</strong> Speak Language (Vespid) 25.</p><p>Only a Vespid can fire the neutron blaster (p. 5).</p><p><strong>Source:</strong> Mark of the Xenos, p. 26</p>",
+    "magnitude": { "base": 30, "max": 30, "value": 30 },
+    "gearArmor": 0,
+    "classification": "xenos",
+    "movementAdjustments": { "half": -2, "full": -4, "charge": -6, "run": -8 }
+  },
+  "items": [
+    {
+      "_id": "434fb96df9d8114b",
+      "_sourceId": "tal00000000081",
+      "name": "Exotic Weapon Training (Vespid Neutron Blaster)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "117",
+        "prerequisite": "",
+        "benefit": "Use exotic weapon without penalty",
+        "description": "<p><b>Talent Groups:</b> Each exotic weapon</p><p>The character is trained to use a particularly obscure type of weapon, allowing him to use armaments few others have ever seen. Weapons requiring this unique Talent are noted in their armoury descriptions. <b>Weapon Skill or Ballistic Skill Tests used with a weapon that a character does not have training for suffer a –20 penalty.</b></p>",
+        "cost": 500,
+        "compendiumId": "tal00000000081",
+        "modifiers": [],
+        "rankRequired": 3
+      }
+    },
+    {
+      "_id": "e37b1a02a038e48c",
+      "_sourceId": "tal00000000034",
+      "name": "Catfall",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "Ag 30",
+        "benefit": "Reduce falling damage",
+        "description": "<p>Gymnastic ability and natural balance enables the character to fall great distances without harm. Whenever he falls, the character may take an Agility Test as a Free Action. Success, and each additional Degree of Success, reduces the distance fallen by a number of metres equal to the character’s Agility Bonus for the purposes of determining Damage from the fall.</p>",
+        "compendiumId": "tal00000000034",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "e87541fc0ed4c181",
+      "_sourceId": "tal00000000035",
+      "name": "Chem Geld",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "",
+        "benefit": "Immune to seduction, resistant to charm",
+        "description": "<p>Either chemical and surgical treatments or sheer will has rendered the character immune to most mundane temptations. Seduction attempts against him automatically fail, and <b>Charm Tests increase their Difficulty by one level</b>. Taking this Talent gives the character <b>one Insanity Point</b>.</p>",
+        "compendiumId": "tal00000000035",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "aa01d292aeb6abfc",
+      "_sourceId": "tal00000000115",
+      "name": "Hard Target",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "119",
+        "prerequisite": "Agility 40",
+        "benefit": "Enemies suffer -20 BS when shooting at you during Charge or Run",
+        "description": "<p>Light on his feet, the character dodges and weaves as he moves, skills learned from long years in the line of fire. <b>When the character performs a Charge or Run Action, opponents suffer a –20 penalty to Ballistic Skill Tests made to hit the character with a ranged weapon. This penalty continues until the start of the character's next turn.</b></p>",
+        "compendiumId": "tal00000000115",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "05420d3523429bbd",
+      "_sourceId": "tal00000000146",
+      "name": "Lightning Reflexes",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "121",
+        "prerequisite": "",
+        "benefit": "Add twice Agility Bonus to Initiative",
+        "description": "<p>The character always expects trouble, even in the most innocuous situations, allowing him to act quickly when needed. <b>Add twice the character's Agility Bonus when rolling for Initiative. If the character has Unnatural Agility, then add one to the multiplier before factoring the bonus into the character's Initiative roll.</b></p>",
+        "compendiumId": "tal00000000146",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "563da08c45d77261",
+      "_sourceId": "trt000000000011",
+      "name": "Dark Sight",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>A creature with this trait sees normally even in areas of total darkness, and never takes a penalty for fighting in areas of dim or no lighting.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "cd6fef24126b2536",
+      "_sourceId": "trt000000000016",
+      "name": "Flyer (10)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>A creature with this trait has the natural ability to fly, whether with broad leathery wings, strange warp energies, or inflatable gas sacs. This trait always includes a number to indicate at what speeds it moves when it flies. For more details on flying, see Chapter VII: Playing the Game.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "71504609de2742e1",
+      "_sourceId": "trt000000000025",
+      "name": "Natural Armour (3)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>This creature has a naturally tough hide or an exoskeleton, affording it some protection against attacks. This trait always includes a numeric value to indicate how many Armour Points the creature gains to all locations.</p>",
+        "modifiers": [
+          {
+            "_id": "natural-armour-mod",
+            "name": "Natural Armour",
+            "modifier": "3",
+            "type": "trait",
+            "effectType": "armor",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "720c69561b6db390",
+      "_sourceId": "trt000000000019",
+      "name": "Improved Natural Weapons",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>This creature's attacks are powerful enough to crush plasteel or punch through armour. The creature gains all the benefits of the Natural Weapons Trait, except that its attacks do not count as Primitive.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "98bbd379a5ee6b88",
+      "_sourceId": "trt000000000026",
+      "name": "Natural Weapons (Claws)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>This creature has sharp claws, teeth, spines or some other natural weapon with which it can slice and dice its foes. It counts as being armed even when not wielding weapons. Its attacks deal 1d10 points of damage plus its Strength Bonus. The creature may make attacks with its Natural Weapons using its Weapon Skill, though it cannot parry with its natural weapons, nor can it be disarmed—unless, of course, you hack off its limbs! Natural weapons always count as Primitive.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "06c880f1adbe37a0",
+      "_sourceId": "trt000000000049",
+      "name": "Unnatural Senses (Infrared and Ultraviolet)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature can perceive its surroundings using senses other than sight or hearing, using special organs, fine hairs, or some other disturbing trait to make itself aware of what's around it. This trait always includes a range, usually 15 metres.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "cfd997c83dc161fc",
+      "_sourceId": "trt000000000052",
+      "name": "Unnatural Toughness",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Toughness Characteristic is unnatural. Each time this trait is gained, double its Toughness Bonus. For example, a creature with Toughness 41 normally has a 4 Toughness Bonus. With this trait, its Toughness Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Toughness, the Bonus multiplier increases by 1. For example, one selection multiplies the Toughness Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics simply improve the existing multiplier by 1.</p><p>When taking a Skill Test based upon Toughness with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "265336d1e56cc6ce",
+            "name": "Unnatural Toughness",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "tg",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "863602d6823f4d3e",
+      "_sourceId": "9119afb2b9ee2693",
+      "name": "Vespid Claws",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/vespid-claws.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "26",
+        "class": "Melee",
+        "dmg": "1d10",
+        "dmgType": "Rending",
+        "penetration": "4",
+        "range": "—",
+        "rof": "—",
+        "clip": "—",
+        "reload": "—",
+        "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [],
+        "attachedUpgrades": [],
+        "description": "<p>Resolve this attack as Rending with Pen 4. The profile leaves the damage type unspecified.</p>",
+        "modifiers": [],
+        "key": "vespid-claws"
+      }
+    },
+    {
+      "_id": "2095773a42506960",
+      "_sourceId": "tau000000020",
+      "name": "Vespid Neutron Blaster",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/vespid-neutron-blaster.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "5",
+        "class": "Basic",
+        "dmg": "1d10+12",
+        "dmgType": "Energy",
+        "penetration": "8",
+        "range": "30",
+        "rof": "S/-/-",
+        "clip": "—",
+        "reload": "—",
+        "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [{ "id": "toxic" }],
+        "attachedUpgrades": [],
+        "description": "<p>This weapon works only in Vespid hands.</p>",
+        "modifiers": [],
+        "key": "vespid-neutron-blaster"
+      }
+    },
+    {
+      "_id": "0c7b4945775adb74",
+      "_sourceId": "ff5dd98a24e430c3",
+      "name": "Communion Helm",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/gear/communion-helm.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "27",
+        "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "shortDescription": "Tool",
+        "description": "<p>The Strain Leader can speak Tau and use the helm as a micro-bead. A Stingwing brood relies on this link to coordinate with Tau allies.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      }
+    }
+  ],
+  "prototypeToken": {
+    "name": "Vespid Stingwing Horde",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": { "attribute": "magnitude" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/tau/vespid-stingwing-horde.webp"
+    }
+  }
+}

@@ -280,6 +280,7 @@
     },
     {
       "_id": "eitau01000000015",
+      "_sourceId": "tau000000001",
       "name": "Plasma Rifle",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tau-plasmarifle.webp",
@@ -304,6 +305,7 @@
     },
     {
       "_id": "eitau01000000016",
+      "_sourceId": "tau000000002",
       "name": "Missile Pod",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tau-missile-pod.webp",

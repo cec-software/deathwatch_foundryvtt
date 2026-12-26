@@ -1,0 +1,124 @@
+{
+  "_id": "0aa1a0d014f2b6dd",
+  "name": "Scanner Drone",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/tau/scanner-drone.webp",
+  "system": {
+    "characteristics": {
+      "ws": { "base": 20 },
+      "bs": { "base": 20 },
+      "str": { "base": 20 },
+      "tg": { "base": 40 },
+      "ag": { "base": 40 },
+      "int": { "base": 15 },
+      "per": { "base": 25 },
+      "wil": { "base": 20 },
+      "fs": { "base": 10 }
+    },
+    "wounds": { "base": 15, "max": 15, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
+    "skills": {
+      "acrobatics": { "trained": true },
+      "awareness": { "trained": true },
+      "dodge": { "trained": true }
+    },
+    "psyRating": { "value": 0, "base": 0 },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>Scans the surroundings for threats and relays readings to its controller.</p><p><strong>Slaved Devotion.</strong> Stay within 2 metres of the owner. After the owner dies, another Tau with a drone controller can take command with a –30 Tech-Use test.</p><p><strong>Source:</strong> Mark of the Xenos, p. 12</p>",
+    "classification": "xenos"
+  },
+  "items": [
+    {
+      "_id": "80f13cca844bd355",
+      "_sourceId": "tal00000000002",
+      "name": "Fearless",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "118",
+        "prerequisite": "",
+        "benefit": "Immune to Fear and Pinning",
+        "description": "<p>Through hard experience with horrifying situations, fear no longer commands the character's actions. <b>The character is immune to the effects of Fear and Pinning</b>, but disengaging from combat or backing down from a fight requires a successful Willpower Test.</p>",
+        "compendiumId": "tal00000000002",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "19301711e34a551b",
+      "_sourceId": "trt000000000016",
+      "name": "Flyer (12)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>A creature with this trait has the natural ability to fly, whether with broad leathery wings, strange warp energies, or inflatable gas sacs. This trait always includes a number to indicate at what speeds it moves when it flies. For more details on flying, see Chapter VII: Playing the Game.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "27e115474f7b42aa",
+      "_sourceId": "trt000000000022",
+      "name": "Machine (5)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>A creature with the Machine trait is fashioned from inorganic materials and is generally more rigourous than fleshy folks. Machines do not breathe, are immune to the effects of a vacuum, extremes of cold, any mind-influencing psychic effect, and their Armour Points apply toward fire damage. Machines are also resilient to injury, having 1 to 5 Armour Points for each location. This number is indicated next to the trait.</p>",
+        "modifiers": [
+          {
+            "_id": "machine-armour-mod",
+            "name": "Machine",
+            "modifier": "5",
+            "type": "trait",
+            "effectType": "armor",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "5f7d2ee615665b98",
+      "_sourceId": "auspex0000000001",
+      "name": "Auspex",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/gear/auspex.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "174",
+        "equipped": true,
+        "wt": 0.5,
+        "req": 12,
+        "renown": "",
+        "shortDescription": "Tool",
+        "description": "<p>These devices are used to detect energy emissions, motion, and biological life signs. A character using an auspex gains a +20 bonus to Awareness Tests and may make a Tech-Use Test to spot things not normally detectable to human senses alone, such as invisible gases, nerby bio-signs, or ambient radiation. THe standard range for an auspex is 50m, though walls more than 50cm thick and certain shielding materials can block the scanner.</p>",
+        "modifiers": [
+          {
+            "_id": "auspexmod0000001",
+            "name": "Auspex Awareness Bonus",
+            "modifier": "20",
+            "type": "equipment",
+            "effectType": "skill",
+            "valueAffected": "awareness",
+            "enabled": true
+          }
+        ]
+      }
+    }
+  ],
+  "prototypeToken": {
+    "name": "Scanner Drone",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/tau/scanner-drone.webp"
+    }
+  }
+}

@@ -25,7 +25,7 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>The Tau utilise drones for many different tasks, from menial maintenance tasks to jobs too dangerous for the Tau themselves to undertake. Drone is a broad category used to describe any 'helper' drone that is assigned to a single owner and aids them in undertaking their duties. In battle, commonly fielded Drones include Shield Drones and Marker Drones. Many other types exist too, some very rare or still in the experimental phase of their development. Such Drones often possess an extremely loyal character, imparted to them by their creators to ensure they protect their masters with absolute loyalty.</p><p><strong>Skills:</strong> Acrobatics (Ag), Awareness (Per), Dodge (Ag).</p><p><strong>Traits:</strong> Flier (12), Machine (5)</p><p><strong>Gear Options:</strong> Utility Drones are equipped with one of the following: Tau Shield Projector, Markerlight, long-range vox, Scanner, Injector and 5 doses of Pain Suppressant.</p><p><strong>Slaved Devotion:</strong> Drones are assigned to accompany a single individual and programmed to protect him at all costs. They will always remain within 2 metres of their owner. If the owner is killed another Tau equipped with a Drone Controller may attempt to take control of the Drone by passing a Very Hard (–30) Tech-Use Test.</p><p><strong>Tau Shield Projector:</strong> The Shield Drone and all characters within two metres of it are protected by its shield projector from attacks originating from more than two metres away. The shield has a Protection Rating of 45 and Overloads on a roll of 01–10.</p><p><strong>Source:</strong> Mark Of the Xenos, p. 12</p>",
+    "description": "<p>The Marker Drone designates targets for the cadre. Use the Shield, Vox, Scanner or Medical Drone profiles for other loadouts.</p><p><strong>Slaved Devotion.</strong> Remain within 2 metres of the owner. If the owner dies, another Tau with a Drone Controller may take over with a Very Hard (–30) Tech-Use test.</p><p><strong>Source:</strong> Mark of the Xenos, p. 12</p>",
     "classification": "xenos"
   },
   "items": [
@@ -82,6 +82,7 @@
     },
     {
       "_id": "eitau06000000004",
+      "_sourceId": "tau000000016",
       "name": "Markerlight",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tau-markerlight.webp",
@@ -97,13 +98,14 @@
         "equipped": true,
         "attachedQualities": [{ "id": "mounted" }],
         "attachedUpgrades": [],
-        "description": "<p>The Markerlight is a sophisticated targeting system that paints enemy targets with a laser designator. While the Markerlight itself inflicts no damage, it transmits targeting data to other Tau units, dramatically improving their accuracy. Each successful Markerlight hit provides a cumulative +10 bonus to Ballistic Skill Tests made by other Tau units firing at the marked target.</p>",
+        "description": "<p>A target may avoid designation with Awareness at –20 instead of Dodge. Each hit gives other Tau +10 BS against that target for one round or until line of sight breaks. A seeker missile can use BS 80 against a marked target. No ammunition is needed. See Mark of the Xenos, p. 5.</p>",
         "modifiers": []
       }
     }
   ],
   "prototypeToken": {
     "name": "Utility Drone",
+    "texture": { "src": "systems/deathwatch/icons/enemies/tau/utility-drone.webp" },
     "displayName": 30,
     "actorLink": false,
     "disposition": -1,
