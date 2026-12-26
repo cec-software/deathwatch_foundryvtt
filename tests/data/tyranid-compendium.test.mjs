@@ -533,6 +533,14 @@ describe('Tyranid adventure adversaries', () => {
     expect(system.movement).toMatchObject({ half, full: half * 2, charge: half * 3, run: half * 6 });
   });
 
+  test('the Infected Auran Warrior uses the infected characteristics and Strength Bonus', () => {
+    const warrior = readActor('infected-auran-warrior');
+    const system = prepareEnemy(warrior);
+    expect(PROFILE_CHARACTERISTICS.map(key => system.characteristics[key].value))
+      .toEqual([48, 41, 58, 48, 42, 35, 40, 32, 35]);
+    expect(standardDamage(warrior, 'Fang-Tipped Spear', '1d10')).toBe(6);
+  });
+
   test('the seven encounter actors have distinct identities', () => {
     const actors = [...profiles.map(([slug]) => readActor(slug)), readActor('infected-auran-warrior')];
     expect(new Set(actors.map(actor => actor._id)).size).toBe(7);
