@@ -5,11 +5,11 @@
   "img": "systems/deathwatch/icons/weapons/kroot-rifle.webp",
   "system": {
     "book": "Mark of the Xenos",
-    "page": "5",
+    "page": "15",
     "class": "Melee",
     "dmg": "1d10",
     "dmgType": "Rending",
-    "penetration": "0",
+    "penetration": "2",
     "range": "—",
     "rof": "—",
     "clip": "—",

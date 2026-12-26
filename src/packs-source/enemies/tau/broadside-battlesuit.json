@@ -165,6 +165,7 @@
     },
     {
       "_id": "eitau05000000008",
+      "_sourceId": "tau000000008",
       "name": "Twin-linked Broadside Railgun",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tau-broadside-railgun.webp",
@@ -186,6 +187,7 @@
     },
     {
       "_id": "eitau05000000009",
+      "_sourceId": "tau000000009",
       "name": "Twin-linked Ion Cannon",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tau-ion-cannon.webp",
@@ -207,6 +209,7 @@
     },
     {
       "_id": "eitau05000000010",
+      "_sourceId": "tau000000019",
       "name": "Smart Missile System",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tau-missile.webp",
@@ -228,6 +231,7 @@
     },
     {
       "_id": "eitau05000000011",
+      "_sourceId": "tau000000001",
       "name": "Twin-linked Plasma Rifle",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tau-plasmarifle.webp",

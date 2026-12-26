@@ -82,6 +82,7 @@
     },
     {
       "_id": "eitau06000000004",
+      "_sourceId": "tau000000016",
       "name": "Markerlight",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tau-markerlight.webp",

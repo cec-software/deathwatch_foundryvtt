@@ -1,0 +1,30 @@
+{
+  "_id": "tau000000021",
+  "name": "Kroot Beak",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "15",
+    "class": "Melee",
+    "dmg": "1d5",
+    "dmgType": "Rending",
+    "penetration": "0",
+    "range": "—",
+    "rof": "—",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "attachedQualities": [
+      {
+        "id": "primitive"
+      }
+    ],
+    "description": "<p>The Kroot's powerful beak can tear through flesh and bone with devastating efficiency.</p>",
+    "modifiers": [],
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "key": "kroot-beak"
+  }
+}

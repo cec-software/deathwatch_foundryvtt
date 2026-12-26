@@ -163,6 +163,7 @@
     },
     {
       "_id": "eitau02000000009",
+      "_sourceId": "tau000000003",
       "name": "Burst Cannon",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tau-burst-cannon.webp",

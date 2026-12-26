@@ -372,6 +372,7 @@
     },
     {
       "_id": "eitau08000000020",
+      "_sourceId": "tau000000021",
       "name": "Kroot Beak",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -393,6 +394,7 @@
     },
     {
       "_id": "eitau08000000021",
+      "_sourceId": "tau000000004",
       "name": "Tau Pulse Rifle",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tau-pulse-rifle.webp",
@@ -414,6 +416,7 @@
     },
     {
       "_id": "eitau08000000022",
+      "_sourceId": "tau000000022",
       "name": "Xenos-crafted Hunting Knife",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/combat_knife.webp",

@@ -1,0 +1,30 @@
+{
+  "_id": "tau000000022",
+  "name": "Xenos-crafted Hunting Knife",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/combat_knife.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "15",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "2",
+    "range": "—",
+    "rof": "—",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "attachedQualities": [
+      {
+        "id": "balanced"
+      }
+    ],
+    "description": "<p>A finely crafted hunting knife of xenos origin, perfectly balanced for swift strikes.</p>",
+    "modifiers": [],
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "key": "xenos-crafted-hunting-knife"
+  }
+}

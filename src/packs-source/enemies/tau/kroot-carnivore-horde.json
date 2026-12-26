@@ -34,7 +34,7 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>The Kroot are a species of almost limitless variety, having travelled countless evolutionary paths. While the form most associated with the species is referred to by the Imperium as the Kroot Carnivore, it is postulated that almost every single animal life form on their home world of Pech is related, albeit distantly, to the genus. Evolution in the Kroot has become a matter of rapid adaptation. The Kroot evolve so quickly that they are in danger of overtaking their own development and becoming so specialised that they are led down dead-end evolutionary paths.</p><p>When gathered in large hunting packs, Kroot Carnivores become even more deadly, using their numbers to overwhelm prey with coordinated strikes. Their natural agility and fieldcraft make them exceptional ambush predators, capable of surrounding and isolating targets before closing in for the kill.</p><p><strong>Skills:</strong> Acrobatics (Ag), Awareness (Per) +10, Barter (Fel), Climb (S) +10, Concealment (Ag) +20, Dodge (Ag) +10, Silent Move (Ag) +20, Speak Language (Low Gothic, Kroot, Tau) (Int), Tracking (Int) +10, Survival (Int) +20.</p><p><strong>Traits:</strong> Eater of the Dead, Fieldcraft, Kroot Physiology, Natural Weapon (Beak), Overwhelming, Unnatural Perception (×2), Unnatural Strength (×2)</p><p><strong>Source:</strong> Mark Of the Xenos, p. 15</p>",
+    "description": "<p>The Kroot are a species of almost limitless variety, having travelled countless evolutionary paths. While the form most associated with the species is referred to by the Imperium as the Kroot Carnivore, it is postulated that almost every single animal life form on their home world of Pech is related, albeit distantly, to the genus. Evolution in the Kroot has become a matter of rapid adaptation. The Kroot evolve so quickly that they are in danger of overtaking their own development and becoming so specialised that they are led down dead-end evolutionary paths.</p><p>When gathered in large hunting packs, Kroot Carnivores become even more deadly, using their numbers to overwhelm prey with coordinated strikes. Their natural agility and fieldcraft make them exceptional ambush predators, capable of surrounding and isolating targets before closing in for the kill.</p><p><strong>Skills:</strong> Acrobatics (Ag), Awareness (Per) +10, Barter (Fel), Climb (S) +10, Concealment (Ag) +20, Dodge (Ag) +10, Silent Move (Ag) +20, Speak Language (Low Gothic, Kroot, Tau) (Int), Tracking (Int) +10, Survival (Int) +20.</p><p><strong>Traits:</strong> Eater of the Dead, Fieldcraft, Kroot Physiology, Natural Weapon (Beak), Overwhelming, Unnatural Perception (×2), Unnatural Strength (×2)</p><p><strong>Armour:</strong> Primitive hide covers the body only on individual Kroot. The Horde uses 2 AP for all hits.</p><p><strong>Source:</strong> Mark Of the Xenos, p. 15</p>",
     "magnitude": { "base": 30, "max": 30, "value": 30 },
     "gearArmor": 2,
     "classification": "xenos"
@@ -296,6 +296,7 @@
     },
     {
       "_id": "hitau03000000015",
+      "_sourceId": "tau000000021",
       "name": "Kroot Beak",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
@@ -317,6 +318,7 @@
     },
     {
       "_id": "hitau03000000016",
+      "_sourceId": "tau000000013",
       "name": "Kroot Rifle",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/kroot-rifle.webp",
@@ -333,6 +335,30 @@
         "attachedQualities": [{ "id": "tearing" }],
         "attachedUpgrades": [],
         "description": "<p>The standard ranged weapon of the Kroot warriors. The Kroot Rifle fires energy bolts and features an integrated bladed stock that can be used in melee combat (1d10 R, Pen 2, Balanced). When fired by a horde, the concentrated volley of fire is devastating.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "hitau03000000017",
+      "_sourceId": "tau000000014",
+      "name": "Kroot Rifle (Melee)",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/kroot-rifle.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "15",
+        "class": "Melee",
+        "dmg": "1d10",
+        "dmgType": "Rending",
+        "penetration": "2",
+        "range": "—",
+        "rof": "—",
+        "clip": "—",
+        "reload": "—",
+        "equipped": true,
+        "attachedUpgrades": [],
+        "attachedQualities": [{ "id": "balanced" }],
+        "description": "<p>The Kroot Rifle's integrated bladed stock makes it an effective melee weapon. The balanced design allows Kroot warriors to seamlessly transition between ranged and close combat.</p>",
         "modifiers": []
       }
     }

@@ -82,6 +82,7 @@
     },
     {
       "_id": "eitau03000000004",
+      "_sourceId": "tau000000005",
       "name": "Twin-Linked Pulse Carbines",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tau-pulse-carbine.webp",

@@ -11,7 +11,7 @@
     "dmgType": "Explosive",
     "penetration": "4",
     "range": "90",
-    "rof": "S/-/4",
+    "rof": "-/-/4",
     "clip": "—",
     "reload": "—",
     "equipped": false,
