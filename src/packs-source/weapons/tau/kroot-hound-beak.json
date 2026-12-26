@@ -1,0 +1,26 @@
+{
+  "_id": "262eb4aea055ce43",
+  "name": "Kroot Hound Beak",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/kroot-hound-beak.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "23",
+    "class": "Melee",
+    "dmg": "1d10+4",
+    "dmgType": "Rending",
+    "penetration": "0",
+    "range": "—",
+    "rof": "—",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [],
+    "description": "<p>The bite adds 4 to the hound’s normal Strength Bonus of 4 for a total of 1d10+8 Rending.</p>",
+    "modifiers": [],
+    "key": "kroot-hound-beak"
+  }
+}

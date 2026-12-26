@@ -1,0 +1,26 @@
+{
+  "_id": "8bb46616eca9ce2a",
+  "name": "Krootox Beak",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/krootox-beak.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "18",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "0",
+    "range": "—",
+    "rof": "—",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [],
+    "description": "<p>The Krootox strikes with its beak. Add Strength Bonus once.</p>",
+    "modifiers": [],
+    "key": "krootox-beak"
+  }
+}

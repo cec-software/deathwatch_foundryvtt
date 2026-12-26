@@ -1,0 +1,207 @@
+{
+  "_id": "899bf767b28fddf1",
+  "name": "Kroot Hound Horde",
+  "type": "horde",
+  "img": "systems/deathwatch/icons/enemies/tau/kroot-hound-horde.webp",
+  "system": {
+    "characteristics": {
+      "ws": { "base": 40 },
+      "bs": { "base": 0 },
+      "str": { "base": 40 },
+      "tg": { "base": 30 },
+      "ag": { "base": 40 },
+      "int": { "base": 18 },
+      "per": { "base": 45 },
+      "wil": { "base": 30 },
+      "fs": { "base": 0 }
+    },
+    "wounds": { "base": 300, "max": 300, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
+    "skills": {
+      "awareness": { "trained": true, "mastered": true, "expert": true },
+      "concealment": { "trained": true, "mastered": true, "expert": true },
+      "silent_move": { "trained": true },
+      "tracking": { "trained": true, "mastered": true, "expert": true }
+    },
+    "psyRating": { "value": 0, "base": 0 },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>Troops. Movement 8/16/24/48. The pack tracks prey by scent and sound. The printed bite includes +8 damage despite the absence of an Unnatural Strength trait. The weapon includes the extra +4 before Strength. Each hound has 18 Wounds.</p><p><strong>Source:</strong> Mark of the Xenos, p. 23</p>",
+    "magnitude": { "base": 30, "max": 30, "value": 30 },
+    "gearArmor": 0,
+    "classification": "xenos"
+  },
+  "items": [
+    {
+      "_id": "be6dead70644263a",
+      "_sourceId": "tal00000000129",
+      "name": "Heightened Senses (Sound)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "120",
+        "prerequisite": "PER 30",
+        "benefit": "+10 to Awareness Tests involving sound",
+        "description": "<p>Either genetics or augmetics have made one of the character's senses are superior to others. When the character gains this Talent, select one of the five senses. The character gains a <b>+10 bonus to any tests specifically involving this sense</b>. Thus, Heightened Senses (Sound) would apply to an Awareness Test to hear distant footsteps, but <b>not to a Ballistic Skill Test or a Weapon Skill Test simply because the character is using his ears</b>.</p>",
+        "cost": 0,
+        "compendiumId": "tal00000000129",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "2825a38362e9867c",
+      "_sourceId": "tal00000000128",
+      "name": "Heightened Senses (Smell)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "120",
+        "prerequisite": "PER 30",
+        "benefit": "+10 to Awareness Tests involving smell",
+        "description": "<p>Either genetics or augmetics have made one of the character's senses are superior to others. When the character gains this Talent, select one of the five senses. The character gains a <b>+10 bonus to any tests specifically involving this sense</b>. Thus, Heightened Senses (Smell) would apply to an Awareness Test to detect a faint odor, but <b>not to a Ballistic Skill Test or a Weapon Skill Test simply because the character is using his nose</b>.</p>",
+        "compendiumId": "tal00000000128",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "8cf61ea3d1ed028b",
+      "_sourceId": "tal00000000245",
+      "name": "Sprint",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "126",
+        "prerequisite": "",
+        "benefit": "Full Move +AG Bonus metres, Run doubles movement for one Round",
+        "description": "<p>The character can move at great speeds. <b>When taking a Full Move Action, the character can move an extra number of metres equal to his Agility Bonus. When taking the Run Action, the character may double his movement for one Round. The character gains one level of Fatigue if he uses this Talent two Turns in a row.</b></p>",
+        "cost": 600,
+        "compendiumId": "tal00000000245",
+        "modifiers": [],
+        "rankRequired": 4
+      }
+    },
+    {
+      "_id": "c79a3d4be3deabda",
+      "_sourceId": "tal00000000253",
+      "name": "Takedown",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "127",
+        "prerequisite": "",
+        "benefit": "Half Action to force Toughness Test or Stun, no penalty on Stun Actions",
+        "description": "<p>As a Half Action, the character may declare that he is attempting a takedown before making his Weapon Skill Test. <b>If the character hits and would have done at least 1 point of Damage, it is ignored, but the character's opponent must make a Toughness Test or be Stunned for 1 Round. In addition, when performing a Stun Action, the character does not suffer a –20 penalty to his Weapon Skill.</b></p>",
+        "compendiumId": "tal00000000253",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eb49fb3109c5b8ec",
+      "_sourceId": "trt000000000004",
+      "name": "Bestial",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>A creature with this trait is animalistic, tending to behave instinctively rather than rationally. No matter how high its Intelligence score is, it is still bestial. A creature with this trait never needs to make a Survival Test whilst in its natural habitat. Unless starving or desperate, a bestial creature must make a Willpower Test when frightened, startled or injured. On a failed test, the creature flees.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "a8cc2141a6ac244f",
+      "_sourceId": "trt000000000030",
+      "name": "Quadruped",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>Quadrupeds are much quicker over a distance than their bipedal counterparts. To calculate their movement, double their Agility Bonus. This trait is intended to cover creatures with hind legs and forepaws. Creatures with more than four legs may gain this trait but they increase the Agility Bonus by 1 multiplier for every extra set of legs (six legs equals AB ×3, eight legs AB × 4, and so on).</p>",
+        "modifiers": [
+          {
+            "_id": "quadruped-movement",
+            "name": "Quadruped",
+            "modifier": 2,
+            "type": "trait",
+            "effectType": "movement-multiplier",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "d6f918680b6f8523",
+      "_sourceId": "trt000000000019",
+      "name": "Improved Natural Weapons",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>This creature's attacks are powerful enough to crush plasteel or punch through armour. The creature gains all the benefits of the Natural Weapons Trait, except that its attacks do not count as Primitive.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "9d2f8da031396718",
+      "_sourceId": "trt000000000026",
+      "name": "Natural Weapons (Kroot Beak)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>This creature has sharp claws, teeth, spines or some other natural weapon with which it can slice and dice its foes. It counts as being armed even when not wielding weapons. Its attacks deal 1d10 points of damage plus its Strength Bonus. The creature may make attacks with its Natural Weapons using its Weapon Skill, though it cannot parry with its natural weapons, nor can it be disarmed—unless, of course, you hack off its limbs! Natural weapons always count as Primitive.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "463f129fd620bdab",
+      "_sourceId": "262eb4aea055ce43",
+      "name": "Kroot Hound Beak",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/kroot-hound-beak.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "23",
+        "class": "Melee",
+        "dmg": "1d10+4",
+        "dmgType": "Rending",
+        "penetration": "0",
+        "range": "—",
+        "rof": "—",
+        "clip": "—",
+        "reload": "—",
+        "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [],
+        "attachedUpgrades": [],
+        "description": "<p>The bite adds 4 to the hound’s normal Strength Bonus of 4 for a total of 1d10+8 Rending.</p>",
+        "modifiers": [],
+        "key": "kroot-hound-beak"
+      }
+    }
+  ],
+  "prototypeToken": {
+    "name": "Kroot Hound Horde",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": { "attribute": "magnitude" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/tau/kroot-hound-horde.webp"
+    }
+  }
+}

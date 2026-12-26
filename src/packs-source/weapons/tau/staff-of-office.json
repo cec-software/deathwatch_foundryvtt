@@ -1,0 +1,27 @@
+{
+  "_id": "f969ca3eadd67073",
+  "name": "Staff of Office",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/staff-of-office.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "12",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "—",
+    "rof": "—",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [{ "id": "balanced" }],
+    "description": "<p>An Ethereal wields this ceremonial staff with both hands.</p>",
+    "modifiers": [],
+    "key": "staff-of-office",
+    "wieldingHands": "two"
+  }
+}

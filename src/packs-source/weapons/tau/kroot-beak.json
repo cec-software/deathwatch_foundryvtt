@@ -2,7 +2,7 @@
   "_id": "tau000000021",
   "name": "Kroot Beak",
   "type": "weapon",
-  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "img": "systems/deathwatch/icons/weapons/kroot-beak.webp",
   "system": {
     "book": "Mark of the Xenos",
     "page": "15",

@@ -299,7 +299,7 @@
       "_sourceId": "tau000000021",
       "name": "Kroot Beak",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+      "img": "systems/deathwatch/icons/weapons/kroot-beak.webp",
       "system": {
         "class": "Melee",
         "dmg": "1d5",
@@ -343,7 +343,7 @@
       "_sourceId": "tau000000014",
       "name": "Kroot Rifle (Melee)",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/kroot-rifle.webp",
+      "img": "systems/deathwatch/icons/weapons/kroot-rifle-melee.webp",
       "system": {
         "book": "Mark of the Xenos",
         "page": "15",

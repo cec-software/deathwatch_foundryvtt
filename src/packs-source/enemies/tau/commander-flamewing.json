@@ -1,0 +1,510 @@
+{
+  "_id": "b0d68f9e12291a66",
+  "name": "Commander Flamewing",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/tau/commander-flamewing.webp",
+  "system": {
+    "characteristics": {
+      "ws": { "base": 41 },
+      "bs": { "base": 57 },
+      "str": { "base": 50 },
+      "tg": { "base": 57 },
+      "ag": { "base": 48 },
+      "int": { "base": 52 },
+      "per": { "base": 55 },
+      "wil": { "base": 65 },
+      "fs": { "base": 44 }
+    },
+    "wounds": { "base": 90, "max": 90, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
+    "skills": {
+      "acrobatics": { "trained": true },
+      "awareness": { "trained": true, "mastered": true },
+      "command": { "trained": true, "mastered": true, "expert": true },
+      "dodge": { "trained": true },
+      "logic": { "trained": true },
+      "speak_language_tau": { "trained": true },
+      "speak_language_kroot": { "trained": true },
+      "speak_language_low_gothic": { "trained": true }
+    },
+    "psyRating": { "value": 0, "base": 0 },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>Master. Movement 12/24/36/72. Flamewing uses his XV8 to coordinate the cadre against Tyranids. He carries a micro-bead and an auspex.</p><p><strong>Command and Control Node.</strong> He can order or influence Tau units as Free Actions if they have a micro-bead or equivalent.</p><p><strong>Multi-tracker.</strong> Resolve all three weapons against one target with a single attack action. Use each weapon's permitted firing modes. The launcher fires once alongside a semi-auto burst.</p><p><strong>Experimental shield.</strong> Protection Rating 50, overload 01–10. Each successful melee attack against him deals 2d10+3 Energy damage to the attacker.</p><p><strong>Patient Hunter.</strong> At zero Kill-team Cohesion he may spend a Full Action to let his troops with micro-beads reroll missed ranged attacks against the team while Cohesion stays at zero.</p><p><strong>Ejection.</strong> At zero Wounds move him 2d6 metres in a random direction. Remove the suit, its weapons and all listed traits. Use S 32, T 37, 10 Wounds, movement 3/6/9/18 and a pulse pistol. See also Mark of the Xenos p. 10 and Core Rulebook p. 366.</p><p><strong>Specialist tests:</strong> Common Lore (Tau Empire) 52, Forbidden Lore (Tyranids) 52.</p><p><strong>Drone Controller.</strong> At the GM’s discretion, equip the controller and assign up to two drones of any type.</p><p><strong>Airburst.</strong> The launcher can strike a known target outside line of sight without the usual –30 penalty. With 5 metres of clearance overhead it ignores cover (p. 5).</p><p><strong>Source:</strong> Mark of the Xenos, p. 9</p>",
+    "classification": "xenos",
+    "movementAdjustments": { "half": 6, "full": 12, "charge": 18, "run": 36 }
+  },
+  "items": [
+    {
+      "_id": "264ace49049a91c3",
+      "_sourceId": "tal00000000010",
+      "name": "Air of Authority",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "113",
+        "prerequisite": "Fel 30",
+        "benefit": "Affect more targets with test",
+        "description": "<p>The character was born to command, either motivating or terrifying those under his charge. On a successful Command Test, the character may affect a number of targets equal to <b>1d10 plus his Fellowship Bonus</b>. Furthermore the character’s voice commands such respect that even those not in his retinue pay heed. The character may make a Command Test on those not under his authority with a –10 penalty. This Talent has no effect on hostile targets, and only affects NPCs.</p>",
+        "cost": 1000,
+        "compendiumId": "tal00000000010",
+        "modifiers": [],
+        "rankRequired": 2
+      }
+    },
+    {
+      "_id": "0e99a068e7d50207",
+      "_sourceId": "tal00000000002",
+      "name": "Fearless",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "118",
+        "prerequisite": "",
+        "benefit": "Immune to Fear and Pinning",
+        "description": "<p>Through hard experience with horrifying situations, fear no longer commands the character's actions. <b>The character is immune to the effects of Fear and Pinning</b>, but disengaging from combat or backing down from a fight requires a successful Willpower Test.</p>",
+        "cost": 1000,
+        "compendiumId": "tal00000000002",
+        "modifiers": [],
+        "rankRequired": 7
+      }
+    },
+    {
+      "_id": "4de1c5bbf3009a9e",
+      "_sourceId": "b78016d6b8c95017",
+      "name": "Hatred (Tyranids)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/hatred-tyranids.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "9",
+        "prerequisite": "",
+        "benefit": "+10 WS against Xenos in melee",
+        "description": "<p>Gain +10 to Weapon Skill tests against Tyranids in melee.</p>",
+        "cost": 500,
+        "compendiumId": "b78016d6b8c95017",
+        "modifiers": [],
+        "rankRequired": 2
+      }
+    },
+    {
+      "_id": "b62237d929117eb8",
+      "_sourceId": "tal00000000138",
+      "name": "Iron Discipline",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "120",
+        "prerequisite": "WIL 30, Command",
+        "benefit": "Reroll failed Willpower Tests",
+        "description": "<p>Iron sharpens iron. The character does not coddle his subordinates nor motivate them through kindness. The character’s stalwart example and stern leadership exhorts them with steel instead of spoils. If the character is visible to his followers, either in person or via vox- or pict-caster, they may <b>re-roll failed Willpower Tests made to resist Fear and Pinning</b>. Iron Discipline can affect a number of targets equal to the character’s Willpower Bonus, who must be under the character’s command. Player characters can benefit from Iron Discipline if the character with this Talent is the official group leader.</p>",
+        "cost": 1000,
+        "compendiumId": "tal00000000138",
+        "modifiers": [],
+        "rankRequired": 4
+      }
+    },
+    {
+      "_id": "702ddaf50409f2b2",
+      "_sourceId": "tal00000000007",
+      "name": "Litany of Hate",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "121",
+        "prerequisite": "Hatred (any)",
+        "benefit": "Charm Test to extend Hatred bonus to allies",
+        "description": "<p>The character's belief in the righteousness of his hatred is so ingrained in his being that he can inspire the same hate in others. <b>As a Full Action, make a Charm Test to extend the effects of the character's Hatred Talent to nearby allies. Success on the test confers a +10 bonus to WS when fighting hated foes to one ally per point of the character's Fellowship Bonus. The effects last for the duration of the encounter.</b></p>",
+        "compendiumId": "tal00000000007",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "969fdf83a484e2cd",
+      "_sourceId": "tal00000000161",
+      "name": "Meditation",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Willpower Test and 10 minutes to remove one level of Fatigue",
+        "description": "<p>The character has mastered his body and its reactions by the practice of meditative techniques, shutting down unnecessary functions that enables him to refresh both body and mind. <b>Success on a Willpower Test and 10 minutes without interruptions removes one level of Fatigue.</b></p>",
+        "compendiumId": "tal00000000161",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "0681bd988fc1a9bb",
+      "_sourceId": "tal00000000207",
+      "name": "Rapid Reaction",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "Agility 40",
+        "benefit": "Agility Test to act normally when surprised or ambushed",
+        "description": "<p>The character has honed his reactions to a razor's edge, allowing them to act while most stand dumbfounded. <b>When surprised or ambushed, a successful Agility Test allows the character to act normally.</b></p>",
+        "cost": 500,
+        "compendiumId": "tal00000000207",
+        "modifiers": [],
+        "rankRequired": 3
+      }
+    },
+    {
+      "_id": "16a43448c039a7d1",
+      "_sourceId": "tal00000000245",
+      "name": "Sprint",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "126",
+        "prerequisite": "",
+        "benefit": "Full Move +AG Bonus metres, Run doubles movement for one Round",
+        "description": "<p>The character can move at great speeds. <b>When taking a Full Move Action, the character can move an extra number of metres equal to his Agility Bonus. When taking the Run Action, the character may double his movement for one Round. The character gains one level of Fatigue if he uses this Talent two Turns in a row.</b></p>",
+        "cost": 600,
+        "compendiumId": "tal00000000245",
+        "modifiers": [],
+        "rankRequired": 4
+      }
+    },
+    {
+      "_id": "a653adee0ad4e489",
+      "_sourceId": "trt000000000003",
+      "name": "Auto-Stabilised",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>The creature always counts as braced when firing heavy weapons and may fire on semi- or full-automatic as a Half Action.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "0c6cb936af876b7a",
+      "_sourceId": "trt000000000011",
+      "name": "Dark Sight",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>A creature with this trait sees normally even in areas of total darkness, and never takes a penalty for fighting in areas of dim or no lighting.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "89c232fdd7adda92",
+      "_sourceId": "trt000000000033",
+      "name": "Size (Enormous)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>This creature is Enormous. Enemies gain +20 to hit it, and it suffers –20 to Concealment. Its base movement is Agility Bonus +2.</p>",
+        "modifiers": [
+          {
+            "_id": "f944ed87cd28be1d",
+            "name": "Size (Enormous)",
+            "modifier": 2,
+            "type": "trait",
+            "effectType": "movement",
+            "enabled": true
+          },
+          {
+            "_id": "f71f6a2270313730",
+            "name": "Size (Enormous)",
+            "modifier": -20,
+            "type": "trait",
+            "effectType": "skill",
+            "valueAffected": "concealment",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "c2c7a316bd63dc06",
+      "_sourceId": "trt000000000016",
+      "name": "Flyer (12)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>A creature with this trait has the natural ability to fly, whether with broad leathery wings, strange warp energies, or inflatable gas sacs. This trait always includes a number to indicate at what speeds it moves when it flies. For more details on flying, see Chapter VII: Playing the Game.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "1e0b409235974e4d",
+      "_sourceId": "trt000000000051",
+      "name": "Unnatural Strength",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Strength Characteristic is unnatural. Each time this trait is gained, double its Strength Bonus. For example, a creature with Strength 41 normally has a 4 Strength Bonus. With this trait, its Strength Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Strength, the Bonus multiplier increases by 1. For example, one selection multiplies the Strength Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics (i.e., if a Space Marine with Unnatural Strength (x2) uses a Powerfist, which doubles the user's Strength Bonus), simply improves the existing multiplier by 1. For a Space Marine using a Powerfist, he would triple his Strength Bonus rather than doubling it and then doubling it again.</p><p>When taking a Skill Test based upon Strength with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "e2a1c8bc5e470bd0",
+            "name": "Unnatural Strength",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "str",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "29ce616e711275c3",
+      "_sourceId": "trt000000000052",
+      "name": "Unnatural Toughness",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Toughness Characteristic is unnatural. Each time this trait is gained, double its Toughness Bonus. For example, a creature with Toughness 41 normally has a 4 Toughness Bonus. With this trait, its Toughness Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Toughness, the Bonus multiplier increases by 1. For example, one selection multiplies the Toughness Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics simply improve the existing multiplier by 1.</p><p>When taking a Skill Test based upon Toughness with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "265336d1e56cc6ce",
+            "name": "Unnatural Toughness",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "tg",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "308548af4410dde9",
+      "name": "XV8 Crisis Suit",
+      "type": "armor",
+      "img": "systems/deathwatch/icons/armor/xv8-crisis-suit.webp",
+      "system": {
+        "head": 9,
+        "body": 9,
+        "left_arm": 9,
+        "right_arm": 9,
+        "left_leg": 9,
+        "right_leg": 9,
+        "description": "<p>Flamewing’s experimental Crisis suit grants 9 AP everywhere. See the actor notes for shield, command, targeting and ejection rules.</p>",
+        "modifiers": [],
+        "equipped": true
+      }
+    },
+    {
+      "_id": "e43d4820b4b22541",
+      "_sourceId": "tau000000007",
+      "name": "Airbursting Fragmentation Launcher",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/tau-airbursting-launcher.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "5",
+        "class": "Heavy",
+        "dmg": "1d10+5",
+        "dmgType": "Explosive",
+        "penetration": "4",
+        "range": "60",
+        "rof": "S/-/-",
+        "clip": "—",
+        "reload": "—",
+        "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [
+          { "id": "arm-weapon-mounting" },
+          { "id": "blast", "value": "5" },
+          { "id": "devastating", "value": "2" }
+        ],
+        "attachedUpgrades": [],
+        "description": "<p>Ignore cover when the target has at least 5 metres of open space overhead. Flamewing can attack a known target outside line of sight without a –30 penalty.</p>",
+        "modifiers": [],
+        "key": "airbursting-fragmentation-launcher"
+      }
+    },
+    {
+      "_id": "c2cf8576078cbf21",
+      "_sourceId": "tau000000002",
+      "name": "Missile Pod",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/tau-missile-pod.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "9",
+        "class": "Basic",
+        "dmg": "2d10+6",
+        "dmgType": "Explosive",
+        "penetration": "5",
+        "range": "90",
+        "rof": "S/2/-",
+        "clip": "—",
+        "reload": "—",
+        "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [{ "id": "mounted" }],
+        "attachedUpgrades": [],
+        "description": "<p>Tau Missile Pod</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "34379faf1f448614",
+      "_sourceId": "tau000000001",
+      "name": "Plasma Rifle",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/tau-plasmarifle.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "9",
+        "class": "Basic",
+        "dmg": "2d10+9",
+        "dmgType": "Energy",
+        "penetration": "8",
+        "range": "90",
+        "rof": "S/2/-",
+        "clip": "—",
+        "reload": "—",
+        "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [
+          { "id": "arm-weapon-mounting" },
+          { "id": "tearing" }
+        ],
+        "attachedUpgrades": [],
+        "description": "<p>Tau Plasma Rifle</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "5ba49b52c3946779",
+      "_sourceId": "tau000000006",
+      "name": "Pulse Pistol (Ejection)",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/tau-pulse-pistol.webp",
+      "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "366",
+        "class": "Pistol",
+        "dmg": "1d10+12",
+        "dmgType": "Energy",
+        "penetration": "4",
+        "range": "30",
+        "rof": "S/2/-",
+        "clip": "16",
+        "reload": "Half",
+        "equipped": false,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [],
+        "attachedUpgrades": [],
+        "description": "<p>Equip this sidearm once Flamewing leaves his battlesuit.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "a4507cac5454b0e0",
+      "_sourceId": "ae61c46841d0d130",
+      "name": "Micro-bead",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/gear/micro-bead.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "12",
+        "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "shortDescription": "Tool",
+        "description": "<p>A personal communicator used for squad orders and short-range transmissions.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      }
+    },
+    {
+      "_id": "9c75629e72ae2fc8",
+      "_sourceId": "auspex0000000001",
+      "name": "Auspex",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/gear/auspex.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "174",
+        "equipped": true,
+        "wt": 0.5,
+        "req": 12,
+        "renown": "",
+        "shortDescription": "Tool",
+        "description": "<p>These devices are used to detect energy emissions, motion, and biological life signs. A character using an auspex gains a +20 bonus to Awareness Tests and may make a Tech-Use Test to spot things not normally detectable to human senses alone, such as invisible gases, nerby bio-signs, or ambient radiation. THe standard range for an auspex is 50m, though walls more than 50cm thick and certain shielding materials can block the scanner.</p>",
+        "modifiers": [
+          {
+            "_id": "auspexmod0000001",
+            "name": "Auspex Awareness Bonus",
+            "modifier": "20",
+            "type": "equipment",
+            "effectType": "skill",
+            "valueAffected": "awareness",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "b0d68f9e1229dc01",
+      "_sourceId": "7720706133e813d3",
+      "name": "Tau Drone Controller",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/gear/tau-drone-controller.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "12",
+        "equipped": false,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "shortDescription": "Tool",
+        "description": "<p>Direct up to two drones by voice over a micro-bead link. Each can be a different model.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      }
+    }
+  ],
+  "prototypeToken": {
+    "name": "Commander Flamewing",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 2,
+    "height": 2,
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/tau/commander-flamewing.webp"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "_id": "9119afb2b9ee2693",
+  "name": "Vespid Claws",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/vespid-claws.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "26",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "4",
+    "range": "—",
+    "rof": "—",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [],
+    "description": "<p>Resolve this attack as Rending with Pen 4. The profile leaves the damage type unspecified.</p>",
+    "modifiers": [],
+    "key": "vespid-claws"
+  }
+}

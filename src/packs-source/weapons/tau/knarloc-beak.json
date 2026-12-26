@@ -1,0 +1,26 @@
+{
+  "_id": "0a8bcb171d10b681",
+  "name": "Knarloc Beak",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/knarloc-beak.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "20",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "2",
+    "range": "—",
+    "rof": "—",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [],
+    "description": "<p>Knarlocs and Great Knarlocs use this piercing bite. Add Strength Bonus once.</p>",
+    "modifiers": [],
+    "key": "knarloc-beak"
+  }
+}

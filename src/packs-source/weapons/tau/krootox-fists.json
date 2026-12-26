@@ -1,0 +1,26 @@
+{
+  "_id": "d5e62fecf871ad2e",
+  "name": "Krootox Fists",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/krootox-fists.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "18",
+    "class": "Melee",
+    "dmg": "2d10",
+    "dmgType": "Impact",
+    "penetration": "2",
+    "range": "—",
+    "rof": "—",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [{ "id": "concussive" }],
+    "description": "<p>A crushing blow from a Krootox. Add Strength Bonus once.</p>",
+    "modifiers": [],
+    "key": "krootox-fists"
+  }
+}

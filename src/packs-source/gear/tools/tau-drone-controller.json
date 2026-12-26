@@ -1,0 +1,18 @@
+{
+  "_id": "7720706133e813d3",
+  "name": "Tau Drone Controller",
+  "type": "gear",
+  "img": "systems/deathwatch/icons/gear/tau-drone-controller.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "12",
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "shortDescription": "Tool",
+    "description": "<p>Direct up to two drones by voice over a micro-bead link. Each can be a different model.</p>",
+    "modifiers": [],
+    "quantity": 1,
+    "stackable": false
+  }
+}

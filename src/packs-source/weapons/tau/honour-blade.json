@@ -1,0 +1,27 @@
+{
+  "_id": "2aba79574f487f5a",
+  "name": "Honour Blade",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/honour-blade.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "12",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "2",
+    "range": "—",
+    "rof": "—",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [{ "id": "balanced" }],
+    "description": "<p>A two-handed bladed staff used by Ethereals in ritual duels and close combat.</p>",
+    "modifiers": [],
+    "key": "honour-blade",
+    "wieldingHands": "two"
+  }
+}

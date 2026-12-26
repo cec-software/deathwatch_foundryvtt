@@ -1,0 +1,18 @@
+{
+  "_id": "f5b8071220b57a19",
+  "name": "Tau Shield Projector",
+  "type": "gear",
+  "img": "systems/deathwatch/icons/gear/tau-shield-projector.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "12",
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "shortDescription": "Tool",
+    "description": "<p>Protection 45, overload 01–10. Protects the drone and everyone within 2 metres against attacks originating beyond that radius.</p>",
+    "modifiers": [],
+    "quantity": 1,
+    "stackable": false
+  }
+}

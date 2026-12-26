@@ -1,0 +1,97 @@
+{
+  "_id": "a23c5f070a6f90e2",
+  "name": "Air Caste Pilot",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/tau/air-caste-pilot.webp",
+  "system": {
+    "characteristics": {
+      "ws": { "base": 25 },
+      "bs": { "base": 35 },
+      "str": { "base": 20 },
+      "tg": { "base": 30 },
+      "ag": { "base": 35 },
+      "int": { "base": 30 },
+      "per": { "base": 30 },
+      "wil": { "base": 30 },
+      "fs": { "base": 30 }
+    },
+    "wounds": { "base": 11, "max": 11, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
+    "skills": {
+      "awareness": { "trained": true },
+      "pilot_flyer": { "trained": true, "mastered": true, "expert": true },
+      "pilot_space_craft": {
+        "trained": true,
+        "mastered": true,
+        "expert": true
+      },
+      "speak_language_tau": { "trained": true }
+    },
+    "psyRating": { "value": 0, "base": 0 },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>Movement 3/6/9/18. Use this profile for a Tau pilot or co-pilot on foot after ejection. The crew carry personal communicators and pulse pistols.</p><p><strong>Specialist tests:</strong> Common Lore (Tau Empire) 30.</p><p><strong>Source:</strong> Rites of Battle, p. 197</p>",
+    "classification": "xenos"
+  },
+  "items": [
+    {
+      "_id": "9a5d8d12c0298f3c",
+      "_sourceId": "ae61c46841d0d130",
+      "name": "Micro-bead",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/gear/micro-bead.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "12",
+        "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "shortDescription": "Tool",
+        "description": "<p>A personal communicator used for squad orders and short-range transmissions.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      }
+    },
+    {
+      "_id": "45b5c0e8add608ec",
+      "_sourceId": "tau000000006",
+      "name": "Pulse Pistol",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/tau-pulse-pistol.webp",
+      "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "366",
+        "class": "Pistol",
+        "dmg": "1d10+12",
+        "dmgType": "Energy",
+        "penetration": "4",
+        "range": "30",
+        "rof": "S/2/-",
+        "clip": "16",
+        "reload": "Half",
+        "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [],
+        "attachedUpgrades": [],
+        "description": "<p>Tau Pulse Pistol</p>",
+        "modifiers": []
+      }
+    }
+  ],
+  "prototypeToken": {
+    "name": "Air Caste Pilot",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/tau/air-caste-pilot.webp"
+    }
+  }
+}

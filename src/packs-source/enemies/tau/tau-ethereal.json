@@ -1,0 +1,288 @@
+{
+  "_id": "85af3712c2a9a8f6",
+  "name": "Tau Ethereal",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/tau/tau-ethereal.webp",
+  "system": {
+    "characteristics": {
+      "ws": { "base": 40 },
+      "bs": { "base": 35 },
+      "str": { "base": 30 },
+      "tg": { "base": 30 },
+      "ag": { "base": 30 },
+      "int": { "base": 40 },
+      "per": { "base": 35 },
+      "wil": { "base": 60 },
+      "fs": { "base": 40 }
+    },
+    "wounds": { "base": 20, "max": 20, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
+    "skills": {
+      "awareness": { "trained": true },
+      "command": { "trained": true, "mastered": true, "expert": true },
+      "deceive": { "trained": true },
+      "evaluate": { "trained": true },
+      "inquiry": { "trained": true },
+      "literacy": { "trained": true },
+      "logic": { "trained": true },
+      "scrutiny": { "trained": true },
+      "speak_language_low_gothic": { "trained": true },
+      "speak_language_tau": { "trained": true }
+    },
+    "psyRating": { "value": 0, "base": 0 },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>Master. Movement 3/6/9/18. Choose one two-handed weapon. The Ethereal wears ceremonial robes and carries a micro-bead.</p><p><strong>Inspiring Presence.</strong> A successful +0 Fellowship test as a Free Action removes range limits from talents affecting Tau minions. Auxiliary species are excluded.</p><p><strong>The Price of Failure.</strong> On the Ethereal's death every other Tau character and Horde immediately takes a –30 Fear test. Success grants immediate Frenzy. On failure roll on the Shock table (Core Rulebook, p. 277). This excludes auxiliaries.</p><p><strong>Specialist tests:</strong> Forbidden Lore (Tau) 40.</p><p><strong>Drone Controller.</strong> At the GM’s discretion, equip the controller and assign up to two drones of any type.</p><p><strong>Source:</strong> Mark of the Xenos, p. 12</p>",
+    "classification": "xenos"
+  },
+  "items": [
+    {
+      "_id": "079814f1c97b519f",
+      "_sourceId": "tal00000000010",
+      "name": "Air of Authority",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "113",
+        "prerequisite": "Fel 30",
+        "benefit": "Affect more targets with test",
+        "description": "<p>The character was born to command, either motivating or terrifying those under his charge. On a successful Command Test, the character may affect a number of targets equal to <b>1d10 plus his Fellowship Bonus</b>. Furthermore the character’s voice commands such respect that even those not in his retinue pay heed. The character may make a Command Test on those not under his authority with a –10 penalty. This Talent has no effect on hostile targets, and only affects NPCs.</p>",
+        "cost": 1000,
+        "compendiumId": "tal00000000010",
+        "modifiers": [],
+        "rankRequired": 2
+      }
+    },
+    {
+      "_id": "d52f3761deeaa4f7",
+      "_sourceId": "tal00000000035",
+      "name": "Chem Geld",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "",
+        "benefit": "Immune to seduction, resistant to charm",
+        "description": "<p>Either chemical and surgical treatments or sheer will has rendered the character immune to most mundane temptations. Seduction attempts against him automatically fail, and <b>Charm Tests increase their Difficulty by one level</b>. Taking this Talent gives the character <b>one Insanity Point</b>.</p>",
+        "compendiumId": "tal00000000035",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "1cb8e70e4425ba24",
+      "_sourceId": "tal00000000089",
+      "name": "Foresight",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "118",
+        "prerequisite": "INT 30",
+        "benefit": "+10 to Intelligence Test after study",
+        "description": "<p>Logic and analysis do for the character what Tarot and the bones claim to do for the superstitious masses. By careful consideration of all the possible consequences, and examination of all evidence and information, the character can identify the best path for success. <b>By spending 10 minutes studying or analysing a problem, the character gains a +10 bonus to his next Intelligence Test.</b></p>",
+        "compendiumId": "tal00000000089",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "0b7e3ce92d52aa58",
+      "_sourceId": "tal00000000138",
+      "name": "Iron Discipline",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "120",
+        "prerequisite": "WIL 30, Command",
+        "benefit": "Reroll failed Willpower Tests",
+        "description": "<p>Iron sharpens iron. The character does not coddle his subordinates nor motivate them through kindness. The character’s stalwart example and stern leadership exhorts them with steel instead of spoils. If the character is visible to his followers, either in person or via vox- or pict-caster, they may <b>re-roll failed Willpower Tests made to resist Fear and Pinning</b>. Iron Discipline can affect a number of targets equal to the character’s Willpower Bonus, who must be under the character’s command. Player characters can benefit from Iron Discipline if the character with this Talent is the official group leader.</p>",
+        "cost": 1000,
+        "compendiumId": "tal00000000138",
+        "modifiers": [],
+        "rankRequired": 4
+      }
+    },
+    {
+      "_id": "a190c090a7ca3b1e",
+      "_sourceId": "tal00000000006",
+      "name": "Inspire Wrath",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "120",
+        "prerequisite": "Fellowship 30",
+        "benefit": "+20 to Interaction Tests inspiring hatred, doubles affected individuals",
+        "description": "<p>The character knows just the turn of phrase that incites individuals or groups to rage against others. <b>The character's rhetoric grants him +20 to Interaction Tests when inspiring hatred or anger, and this Talent doubles the number of individuals affected. This Talent can be combined with Master Orator to further increase the number of listeners affected.</b></p>",
+        "compendiumId": "tal00000000006",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "8bcdc62626627830",
+      "_sourceId": "tal00000000157",
+      "name": "Master Orator",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "Fellowship 30",
+        "benefit": "Fellowship Tests affect 10 times normal number of targets",
+        "description": "<p>The character has learned the techniques required to influence large audiences. <b>The character's Fellowship Tests and Fellowship-based Skill Tests affect 10 times the normal number of targets.</b></p>",
+        "cost": 1000,
+        "compendiumId": "tal00000000157",
+        "modifiers": [],
+        "rankRequired": 8
+      }
+    },
+    {
+      "_id": "37d7e7c824b75b02",
+      "_sourceId": "tal00000000161",
+      "name": "Meditation",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Willpower Test and 10 minutes to remove one level of Fatigue",
+        "description": "<p>The character has mastered his body and its reactions by the practice of meditative techniques, shutting down unnecessary functions that enables him to refresh both body and mind. <b>Success on a Willpower Test and 10 minutes without interruptions removes one level of Fatigue.</b></p>",
+        "compendiumId": "tal00000000161",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "b9e1a506e201657a",
+      "_sourceId": "tal00000000008",
+      "name": "Orthoproxy",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "+20 to Willpower Tests to resist mind control or interrogation",
+        "description": "<p>A liturgical circuit has been implanted within the character's skull, allowing him to focus on the prayers recited by the proxy unit when the character's mental fortitude is in peril. <b>The character receives a +20 bonus to Willpower Tests made to resist mind control or interrogation.</b></p>",
+        "cost": 500,
+        "compendiumId": "tal00000000008",
+        "modifiers": [],
+        "rankRequired": 3
+      }
+    },
+    {
+      "_id": "e03cf74ecfa57ede",
+      "_sourceId": "f969ca3eadd67073",
+      "name": "Staff of Office",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/staff-of-office.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "12",
+        "class": "Melee",
+        "dmg": "1d10",
+        "dmgType": "Impact",
+        "penetration": "0",
+        "range": "—",
+        "rof": "—",
+        "clip": "—",
+        "reload": "—",
+        "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [{ "id": "balanced" }],
+        "attachedUpgrades": [],
+        "description": "<p>An Ethereal wields this ceremonial staff with both hands.</p>",
+        "modifiers": [],
+        "key": "staff-of-office",
+        "wieldingHands": "two"
+      }
+    },
+    {
+      "_id": "e2278f5a8ce4852f",
+      "_sourceId": "2aba79574f487f5a",
+      "name": "Honour Blade",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/honour-blade.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "12",
+        "class": "Melee",
+        "dmg": "1d10",
+        "dmgType": "Rending",
+        "penetration": "2",
+        "range": "—",
+        "rof": "—",
+        "clip": "—",
+        "reload": "—",
+        "equipped": false,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [{ "id": "balanced" }],
+        "attachedUpgrades": [],
+        "description": "<p>A two-handed bladed staff used by Ethereals in ritual duels and close combat.</p>",
+        "modifiers": [],
+        "key": "honour-blade",
+        "wieldingHands": "two"
+      }
+    },
+    {
+      "_id": "8097e8aaa171aeac",
+      "_sourceId": "ae61c46841d0d130",
+      "name": "Micro-bead",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/gear/micro-bead.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "12",
+        "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "shortDescription": "Tool",
+        "description": "<p>A personal communicator used for squad orders and short-range transmissions.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      }
+    },
+    {
+      "_id": "85af3712c2a9dc01",
+      "_sourceId": "7720706133e813d3",
+      "name": "Tau Drone Controller",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/gear/tau-drone-controller.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "12",
+        "equipped": false,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "shortDescription": "Tool",
+        "description": "<p>Direct up to two drones by voice over a micro-bead link. Each can be a different model.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      }
+    }
+  ],
+  "prototypeToken": {
+    "name": "Tau Ethereal",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": { "attribute": "wounds" },
+    "texture": { "src": "systems/deathwatch/icons/enemies/tau/tau-ethereal.webp" }
+  }
+}
