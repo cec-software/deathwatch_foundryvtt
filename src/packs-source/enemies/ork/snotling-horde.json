@@ -24,9 +24,10 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>Imperial scholars and Magos Biologis adepts have debated the nature of the Snotling since mankind first discovered Orks all those millennia ago. Some thought them to be juvenile Gretchin, but more evidence indicated they are separate variant sub-species of the basic Ork form. Where they come from and why they exist may always perplex those that study Orks, but one thing is for sure—Snotlings can quickly become a menace if not dealt with quickly.</p><p>A Snotling appears to be a miniaturized Gretchin. It stands roughly half a metre tall and has the same gangly appearance of a tiny Grot. Their small size means they cannot carry weapons beyond small daggers or sticks. Unlike Gretchin or even Orks, Snotlings also lack even a basic appreciation for violence, however, thus making them mostly unsuitable for combat. For the most part, these tiny creatures tend the many types of fungus and Squig-beasts that are omnipresent wherever Orks live for long, even aboard their ships. Many Orks keep Snotlings as pets, this being perhaps the pinnacle of Snotling achievement.</p><p>The danger that comes with Snotlings is their ability to infest an area and generally wreak havoc upon everything they come into contact with. A Snotling has no qualms about crawling into an intake tube or engine compartment to see what is inside, resulting in a messy end for the Snotling and a large amount of damage to the mechanism. These vermin also seem to reproduce quickly if left to their own devices, another link to their fungoid heritage it would seem.</p><p>On Ork ships and colonies, Snotlings are mostly left to themselves unless needed (especially by Mekboyz looking for Shokk Attack Gun ammunition). Runtherds are sometimes called in to gather the creatures when they get too numerous, too underfoot, or the ship's rations run too low, utilising a variety of means including specialised Squig Herding beasts, Grot Prods, frag stikkbombz, and other devices.</p><p><strong>Magnitude:</strong> 50</p><p><strong>Source:</strong> Rogue Trader: The Koronus Bestiary, p. 83</p>",
+    "description": "<p>Imperial scholars and Magos Biologis adepts have debated the nature of the Snotling since mankind first discovered Orks all those millennia ago. Some thought them to be juvenile Gretchin, but more evidence indicated they are separate variant sub-species of the basic Ork form. Where they come from and why they exist may always perplex those that study Orks, but one thing is for sure—Snotlings can quickly become a menace if not dealt with quickly.</p><p>A Snotling appears to be a miniaturized Gretchin. It stands roughly half a metre tall and has the same gangly appearance of a tiny Grot. Their small size means they cannot carry weapons beyond small daggers or sticks. Unlike Gretchin or even Orks, Snotlings also lack even a basic appreciation for violence, however, thus making them mostly unsuitable for combat. For the most part, these tiny creatures tend the many types of fungus and Squig-beasts that are omnipresent wherever Orks live for long, even aboard their ships. Many Orks keep Snotlings as pets, this being perhaps the pinnacle of Snotling achievement.</p><p>The danger that comes with Snotlings is their ability to infest an area and generally wreak havoc upon everything they come into contact with. A Snotling has no qualms about crawling into an intake tube or engine compartment to see what is inside, resulting in a messy end for the Snotling and a large amount of damage to the mechanism. These vermin also seem to reproduce quickly if left to their own devices, another link to their fungoid heritage it would seem.</p><p>On Ork ships and colonies, Snotlings are mostly left to themselves unless needed (especially by Mekboyz looking for Shokk Attack Gun ammunition). Runtherds are sometimes called in to gather the creatures when they get too numerous, too underfoot, or the ship's rations run too low, utilising a variety of means including specialised Squig Herding beasts, Grot Prods, frag stikkbombz, and other devices.</p><p><strong>Snots Mob:</strong> Attack each engaged opponent once per round. The mob cannot be grappled, knocked down or pinned. At 5 or fewer points of Magnitude, change its size to Puny, remove Fearless and flee immediately.</p><p><strong>Magnitude:</strong> 50</p><p><strong>Source:</strong> Rogue Trader: The Koronus Bestiary, p. 83</p>",
     "gearArmor": 0,
-    "classification": "xenos"
+    "classification": "xenos",
+    "movementAdjustments": { "half": 0, "full": 0, "charge": 0, "run": 0 }
   },
   "items": [
     {
@@ -103,6 +104,19 @@
       }
     },
     {
+      "_id": "orkembed00000035",
+      "_sourceId": "orkSnotsMob00001",
+      "name": "Snots Mob",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Rogue Trader: The Koronus Bestiary",
+        "page": "83",
+        "description": "<p>Each round, attack each engaged opponent once. The mob is immune to grappling, knockdown and pinning. At 5 or fewer remaining Wounds, it becomes Puny, loses Fearless and immediately flees.</p>",
+        "modifiers": []
+      }
+    },
+    {
       "_id": "hiork03000000005",
       "_sourceId": "trt000000000037",
       "name": "Strange Physiology",
@@ -140,10 +154,13 @@
     },
     {
       "_id": "hiork03000000007",
+      "_sourceId": "ork0000000000018",
       "name": "Bite, Claws, and Tiny Weapons",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
       "system": {
+        "book": "Rogue Trader: The Koronus Bestiary",
+        "page": "83",
         "class": "Melee",
         "dmg": "2d10",
         "dmgType": "Rending",
@@ -153,9 +170,12 @@
         "clip": "",
         "reload": "",
         "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
         "attachedQualities": [],
         "attachedUpgrades": [],
-        "description": "<p>A frenzied mass of biting teeth, scratching claws, poking sticks, and tiny knives.</p>",
+        "description": "<p>A swarm of Snotlings attacks with teeth, claws and improvised blades.</p>",
         "modifiers": []
       }
     }
@@ -165,6 +185,11 @@
     "displayName": 30,
     "actorLink": false,
     "disposition": -1,
-    "bar1": { "attribute": "wounds" }
+    "bar1": { "attribute": "wounds" },
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/ork/snotling_horde.webp"
+    }
   }
 }

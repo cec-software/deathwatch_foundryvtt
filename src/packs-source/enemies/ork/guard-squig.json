@@ -11,7 +11,7 @@
       "tg": { "base": 25 },
       "ag": { "base": 35 },
       "int": { "base": 12 },
-      "per": { "base": 32 },
+      "per": { "base": 28 },
       "wil": { "base": 28 },
       "fs": { "base": 0 }
     },
@@ -25,7 +25,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Ork Kaptins have been breeding a form of Squig known as a Guard Squig, or Squig Hound to some. This creature has all the ferocity of an Attack Squig, but is bred to be utterly loyal to its master and to stay by his side and protect him at all costs. Squig Hounds can be almost affectionate with their keeper and tend to lie at his feet like a contented dog unless danger arises.</p><p><strong>Source:</strong> Rogue Trader: The Koronus Bestiary, p. 82</p>",
-    "classification": "xenos"
+    "classification": "xenos",
+    "movementAdjustments": { "half": 0, "full": 0, "charge": 0, "run": 6 }
   },
   "items": [
     {
@@ -46,6 +47,7 @@
     },
     {
       "_id": "eiork10000000002",
+      "_sourceId": "orkGuardian00001",
       "name": "Guardian (Master Only)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -55,7 +57,7 @@
         "prerequisite": "",
         "benefit": "Protect master from attacks",
         "description": "<p>The Guard Squig is utterly loyal to its master and will protect him at all costs. This talent only applies to the Squig's designated master.</p>",
-        "compendiumId": "",
+        "compendiumId": "orkGuardian00001",
         "modifiers": []
       }
     },
@@ -69,6 +71,19 @@
         "book": "Core Rulebook",
         "page": "130",
         "description": "<p>A creature with this trait is animalistic, tending to behave instinctively rather than rationally. No matter how high its Intelligence score is, it is still bestial. A creature with this trait never needs to make a Survival Test whilst in its natural habitat. Unless starving or desperate, a bestial creature must make a Willpower Test when frightened, startled or injured. On a failed test, the creature flees.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "orkembed00000034",
+      "_sourceId": "trt000000000007",
+      "name": "Brutal Charge",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>A creature with this trait deals an extra 3 points of damage when it charges in the same round. A horde with this trait does an additional 1d10 damage when it charges in the same round.</p>",
         "modifiers": []
       }
     },
@@ -110,12 +125,15 @@
     },
     {
       "_id": "eiork10000000006",
+      "_sourceId": "ork0000000000016",
       "name": "Bite",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
       "system": {
+        "book": "Rogue Trader: The Koronus Bestiary",
+        "page": "82",
         "class": "Melee",
-        "dmg": "1d10+6",
+        "dmg": "1d10+3",
         "dmgType": "Rending",
         "penetration": "0",
         "range": "",
@@ -123,9 +141,12 @@
         "clip": "",
         "reload": "",
         "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
         "attachedQualities": [{ "id": "tearing" }],
         "attachedUpgrades": [],
-        "description": "<p>A vicious bite from rows of razor-sharp teeth.</p>",
+        "description": "<p>Guard and Bomb Squigs bite through flesh with rows of sharp teeth.</p>",
         "modifiers": []
       }
     }
@@ -135,6 +156,11 @@
     "displayName": 30,
     "actorLink": false,
     "disposition": -1,
-    "bar1": { "attribute": "wounds" }
+    "bar1": { "attribute": "wounds" },
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/ork/guard-squig.webp"
+    }
   }
 }

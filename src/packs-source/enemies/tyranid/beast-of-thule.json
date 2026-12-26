@@ -5,99 +5,32 @@
   "img": "systems/deathwatch/icons/enemies/tyranid/lictor.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 65
-      },
-      "bs": {
-        "base": 0
-      },
-      "str": {
-        "base": 75
-      },
-      "tg": {
-        "base": 60
-      },
-      "ag": {
-        "base": 55
-      },
-      "int": {
-        "base": 25
-      },
-      "per": {
-        "base": 45
-      },
-      "wil": {
-        "base": 45
-      },
-      "fs": {
-        "base": 0
-      }
+      "ws": { "base": 65 },
+      "bs": { "base": 0 },
+      "str": { "base": 75 },
+      "tg": { "base": 60 },
+      "ag": { "base": 55 },
+      "int": { "base": 25 },
+      "per": { "base": 45 },
+      "wil": { "base": 45 },
+      "fs": { "base": 0 }
     },
-    "wounds": {
-      "base": 120,
-      "max": 120,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 120, "max": 120, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "acrobatics": {
-        "trained": true
-      },
-      "awareness": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "climb": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "concealment": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "contortionist": {
-        "trained": true,
-        "mastered": true
-      },
-      "dodge": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "shadowing": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "silent_move": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "survival": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      },
-      "swim": {
-        "trained": true
-      },
-      "tracking": {
-        "trained": true,
-        "mastered": true,
-        "expert": true
-      }
+      "acrobatics": { "trained": true },
+      "awareness": { "trained": true, "mastered": true, "expert": true },
+      "climb": { "trained": true, "mastered": true, "expert": true },
+      "concealment": { "trained": true, "mastered": true, "expert": true },
+      "contortionist": { "trained": true, "mastered": true },
+      "dodge": { "trained": true, "mastered": true, "expert": true },
+      "shadowing": { "trained": true, "mastered": true, "expert": true },
+      "silent_move": { "trained": true, "mastered": true, "expert": true },
+      "survival": { "trained": true, "mastered": true, "expert": true },
+      "swim": { "trained": true },
+      "tracking": { "trained": true, "mastered": true, "expert": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
     "description": "<p>This Lictor stalks Mortis Thule. Its printed movement is 12/24/36/72 despite its size and lack of Unnatural Speed. It carries two pairs of natural weapons.</p><p>Source Ark of Lost Souls, pp. 139-140 (PDF pp. 140-141).</p><p>Flesh Hooks start a grapple within 10 m. Each opposed Strength win pulls the victim 1 m plus 1 m per degree of success. Chameleonic Scales allow a Half Action Concealment Test in plain sight without cover. Visual detection takes -30, including infrared and ultraviolet. Memory Devourer reveals vivid recent memories from a consumed brain. Test Intelligence (+20) to retrieve obscure details.</p><p>Regeneration (6) restores six lost Wounds on a successful Toughness Test at the start of the Beast's turn.</p>",
@@ -741,11 +674,7 @@
         "clip": "",
         "reload": "",
         "equipped": true,
-        "attachedQualities": [
-          {
-            "id": "tearing"
-          }
-        ],
+        "attachedQualities": [{ "id": "tearing" }],
         "attachedUpgrades": [],
         "description": "<p>Scything Talons (Ark of Lost Souls, pp. 139-140 (PDF pp. 140-141)).</p>",
         "modifiers": []
@@ -767,14 +696,7 @@
         "clip": "",
         "reload": "",
         "equipped": true,
-        "attachedQualities": [
-          {
-            "id": "razor-sharp"
-          },
-          {
-            "id": "tearing"
-          }
-        ],
+        "attachedQualities": [{ "id": "razor-sharp" }, { "id": "tearing" }],
         "attachedUpgrades": [],
         "description": "<p>Rending Claws (Ark of Lost Souls, pp. 139-140 (PDF pp. 140-141)).</p>",
         "modifiers": []
@@ -796,11 +718,7 @@
         "clip": "",
         "reload": "",
         "equipped": true,
-        "attachedQualities": [
-          {
-            "id": "tearing"
-          }
-        ],
+        "attachedQualities": [{ "id": "tearing" }],
         "attachedUpgrades": [],
         "description": "<p>Scything Talons (Ark of Lost Souls, pp. 139-140 (PDF pp. 140-141)).</p>",
         "modifiers": []
@@ -822,14 +740,7 @@
         "clip": "",
         "reload": "",
         "equipped": true,
-        "attachedQualities": [
-          {
-            "id": "razor-sharp"
-          },
-          {
-            "id": "tearing"
-          }
-        ],
+        "attachedQualities": [{ "id": "razor-sharp" }, { "id": "tearing" }],
         "attachedUpgrades": [],
         "description": "<p>Rending Claws (Ark of Lost Souls, pp. 139-140 (PDF pp. 140-141)).</p>",
         "modifiers": []
@@ -843,8 +754,6 @@
     "disposition": -1,
     "width": 2,
     "height": 2,
-    "bar1": {
-      "attribute": "wounds"
-    }
+    "bar1": { "attribute": "wounds" }
   }
 }

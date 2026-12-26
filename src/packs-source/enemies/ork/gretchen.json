@@ -1,6 +1,6 @@
 {
   "_id": "enmyork000000005",
-  "name": "Gretchen",
+  "name": "Gretchin",
   "type": "enemy",
   "img": "systems/deathwatch/icons/enemies/ork/gretchen.webp",
   "system": {
@@ -28,9 +28,44 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Amongst the most numerous of all the greenskins are the sub-race called Gretchin or Grots. Weak-willed, weak-limbed, wretched little creatures, Gretchin serve little purpose amongst other Orks than to be bullied, cajoled, and exploited. They serve their Ork masters with as good grace as they can muster, scuttling about and doing what they are told out of fear and awe.</p><p>Gretchin are much smaller than their orkish cousins, standing a little under half their height. In many ways, they are similar to Orks in physiology, if not physique. Their heads are bald and bulging, adorned with wide ears and jaws filled with sharp, pointy teeth rather than huge tusks.</p><p>Gretchin have a keen sense of self-preservation. This can take many forms, from hiding and running, to running and hiding. They have a low cunning and are sneaky to the extreme, often reasoning that if they are going to have to stab an enemy, it might as well be in the back.</p><p>Any encounter with Orks is likely to include Gretchin too, as these put-upon slaves and servants accompany their masters to war. Gretchin do the carrying, fetching, and guarding whilst their masters get on with the real business of war.</p><p><strong>Source:</strong> Dark Heresy: Creatures Anathema, p. 100</p>",
-    "classification": "xenos"
+    "classification": "xenos",
+    "movementAdjustments": { "half": 2, "full": 4, "charge": 6, "run": 12 }
   },
   "items": [
+    {
+      "_id": "orkembed00000024",
+      "_sourceId": "tal00000000022",
+      "name": "Basic Weapon Training (Primitive)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "113",
+        "prerequisite": "",
+        "benefit": "Use Primitive weapons without penalty.",
+        "description": "<p>The character has received Basic Weapon Training in Primitive weapons, and can use them without penalty. <b>Weapon Skill or Ballistic Skill Tests used with a weapon that a character does not have training for suffer a –20 penalty.</b></p>",
+        "compendiumId": "tal00000000022",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "orkembed00000025",
+      "_sourceId": "tal00000000023",
+      "name": "Basic Weapon Training (Solid Projectile)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "113",
+        "prerequisite": "",
+        "benefit": "Use Solid Projectile weapons without penalty.",
+        "description": "<p>The character has received Basic Weapon Training in Solid Projectile weapons, and can use them without penalty. <b>Weapon Skill or Ballistic Skill Tests used with a weapon that a character does not have training for suffer a –20 penalty.</b></p>",
+        "compendiumId": "tal00000000023",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
     {
       "_id": "eiork05000000001",
       "_sourceId": "tal00000000129",
@@ -49,14 +84,14 @@
     },
     {
       "_id": "eiork05000000002",
-      "_sourceId": "trt000000000063",
-      "name": "Mob Rule",
+      "_sourceId": "orkGrotMob000001",
+      "name": "Mob Rule (Gretchin)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
       "system": {
-        "book": "Mark of Xenos",
-        "page": "56",
-        "description": "<p>All Orks are latently psychic, an ability that increases in strength the more of them there are in one place. This bolsters their confidence and courage to near-fearless levels when they gather en masse. For every additional Ork within 10m, the Ork’s Willpower gains a <b>+10 bonus to resist the effects of Fear and Pinning</b>. In a <b>Horde, Orks are immune to Fear and Pinning</b>.</p>",
+        "book": "Dark Heresy: Creatures Anathema",
+        "page": "100",
+        "description": "<p>When resisting Fear or Pinning, a Gretchin gains +10 Willpower for each Ork within 10 metres.</p>",
         "modifiers": []
       }
     },
@@ -115,34 +150,77 @@
       }
     },
     {
+      "_id": "orkembed00000026",
+      "_sourceId": "tal00000000164",
+      "name": "Melee Weapon Training (Primitive)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Can use Primitive melee weapons without penalty",
+        "description": "<p>The character has trained extensively with hand-to-hand weaponry, becoming proficient in the use of virtually all hand-held close combat arms. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000164",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "orkembed00000027",
+      "_sourceId": "tal00000000197",
+      "name": "Pistol Weapon Training (Primitive)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "",
+        "benefit": "Can use Primitive pistols without penalty",
+        "description": "<p>The character has practised with nearly every single-handed ranged weapon within the confines of the Imperium, and no small number without. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000197",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
       "_id": "eiork05000000005",
+      "_sourceId": "ork0000000000004",
       "name": "Slugga",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/ork-slugga.webp",
       "system": {
+        "book": "Dark Heresy: Creatures Anathema",
+        "page": "100",
         "class": "Pistol",
-        "dmg": "1d10+9",
+        "dmg": "1d10+4",
         "dmgType": "Impact",
-        "penetration": "2",
+        "penetration": "0",
         "range": "20",
         "rof": "S/3/-",
         "clip": "18",
         "reload": "Full",
         "equipped": true,
-        "attachedQualities": [{ "id": "inaccurate" }],
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [{ "id": "inaccurate" }, { "id": "unreliable" }],
         "attachedUpgrades": [],
-        "description": "<p>A crude, loud, slug-firing pistol favoured by Orks.</p>",
+        "description": "<p>A crude Ork pistol that fires a short burst of solid slugs.</p>",
         "modifiers": []
       }
     },
     {
       "_id": "eiork05000000006",
+      "_sourceId": "ork0000000000014",
       "name": "Sneaky Boot Knife",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+      "img": "systems/deathwatch/icons/weapons/combat_knife.webp",
       "system": {
+        "book": "Dark Heresy: Creatures Anathema",
+        "page": "100",
         "class": "Melee",
-        "dmg": "1d5+1",
+        "dmg": "1d5",
         "dmgType": "Rending",
         "penetration": "0",
         "range": "",
@@ -150,6 +228,9 @@
         "clip": "",
         "reload": "",
         "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
         "attachedQualities": [{ "id": "primitive" }],
         "attachedUpgrades": [],
         "description": "<p>A small, concealed knife favoured by Gretchin for sneaky backstabs.</p>",
@@ -158,12 +239,13 @@
     }
   ],
   "prototypeToken": {
-    "name": "Gretchen",
+    "name": "Gretchin",
     "displayName": 30,
     "actorLink": false,
     "disposition": -1,
     "width": 0.5,
     "height": 0.5,
-    "bar1": { "attribute": "wounds" }
+    "bar1": { "attribute": "wounds" },
+    "texture": { "src": "systems/deathwatch/icons/enemies/ork/gretchen.webp" }
   }
 }

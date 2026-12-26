@@ -1,0 +1,25 @@
+{
+  "_id": "ork0000000000006",
+  "name": "Choppa (Koronus)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/ork-choppa.webp",
+  "system": {
+    "book": "Rogue Trader: The Koronus Bestiary",
+    "page": "74",
+    "class": "Melee",
+    "dmg": "1d10+1",
+    "dmgType": "Rending",
+    "penetration": "2",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [{ "id": "unbalanced" }],
+    "attachedUpgrades": [],
+    "description": "<p>Ork pirates use these heavy blades to hack through armour in close quarters.</p>",
+    "modifiers": []
+  }
+}

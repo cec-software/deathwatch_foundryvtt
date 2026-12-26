@@ -11,7 +11,7 @@
       "tg": { "base": 22 },
       "ag": { "base": 33 },
       "int": { "base": 10 },
-      "per": { "base": 32 },
+      "per": { "base": 28 },
       "wil": { "base": 28 },
       "fs": { "base": 0 }
     },
@@ -25,7 +25,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>One type of Squig that has become increasingly prevalent on the battlefield across the Expanse is the Bomb Squig. This is usually nothing more than an Attack Squig that has been loaded down with stikk bombs and other explosives and let loose. The Squigs chosen to become Bomb Squigs are usually the fastest ones in the pens, so that they can deliver their payload before being shot by an enemy. The Orks who have rigged these running bombs sometimes rig a crude device so that they can detonate the Squig when it is likely to cause the most damage, but most are happy to have the Squigs run rampant and explode randomly. Bomb Squigs are especially favoured by Tankbustas to aid them in blasting through enemy armour.</p><p><strong>Special Abilities:</strong></p><p><strong>Bomb Harness:</strong> This device can be detonated by an Ork designated as the \"Squig Handla\" if he is within 20m of the Squig, and automatically kills the Squig (as well its target if all goes according to Da Plan). Obviously, it is one use only.</p><p><strong>Source:</strong> Rogue Trader: The Koronus Bestiary, p. 82</p>",
-    "classification": "xenos"
+    "classification": "xenos",
+    "movementAdjustments": { "half": 0, "full": 0, "charge": 0, "run": 6 }
   },
   "items": [
     {
@@ -95,12 +96,15 @@
     },
     {
       "_id": "eiork09000000005",
+      "_sourceId": "ork0000000000016",
       "name": "Bite",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
       "system": {
+        "book": "Rogue Trader: The Koronus Bestiary",
+        "page": "82",
         "class": "Melee",
-        "dmg": "1d10+6",
+        "dmg": "1d10+3",
         "dmgType": "Rending",
         "penetration": "0",
         "range": "",
@@ -108,18 +112,24 @@
         "clip": "",
         "reload": "",
         "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
         "attachedQualities": [{ "id": "tearing" }],
         "attachedUpgrades": [],
-        "description": "<p>A vicious bite from rows of razor-sharp teeth.</p>",
+        "description": "<p>Guard and Bomb Squigs bite through flesh with rows of sharp teeth.</p>",
         "modifiers": []
       }
     },
     {
       "_id": "eiork09000000006",
+      "_sourceId": "ork0000000000017",
       "name": "Bomb Harness",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+      "img": "systems/deathwatch/icons/weapons/frag-grenade.webp",
       "system": {
+        "book": "Rogue Trader: The Koronus Bestiary",
+        "page": "82",
         "class": "Basic",
         "dmg": "2d10+4",
         "dmgType": "Explosive",
@@ -129,9 +139,12 @@
         "clip": "1",
         "reload": "-",
         "equipped": true,
-        "attachedQualities": [{ "id": "blast", "value": "3" }],
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [{ "id": "blast" }],
         "attachedUpgrades": [],
-        "description": "<p>A harness loaded with stikk bombs and explosives. Can be detonated by a Squig Handla within 20m. One use only — automatically kills the Squig.</p>",
+        "description": "<p>The designated Ork can detonate the harness once within 20 metres, killing the carrier. The profile gives no Blast radius. Foundry uses the shared Blast default of 5 metres unless the GM specifies another radius.</p>",
         "modifiers": []
       }
     }
@@ -141,6 +154,11 @@
     "displayName": 30,
     "actorLink": false,
     "disposition": -1,
-    "bar1": { "attribute": "wounds" }
+    "bar1": { "attribute": "wounds" },
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/ork/bomb-squig.webp"
+    }
   }
 }

@@ -1,0 +1,25 @@
+{
+  "_id": "ork0000000000013",
+  "name": "'Urty Syringe",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "book": "Rogue Trader: The Koronus Bestiary",
+    "page": "75",
+    "class": "Melee",
+    "dmg": "1d10-6",
+    "dmgType": "Rending",
+    "penetration": "3",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [{ "id": "tearing" }, { "id": "toxic" }],
+    "attachedUpgrades": [],
+    "description": "<p>A massive syringe filled with noxious substances, jabbed into enemies with gleeful abandon.</p>",
+    "modifiers": []
+  }
+}

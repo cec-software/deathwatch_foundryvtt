@@ -1,0 +1,12 @@
+{
+  "_id": "orkSnotsMob00001",
+  "name": "Snots Mob",
+  "type": "trait",
+  "img": "systems/deathwatch/icons/generic/traits.webp",
+  "system": {
+    "book": "Rogue Trader: The Koronus Bestiary",
+    "page": "83",
+    "description": "<p>Each round, attack each engaged opponent once. The mob is immune to grappling, knockdown and pinning. At 5 or fewer remaining Wounds, it becomes Puny, loses Fearless and immediately flees.</p>",
+    "modifiers": []
+  }
+}

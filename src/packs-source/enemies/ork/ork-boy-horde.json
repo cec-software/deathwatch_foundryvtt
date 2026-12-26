@@ -25,7 +25,7 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>A roaring mob of Ork Boyz, charging forward in a green tide of violence. Each Boy is a hulking brute armed with crude but deadly weapons, and together they form an overwhelming mass of muscle, tusks, and fury.</p><p><strong>Magnitude:</strong> 30</p><p><strong>Armour:</strong> Flak armour (Body 2)</p><p><strong>Gear:</strong> Shiny bitz, really small Squigs</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 366</p>",
+    "description": "<p>A roaring mob of Ork Boyz, charging forward in a green tide of violence. Each Boy is a hulking brute armed with crude but deadly weapons, and together they form an overwhelming mass of muscle, tusks, and fury.</p><p><strong>Starting Magnitude:</strong> 30 (adjust for the encounter)</p><p><strong>Armour:</strong> Flak armour (Body 2)</p><p><strong>Gear:</strong> Shiny bitz, really small Squigs</p><p><strong>Source:</strong> Mark of the Xenos, p. 57</p>",
     "gearArmor": 2,
     "classification": "xenos"
   },
@@ -33,7 +33,7 @@
     {
       "_id": "hiork01000000001",
       "_sourceId": "tal00000000022",
-      "name": "Basic Weapon Training (Primitive, SP)",
+      "name": "Basic Weapon Training (Primitive)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
       "system": {
@@ -44,6 +44,23 @@
         "description": "<p>The character has received Basic Weapon Training in Primitive weapons, and can use them without penalty. <b>Weapon Skill or Ballistic Skill Tests used with a weapon that a character does not have training for suffer a –20 penalty.</b></p>",
         "compendiumId": "tal00000000022",
         "modifiers": []
+      }
+    },
+    {
+      "_id": "orkembed00000031",
+      "_sourceId": "tal00000000023",
+      "name": "Basic Weapon Training (Solid Projectile)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "113",
+        "prerequisite": "",
+        "benefit": "Use Solid Projectile weapons without penalty.",
+        "description": "<p>The character has received Basic Weapon Training in Solid Projectile weapons, and can use them without penalty. <b>Weapon Skill or Ballistic Skill Tests used with a weapon that a character does not have training for suffer a –20 penalty.</b></p>",
+        "compendiumId": "tal00000000023",
+        "modifiers": [],
+        "rankRequired": 1
       }
     },
     {
@@ -139,7 +156,7 @@
     {
       "_id": "hiork01000000007",
       "_sourceId": "tal00000000162",
-      "name": "Melee Weapon Training (Chain, Primitive)",
+      "name": "Melee Weapon Training (Chain)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
       "system": {
@@ -153,9 +170,26 @@
       }
     },
     {
+      "_id": "orkembed00000032",
+      "_sourceId": "tal00000000164",
+      "name": "Melee Weapon Training (Primitive)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Can use Primitive melee weapons without penalty",
+        "description": "<p>The character has trained extensively with hand-to-hand weaponry, becoming proficient in the use of virtually all hand-held close combat arms. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000164",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
       "_id": "hiork01000000008",
       "_sourceId": "tal00000000197",
-      "name": "Pistol Weapon Training (Primitive, SP)",
+      "name": "Pistol Weapon Training (Primitive)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
       "system": {
@@ -166,6 +200,23 @@
         "description": "<p>The character has practised with nearly every single-handed ranged weapon within the confines of the Imperium, and no small number without. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
         "compendiumId": "tal00000000197",
         "modifiers": []
+      }
+    },
+    {
+      "_id": "orkembed00000033",
+      "_sourceId": "tal00000000198",
+      "name": "Pistol Weapon Training (SP)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "",
+        "benefit": "Can use SP pistols without penalty",
+        "description": "<p>The character has practised with nearly every single-handed ranged weapon within the confines of the Imperium, and no small number without. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000198",
+        "modifiers": [],
+        "rankRequired": 1
       }
     },
     {
@@ -301,10 +352,13 @@
     },
     {
       "_id": "hiork01000000017",
+      "_sourceId": "ork0000000000001",
       "name": "Slugga",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/ork-slugga.webp",
       "system": {
+        "book": "Mark of the Xenos",
+        "page": "57",
         "class": "Pistol",
         "dmg": "1d10+9",
         "dmgType": "Impact",
@@ -314,7 +368,10 @@
         "clip": "18",
         "reload": "Full",
         "equipped": true,
-        "attachedQualities": [{ "id": "inaccurate" }],
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [{ "id": "inaccurate" }, { "id": "unreliable" }],
         "attachedUpgrades": [],
         "description": "<p>A crude, loud, slug-firing pistol favoured by Ork Boyz.</p>",
         "modifiers": []
@@ -322,10 +379,13 @@
     },
     {
       "_id": "hiork01000000018",
+      "_sourceId": "ork0000000000002",
       "name": "Shoota",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/ork-shoota.webp",
       "system": {
+        "book": "Mark of the Xenos",
+        "page": "57",
         "class": "Basic",
         "dmg": "1d10+8",
         "dmgType": "Impact",
@@ -335,7 +395,10 @@
         "clip": "",
         "reload": "Full",
         "equipped": false,
-        "attachedQualities": [{ "id": "inaccurate" }],
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [{ "id": "inaccurate" }, { "id": "unreliable" }],
         "attachedUpgrades": [],
         "description": "<p>A loud, fully automatic rifle used by Ork Boyz.</p>",
         "modifiers": []
@@ -343,12 +406,15 @@
     },
     {
       "_id": "hiork01000000019",
+      "_sourceId": "ork0000000000003",
       "name": "Choppa",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/ork-choppa.webp",
       "system": {
+        "book": "Mark of the Xenos",
+        "page": "57",
         "class": "Melee",
-        "dmg": "1d10+7",
+        "dmg": "1d10+1",
         "dmgType": "Rending",
         "penetration": "2",
         "range": "",
@@ -356,6 +422,9 @@
         "clip": "",
         "reload": "",
         "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
         "attachedQualities": [{ "id": "tearing" }, { "id": "unbalanced" }],
         "attachedUpgrades": [],
         "description": "<p>A brutal, heavy-bladed melee weapon wielded by Ork Boyz.</p>",
@@ -368,6 +437,11 @@
     "displayName": 30,
     "actorLink": false,
     "disposition": -1,
-    "bar1": { "attribute": "wounds" }
+    "bar1": { "attribute": "wounds" },
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/ork/ork-boy_horde.webp"
+    }
   }
 }

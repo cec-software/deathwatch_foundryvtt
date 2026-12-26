@@ -24,9 +24,10 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>A seething mass of snapping, biting Squigs, propelled forward by powerful legs and insatiable hunger. Each one is mostly mouth and mostly teeth, and together they form a terrifying wave of fungal fury.</p><p><strong>Magnitude:</strong> 30</p><p><strong>Source:</strong> Dark Heresy: Creatures Anathema, p. 101</p>",
+    "description": "<p>A seething mass of snapping, biting Squigs, propelled forward by powerful legs and insatiable hunger. Each one is mostly mouth and mostly teeth, and together they form a terrifying wave of fungal fury.</p><p><strong>Starting Magnitude:</strong> 30 (adjust for the encounter)</p><p><strong>Source:</strong> Dark Heresy: Creatures Anathema, p. 101</p>",
     "gearArmor": 0,
-    "classification": "xenos"
+    "classification": "xenos",
+    "movementAdjustments": { "half": 0, "full": 0, "charge": 0, "run": 6 }
   },
   "items": [
     {
@@ -109,12 +110,15 @@
     },
     {
       "_id": "hiork02000000006",
+      "_sourceId": "ork0000000000015",
       "name": "Bite",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
       "system": {
+        "book": "Dark Heresy: Creatures Anathema",
+        "page": "101",
         "class": "Melee",
-        "dmg": "1d10+6",
+        "dmg": "1d10+3",
         "dmgType": "Rending",
         "penetration": "0",
         "range": "",
@@ -122,6 +126,9 @@
         "clip": "",
         "reload": "",
         "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
         "attachedQualities": [{ "id": "primitive" }, { "id": "tearing" }],
         "attachedUpgrades": [],
         "description": "<p>A vicious bite from rows of razor-sharp teeth.</p>",
@@ -134,6 +141,11 @@
     "displayName": 30,
     "actorLink": false,
     "disposition": -1,
-    "bar1": { "attribute": "wounds" }
+    "bar1": { "attribute": "wounds" },
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/ork/squig_horde.webp"
+    }
   }
 }

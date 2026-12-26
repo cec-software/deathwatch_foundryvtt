@@ -1,0 +1,21 @@
+{
+  "_id": "ork0000000000020",
+  "name": "'Eavy Armour",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/generic/ork-gear.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "58",
+    "head": 6,
+    "body": 6,
+    "left_arm": 4,
+    "right_arm": 4,
+    "left_leg": 4,
+    "right_leg": 4,
+    "req": 0,
+    "renown": "",
+    "attachedHistories": [],
+    "description": "<p>Heavy plates of scrap metal and salvaged armour bolted and welded together by Ork Meks.</p>",
+    "modifiers": []
+  }
+}

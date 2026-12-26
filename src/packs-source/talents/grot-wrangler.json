@@ -1,0 +1,15 @@
+{
+  "_id": "orkWrangler00001",
+  "name": "Grot Wrangler",
+  "type": "talent",
+  "img": "systems/deathwatch/icons/talents/generic.webp",
+  "system": {
+    "book": "Rogue Trader: The Koronus Bestiary",
+    "page": "81",
+    "prerequisite": "",
+    "benefit": "Command (Fel) and Wrangling (Int) at +20 when directing Gretchin and Snotlings",
+    "description": "<p>Runtherds are very good at getting Gretchin and Snotlings to perform their assigned tasks, no matter how dangerous or downright suicidal they might be. He has the <b>Command (Fel) and Wrangling (Int) Skills, both with a +20 bonus</b>, when used to direct these lesser orkoid beings.</p>",
+    "compendiumId": "orkWrangler00001",
+    "modifiers": []
+  }
+}

@@ -1,5 +1,6 @@
 System:
     Tabbing does not seem to work on the character sheets
+    Need to verify all entires support the schema of source and page.   Some have it embedded in description which is not helpful.
 
     
 Mental State:
@@ -40,6 +41,7 @@ Enemies:
     TODO: add dark eldar
     TODO: add eldar
     Necron bonuses when applied to reanimation are impossible in the current mechanic.  As the roll happens automatically.
+    Ork Sizes are off.  Squig should be scrawny.  
 
 Armor:
     TODO: 163 - Artificer Armor acts like a MIU (CYbernetcis not implemented yet)

@@ -25,7 +25,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Ork Runtherds specialise in corralling and training Grots, primarily to drive them forward into enemy fire. Needless to say, many Gretchin would rather avoid this, so the Runtherd applies encouragement involving weapons fire and application of their Grot Prods or grabba-sticks. Some Runtherds, realising that the Grots are more willing should they actually have a chance of surviving, outfit their herdz with ramshackle, blunderbuss-style weapons. In reality, this rarely helps them, but for a Grot in combat it is better than nothing. Despite what would appear as an odious chore at best, Runtherds are proud of their occupation and know they contribute greatly to the wellbeing of their tribe or ship. Maintaining a well-trained population of Gretchin is a respectable position for an Ork, and Runtherds do their best to keep the little Grots properly in line.</p><p><strong>Armour:</strong> Flak armour (Body 2)</p><p><strong>Source:</strong> Rogue Trader: The Koronus Bestiary, p. 81</p>",
-    "classification": "xenos"
+    "classification": "xenos",
+    "movementAdjustments": { "half": -1, "full": -2, "charge": 0, "run": -6 }
   },
   "items": [
     {
@@ -88,6 +89,7 @@
     },
     {
       "_id": "eiork11000000004",
+      "_sourceId": "orkWrangler00001",
       "name": "Grot Wrangler",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -97,7 +99,7 @@
         "prerequisite": "",
         "benefit": "Command (Fel) and Wrangling (Int) at +20 when directing Gretchin and Snotlings",
         "description": "<p>Runtherds are very good at getting Gretchin and Snotlings to perform their assigned tasks, no matter how dangerous or downright suicidal they might be. He has the <b>Command (Fel) and Wrangling (Int) Skills, both with a +20 bonus</b>, when used to direct these lesser orkoid beings.</p>",
-        "compendiumId": "",
+        "compendiumId": "orkWrangler00001",
         "modifiers": []
       }
     },
@@ -261,14 +263,16 @@
       "type": "armor",
       "img": "systems/deathwatch/icons/armor/flak.webp",
       "system": {
-        "book": "Deathwatch Core Rulebook",
-        "page": "166",
+        "book": "Rogue Trader: The Koronus Bestiary",
+        "page": "81",
         "head": 0,
         "body": 2,
         "left_arm": 0,
         "right_arm": 0,
         "left_leg": 0,
         "right_leg": 0,
+        "req": 0,
+        "renown": "",
         "attachedHistories": [],
         "description": "<p>Battered and worn flak armour cobbled together from scraps, covering only the torso.</p>",
         "equipped": true
@@ -276,10 +280,13 @@
     },
     {
       "_id": "eiork11000000015",
+      "_sourceId": "ork0000000000004",
       "name": "Slugga",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/ork-slugga.webp",
       "system": {
+        "book": "Rogue Trader: The Koronus Bestiary",
+        "page": "81",
         "class": "Pistol",
         "dmg": "1d10+4",
         "dmgType": "Impact",
@@ -289,20 +296,26 @@
         "clip": "18",
         "reload": "Full",
         "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
         "attachedQualities": [{ "id": "inaccurate" }, { "id": "unreliable" }],
         "attachedUpgrades": [],
-        "description": "<p>A crude, loud, slug-firing pistol.</p>",
+        "description": "<p>A crude Ork pistol that fires a short burst of solid slugs.</p>",
         "modifiers": []
       }
     },
     {
       "_id": "eiork11000000016",
+      "_sourceId": "ork0000000000006",
       "name": "Choppa",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/ork-choppa.webp",
       "system": {
+        "book": "Rogue Trader: The Koronus Bestiary",
+        "page": "81",
         "class": "Melee",
-        "dmg": "1d10+7",
+        "dmg": "1d10+1",
         "dmgType": "Rending",
         "penetration": "2",
         "range": "",
@@ -310,20 +323,26 @@
         "clip": "",
         "reload": "",
         "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
         "attachedQualities": [{ "id": "unbalanced" }],
         "attachedUpgrades": [],
-        "description": "<p>A brutal, heavy-bladed melee weapon.</p>",
+        "description": "<p>Ork pirates use these heavy blades to hack through armour in close quarters.</p>",
         "modifiers": []
       }
     },
     {
       "_id": "eiork11000000017",
+      "_sourceId": "ork0000000000011",
       "name": "Grot Prod",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
       "system": {
+        "book": "Rogue Trader: The Koronus Bestiary",
+        "page": "81",
         "class": "Melee",
-        "dmg": "1d5+8",
+        "dmg": "1d5+2",
         "dmgType": "Impact",
         "penetration": "0",
         "range": "",
@@ -331,6 +350,9 @@
         "clip": "",
         "reload": "",
         "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
         "attachedQualities": [{ "id": "shocking" }],
         "attachedUpgrades": [],
         "description": "<p>An electrified prod used by Runtherds to keep Gretchin and Snotlings in line. Equally effective against enemies.</p>",
@@ -343,6 +365,9 @@
     "displayName": 30,
     "actorLink": false,
     "disposition": -1,
-    "bar1": { "attribute": "wounds" }
+    "bar1": { "attribute": "wounds" },
+    "width": 1,
+    "height": 1,
+    "texture": { "src": "systems/deathwatch/icons/enemies/ork/runtherd.webp" }
   }
 }

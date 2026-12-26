@@ -1,0 +1,25 @@
+{
+  "_id": "ork0000000000012",
+  "name": "Dok's Tools",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "book": "Rogue Trader: The Koronus Bestiary",
+    "page": "75",
+    "class": "Melee",
+    "dmg": "1d10-2",
+    "dmgType": "Impact",
+    "penetration": "2",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [{ "id": "tearing" }],
+    "attachedUpgrades": [],
+    "description": "<p>A collection of saws, drills, and other surgical implements repurposed for combat.</p>",
+    "modifiers": []
+  }
+}

@@ -106,8 +106,6 @@
     "width": 1,
     "height": 1,
     "bar1": { "attribute": "wounds" },
-    "texture": {
-      "src": "systems/deathwatch/icons/enemies/tau/vox-drone.webp"
-    }
+    "texture": { "src": "systems/deathwatch/icons/enemies/tau/vox-drone.webp" }
   }
 }

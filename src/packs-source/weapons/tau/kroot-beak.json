@@ -15,16 +15,12 @@
     "clip": "—",
     "reload": "—",
     "equipped": false,
-    "attachedQualities": [
-      {
-        "id": "primitive"
-      }
-    ],
-    "description": "<p>The Kroot's powerful beak can tear through flesh and bone with devastating efficiency.</p>",
-    "modifiers": [],
     "wt": 0,
     "req": 0,
     "renown": "",
+    "attachedQualities": [{ "id": "primitive" }],
+    "description": "<p>The Kroot's powerful beak can tear through flesh and bone with devastating efficiency.</p>",
+    "modifiers": [],
     "key": "kroot-beak"
   }
 }

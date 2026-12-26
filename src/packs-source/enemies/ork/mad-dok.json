@@ -27,7 +27,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>To say that Ork physiology is resilient would be something of an understatement; missing limbs, gaping holes, and even smashed heads can all be repaired by the insane science of the Mad Dok. These masters of the saw and stitch have perfected the art of putting an Ork back together again after it returns from the battlefield.</p><p>A Mad Dok is one of the Odd Boyz—Orks who embrace one of the paths of their society focused on something other than warfare (though even then, almost all Odd Boyz inventions and achievements are used solely for war). From the earliest days of sentience, the Dok spends its time experimenting on other greenskins. He usually begins his tinkering on Snotlings, as they are the easiest to capture, but he then quickly moves on to Grots and other Orks. As the Dok gains more and more notoriety, he soon finds himself with willing volunteers instead of having to seek out and capture subjects. When these \"'eksperimentz\" are complete, an Ork considers itself to be vastly improved over its regular brethren. Many of Orks sport shiny metal skulls, cyborg bodies, integrated weapon arms, and other upgrades thanks to the Dok's tinkering; those who did not fair so well on the operating table are often left mindless and drooling hulks.</p><p>Most Kaptins tend to keep a personal Dok in their Nobz retinue to tend to their battle wounds. While patching up the Kaptin, this personal \"physician\" is often overcome with an inexplicable need to enhance his leader in addition to ministering to his wounds. Most Kaptins view their new additions with a sense of pride; if, that is, they survive to become conscious of these modifications.</p><p><strong>Armour:</strong> Flak armour (Body 2)</p><p><strong>Gear:</strong> 2 Ammo clips, 2d10 Ork teeth (\"teef\"), Grot Orderly (adds +5 to any Medicae Skill Tests)</p><p><strong>Source:</strong> Rogue Trader: The Koronus Bestiary, p. 75</p>",
-    "classification": "xenos"
+    "classification": "xenos",
+    "movementAdjustments": { "half": -1, "full": -2, "charge": -3, "run": -6 }
   },
   "items": [
     {
@@ -358,14 +359,16 @@
       "type": "armor",
       "img": "systems/deathwatch/icons/armor/flak.webp",
       "system": {
-        "book": "Deathwatch Core Rulebook",
-        "page": "166",
+        "book": "Rogue Trader: The Koronus Bestiary",
+        "page": "75",
         "head": 0,
         "body": 2,
         "left_arm": 0,
         "right_arm": 0,
         "left_leg": 0,
         "right_leg": 0,
+        "req": 0,
+        "renown": "",
         "attachedHistories": [],
         "description": "<p>Battered and worn flak armour cobbled together from scraps, covering only the torso.</p>",
         "equipped": true
@@ -373,10 +376,13 @@
     },
     {
       "_id": "eiork08000000020",
+      "_sourceId": "ork0000000000004",
       "name": "Slugga",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/ork-slugga.webp",
       "system": {
+        "book": "Rogue Trader: The Koronus Bestiary",
+        "page": "75",
         "class": "Pistol",
         "dmg": "1d10+4",
         "dmgType": "Impact",
@@ -386,18 +392,24 @@
         "clip": "18",
         "reload": "Full",
         "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
         "attachedQualities": [{ "id": "inaccurate" }, { "id": "unreliable" }],
         "attachedUpgrades": [],
-        "description": "<p>A crude, loud, slug-firing pistol.</p>",
+        "description": "<p>A crude Ork pistol that fires a short burst of solid slugs.</p>",
         "modifiers": []
       }
     },
     {
       "_id": "eiork08000000021",
+      "_sourceId": "ork0000000000005",
       "name": "Shoota",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/ork-shoota.webp",
       "system": {
+        "book": "Rogue Trader: The Koronus Bestiary",
+        "page": "75",
         "class": "Basic",
         "dmg": "1d10+4",
         "dmgType": "Impact",
@@ -407,20 +419,26 @@
         "clip": "30",
         "reload": "Full",
         "equipped": false,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
         "attachedQualities": [{ "id": "inaccurate" }, { "id": "unreliable" }],
         "attachedUpgrades": [],
-        "description": "<p>A loud, fully automatic rifle.</p>",
+        "description": "<p>A scrap-built Ork rifle that fires single shots, bursts or sustained fire.</p>",
         "modifiers": []
       }
     },
     {
       "_id": "eiork08000000022",
+      "_sourceId": "ork0000000000012",
       "name": "Dok's Tools",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
       "system": {
+        "book": "Rogue Trader: The Koronus Bestiary",
+        "page": "75",
         "class": "Melee",
-        "dmg": "1d10+8",
+        "dmg": "1d10-2",
         "dmgType": "Impact",
         "penetration": "2",
         "range": "",
@@ -428,6 +446,9 @@
         "clip": "",
         "reload": "",
         "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
         "attachedQualities": [{ "id": "tearing" }],
         "attachedUpgrades": [],
         "description": "<p>A collection of saws, drills, and other surgical implements repurposed for combat.</p>",
@@ -436,12 +457,15 @@
     },
     {
       "_id": "eiork08000000023",
+      "_sourceId": "ork0000000000013",
       "name": "'Urty Syringe",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
       "system": {
+        "book": "Rogue Trader: The Koronus Bestiary",
+        "page": "75",
         "class": "Melee",
-        "dmg": "1d10+4",
+        "dmg": "1d10-6",
         "dmgType": "Rending",
         "penetration": "3",
         "range": "",
@@ -449,6 +473,9 @@
         "clip": "",
         "reload": "",
         "equipped": true,
+        "wt": 0,
+        "req": 0,
+        "renown": "",
         "attachedQualities": [{ "id": "tearing" }, { "id": "toxic" }],
         "attachedUpgrades": [],
         "description": "<p>A massive syringe filled with noxious substances, jabbed into enemies with gleeful abandon.</p>",
@@ -461,6 +488,9 @@
     "displayName": 30,
     "actorLink": false,
     "disposition": -1,
-    "bar1": { "attribute": "wounds" }
+    "bar1": { "attribute": "wounds" },
+    "width": 1,
+    "height": 1,
+    "texture": { "src": "systems/deathwatch/icons/enemies/ork/mad-dok.webp" }
   }
 }

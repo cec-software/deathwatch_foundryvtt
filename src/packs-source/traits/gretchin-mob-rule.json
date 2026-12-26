@@ -1,0 +1,12 @@
+{
+  "_id": "orkGrotMob000001",
+  "name": "Mob Rule (Gretchin)",
+  "type": "trait",
+  "img": "systems/deathwatch/icons/generic/traits.webp",
+  "system": {
+    "book": "Dark Heresy: Creatures Anathema",
+    "page": "100",
+    "description": "<p>When resisting Fear or Pinning, a Gretchin gains +10 Willpower for each Ork within 10 metres.</p>",
+    "modifiers": []
+  }
+}

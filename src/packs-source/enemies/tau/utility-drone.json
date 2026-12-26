@@ -105,12 +105,14 @@
   ],
   "prototypeToken": {
     "name": "Utility Drone",
-    "texture": { "src": "systems/deathwatch/icons/enemies/tau/utility-drone.webp" },
     "displayName": 30,
     "actorLink": false,
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": { "attribute": "wounds" }
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/tau/utility-drone.webp"
+    }
   }
 }
