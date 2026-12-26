@@ -1,4 +1,7 @@
 System:
+    Tabbing does not seem to work on the character sheets
+
+    
 Mental State:
     TODO: still need to test the form out in combat.
 
@@ -17,7 +20,6 @@ Talents:
 Weapon Upgrade:
 
 Weapon Qualities:
-    TODO: Give Strangleweb Flame targeting without ignition, then resolve Deadly Snare. Test the template, escape, and repeat damage, and verify that it never applies On Fire (Mark of the Xenos pp. 29–30).
     TODO: Complete Drain Life after the base hit inflicts damage. Resolve the opposed Willpower test and apply the wielder's extra 1d10 per degree of success as damage that bypasses Armour and Toughness Bonus. Connect the chat button and prevent the extra damage from triggering Drain Life again (Core Rulebook p. 373).
     TODO: Build Deadly Snare on the Snare escape workflow. Keep the source weapon and damage details for the entanglement, apply repeat damage on the target's turn if still trapped after the chance to escape, and stop upon escape (Core Rulebook p. 372).
 

@@ -34,7 +34,7 @@ export class DamageCardActions {
     const reference = card?.tokenInfo;
     if (!reference) return null;
     const actor = game.scenes.get(reference.sceneId)?.tokens.get(reference.tokenId)?.actor;
-    return actor?.id === card.targetId && actor.type !== 'horde' ? actor : null;
+    return actor?.id === card.targetId ? actor : null;
   }
 
   static status(message, index) {
@@ -107,7 +107,8 @@ export class DamageCardActions {
         let mayHaveApplied = false;
         try {
           await target.system.receiveDamage({
-            ...options, tokenInfo: card.tokenInfo, ignoresArmourAndToughness: false, chatVisibility: visibility,
+            ...options, tokenInfo: card.tokenInfo, ignoreArmor: options.ignoreArmor === true,
+            ignoresArmourAndToughness: false, chatVisibility: visibility,
             beforeDamageEffects: () => { mayHaveApplied = true; }
           });
         } catch (error) {

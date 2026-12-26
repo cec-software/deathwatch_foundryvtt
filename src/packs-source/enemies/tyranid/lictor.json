@@ -8,7 +8,7 @@
       "ws": { "base": 65 },
       "bs": { "base": 0 },
       "str": { "base": 65 },
-      "tg": { "base": 40 },
+      "tg": { "base": 30 },
       "ag": { "base": 40 },
       "int": { "base": 25 },
       "per": { "base": 45 },
@@ -33,7 +33,8 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>Lictors are the lone hunters of the Tyranid swarm, roving ahead of the hive fleet, seeking out prey and leading the Hive Mind to concentrations of enemies. As tall as a Tyranid Warrior, Lictors are distinct in appearance from other Tyranid creatures in a number of ways, such as a pair of long mantis-like claws extending over the creature's shoulders which it can use for climbing and impaling its prey; long, drooping feeder tendrils that hang from its maw and greatly increase its senses, and shimmering chameleonic scales which allow it to hide with ease. A natural predator, the Lictor is patient and stealthy and can move past even the most alert foes, or spend days hiding immobile, waiting for a chance to strike once its prey's guard is down.</p><p><strong>Flesh Hooks:</strong> Lictors have dozens of tiny hooks which they can fire from their chests to snare prey and drag their victims toward them. These allow a Lictor to initiate a Grapple (see page 240 in the Deathwatch Rulebook) with a target up to 10m away. With every successful Opposed Strength Test the Lictor makes as part of the Grapple action, the target is pulled closer by 1m plus 1m for each degree of success.</p><p><strong>Chameleonic Scales:</strong> A Lictor is covered in chameleonic scales which shimmer and shift to match its surroundings and can make it practically invisible to the naked eye, plus most other methods of visual detection such as infrared and ultraviolet scopes. Whenever a Lictor uses its Concealment Skill to hide, all tests to detect it visually suffer a -30 penalty. In addition, the scales allow the Lictor to make Concealment Tests as a Half Action rather than a Full Action and it can even do so when being observed or when there is no nearby cover.</p><p><strong>Memory Devourer:</strong> When a Lictor devours the brain of its prey, it can learn some of its memories. Once the Lictor has eaten a brain, it gains access to all of the victim's recent, most distinct memories (usually the location of friendly troops or defences). If the Lictor wishes to learn something very specific from the victim, such as an old memory or one the victim does not remember well, it must make an Easy (+20) Intelligence Test.</p><p><strong>Traits:</strong> Dark Sight, Fear 3 (Horrifying), Instinctive Behaviour (Lurk), Natural Armour (6), Multiple Arms, Unnatural Agility (x2), Unnatural Strength (x2), Unnatural Perception (x2), Unnatural Toughness (x2), Improved Natural Weapons (Scything Talons), Size (Enormous), Tyranid</p><p><strong>Source:</strong> Mark of the Xenos, p. 37</p>",
+    "description": "<p>Lictors are the lone hunters of the Tyranid swarm, roving ahead of the hive fleet, seeking out prey and leading the Hive Mind to concentrations of enemies. As tall as a Tyranid Warrior, Lictors are distinct in appearance from other Tyranid creatures in a number of ways, such as a pair of long mantis-like claws extending over the creature's shoulders which it can use for climbing and impaling its prey; long, drooping feeder tendrils that hang from its maw and greatly increase its senses, and shimmering chameleonic scales which allow it to hide with ease. A natural predator, the Lictor is patient and stealthy and can move past even the most alert foes, or spend days hiding immobile, waiting for a chance to strike once its prey's guard is down.</p><p><strong>Flesh Hooks:</strong> Lictors have dozens of tiny hooks which they can fire from their chests to snare prey and drag their victims toward them. These allow a Lictor to initiate a Grapple (see page 240 in the Deathwatch Rulebook) with a target up to 10m away. With every successful Opposed Strength Test the Lictor makes as part of the Grapple action, the target is pulled closer by 1m plus 1m for each degree of success.</p><p><strong>Chameleonic Scales:</strong> A Lictor is covered in chameleonic scales which shimmer and shift to match its surroundings and can make it practically invisible to the naked eye, plus most other methods of visual detection such as infrared and ultraviolet scopes. Whenever a Lictor uses its Concealment Skill to hide, all tests to detect it visually suffer a -30 penalty. In addition, the scales allow the Lictor to make Concealment Tests as a Half Action rather than a Full Action and it can even do so when being observed or when there is no nearby cover.</p><p><strong>Memory Devourer:</strong> When a Lictor devours the brain of its prey, it can learn some of its memories. Once the Lictor has eaten a brain, it gains access to all of the victim's recent, most distinct memories (usually the location of friendly troops or defences). If the Lictor wishes to learn something very specific from the victim, such as an old memory or one the victim does not remember well, it must make an Easy (+20) Intelligence Test.</p><p><strong>Traits:</strong> Dark Sight, Fear 3 (Horrifying), Instinctive Behaviour (Lurk), Natural Armour (6), Multiple Arms, Unnatural Agility (x2), Unnatural Strength (x2), Unnatural Perception (x2), Unnatural Toughness (x2), Improved Natural Weapons (Scything Talons), Size (Enormous), Tyranid</p><p><strong>Ground Movement:</strong> The profile lists both Hulking and Enormous. Use Enormous with its printed Half/Full/Charge/Run of 6/12/18/36 m (Mark of the Xenos, pp. 37–38).</p><p><strong>Source:</strong> Mark of the Xenos, p. 37</p>",
+    "useBaseAgilityBonusForMovement": true,
     "classification": "xenos"
   },
   "items": [
@@ -135,18 +136,29 @@
     },
     {
       "_id": "eityranid1300007",
-      "_sourceId": "tal00000000055",
+      "_sourceId": "tal00000000044",
       "name": "Crushing Blow",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
       "system": {
         "book": "DeathWatch Core Rulebook",
-        "page": "116",
-        "prerequisite": "Strength 40",
+        "page": "115",
+        "prerequisite": "STR 40",
         "benefit": "+2 melee damage",
-        "description": "<p>The character's will or faith can sustain him when his flesh fails. <b>He ignores the effects of injury, Fatigue, and Stunning during combat.</b> This Talent does not prevent the Damage, but allows the character to temporarily ignore its effects for the duration of the combat. Death still affects him normally.</p>",
-        "compendiumId": "tal00000000055",
-        "modifiers": []
+        "description": "<p>The character has the ability to focus his entire body into close combat attacks. <b>The character adds +2 to damage inflicted in melee.</b></p>",
+        "compendiumId": "tal00000000044",
+        "modifiers": [
+          {
+            "_id": "crushingblow0001",
+            "name": "Crushing Blow - Melee Damage",
+            "modifier": 2,
+            "type": "talent",
+            "effectType": "weapon-damage",
+            "valueAffected": "melee",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
       }
     },
     {
@@ -598,7 +610,7 @@
       "img": "systems/deathwatch/icons/weapons/tyranid-scything-talons.webp",
       "system": {
         "class": "Melee",
-        "dmg": "1d10+2",
+        "dmg": "1d10",
         "dmgType": "Rending",
         "penetration": "3",
         "range": "",
@@ -619,7 +631,7 @@
       "img": "systems/deathwatch/icons/weapons/tyranid-rending-claws.webp",
       "system": {
         "class": "Melee",
-        "dmg": "1d10",
+        "dmg": "1d10-2",
         "dmgType": "Rending",
         "penetration": "5",
         "range": "",

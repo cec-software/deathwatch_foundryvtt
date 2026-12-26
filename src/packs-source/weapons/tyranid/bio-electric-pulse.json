@@ -1,0 +1,23 @@
+{
+  "_id": "tyranid000000038",
+  "name": "Bio-Electric Pulse",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/tyranid-bioelectric.webp",
+  "system": {
+    "book": "The Jericho Reach",
+    "page": "206",
+    "class": "Basic",
+    "dmg": "2d10+6",
+    "dmgType": "Energy",
+    "penetration": "4",
+    "range": "60",
+    "rof": "-/-/12",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "attachedQualities": [{ "id": "living-ammunition" }, { "id": "storm" }],
+    "attachedUpgrades": [],
+    "description": "<p>The named Trygon can fire this pulse into a fuel stockpile to ignite it.</p>",
+    "modifiers": []
+  }
+}

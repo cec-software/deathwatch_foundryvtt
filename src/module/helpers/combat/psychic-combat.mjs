@@ -1,12 +1,39 @@
 import { CHARACTERISTICS, FOCUS_POWER_AUTO_FAILURE, FOCUS_POWER_BONUS_PER_PSY_RATING, POWER_LEVELS, POWER_LEVEL_LABELS, ROLL_CONSTANTS } from "../constants/index.mjs";
 import { CombatDialogHelper } from "./combat-dialog.mjs";
 import { ModifierCollector } from "../character/modifier-collector.mjs";
-import { FoundryAdapter } from "../foundry-adapter.mjs";
+import { CanvasHelper, FoundryAdapter } from "../foundry-adapter.mjs";
+import { CohesionHelper } from "../cohesion.mjs";
 import { DamageCard } from "../ui/damage-card.mjs";
 import { RighteousFuryHelper } from "./righteous-fury-helper.mjs";
 import { Sanitizer } from "../sanitizer.mjs";
 import { CombatHelper } from "./combat.mjs";
 import { WeaponQualityHelper } from "./weapon-quality-helper.mjs";
+
+const CORE_HIVE_TYRANT = 'enmytyranid00011';
+const CORE_TYRANT_POWERS = [
+  { key: 'catalyst', id: 'psy00000000060', embeddedId: 'eityranid1100024', range: 75 },
+  { key: 'psychic-scream', id: 'psy00000000065', embeddedId: 'eityranid1100025', range: 20 },
+  { key: 'the-horror', id: 'psy00000000066', embeddedId: 'eityranid1100026', range: 75 }
+];
+const CORE_CAST_FLAG = 'coreHiveTyrantCast';
+
+function hasCompendiumSource(document, pack, path) {
+  const sources = [document.uuid, document._stats?.compendiumSource,
+    document.flags?.deathwatch?.contentSource, document.flags?.core?.sourceId];
+  const prefix = `Compendium.deathwatch.${pack}.`;
+  const legacyPath = path.replace(/^(Actor|Item)\./, '');
+  return sources.some(source => source === prefix + path || source === prefix + legacyPath);
+}
+
+function hasTrait(actor, name) {
+  return Array.from(actor.items?.values() ?? []).some(item => item.type === 'trait'
+    && (item.system?.key === name || item.name?.split('(')[0].trim().toLowerCase() === name));
+}
+
+function sameCastTurn(last, turn) {
+  if (!last || !turn) return last === turn;
+  return last.combatId === turn.combatId && last.round === turn.round && last.turn === turn.turn;
+}
 
 /**
  * Psychic combat helper for Focus Power Tests, Psy Rating, and Phenomena/Perils.
@@ -28,6 +55,7 @@ import { WeaponQualityHelper } from "./weapon-quality-helper.mjs";
  */
 export class PsychicCombatHelper {
   static #resolvingOpposition = new Set();
+  static #pendingCoreCasts = new Set();
 
   /**
    * Calculate effective Psy Rating based on power level.
@@ -159,12 +187,15 @@ export class PsychicCombatHelper {
    * @param {boolean} success
    * @param {number} dos - Degrees of success (0 if failed)
    * @param {number} roll - The d100 result
+   * @param {boolean} [backlash] - The Hive Mind cancels the power regardless of the test result.
    * @returns {string} HTML label
    */
-  static buildFocusPowerLabel(powerName, targetNumber, effectivePR, powerLevel, success, dos, roll) {
+  static buildFocusPowerLabel(powerName, targetNumber, effectivePR, powerLevel, success, dos, roll, backlash = false) {
     const levelLabel = POWER_LEVEL_LABELS[powerLevel] || powerLevel;
     let resultText;
-    if (roll >= FOCUS_POWER_AUTO_FAILURE) {
+    if (backlash) {
+      resultText = '<strong style="color: red;">FAILED (Hive Mind backlash)</strong>';
+    } else if (roll >= FOCUS_POWER_AUTO_FAILURE) {
       resultText = '<strong style="color: red;">FAILED (Automatic failure: 91+)</strong>';
     } else if (success) {
       resultText = `<strong style="color: green;">SUCCESS</strong> (${dos} Degree${dos !== 1 ? "s" : ""} of Success)`;
@@ -458,6 +489,16 @@ export class PsychicCombatHelper {
    */
   /* istanbul ignore next */
   static async focusPowerDialog(actor, power) {
+    if (power.type === 'psychic-power' && hasCompendiumSource(actor, 'enemies', `Actor.${CORE_HIVE_TYRANT}`)) {
+      const profile = CORE_TYRANT_POWERS.find(({ id, embeddedId }) => {
+        const itemId = power.id ?? power._id;
+        return itemId === embeddedId || power._sourceId === id
+          || hasCompendiumSource(power, 'psychic-powers', `Item.${id}`)
+          || hasCompendiumSource(power, 'enemies', `Actor.${CORE_HIVE_TYRANT}.Item.${embeddedId}`);
+      });
+      if (profile) return this.#castCoreTyrantPower(actor, power, profile);
+    }
+
     const wp = actor.system.characteristics.wil?.value || 0;
     const basePR = actor.system.psyRating?.value || 0;
 
@@ -545,11 +586,12 @@ export class PsychicCombatHelper {
             const hitRoll = await FoundryAdapter.evaluateRoll("1d100");
             const roll = hitRoll.total;
             const autoFail = roll >= FOCUS_POWER_AUTO_FAILURE;
-            const success = !autoFail && roll <= targetNumber;
+            const effects = this.checkPsychicEffects(roll, powerLevel);
+            const backlash = effects.phenomena && this.isTyranidPsyker(actor);
+            const success = !autoFail && roll <= targetNumber && !backlash;
             const dos = success ? CombatDialogHelper.calculateDegreesOfSuccess(roll, targetNumber) : 0;
 
-            const effects = this.checkPsychicEffects(roll, powerLevel);
-            const label = this.buildFocusPowerLabel(power.name, targetNumber, effectivePR, powerLevel, success, dos, roll);
+            const label = this.buildFocusPowerLabel(power.name, targetNumber, effectivePR, powerLevel, success, dos, roll, backlash);
             const phenomenaLine = this.buildPhenomenaLine(effects, powerLevel);
             const flavor = this.buildFocusPowerFlavor(label, modifierParts, phenomenaLine);
 
@@ -584,6 +626,124 @@ export class PsychicCombatHelper {
         { label: "Cancel", action: "cancel" }
       ]
     });
+  }
+
+  static async #castCoreTyrantPower(actor, power, { key, range }) {
+    const isAuthority = () => game.user.isGM && (!game.users?.activeGM || game.users.activeGM.id === game.user.id);
+    const currentTurn = () => {
+      const combat = game.combat;
+      return combat?.started ? { combatId: combat.id, round: combat.round, turn: combat.turn } : null;
+    };
+    const turn = currentTurn();
+    if (!isAuthority()) return FoundryAdapter.showNotification('warn', 'The active GM must resolve this power.');
+    if (turn && game.combat.combatant?.actor !== actor) {
+      return FoundryAdapter.showNotification('warn', 'The Hive Tyrant can manifest a power on its own turn.');
+    }
+    if (this.#pendingCoreCasts.has(actor.uuid)) return;
+    if (turn && sameCastTurn(actor.getFlag('deathwatch', CORE_CAST_FLAG), turn)) {
+      return FoundryAdapter.showNotification('warn', 'This Hive Tyrant has already manifested a power this turn.');
+    }
+    const source = (turn && game.combat.combatant.token?.object) || CombatHelper.getSourceToken(actor);
+    if (!source?.center || !CombatHelper.getTokenReference(source)) {
+      return FoundryAdapter.showNotification('warn', 'Place the Hive Tyrant on the current scene to measure the power’s range.');
+    }
+
+    const catalyst = key === 'catalyst';
+    const scream = key === 'psychic-scream';
+    const targetsInRange = () => {
+      const targets = new Map();
+      const actors = new Set();
+      for (const token of canvas.tokens?.placeables ?? []) {
+        const target = token.actor;
+        const identity = target?.uuid ?? target;
+        if (!target || target === actor || actors.has(identity) || target.statuses?.has('dead')
+          || token.combatant?.isDefeated || CanvasHelper.measureDistance(source, token) > range) continue;
+        const tyranid = hasTrait(target, 'tyranid');
+        const eligible = catalyst ? target.type === 'horde' && tyranid
+          : scream ? !hasTrait(target, 'machine') && !hasTrait(target, 'daemonic')
+            : !tyranid && !hasCompendiumSource(target, 'enemies', 'Actor.enmychaos0000002');
+        if (!eligible) continue;
+        targets.set(token.id, token);
+        actors.add(identity);
+      }
+      return targets;
+    };
+    const targets = targetsInRange();
+    if (catalyst && !targets.size) {
+      return FoundryAdapter.showNotification('warn', 'There is no Tyranid Horde within 75 m.');
+    }
+    const name = token => Sanitizer.escape(token.name ?? token.actor.name);
+    const options = [...targets].map(([id, token]) => {
+      const value = Sanitizer.escape(id);
+      if (catalyst) return `<option value="${value}">${name(token)}</option>`;
+      const test = token.actor.type === 'character' ? 'Kill-team Willpower −30' : 'Fear-based Willpower −30';
+      return `<li><label><input type="checkbox" value="${value}"${scream ? ' checked' : ''}> ${name(token)}${scream ? '' : ` · ${test}`}</label></li>`;
+    }).join('');
+    const targetPrompt = catalyst
+      ? `<label>Tyranid Horde <select>${options}</select></label><p>Roll 10 + 1d10 temporary Magnitude until the start of the Tyrant’s next turn.</p>`
+      : `<p>${scream ? 'Confirm the living, sentient targets.' : 'Test each eligible target below. Mark failed tests only. Skip Space Marines outside the Kill-team.'}</p>${options ? `<ul>${options}</ul>` : '<p>No eligible targets.</p>'}`;
+
+    this.#pendingCoreCasts.add(actor.uuid);
+    try {
+      const selected = await foundry.applications.api.DialogV2.wait({
+        window: { title: power.name },
+        content: `<p>Half Action · Automatic manifestation · ${range} m</p>${targetPrompt}`,
+        rejectClose: false,
+        buttons: [
+          { action: 'cast', label: 'Manifest', callback: (_event, _button, dialog) => catalyst
+            ? [dialog.element.querySelector('select').value]
+            : Array.from(dialog.element.querySelectorAll('input:checked'), input => input.value) },
+          { action: 'cancel', label: 'Cancel' }
+        ]
+      });
+      if (!Array.isArray(selected)) return;
+      const remaining = targetsInRange();
+      const confirmed = [...new Set(selected)].map(id => targets.get(id))
+        .filter(token => token && remaining.get(token.id) === token);
+      if (catalyst && confirmed.length !== 1) {
+        return FoundryAdapter.showNotification('warn', 'The selected Horde is no longer within range.');
+      }
+      const rolls = [];
+      if (catalyst) rolls.push(await FoundryAdapter.evaluateRoll('1d10+10'));
+      if (scream) {
+        for (const _target of confirmed) rolls.push(await FoundryAdapter.evaluateRoll('1d10+8'));
+      }
+      if (!isAuthority() || !sameCastTurn(turn, currentTurn()) || (turn && game.combat.combatant?.actor !== actor)) {
+        return FoundryAdapter.showNotification('warn', 'The combat turn or active GM changed. Manifest the power again if eligible.');
+      }
+
+      // Claim the turn before publishing damage or spending Cohesion.
+      if (turn) await actor.setFlag('deathwatch', CORE_CAST_FLAG, turn);
+      const visibility = DamageCard.visibility();
+      if (scream && confirmed.length) {
+        const intro = '<p>Shocking · Roll Toughness −30 for this hit. On failure, the GM applies Stunned for 1d5 rounds.</p>';
+        for (const [index, token] of confirmed.entries()) {
+          const hit = DamageCard.hit({ damageType: 'Impact', penetration: 0, location: 'Head', ignoreArmor: true }, rolls[index]);
+          await DamageCard.publish(actor, power.name, token, CombatHelper.getTokenReference(token), [hit], visibility, {
+            intro, deferHorde: true
+          });
+        }
+        return;
+      }
+
+      let result = 'No eligible targets were confirmed.';
+      let panic = '';
+      if (catalyst) {
+        result = `${name(confirmed[0])} gains ${rolls[0].total} Magnitude. Increase its maximum Magnitude by that amount, then remove the bonus at the start of the Tyrant’s next turn. Keep any losses recorded in the meantime.`;
+      } else if (!scream && targets.size) {
+        const losses = confirmed.filter(token => token.actor.type === 'character').length;
+        if (losses) await CohesionHelper.applyCohesionDamage(losses);
+        panic = confirmed.filter(token => token.actor.type !== 'character')
+          .map(token => `<li>${name(token)} flees in panic. Move this token as the GM.</li>`).join('');
+        result = `Kill-team Cohesion loss · ${losses}.`;
+      }
+      await DamageCard.post({
+        content: `<p><strong>${Sanitizer.escape(power.name)}</strong> · ${result}</p>${panic ? `<ul>${panic}</ul>` : ''}`,
+        speaker: FoundryAdapter.getChatSpeaker(actor), rolls
+      }, visibility);
+    } finally {
+      this.#pendingCoreCasts.delete(actor.uuid);
+    }
   }
 
   static async confirmFury(targetNumber, defender) {

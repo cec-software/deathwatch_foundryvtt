@@ -28,7 +28,7 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>A seething carpet of serpentine Rippers, their mandibles snapping and tearing at anything in their path. Individually small, en masse they can immobilise and drag down even the strongest Battle-Brother.</p><p><strong>Magnitude:</strong> 30</p><p><strong>Tenacious Grappler:</strong> When attempting to grapple an opponent armed with a melee weapon, Rippers suffer a -10 to their WS instead of the normal -20.</p><p><strong>Horde Bonuses:</strong> While in a Horde, Rippers gain the Rampage, Relentless, and Overwhelming Traits, the Swift Attack Talent, and their attacks gain the Tearing quality.</p><p><strong>Traits:</strong> Burrower (1), Crawler, Dark Sight, Fear 1 (Disturbing), Improved Natural Weapons (Mandibles), Instinctive Behaviour (Feed), Natural Armour (2), Overwhelming (Horde), Tyranid</p><p><strong>Source:</strong> Mark of the Xenos, p. 43</p>",
+    "description": "<p>A seething carpet of serpentine Rippers, their mandibles snapping and tearing at anything in their path. Individually small, en masse they can immobilise and drag down even the strongest Battle-Brother.</p><p><strong>Magnitude:</strong> 30</p><p><strong>Tenacious Grappler:</strong> In the Mark of the Xenos profile, apply a −10 Weapon Skill penalty when trying to grapple a foe armed with a melee weapon in place of the usual −20.</p><p><strong>Ark of Lost Souls Variant:</strong> When running the adventure’s profile (p. 131, PDF p. 132), also add a Ripper Horde’s current Magnitude to every Strength Test it makes during a grapple. Apply this bonus manually while the Horde is grappling.</p><p><strong>Horde Bonuses:</strong> While in a Horde, Rippers gain the Rampage, Relentless, and Overwhelming Traits, the Swift Attack Talent, and their attacks gain the Tearing quality. The embedded Fearless talent applies Relentless to Foundry’s Horde breaking rules.</p><p><strong>Traits:</strong> Burrower (1), Crawler, Dark Sight, Fear 1 (Disturbing), Improved Natural Weapons (Mandibles), Instinctive Behaviour (Feed), Natural Armour (2), Overwhelming (Horde), Tyranid</p><p><strong>Optional Biomorphs:</strong> The GM may add Toxic (1d10), Flyer (3), or Unnatural Toughness (×2). Adjust Size to suit the chosen Magnitude.</p><p><strong>Source:</strong> Mark of the Xenos, pp. 43–44</p>",
     "gearArmor": 0,
     "classification": "xenos"
   },
@@ -79,6 +79,24 @@
         "description": "<p>The character's speed and martial ability allows him to land flurries of blows. <b>As a Full Action, the character may make two melee attacks.</b> If the character has the Two-Weapon Wielder Talent and is wielding two melee weapons, the character gains the advantage of Swift Attack with only one of the weapons, and a single attack with the other. If the character had the Two-Weapon Wielder Talent and is wielding a melee weapon in one hand and a gun in the other, the character gets the advantage of Swift Attack with the melee weapon and a single attack with the gun.</p>",
         "compendiumId": "tal00000000252",
         "modifiers": []
+      }
+    },
+    {
+      "_id": "hityranid0400017",
+      "_sourceId": "tal00000000002",
+      "name": "Fearless",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "118",
+        "prerequisite": "",
+        "benefit": "Immune to Fear and Pinning",
+        "description": "<p>Through hard experience with horrifying situations, fear no longer commands the character's actions. <b>The character is immune to the effects of Fear and Pinning</b>, but disengaging from combat or backing down from a fight requires a successful Willpower Test.</p>",
+        "cost": 1000,
+        "compendiumId": "tal00000000002",
+        "modifiers": [],
+        "rankRequired": 7
       }
     },
     {
@@ -208,13 +226,58 @@
       }
     },
     {
+      "_id": "hityranid0400015",
+      "_sourceId": "trt000000000072",
+      "name": "Rampage (Horde)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "135",
+        "description": "<p>After each original melee attack that hits, the GM may roll a follow-up melee attack against the same target at −10. On another hit, repeat at −20, then −30, increasing the penalty by 10 each time until an attack misses or the GM stops. A hit can trigger a follow-up even if it deals no damage. Start a separate sequence for each original attack, including attacks from paired weapons, Swift Attack, and Lightning Attack.</p>",
+        "modifiers": [],
+        "key": "rampage-horde"
+      }
+    },
+    {
+      "_id": "hityranid0400016",
+      "_sourceId": "trt000000000073",
+      "name": "Relentless (Horde)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "136",
+        "description": "<p>Treat this Horde as Fearless, with no break tests or automatic breaking due to Magnitude loss. It cannot Charge or Run. When resolving a ranged attack that damages this Horde, the GM applies only 1 Magnitude loss, including for Blast weapons. Resolve damage from melee and Flame weapons normally.</p>",
+        "modifiers": [
+          {
+            "_id": "relentlesscharge",
+            "name": "Relentless: Cannot Charge",
+            "modifier": "charge",
+            "type": "trait",
+            "effectType": "movement-restriction",
+            "enabled": true
+          },
+          {
+            "_id": "relentlessrun001",
+            "name": "Relentless: Cannot Run",
+            "modifier": "run",
+            "type": "trait",
+            "effectType": "movement-restriction",
+            "enabled": true
+          }
+        ],
+        "key": "relentless-horde"
+      }
+    },
+    {
       "_id": "hityranid0400013",
       "name": "Mandibles",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-scything-talons.webp",
       "system": {
         "class": "Melee",
-        "dmg": "1d5+3",
+        "dmg": "1d5+1",
         "dmgType": "Rending",
         "penetration": "3",
         "range": "",

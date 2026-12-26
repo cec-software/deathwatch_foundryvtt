@@ -1,0 +1,25 @@
+{
+  "_id": "tyranid000000027",
+  "name": "Ripper Tentacles",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/tyranid-ripper-tentacles.webp",
+  "system": {
+    "book": "The Jericho Reach",
+    "page": "193",
+    "class": "Basic",
+    "dmg": "1d10+6",
+    "dmgType": "Rending",
+    "penetration": "0",
+    "range": "10",
+    "rof": "-/-/10",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [{ "id": "living-ammunition" }, { "id": "tearing" }],
+    "description": "<p>After landing, the spore sweeps its descent-control tentacles at targets within reach. Resolve the listed ranged profile. The tentacles cannot make melee or grapple attacks.</p>",
+    "modifiers": []
+  }
+}

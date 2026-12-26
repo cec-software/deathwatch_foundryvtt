@@ -24,7 +24,7 @@
       { "id": "flame" },
       { "id": "living-ammunition" }
     ],
-    "description": "<p>A composite creature, like all Tyranid weapons, the Strangleweb fires a spray of sticky mucus at its target, enveloping them in strands of glistening web. Almost immediately the web begins to harden and those covered become enmeshed in a cocoon of constricting fibers which begins to crush them. Those that survive the crushing are left to the mercy of the swarm.</p><p>Strangle Webs are usually carried by Termagants (see Deathwatch page 371) and these creatures may replace their Fleshborer with a Strangleweb should the GM choose. This weapon uses the Flame Quality rules (see page 142 in the Deathwatch Rulebook) but does not set anyone on fire.</p>",
+    "description": "<p>A composite creature, like all Tyranid weapons, the Strangleweb fires a spray of sticky mucus at its target, enveloping them in strands of glistening web. Almost immediately the web begins to harden and those covered become enmeshed in a cocoon of constricting fibers which begins to crush them. Those that survive the crushing are left to the mercy of the swarm.</p><p>Strangle Webs are usually carried by Termagants (see Deathwatch page 371) and these creatures may replace their Fleshborer with a Strangleweb should the GM choose. This weapon uses the Flame Quality rules (see page 142 in the Deathwatch Rulebook) without a Catch Fire Test.</p><p>After a hit, the resolved card gives the GM the Deadly Snare procedure. The GM handles the Snare and escape tests and applies repeat damage on turns when the target remains trapped.</p>",
     "modifiers": []
   }
 }

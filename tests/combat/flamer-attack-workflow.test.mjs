@@ -234,6 +234,32 @@ describe('CombatRouter - Flamer Attack Workflow', () => {
       delete global.ChatMessage.getSpeaker;
     });
 
+    it.each([
+      { _sourceId: 'tyranid000000014' },
+      { _stats: { compendiumSource: 'Compendium.deathwatch.enemies.Actor.enmytyranid00002.Item.eityranid0200010' } }
+    ])('records the Strangleweb profile on the flame card for %j', async provenance => {
+      const { CombatHelper } = await import('../../src/module/helpers/combat/combat.mjs');
+      game.settings = { get: jest.fn().mockReturnValue('roll') };
+      ChatMessage.getSpeaker = jest.fn().mockReturnValue({ actor: mockActor.id });
+      const weapon = {
+        ...mockFlameWeapon, ...provenance, name: 'Renamed web',
+        system: {
+          ...mockFlameWeapon.system, dmg: '1d10', dmgType: 'Impact', penetration: 0, range: 30,
+          attachedQualities: ['flame', 'deadly-snare', { id: 'devastating', value: '1' }]
+        }
+      };
+
+      await CombatHelper.weaponDamageRoll(mockActor, weapon, { isFlamerAttack: true });
+
+      expect(ChatMessage.create).toHaveBeenCalledWith(expect.objectContaining({
+        flags: { deathwatch: { flameAttack: expect.objectContaining({
+          damageProfile: expect.objectContaining({
+            canIgnite: false, deadlySnare: true, formula: '1d10', damageType: 'Impact', devastatingRating: 1
+          })
+        }) } }
+      }));
+    });
+
     it('records penetration and the Toxic prompt on flamer damage cards', async () => {
       const CombatHelper = (await import('../../src/module/helpers/combat/combat.mjs')).CombatHelper;
 

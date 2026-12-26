@@ -8,7 +8,7 @@
       "ws": { "base": 75 },
       "bs": { "base": 0 },
       "str": { "base": 45 },
-      "tg": { "base": 40 },
+      "tg": { "base": 30 },
       "ag": { "base": 50 },
       "int": { "base": 45 },
       "per": { "base": 60 },
@@ -26,7 +26,8 @@
     "psyRating": { "value": 5, "base": 5 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>Genestealer broods are often led by ancient and powerful Genestealers known as Broodlords. Larger and far more powerful than even a Purestrain Genestealer, the Broodlord is the patriarch of its brood, guiding its kin through a combination of brood telepathy and sheer dominance. Its psychic abilities allow it to cloud the minds of its prey, holding them immobile and helpless with its Hypnotic Gaze before tearing them apart with claws that can shear through Terminator armour.</p><p>Broodlords are psykers with a Psy Rating of 5 and access to Tyranid Psychic Powers (select two from Mark of the Xenos, p. 29). In addition, they possess the unique psychic power Hypnotic Gaze (Mark of the Xenos, p. 34).</p><p><strong>Traits:</strong> Dark Sight, Fear 2 (Frightening), Improved Natural Weapons (Rending Claws), Multiple Arms, Natural Armour (6), Unnatural Agility, Unnatural Speed, Unnatural Strength (x3), Unnatural Toughness (x3), Tyranid</p><p><strong>Source:</strong> Mark of the Xenos, p. 39</p>",
+    "description": "<p>Genestealer broods are often led by ancient and powerful Genestealers known as Broodlords. Larger and far more powerful than even a Purestrain Genestealer, the Broodlord is the patriarch of its brood, guiding its kin through a combination of brood telepathy and sheer dominance. Its psychic abilities allow it to cloud the minds of its prey, holding them immobile and helpless with its Hypnotic Gaze before tearing them apart with claws that can shear through Terminator armour.</p><p>The Broodlord has Psy Rating 5 and Hypnotic Gaze. Before the encounter, drag two standard powers into its sheet from the Psychic Powers compendium (Catalyst, Dominion, Leech Essence, Onslaught, Paroxysm, Psychic Scream, or The Horror). Keep its existing Hypnotic Gaze. See Mark of the Xenos, pp. 29–30 (PDF pp. 35–36).</p><p><strong>Traits:</strong> Dark Sight, Fear 2 (Frightening), Improved Natural Weapons (Rending Claws), Multiple Arms, Natural Armour (6), Unnatural Agility, Unnatural Speed, Unnatural Strength (x3), Unnatural Toughness (x3), Tyranid</p><p><strong>Brood Telepathy:</strong> Purestrain Genestealers share a constant telepathic link within 1 km. Intervening objects and shielding do not block it.</p><p><strong>Genestealer’s Kiss:</strong> A victim must immediately pass a Challenging (+0) Toughness Test to resist implantation. On failure, the victim becomes devoted to the infecting Genestealer and protects its hybrid offspring. Deathwatch Space Marines are immune.</p><p><strong>Optional Biomorphs:</strong> The GM may add Adrenal Glands (Furious Assault), Toxin Sacs (Toxic (1d10)), or both.</p><p><strong>Source:</strong> Mark of the Xenos, p. 40. Hypnotic Gaze is printed on p. 29 (PDF p. 35).</p>",
+    "useBaseAgilityBonusForMovement": true,
     "classification": "xenos"
   },
   "items": [

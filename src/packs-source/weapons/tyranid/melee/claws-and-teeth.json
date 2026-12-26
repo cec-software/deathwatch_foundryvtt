@@ -1,0 +1,25 @@
+{
+  "_id": "tyranid000000015",
+  "name": "Claws and Teeth",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/tyranid-claws.webp",
+  "system": {
+    "book": "The Jericho Reach",
+    "page": "186",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "3",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [],
+    "description": "<p>Resolve a strike with these natural weapons using the creature’s prepared Strength Bonus and its profile’s penetration and qualities.</p>",
+    "modifiers": []
+  }
+}

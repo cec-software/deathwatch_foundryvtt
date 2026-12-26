@@ -1,0 +1,25 @@
+{
+  "_id": "tyranid000000028",
+  "name": "Toxic Tendrils",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/tyranid-toxic-tendrils.webp",
+  "system": {
+    "book": "The Jericho Reach",
+    "page": "195",
+    "class": "Melee",
+    "dmg": "1d10-2",
+    "dmgType": "Rending",
+    "penetration": "3",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [],
+    "description": "<p>After this attack inflicts Wounds, resolve Anaphylactic Shock using the Malanthrope’s trait. The published Toxic effect uses its own Toughness penalty and extra damage.</p>",
+    "modifiers": []
+  }
+}

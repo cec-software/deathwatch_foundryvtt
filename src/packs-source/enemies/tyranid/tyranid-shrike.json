@@ -8,9 +8,9 @@
       "ws": { "base": 55 },
       "bs": { "base": 30 },
       "str": { "base": 60 },
-      "tg": { "base": 50 },
+      "tg": { "base": 40 },
       "ag": { "base": 44 },
-      "int": { "base": 22 },
+      "int": { "base": 20 },
       "per": { "base": 35 },
       "wil": { "base": 50 },
       "fs": { "base": 0 }
@@ -25,7 +25,7 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>Shrikes are winged Tyranid Warriors that serve as fast-moving synapse nodes, swooping over the battlefield to relay the Hive Mind's commands to distant broods. Identical to their ground-bound kin in strength and resilience, Shrikes possess large membranous wings that allow them to fly at terrifying speed. They often lead Gargoyle broods or strike at vulnerable flanks, using their mobility to exploit gaps in enemy lines.</p><p><strong>Traits:</strong> Dark Sight, Fear 3 (Horrifying), Flyer (10), Natural Armour (8), Multiple Arms, Unnatural Strength (×2), Unnatural Toughness (×2), Improved Natural Weapons (Scything Talons or Rending Claws), Shadow in the Warp, Size (Enormous), Synapse Creature, Tyranid</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 370</p>",
+    "description": "<p>Shrikes are winged Tyranid Warriors that serve as fast-moving synapse nodes, swooping over the battlefield to relay the Hive Mind's commands to distant broods. Identical to their ground-bound kin in strength and resilience, Shrikes possess large membranous wings that allow them to fly at terrifying speed. They often lead Gargoyle broods or strike at vulnerable flanks, using their mobility to exploit gaps in enemy lines.</p><p><strong>Traits:</strong> Dark Sight, Fear 3 (Horrifying), Flyer (10), Natural Armour (8), Multiple Arms, Unnatural Strength (×2), Unnatural Toughness (×2), Improved Natural Weapons (Scything Talons or Rending Claws), Shadow in the Warp, Size (Enormous), Synapse Creature, Tyranid</p><p><strong>Optional Biomorph and Loadout:</strong> The GM may give it Toxic (1d10), which also applies to natural and ranged attacks. To exchange the ranged weapon for Lightning Attack, unequip the ranged weapon and add the talent. For a ranged swap, equip either the Devourer or the Deathspitter. For a melee swap, equip either the Talons or the Claws.</p><p><strong>Weapon Profiles:</strong> The Shrike inherits the corrected Warrior Devourer profile (Living Errata, PDF p. 7). This profile uses the Devourer at 1d10+6 R and –/–/6. The generic Living Errata table (PDF p. 12) gives 1d10+9 R. This profile uses 1d10+6 E for the Deathspitter. The generic Living Errata table (PDF p. 12) gives 1d10+12 E.</p><p><strong>Ground Movement:</strong> When the Shrike is forced to move on the ground, halve the displayed ground distances. Its Flyer (10) applies when airborne.</p><p><strong>Source:</strong> Deathwatch Core Rulebook, pp. 370–371. Deathwatch Living Errata, PDF p. 7.</p>",
     "classification": "xenos"
   },
   "items": [
@@ -318,12 +318,13 @@
     },
     {
       "_id": "eityranid0400017",
+      "_sourceId": "tyranid000000004",
       "name": "Devourer",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-devourer.webp",
       "system": {
         "class": "Basic",
-        "dmg": "1d10+9",
+        "dmg": "1d10+6",
         "dmgType": "Rending",
         "penetration": "0",
         "range": "30",
@@ -344,12 +345,13 @@
     },
     {
       "_id": "eityranid0400018",
+      "_sourceId": "tyranid000000003",
       "name": "Deathspitter",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-deathspitter.webp",
       "system": {
         "class": "Basic",
-        "dmg": "1d10+12",
+        "dmg": "1d10+6",
         "dmgType": "Energy",
         "penetration": "4",
         "range": "40",

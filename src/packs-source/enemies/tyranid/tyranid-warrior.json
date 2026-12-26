@@ -8,9 +8,9 @@
       "ws": { "base": 55 },
       "bs": { "base": 30 },
       "str": { "base": 60 },
-      "tg": { "base": 50 },
+      "tg": { "base": 40 },
       "ag": { "base": 44 },
-      "int": { "base": 22 },
+      "int": { "base": 20 },
       "per": { "base": 35 },
       "wil": { "base": 50 },
       "fs": { "base": 0 }
@@ -25,7 +25,7 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>Tyranid Warriors are the backbone of the Tyranid swarm, serving as both powerful combatants and vital synapse nodes that relay the will of the Hive Mind to lesser creatures. Standing twice the height of a man, they are fast, strong, and incredibly resilient. Each Warrior is armed with a combination of bio-weapons and can be configured for ranged or close combat roles.</p><p><strong>Traits:</strong> Dark Sight, Fear 3 (Horrifying), Natural Armour (8), Multiple Arms, Unnatural Strength (×2), Unnatural Toughness (×2), Improved Natural Weapons (Scything Talons or Rending Claws), Shadow in the Warp, Size (Enormous), Synapse Creature, Tyranid</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 370</p>",
+    "description": "<p>Tyranid Warriors are the backbone of the Tyranid swarm, serving as both powerful combatants and vital synapse nodes that relay the will of the Hive Mind to lesser creatures. Standing twice the height of a man, they are fast, strong, and incredibly resilient. Each Warrior is armed with a combination of bio-weapons and can be configured for ranged or close combat roles.</p><p><strong>Traits:</strong> Dark Sight, Fear 3 (Horrifying), Natural Armour (8), Multiple Arms, Unnatural Strength (×2), Unnatural Toughness (×2), Improved Natural Weapons (Scything Talons or Rending Claws), Shadow in the Warp, Size (Enormous), Synapse Creature, Tyranid</p><p><strong>Optional Biomorph and Loadout:</strong> The GM may give it Toxic (1d10), which also applies to natural and ranged attacks. To exchange the ranged weapon for Lightning Attack, unequip the ranged weapon and add the talent. For a ranged swap, equip either the Devourer or the Deathspitter. For a melee swap, equip either the Talons or the Claws.</p><p><strong>Weapon Profiles:</strong> The Living Errata profile correction (PDF p. 7) sets the Devourer at 1d10+6 R with full-auto 6. This profile uses the Devourer at 1d10+6 R and –/–/6. The generic Living Errata table (PDF p. 12) gives 1d10+9 R. This profile uses 1d10+6 E for the Deathspitter. The generic Living Errata table (PDF p. 12) gives 1d10+12 E.</p><p><strong>Source:</strong> Deathwatch Core Rulebook, pp. 370–371. Deathwatch Living Errata, PDF p. 7.</p>",
     "classification": "xenos"
   },
   "items": [
@@ -305,6 +305,7 @@
     },
     {
       "_id": "eityranid0300016",
+      "_sourceId": "tyranid000000004",
       "name": "Devourer",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-devourer.webp",
@@ -331,12 +332,13 @@
     },
     {
       "_id": "eityranid0300017",
+      "_sourceId": "tyranid000000003",
       "name": "Deathspitter",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-deathspitter.webp",
       "system": {
         "class": "Basic",
-        "dmg": "1d10+12",
+        "dmg": "1d10+6",
         "dmgType": "Energy",
         "penetration": "4",
         "range": "40",

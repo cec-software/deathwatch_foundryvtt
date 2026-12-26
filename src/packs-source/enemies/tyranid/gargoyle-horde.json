@@ -27,7 +27,7 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>A shrieking cloud of winged Gargoyles, swooping and diving to pepper their foes with fleshborer fire before darting away. In great numbers they blot out the sky and sow confusion across the battlefield.</p><p><strong>Magnitude:</strong> 30</p><p><strong>Blinding Venom:</strong> Attacks in melee from a Gargoyle have a chance of blinding its foes. If a blow from a Gargoyle with its Teeth and Claws strikes an opponent's head, they must make an Easy (+20) Toughness Test or become Blinded for 1d5 turns. Enclosed helmets (such as those on a suit of power armour) negate this ability.</p><p><strong>Traits:</strong> Dark Sight, Flyer (20), Natural Armour (3), Natural Weapons (Teeth and Claws), Instinctive Behaviour (Lurk), Overwhelming (Horde), Tyranid</p><p><strong>Source:</strong> Mark of the Xenos, p. 36</p>",
+    "description": "<p>A shrieking cloud of winged Gargoyles, swooping and diving to pepper their foes with fleshborer fire before darting away. In great numbers they blot out the sky and sow confusion across the battlefield.</p><p><strong>Magnitude:</strong> 30</p><p><strong>Blinding Venom:</strong> Attacks in melee from a Gargoyle have a chance of blinding its foes. If a blow from a Gargoyle with its Teeth and Claws strikes an opponent's head, they must make an Easy (+20) Toughness Test or become Blinded for 1d5 turns. Enclosed helmets (such as those on a suit of power armour) negate this ability.</p><p><strong>Traits:</strong> Dark Sight, Flyer (20), Natural Armour (3), Natural Weapons (Teeth and Claws), Instinctive Behaviour (Lurk), Tyranid</p><p><strong>Fleshborer Profile:</strong> This profile uses 1d10+5 R for the Fleshborer. The generic Living Errata weapon table (PDF p. 12) gives 1d10+9 R.</p><p><strong>Optional Biomorphs:</strong> Adrenal Glands grant Furious Assault. Toxin Sacs grant Toxic (1d10) on melee and ranged attacks.</p><p><strong>Enclosed Spaces:</strong> If the flock is trapped where it cannot spread its wings or use Flyer, give it Frenzy and Furious Assault until it escapes.</p><p><strong>Source:</strong> Mark of the Xenos, p. 36</p>",
     "gearArmor": 0,
     "classification": "xenos"
   },
@@ -139,19 +139,6 @@
       }
     },
     {
-      "_id": "hityranid0300008",
-      "_sourceId": "trt000000000027",
-      "name": "Overwhelming (Horde)",
-      "type": "trait",
-      "img": "systems/deathwatch/icons/generic/traits.webp",
-      "system": {
-        "book": "Core Rulebook",
-        "page": "133",
-        "description": "<p>The creatures that make up the horde are capable of swarming over enemies and ripping them apart with a thousand cuts. The horde with this trait always rolls an extra 1d10 for damage caused by the horde in close combat as long as it has a magnitude equal to or greater than 20.</p>",
-        "modifiers": []
-      }
-    },
-    {
       "_id": "hityranid0300009",
       "_sourceId": "trt000000000043",
       "name": "Tyranid",
@@ -166,12 +153,13 @@
     },
     {
       "_id": "hityranid0300010",
+      "_sourceId": "tyranid000000005",
       "name": "Fleshborer",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-fleshborer.webp",
       "system": {
         "class": "Basic",
-        "dmg": "1d10+9",
+        "dmg": "1d10+5",
         "dmgType": "Rending",
         "penetration": "3",
         "range": "20",
@@ -195,7 +183,7 @@
       "img": "systems/deathwatch/icons/weapons/tyranid-scything-talons.webp",
       "system": {
         "class": "Melee",
-        "dmg": "1d10+3",
+        "dmg": "1d10",
         "dmgType": "Rending",
         "penetration": "3",
         "range": "",

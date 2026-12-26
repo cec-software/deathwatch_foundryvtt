@@ -52,6 +52,13 @@ export default class DeathwatchEnemy extends DeathwatchActorBase {
 
     schema.skills = new fields.ObjectField({ initial: {} });
     schema.modifiers = new fields.ArrayField(new fields.ObjectField(), { initial: [] });
+    schema.useBaseAgilityBonusForMovement = new fields.BooleanField({ initial: false });
+    schema.movementAdjustments = new fields.SchemaField({
+      half: new fields.NumberField({ initial: 0, integer: true }),
+      full: new fields.NumberField({ initial: 0, integer: true }),
+      charge: new fields.NumberField({ initial: 0, integer: true }),
+      run: new fields.NumberField({ initial: 0, integer: true })
+    });
     schema.conditions = new fields.ObjectField({ initial: {} });
     schema.description = new fields.HTMLField({ initial: "" });
     schema.gender = new fields.StringField({ initial: "", blank: true });

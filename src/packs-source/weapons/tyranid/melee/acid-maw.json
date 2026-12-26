@@ -1,0 +1,25 @@
+{
+  "_id": "tyranid000000020",
+  "name": "Acid Maw",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/tyranid-acid-maw.webp",
+  "system": {
+    "book": "The Jericho Reach",
+    "page": "187",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Energy",
+    "penetration": "15",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [{ "id": "tearing" }],
+    "description": "<p>A Pyrovore bites through armour with its caustic jaws.</p>",
+    "modifiers": []
+  }
+}

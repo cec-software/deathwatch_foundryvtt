@@ -1,0 +1,30 @@
+{
+  "_id": "tyranid000000037",
+  "name": "Bio-Acid Spray",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/tyranid-acid-maw.webp",
+  "system": {
+    "book": "The Jericho Reach",
+    "page": "202",
+    "class": "Basic",
+    "dmg": "3d10+6",
+    "dmgType": "Energy",
+    "penetration": "4",
+    "range": "30",
+    "rof": "S/-/-",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [
+      { "id": "flame" },
+      { "id": "living-ammunition" },
+      { "id": "tearing" },
+      { "id": "toxic" }
+    ],
+    "description": "<p>The weapon symbiote mixes acid as it fires. Use Flame targeting only (Core Rulebook, p. 142). Ignore ignition and burning effects.</p>",
+    "modifiers": []
+  }
+}

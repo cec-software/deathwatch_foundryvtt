@@ -72,7 +72,11 @@ export const SIZE_HIT_MODIFIERS = {
   "Average": 0,
   "Hulking": 10,
   "Enormous": 20,
-  "Massive": 30
+  "Massive": 30,
+  "Immense": 40,
+  "Gargantuan": 40,
+  "Monumental": 50,
+  "Titanic": 60
 };
 
 // Hit Location Ranges (Deathwatch Core p. 243)

@@ -8,7 +8,7 @@
       "ws": { "base": 48 },
       "bs": { "base": 0 },
       "str": { "base": 55 },
-      "tg": { "base": 55 },
+      "tg": { "base": 45 },
       "ag": { "base": 40 },
       "int": { "base": 20 },
       "per": { "base": 35 },
@@ -25,7 +25,7 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>The Venomthrope is a veritable factory of poisons, its tendrils dripping with vile substances and constantly surrounded by a cloud of lethal vapours. Held aloft by numerous gas-filled bladders (also the source of the toxic cloud that fills the air around it), it moves along by using its tentacle-like hooked tendrils to drag itself across any surface. These same tendrils are also used to snare enemies and drag them into its poison cloud, where it holds them fast until their feeble struggles cease and it can devour them at its leisure.</p><p>Venomthropes rely mostly on their poisons to do their work, expecting only mild resistance from their prey once they get close enough to envelope them with their cloud or touch them with their deadly tendrils. In battle, Venomthropes are often found on the flanks of the swarm, or exploiting gaps to get at rear-echelon troops where their toxic presence can cause as much havoc as possible.</p><p><strong>Toxic Miasma:</strong> The Venomthrope is an exceedingly toxic creature, its flesh and flailing tendrils dripping with the most virulent haemotoxins, neurotoxins, and deadly phage organisms. It counts as having the Toxic Trait, but the damage is <b>2d10, ignoring Toughness and Armour</b>. The Toughness Test to resist the poison is <b>Very Hard (−30)</b>.</p><p><strong>Spore Cloud:</strong> Additionally, the Venomthrope emits a thick and choking spore cloud from gas bladders and vents in its carapace that causes <b>all non-Tyranid beings within 10m</b> of the creature to suffer from the Toxic Miasma as well. This cloying vapour partially obscures the Venomthrope, <b>imposing a −30 penalty to all shooting attacks</b> made against it.</p><p><strong>Source:</strong> Mark of the Xenos, p. 46</p>",
+    "description": "<p>The Venomthrope is a veritable factory of poisons, its tendrils dripping with vile substances and constantly surrounded by a cloud of lethal vapours. Held aloft by numerous gas-filled bladders (also the source of the toxic cloud that fills the air around it), it moves along by using its tentacle-like hooked tendrils to drag itself across any surface. These same tendrils are also used to snare enemies and drag them into its poison cloud, where it holds them fast until their feeble struggles cease and it can devour them at its leisure.</p><p>Venomthropes rely mostly on their poisons to do their work, expecting only mild resistance from their prey once they get close enough to envelope them with their cloud or touch them with their deadly tendrils. In battle, Venomthropes are often found on the flanks of the swarm, or exploiting gaps to get at rear-echelon troops where their toxic presence can cause as much havoc as possible.</p><p><strong>Toxic Miasma:</strong> The Venomthrope is an exceedingly toxic creature, its flesh and flailing tendrils dripping with the most virulent haemotoxins, neurotoxins, and deadly phage organisms. It counts as having the Toxic Trait, but the damage is <b>2d10, ignoring Toughness and Armour</b>. The Toughness Test to resist the poison is <b>Very Hard (−30)</b>.</p><p><strong>Spore Cloud:</strong> Additionally, the Venomthrope emits a thick and choking spore cloud from gas bladders and vents in its carapace that causes <b>all non-Tyranid beings within 10m</b> of the creature to suffer from the Toxic Miasma as well. This cloying vapour partially obscures the Venomthrope, <b>imposing a −30 penalty to all shooting attacks</b> made against it.</p><p><strong>Source:</strong> Mark of the Xenos, p. 51</p>",
     "classification": "xenos"
   },
   "items": [
@@ -245,6 +245,31 @@
         "book": "Core Rulebook",
         "page": "136",
         "description": "<p>The creature is a species of Tyranid; the all consuming alien race ruled by the will of the Hive Mind that links and controls all Tyranids. Tyranids are immune to all of the effects of the following: pinning, mind-affecting Psychic Powers, warp-based powers that affect the mind, cold, heat, diseases, and poisons, including the effects of weapons with the Toxic Quality.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eityranid2100014",
+      "name": "Spore Cloud",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "51",
+        "description": "<p>Non-Tyranids exposed within 10 m of the Venomthrope are subject to Toxic Miasma. On exposure, make a Very Hard (−30) Toughness Test. On failure, take 2d10 damage that ignores Armour and Toughness Bonus. All shooting attacks against the Venomthrope take a −30 penalty. The aura marks the cloud's extent for the GM.</p>",
+        "modifiers": [],
+        "key": "venomthrope-spore-cloud"
+      }
+    },
+    {
+      "_id": "eityranid2100015",
+      "name": "Toxic Miasma",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "51",
+        "description": "<p>When the Venomthrope hits a creature with its Lash Whips, or a creature is exposed through Spore Cloud, have that creature make a Very Hard (−30) Toughness Test. On failure, it takes 2d10 damage that ignores Armour and Toughness Bonus. Success prevents the poison damage.</p>",
         "modifiers": []
       }
     },

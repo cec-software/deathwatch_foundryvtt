@@ -1,0 +1,31 @@
+{
+  "_id": "tyranid000000030",
+  "name": "Acid Spray",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/tyranid-acid-maw.webp",
+  "system": {
+    "book": "The Jericho Reach",
+    "page": "182",
+    "class": "Heavy",
+    "dmg": "2d10+8",
+    "dmgType": "Impact",
+    "penetration": "8",
+    "range": "40",
+    "rof": "S/-/-",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [
+      { "id": "blast", "value": "6" },
+      { "id": "devastating", "value": "2" },
+      { "id": "felling", "value": "1" },
+      { "id": "living-ammunition" },
+      { "id": "toxic" }
+    ],
+    "description": "<p>Default primary gun.</p>",
+    "modifiers": []
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "_id": "trtTyrWarpField1",
+  "name": "Warp Field",
+  "type": "trait",
+  "img": "systems/deathwatch/icons/generic/traits.webp",
+  "system": {
+    "book": "The Jericho Reach",
+    "page": "195",
+    "description": "<p>Before resolving a hit against the creature, roll 1d100 if the field is active. On 01–65 it stops the hit. On 66–100 apply the hit normally. On 01–05 the field overloads after stopping the hit.</p><p>While overloaded the field offers no protection. Spend a Full Action to restore it. Protection resumes at the start of its following turn.</p><p><strong>Sources:</strong> Mark of the Xenos, p. 53 and The Jericho Reach, p. 195.</p>",
+    "modifiers": []
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "_id": "tyranid000000025",
+  "name": "Sonic Screech",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/tyranid-sonic-screech.webp",
+  "system": {
+    "book": "The Jericho Reach",
+    "page": "176",
+    "class": "Pistol",
+    "dmg": "1d10+11",
+    "dmgType": "Energy",
+    "penetration": "0",
+    "range": "30",
+    "rof": "S/-/-",
+    "clip": "—",
+    "reload": "—",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [
+      { "id": "blast", "value": "6" },
+      { "id": "concussive" },
+      { "id": "living-ammunition" }
+    ],
+    "description": "<p>A focused shriek injures and disorients creatures near the point of impact. Living Ammunition applies the Tyranid rule for unlimited ammunition and immunity to jams (Deathwatch Core Rulebook, p. 372).</p>",
+    "modifiers": []
+  }
+}

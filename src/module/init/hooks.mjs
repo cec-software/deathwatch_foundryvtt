@@ -3,6 +3,7 @@ import { CohesionPanel } from "../ui/cohesion-panel.mjs";
 import { applyOnFireEffects } from "../macros/on-fire-effects.mjs";
 import { Sanitizer } from "../helpers/sanitizer.mjs";
 import { AnimationHook } from "../hooks/animation-hook.mjs";
+import { SporeCloudHook } from "../hooks/spore-cloud-hook.mjs";
 import { registerTemplateCleanupHook } from "./template-cleanup.mjs";
 import { handleAmmunitionLoadUpdate } from "../sheets/shared/handlers/ammunition-handlers.mjs";
 import { ErrorHandler } from "../helpers/error-handler.mjs";
@@ -23,6 +24,7 @@ export class InitHooks {
     this._registerCombatHooks();
     this._registerSceneControlHooks();
     AnimationHook.register();
+    SporeCloudHook.register();
     registerTemplateCleanupHook();
   }
 

@@ -27,7 +27,7 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>Termagants are the most numerous of the Tyranid bioforms, forming the bulk of any Tyranid swarm. They are small, skittering creatures armed with living ranged weapons called Fleshborers that fire borer beetles at the enemy. While individually weak, their sheer numbers make them a significant threat.</p><p><strong>Traits:</strong> Tyranid, Natural Armour (3), Improved Natural Weapons (Teeth and Claws), Instinctive Behaviour (Lurk), Dark Sight</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 369</p>",
+    "description": "<p>Termagants are the most numerous of the Tyranid bioforms, forming the bulk of any Tyranid swarm. They are small, skittering creatures armed with living ranged weapons called Fleshborers that fire borer beetles at the enemy. While individually weak, their sheer numbers make them a significant threat.</p><p><strong>Traits:</strong> Tyranid, Natural Armour (3), Improved Natural Weapons (Teeth and Claws), Instinctive Behaviour (Lurk), Dark Sight</p><p><strong>Fleshborer Profile:</strong> This profile uses 1d10+5 R for the Fleshborer. The generic Living Errata weapon table (PDF p. 12) gives 1d10+9 R.</p><p><strong>Optional Biomorph and Loadout:</strong> The GM may add Toxic (1d10) to the natural attacks and Fleshborer. For a replacement ranged weapon, unequip the Fleshborer and equip either the Spike Rifle or the Strangleweb. Keep the other replacement unequipped.</p><p><strong>Source:</strong> Deathwatch Core Rulebook, pp. 371–372. Spike Rifle and Strangleweb: Mark of the Xenos, pp. 28–29.</p>",
     "classification": "xenos"
   },
   "items": [
@@ -123,12 +123,13 @@
     },
     {
       "_id": "eityranid0200007",
+      "_sourceId": "tyranid000000005",
       "name": "Fleshborer",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-fleshborer.webp",
       "system": {
         "class": "Basic",
-        "dmg": "1d10+9",
+        "dmg": "1d10+5",
         "dmgType": "Rending",
         "penetration": "3",
         "range": "20",
@@ -152,7 +153,7 @@
       "img": "systems/deathwatch/icons/weapons/tyranid-scything-talons.webp",
       "system": {
         "class": "Melee",
-        "dmg": "1d10+3",
+        "dmg": "1d10",
         "dmgType": "Rending",
         "penetration": "3",
         "range": "",
@@ -168,6 +169,7 @@
     },
     {
       "_id": "eityranid0200009",
+      "_sourceId": "tyranid000000012",
       "name": "Spike Rifle",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-spike-rifle.webp",
@@ -189,6 +191,7 @@
     },
     {
       "_id": "eityranid0200010",
+      "_sourceId": "tyranid000000014",
       "name": "Strangleweb",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/tyranid-strangleweb.webp",
@@ -209,7 +212,7 @@
           { "id": "living-ammunition" }
         ],
         "attachedUpgrades": [],
-        "description": "<p>A composite creature, like all Tyranid weapons, the Strangleweb fires a spray of sticky mucus at its target, enveloping them in strands of glistening web. Almost immediately the web begins to harden and those covered become enmeshed in a cocoon of constricting fibers which begins to crush them. Those that survive the crushing are left to the mercy of the swarm.</p><p>This weapon uses the Flame Quality rules but does not set anyone on fire.</p>",
+        "description": "<p>A composite creature, like all Tyranid weapons, the Strangleweb fires a spray of sticky mucus at its target, enveloping them in strands of glistening web. Almost immediately the web begins to harden and those covered become enmeshed in a cocoon of constricting fibers which begins to crush them. Those that survive the crushing are left to the mercy of the swarm.</p><p>This weapon uses the Flame Quality rules without a Catch Fire Test.</p><p>After a hit, the resolved card gives the GM the Deadly Snare procedure. The GM handles the Snare and escape tests and applies repeat damage on turns when the target remains trapped.</p>",
         "modifiers": []
       }
     }

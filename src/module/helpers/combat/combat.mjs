@@ -19,9 +19,16 @@ import { getActorFireSelectorState } from './fire-selector.mjs';
 import { describeAmmoMismatch, getAmmoCompatibility } from './ammo-compatibility.mjs';
 import { CHARACTERISTICS } from '../constants/characteristic-constants.mjs';
 import { getBlindTestEffect } from '../../data/item/blind.mjs';
+import { recordedContentIdentity } from '../../migrations/content-sources.mjs';
 
 const UNJAM_RECOVERY_DEGREES = 2;
 const UNJAM_BURST_LOSS_DEGREES = 3;
+const STRANGLEWEB_ID = 'tyranid000000014';
+const STRANGLEWEB_SOURCES = new Set([
+  `Compendium.deathwatch.weapons.Item.${STRANGLEWEB_ID}`,
+  'Compendium.deathwatch.enemies.Actor.enmytyranid00002.Item.eityranid0200010',
+  'Compendium.deathwatch.enemies.Actor.hordtyranid00002.Item.hityranid0200010'
+]);
 
 /**
  * Main combat helper providing attack resolution, damage application, and combat utilities.
@@ -225,7 +232,8 @@ export class CombatHelper {
    * });
    */
   static async createFlamerDamageMessage(actor, weaponName, damageRoll, flameData) {
-    const { damage, penetration, damageType, range, title = 'Flamer', toxicTest, devastatingRating = 0 } = flameData;
+    const { damage, penetration, damageType, range, title = 'Flamer', toxicTest, devastatingRating = 0,
+      canIgnite, deadlySnare, formula } = flameData;
     const safeWeaponName = Sanitizer.escape(weaponName);
     const timestamp = Date.now();
 
@@ -254,10 +262,24 @@ export class CombatHelper {
       flags: { deathwatch: { flameAttack: {
         actorId: actor.id,
         damage,
-        damageProfile: { penetration, damageType, range, toxicTest: toxicTest ?? null, devastatingRating }
+        damageProfile: {
+          penetration, damageType, range, toxicTest: toxicTest ?? null, devastatingRating,
+          ...(canIgnite === false && { canIgnite }),
+          ...(deadlySnare && { deadlySnare }),
+          ...(formula && { formula })
+        }
       } } },
       rollMode: game.settings.get('core', 'rollMode')
     });
+  }
+
+  static getFlameHitEffects(weapon) {
+    const canIgnite = !(weapon._sourceId === STRANGLEWEB_ID || (weapon.id ?? weapon._id) === STRANGLEWEB_ID
+      || STRANGLEWEB_SOURCES.has(weapon.uuid) || STRANGLEWEB_SOURCES.has(recordedContentIdentity(weapon)));
+    const deadlySnare = (weapon.system.attachedQualities ?? []).some(quality =>
+      (typeof quality === 'string' ? quality : quality.id) === 'deadly-snare'
+    );
+    return { canIgnite, deadlySnare };
   }
 
   /**
@@ -481,6 +503,10 @@ export class CombatHelper {
    */
   /* istanbul ignore next */
   static async _flameWeaponRoll(actor, weapon) {
+    const effects = this.getFlameHitEffects(weapon);
+    if (!effects.canIgnite || effects.deadlySnare) {
+      return this.weaponDamageRoll(actor, weapon, { isFlamerAttack: true });
+    }
     const selector = getActorFireSelectorState(weapon, actor);
     if (selector.enabled) {
       const validation = CombatDialogHelper.validateWeaponForAttack(weapon, actor);
@@ -949,9 +975,7 @@ export class CombatHelper {
       });
       const damageRoll = await new Roll(damageFormula).evaluate();
       const damage = damageRoll.total;
-      const timestamp = Date.now();
-      const safeWeaponName = Sanitizer.escape(weapon.name);
-
+      const effects = this.getFlameHitEffects(weapon);
 
       // Play flame animation if target is selected (optional)
       const attackerToken = actor.getActiveTokens?.()?.[0] || canvas?.tokens?.controlled?.[0];
@@ -973,7 +997,9 @@ export class CombatHelper {
         penetration,
         damageType,
         range,
-        title: 'Flamer',
+        title: effects.canIgnite ? 'Flamer' : 'Web Attack',
+        ...effects,
+        ...((!effects.canIgnite || effects.deadlySnare) && { formula: damageFormula }),
         toxicTest: await WeaponQualityHelper.getToxicTest(weapon),
         devastatingRating: await this.getDevastatingRating(weapon, actor)
       });

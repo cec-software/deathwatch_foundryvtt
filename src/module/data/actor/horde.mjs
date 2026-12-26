@@ -119,9 +119,8 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
         isRazorSharp = false, degreesOfSuccess = 0, isMeltaRange = false,
         magnitudeBonusDamage = 0, devastatingRating = 0, location = 'Body', ignoresNaturalArmour = false } = hit;
 
-      const armorValue = ignoresNaturalArmour
-        ? Math.max(0, baseArmorValue - (this.naturalArmorValue || 0))
-        : baseArmorValue;
+      const naturalArmor = ignoresNaturalArmour ? this.naturalArmorValue || 0 : 0;
+      const armorValue = hit.ignoreArmor === true ? 0 : Math.max(0, baseArmorValue - naturalArmor);
 
       const baseLost = HordeCombatHelper.calculateMagnitudeReduction(
         damage, armorValue, penetration, effectiveTB,
@@ -133,7 +132,11 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
       hitResults.push({ damage, penetration, location, lost, penetrated, devastatingRating });
     }
 
-    const outcome = totalMagnitudeLost > 0 ? await this._applyMagnitudeLoss(totalMagnitudeLost, combatTurn) : null;
+    let outcome = null;
+    if (totalMagnitudeLost > 0) {
+      for (const hit of hits) hit.beforeDamageEffects?.();
+      outcome = await this._applyMagnitudeLoss(totalMagnitudeLost, combatTurn);
+    }
     if (chat) {
       const summary = outcome
         ? `Loses ${outcome.actualLoss} Magnitude (${Math.max(0, outcome.maxMagnitude - outcome.newMagnitude)}/${outcome.maxMagnitude})${outcome.destroyed ? ' · Horde destroyed' : ''}`
@@ -155,13 +158,20 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
       }, chat.visibility);
     }
 
+    const visibility = hits[0]?.chatVisibility;
+    const ignoresArmor = hits.every(hit => hit.ignoreArmor === true);
+    const armor = ignoresArmor ? 'Armour ignored' : `Armor: ${baseArmorValue}`;
+    const postDamage = content => {
+      const data = { content, speaker: FoundryAdapter.getChatSpeaker(actor) };
+      return visibility ? DamageCard.post(data, visibility) : FoundryAdapter.createChatMessage(data);
+    };
     if (outcome) {
       const { newMagnitude, maxMagnitude, destroyed } = outcome;
       const magnitudeBonusDamage = hits[0]?.magnitudeBonusDamage || 0;
       const devastatingDamage = hitResults.reduce((total, hit) => total + hit.devastatingRating, 0);
 
       let message = `<strong>${actor.name}</strong> takes <strong>${hits.length}</strong> hit${hits.length > 1 ? 's' : ''}, loses <strong style="color: red;">${totalMagnitudeLost} Magnitude</strong> (${newMagnitude}/${maxMagnitude})`;
-      message += `<br><em>Armor: ${baseArmorValue} | TB: ${effectiveTB}</em>`;
+      message += `<br><em>${armor} | TB: ${effectiveTB}</em>`;
       if (magnitudeBonusDamage > 0) {
         message += `<br><em>+${magnitudeBonusDamage} bonus Magnitude per penetrating hit</em>`;
       }
@@ -187,18 +197,12 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
         message += `<br><strong style="color: darkred; font-size: 1.1em;">☠ HORDE DESTROYED ☠</strong>`;
       }
 
-      await FoundryAdapter.createChatMessage({
-        content: message,
-        speaker: FoundryAdapter.getChatSpeaker(actor)
-      });
+      await postDamage(message);
 
     } else {
       const safeActorName = Sanitizer.escape(actor.name);
-      const message = `<strong>${safeActorName}</strong> takes <strong>${hits.length}</strong> hit${hits.length > 1 ? 's' : ''} — armor and toughness absorb all damage<br><em>Armor: ${baseArmorValue} | TB: ${effectiveTB}</em>`;
-      await FoundryAdapter.createChatMessage({
-        content: message,
-        speaker: FoundryAdapter.getChatSpeaker(actor)
-      });
+      const absorbedBy = ignoresArmor ? 'toughness absorbs' : 'armor and toughness absorb';
+      await postDamage(`<strong>${safeActorName}</strong> takes <strong>${hits.length}</strong> hit${hits.length > 1 ? 's' : ''} — ${absorbedBy} all damage<br><em>${armor} | TB: ${effectiveTB}</em>`);
     }
   }
 

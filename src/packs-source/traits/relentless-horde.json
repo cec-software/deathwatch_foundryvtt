@@ -1,0 +1,30 @@
+{
+  "_id": "trt000000000073",
+  "name": "Relentless (Horde)",
+  "type": "trait",
+  "img": "systems/deathwatch/icons/generic/traits.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "136",
+    "description": "<p>Treat this Horde as Fearless, with no break tests or automatic breaking due to Magnitude loss. It cannot Charge or Run. When resolving a ranged attack that damages this Horde, the GM applies only 1 Magnitude loss, including for Blast weapons. Resolve damage from melee and Flame weapons normally.</p>",
+    "modifiers": [
+      {
+        "_id": "relentlesscharge",
+        "name": "Relentless: Cannot Charge",
+        "modifier": "charge",
+        "type": "trait",
+        "effectType": "movement-restriction",
+        "enabled": true
+      },
+      {
+        "_id": "relentlessrun001",
+        "name": "Relentless: Cannot Run",
+        "modifier": "run",
+        "type": "trait",
+        "effectType": "movement-restriction",
+        "enabled": true
+      }
+    ],
+    "key": "relentless-horde"
+  }
+}

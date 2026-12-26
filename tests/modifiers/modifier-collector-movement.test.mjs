@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { jest } from '@jest/globals';
+import DeathwatchEnemy from '../../src/module/data/actor/enemy.mjs';
 import DeathwatchNPC from '../../src/module/data/actor/npc.mjs';
 import { ModifierCollector } from '../../src/module/helpers/character/modifier-collector.mjs';
 
@@ -129,6 +130,39 @@ describe('ModifierCollector - applyMovementModifiers', () => {
     expect(movement.bonus).toBe(-1);
   });
 
+  it('calculates an older enemy’s movement from its modified Agility Bonus', () => {
+    const enemy = new DeathwatchEnemy();
+    enemy.characteristics = { ag: { base: 40 } };
+    enemy.wounds = { value: 0, base: 10, max: 10 };
+    enemy.fatigue = { value: 0 };
+    enemy.parent = { system: enemy, items: [loadTrait('unnatural-agility')] };
+
+    enemy.prepareDerivedData();
+
+    expect(enemy.movement).toMatchObject({ half: 8, full: 16, charge: 24, run: 48 });
+  });
+
+  it('adds individual action adjustments after flat modifiers and multipliers', () => {
+    const movement = {};
+    const modifiers = [
+      { effectType: 'movement', modifier: 1 },
+      { effectType: 'movement-multiplier', modifier: 2 }
+    ];
+
+    ModifierCollector.applyMovementModifiers(movement, 4, modifiers, { half: 1, full: -2, charge: 4, run: 8 });
+
+    expect(movement).toMatchObject({ half: 11, full: 18, charge: 34, run: 68 });
+  });
+
+  it('clamps negative movement rates to zero after adjustments', () => {
+    const movement = {};
+    const modifiers = [{ effectType: 'movement', modifier: -5 }];
+
+    ModifierCollector.applyMovementModifiers(movement, 4, modifiers, { charge: 1, run: 2 });
+
+    expect(movement).toMatchObject({ half: 0, full: 0, charge: 0, run: 0 });
+  });
+
   describe('movement-multiplier', () => {
     it('doubles AG bonus with multiplier of 2 (Unnatural Speed)', () => {
       const movement = {};
@@ -228,7 +262,7 @@ describe('ModifierCollector - applyMovementModifiers', () => {
         { name: 'Terminator Armor', modifier: 'run', effectType: 'movement-restriction', enabled: true, source: 'Terminator Armor' }
       ];
 
-      ModifierCollector.applyMovementModifiers(movement, 4, modifiers);
+      ModifierCollector.applyMovementModifiers(movement, 4, modifiers, { run: 8 });
 
       expect(movement.half).toBe(4);
       expect(movement.full).toBe(8);

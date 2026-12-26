@@ -1,0 +1,25 @@
+{
+  "_id": "tyranid000000026",
+  "name": "Crushing Claws",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/tyranid-crushing-claws.webp",
+  "system": {
+    "book": "The Jericho Reach",
+    "page": "190",
+    "class": "Melee",
+    "dmg": "1d10+4",
+    "dmgType": "Rending",
+    "penetration": "6",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [{ "id": "tearing" }],
+    "description": "<p>These foreclaws replace the Tervigon’s ordinary claws and teeth. The source prints “Scything Talons” in the attack line under Crushing Claws, but the heading and associated trait identify this as the Crushing Claws option.</p>",
+    "modifiers": []
+  }
+}
