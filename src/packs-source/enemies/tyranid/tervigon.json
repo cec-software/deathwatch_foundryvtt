@@ -26,6 +26,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>The Tervigon carries a brood of gestating Termagants under a Bonded Exoskeleton (AP 10 all). It advances on all limbs and can rear up in close combat.</p><p>The GM may apply one melee biomorph. Unequip Claws and Teeth and either equip Scything Talons and add Lightning Attack, or equip Crushing Claws and add Flesh Render. Update the named Improved Natural Weapons trait to match. Only these two alternatives allow use of Ambidextrous and Two-Weapon Wielder as the profile describes.</p><p>Other optional biomorphs are Adrenal Glands (Furious Assault), Toxin Sacs (Toxic 1d10), and Regeneration (5). The Tervigon knows Dominion. Add Onslaught or Catalyst from the Tyranid psychic power compendium at the GM’s discretion.</p><p>Use the usual Tyranid Focus Power procedure. If a cast would cause Psychic Phenomena or Perils of the Warp, it instead fails and the Tervigon takes 1d10 Energy damage ignoring Armour and Toughness Bonus.</p><p><strong>Master.</strong> Source The Jericho Reach, pp. 190–191.</p>",
+    "book": "The Jericho Reach",
+    "page": "190",
     "classification": "xenos"
   },
   "items": [

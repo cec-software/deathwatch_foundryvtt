@@ -34,6 +34,8 @@
     ],
     "conditions": {},
     "description": "<p>This airborne vanguard pressures ground forces with heavy weapons and spore bombardments. It has Flyer (20) and a Hardened Carapace (AP 6 all). The printed ground movement is 4/8/12/24.</p><p>For the alternate loadouts, unequip the Twin-Linked Stranglethorn Cannons and equip the Twin-Linked Heavy Venom Cannons, or unequip Stinger Salvo and equip Cluster Spines. These swaps are independent. The GM may also grant Adrenal Glands (Furious Assault), Toxin Sacs (Toxic 1d10 on melee attacks), or Regeneration (5).</p><p><strong>Master.</strong> Source The Jericho Reach, pp. 174–176.</p>",
+    "book": "The Jericho Reach",
+    "page": "176",
     "classification": "xenos"
   },
   "items": [

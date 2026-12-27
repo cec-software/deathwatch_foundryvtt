@@ -1,0 +1,25 @@
+{
+  "_id": "orknew0000000040",
+  "name": "Stone Club",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/gear.webp",
+  "system": {
+    "book": "Rogue Trader: Stars of Inequity",
+    "page": "77",
+    "class": "Melee",
+    "dmg": "2d10",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [{ "id": "primitive" }, { "id": "unbalanced" }],
+    "attachedUpgrades": [],
+    "description": "<p>A stone head lashed to a stout haft makes this club slow to recover after a swing.</p>",
+    "modifiers": []
+  }
+}

@@ -32,6 +32,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>The source lists Sempiternal Weave and Machine together as AP 10 at all locations. Use the supplied Machine AP as that total.</p><p><strong>Hover movement:</strong> 6/12/18/36 m.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 113 (PDF p. 114).</p>",
+    "book": "The Outer Reach",
+    "page": "113",
     "classification": "xenos"
   },
   "items": [

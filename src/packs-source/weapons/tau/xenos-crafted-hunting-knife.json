@@ -15,16 +15,12 @@
     "clip": "—",
     "reload": "—",
     "equipped": false,
-    "attachedQualities": [
-      {
-        "id": "balanced"
-      }
-    ],
-    "description": "<p>A finely crafted hunting knife of xenos origin, perfectly balanced for swift strikes.</p>",
-    "modifiers": [],
     "wt": 0,
     "req": 0,
     "renown": "",
+    "attachedQualities": [{ "id": "balanced" }],
+    "description": "<p>A finely crafted hunting knife of xenos origin, perfectly balanced for swift strikes.</p>",
+    "modifiers": [],
     "key": "xenos-crafted-hunting-knife"
   }
 }

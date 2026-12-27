@@ -36,6 +36,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Use this named profile for the Suhbekhar regent. It carries the listed Staff of Light and Resurrection Orb.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 110 (PDF p. 111).</p>",
+    "book": "The Outer Reach",
+    "page": "110",
     "classification": "xenos"
   },
   "items": [

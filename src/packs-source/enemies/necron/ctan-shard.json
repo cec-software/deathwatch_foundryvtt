@@ -40,6 +40,8 @@
     ],
     "conditions": {},
     "description": "<p>Generated example using the published profile recipe with every characteristic and Wounds die set to 5. Roll anew for a different shard: WS/BS 35+3d10, S/T 45+4d10, Ag 25+4d10, Int 35+4d10, Per 35+3d10, WP 50+3d10, Fel 25+2d10 and Wounds 150+5d10. This example uses Dodge, Concealment, Assassin Strike, Step Aside and Amorphous from the printed choices, and selects Event Horizon and Transdimensional Thunderbolt. The movement fields show flight. Use the Manifestations of Power entry to customize a duplicate.</p><p><strong>Flight movement:</strong> 4/8/12/24 m.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, pp. 126-127 (PDF pp. 127-128).</p>",
+    "book": "The Outer Reach",
+    "page": "126",
     "classification": "xenos"
   },
   "items": [

@@ -1,0 +1,25 @@
+{
+  "_id": "ork0000000000014",
+  "name": "Sneaky Boot Knife",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/combat_knife.webp",
+  "system": {
+    "book": "Dark Heresy: Creatures Anathema",
+    "page": "100",
+    "class": "Melee",
+    "dmg": "1d5",
+    "dmgType": "Rending",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [{ "id": "primitive" }],
+    "attachedUpgrades": [],
+    "description": "<p>A small, concealed knife favoured by Gretchin for sneaky backstabs.</p>",
+    "modifiers": []
+  }
+}

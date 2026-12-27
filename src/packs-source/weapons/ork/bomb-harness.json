@@ -1,0 +1,25 @@
+{
+  "_id": "ork0000000000017",
+  "name": "Bomb Harness",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/frag-grenade.webp",
+  "system": {
+    "book": "Rogue Trader: The Koronus Bestiary",
+    "page": "82",
+    "class": "Basic",
+    "dmg": "2d10+4",
+    "dmgType": "Explosive",
+    "penetration": "1",
+    "range": "0",
+    "rof": "S/-/-",
+    "clip": "1",
+    "reload": "-",
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [{ "id": "blast" }],
+    "attachedUpgrades": [],
+    "description": "<p>The designated Ork can detonate the harness once within 20 metres, killing the carrier. The profile gives no Blast radius. Foundry uses the shared Blast default of 5 metres unless the GM specifies another radius.</p>",
+    "modifiers": []
+  }
+}

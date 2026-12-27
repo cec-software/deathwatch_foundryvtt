@@ -29,6 +29,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Troops. Movement 3/6/9/18. Select the pulse carbine with integral markerlight and underslung photon grenade launcher or the rail rifle. The helmet contains a micro-bead, photo-visor and magnoculars.</p><p><strong>Specialist tests:</strong> Common Lore (Tau Empire) 35.</p><p>The carbine’s Photon Grenade entry uses the core photon flash effect. The profile gives no separate range for the launcher. When choosing the rail rifle, stow the carbine, its markerlight and its grenades.</p><p><strong>Source:</strong> Mark of the Xenos, p. 25</p>",
+    "book": "Mark of the Xenos",
+    "page": "25",
     "classification": "xenos"
   },
   "items": [

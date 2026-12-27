@@ -1,0 +1,25 @@
+{
+  "_id": "ork0000000000005",
+  "name": "Shoota (Koronus)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/ork-shoota.webp",
+  "system": {
+    "book": "Rogue Trader: The Koronus Bestiary",
+    "page": "74",
+    "class": "Basic",
+    "dmg": "1d10+4",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "60",
+    "rof": "S/3/10",
+    "clip": "30",
+    "reload": "Full",
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [{ "id": "inaccurate" }, { "id": "unreliable" }],
+    "attachedUpgrades": [],
+    "description": "<p>A scrap-built Ork rifle that fires single shots, bursts or sustained fire.</p>",
+    "modifiers": []
+  }
+}

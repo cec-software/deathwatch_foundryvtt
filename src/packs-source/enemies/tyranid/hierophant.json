@@ -34,6 +34,8 @@
     ],
     "conditions": {},
     "description": "<p>Multiple Arms raises Toughness from 74 to 84. Ground movement 8/16/24/48. The bio-titan can engage distant formations while fighting nearby enemies.</p><p><strong>Master.</strong> Source The Jericho Reach, pp. 198–201.</p>",
+    "book": "The Jericho Reach",
+    "page": "200",
     "classification": "xenos"
   },
   "items": [

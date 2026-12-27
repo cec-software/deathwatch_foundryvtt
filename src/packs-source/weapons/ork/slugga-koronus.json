@@ -1,0 +1,25 @@
+{
+  "_id": "ork0000000000004",
+  "name": "Slugga (Koronus)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/ork-slugga.webp",
+  "system": {
+    "book": "Rogue Trader: The Koronus Bestiary",
+    "page": "74",
+    "class": "Pistol",
+    "dmg": "1d10+4",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "20",
+    "rof": "S/3/-",
+    "clip": "18",
+    "reload": "Full",
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [{ "id": "inaccurate" }, { "id": "unreliable" }],
+    "attachedUpgrades": [],
+    "description": "<p>A crude Ork pistol that fires a short burst of solid slugs.</p>",
+    "modifiers": []
+  }
+}

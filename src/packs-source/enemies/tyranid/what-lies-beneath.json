@@ -35,6 +35,8 @@
     ],
     "conditions": {},
     "description": "<p>This named Trygon strikes beneath recently stocked chemical and fuel depots with Hormagaunt broods. Tunnel under the stores and direct Bio-Electric Pulse at volatile supplies to trigger secondary explosions. Multiple Arms adds 10 to base Toughness 52. Ground movement 4/8/16/32.</p><p><strong>Master.</strong> Source The Jericho Reach, pp. 204–206.</p>",
+    "book": "The Jericho Reach",
+    "page": "206",
     "classification": "xenos",
     "movementAdjustments": { "charge": 4, "run": 8 }
   },

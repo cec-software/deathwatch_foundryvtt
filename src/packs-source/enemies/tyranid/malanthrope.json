@@ -38,6 +38,8 @@
     ],
     "conditions": {},
     "description": "<p>A hovering synapse creature that collects genetic material from the fallen. Its Bonded Exoskeleton gives AP 10 at every location. It has Hoverer (8) and printed ground movement of 4/8/12/24.</p><p><strong>The Horror.</strong> As a Half Action, target a Kill-team within 75 m. Each member in range makes a Willpower Test (−30), costing the team one Cohesion per failure. Other non-Tyranid, non-Space Marine NPCs in range take a fear-based Willpower Test (−30) or flee. The Horror power on the sheet records the same encounter procedure.</p><p><strong>Master.</strong> Source The Jericho Reach, pp. 194–195.</p>",
+    "book": "The Jericho Reach",
+    "page": "195",
     "classification": "xenos"
   },
   "items": [

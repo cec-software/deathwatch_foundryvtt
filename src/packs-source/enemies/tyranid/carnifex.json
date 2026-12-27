@@ -27,6 +27,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>The Carnifex is a living engine of destruction, a monstrous creature of immense size and power. Standing taller than a Dreadnought, the Carnifex is one of the most feared Tyranid bioforms on the battlefield. Its massive scything talons can slice through ceramite armour with ease, and its bio-plasma attack can melt through fortifications. Carnifexes are often found at the forefront of Tyranid assaults, smashing through defensive lines and crushing all resistance.</p><p><strong>Traits:</strong> Brutal Charge, Dark Sight, Fear 3 (Horrifying), Improved Natural Weapons (Scything Talons), Multiple Arms, Natural Armour (10), Regeneration (5), Size (Massive), Sturdy, Unnatural Strength (×3), Unnatural Toughness (×2), Tyranid</p><p><strong>Toughness Bonus:</strong> The printed profile gives Toughness 65, Unnatural Toughness (×2), and TB 18. Use TB 12, calculated from the printed Toughness and multiplier.</p><p><strong>Optional Loadout:</strong> The GM may exchange Swift Attack for a ranged Tyranid weapon. Remove Swift Attack and add the chosen weapon from the Weapons compendium.</p><p><strong>Source:</strong> Mark of the Xenos, pp. 31–32</p>",
+    "book": "Mark of the Xenos",
+    "page": "31",
     "classification": "xenos"
   },
   "items": [

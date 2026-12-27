@@ -1,0 +1,25 @@
+{
+  "_id": "ork0000000000015",
+  "name": "Attack Squig Bite",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "book": "Dark Heresy: Creatures Anathema",
+    "page": "101",
+    "class": "Melee",
+    "dmg": "1d10+3",
+    "dmgType": "Rending",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [{ "id": "primitive" }, { "id": "tearing" }],
+    "attachedUpgrades": [],
+    "description": "<p>A vicious bite from rows of razor-sharp teeth.</p>",
+    "modifiers": []
+  }
+}

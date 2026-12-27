@@ -37,6 +37,8 @@
     ],
     "conditions": {},
     "description": "<p>Use the Gauss Cannon or switch to the Heavy Gauss Cannon as the alternative armament.</p><p><strong>Hover movement:</strong> 6/12/18/36 m.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 135 (PDF p. 136).</p>",
+    "book": "The Outer Reach",
+    "page": "135",
     "classification": "xenos"
   },
   "items": [

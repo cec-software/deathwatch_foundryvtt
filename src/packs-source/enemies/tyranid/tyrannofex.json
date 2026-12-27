@@ -25,6 +25,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Ground movement 6/12/18/24. Choose one primary gun, one carapace weapon and one Thorax Swarm. The default swarm here is Electroshock Grubs.</p><p><strong>Master.</strong> Source The Jericho Reach, pp. 181–183.</p>",
+    "book": "The Jericho Reach",
+    "page": "182",
     "classification": "xenos",
     "movementAdjustments": { "run": -12 }
   },

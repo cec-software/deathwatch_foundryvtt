@@ -1,0 +1,25 @@
+{
+  "_id": "ork0000000000016",
+  "name": "Squig Bite (Koronus)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "book": "Rogue Trader: The Koronus Bestiary",
+    "page": "82",
+    "class": "Melee",
+    "dmg": "1d10+3",
+    "dmgType": "Rending",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [{ "id": "tearing" }],
+    "attachedUpgrades": [],
+    "description": "<p>Guard and Bomb Squigs bite through flesh with rows of sharp teeth.</p>",
+    "modifiers": []
+  }
+}

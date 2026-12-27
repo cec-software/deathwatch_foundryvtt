@@ -1,0 +1,30 @@
+{
+  "_id": "ork0000000000007",
+  "name": "Kustom Mega-Blasta",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/ork-shoota.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "59",
+    "class": "Basic",
+    "dmg": "1d10+18",
+    "dmgType": "Energy",
+    "penetration": "9",
+    "range": "40",
+    "rof": "S/-/-",
+    "clip": "",
+    "reload": "Full",
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [
+      { "id": "inaccurate" },
+      { "id": "overheats" },
+      { "id": "recharge" },
+      { "id": "unreliable" }
+    ],
+    "attachedUpgrades": [],
+    "description": "<p>A massive energy weapon cobbled together from looted technology. Fires a devastating blast of energy but is prone to overheating and misfires.</p>",
+    "modifiers": []
+  }
+}

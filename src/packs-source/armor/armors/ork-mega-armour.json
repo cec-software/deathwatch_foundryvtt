@@ -1,0 +1,31 @@
+{
+  "_id": "ork0000000000021",
+  "name": "Mega-armour",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/generic/ork-gear.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "57",
+    "head": 6,
+    "body": 14,
+    "left_arm": 10,
+    "right_arm": 10,
+    "left_leg": 10,
+    "right_leg": 10,
+    "req": 0,
+    "renown": "",
+    "attachedHistories": [],
+    "description": "<p>Massive suits of armour plate cobbled together by Ork Meks, mega-armour turns an already formidable Nob into a walking tank.</p><p>The suit adds 3 to Strength Bonus after Unnatural Strength, giving the Meganob SB 11.</p>",
+    "modifiers": [
+      {
+        "_id": "orkMegaArmourStr",
+        "name": "Mega-armour",
+        "modifier": 3,
+        "type": "armor",
+        "effectType": "characteristic-bonus",
+        "valueAffected": "str",
+        "enabled": true
+      }
+    ]
+  }
+}

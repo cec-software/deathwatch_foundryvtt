@@ -36,6 +36,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>A Necron noble who commands the forces of the Suhbekhar dynasty. The Overlord starts with a Staff of Light in both attack modes. To use an alternate loadout, unequip both staff modes and equip the chosen weapon. Equip both Gauntlet of Fire profiles if selecting the gauntlet.</p><p>The Phase Shifter, Phylactery and Resurrection Orb are optional. Equip the chosen gear and use its GM instructions.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 121 (PDF p. 122).</p>",
+    "book": "The Outer Reach",
+    "page": "121",
     "classification": "xenos"
   },
   "items": [

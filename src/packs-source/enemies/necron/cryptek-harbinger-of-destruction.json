@@ -34,6 +34,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>The Eldritch Lance is equipped in both modes. Apply the two optional arcane devices only when equipped.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, pp. 123-124 (PDF pp. 124-125).</p>",
+    "book": "The Outer Reach",
+    "page": "123",
     "classification": "xenos"
   },
   "items": [

@@ -1,0 +1,25 @@
+{
+  "_id": "ork0000000000018",
+  "name": "Snotling Mob Weapons",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "book": "Rogue Trader: The Koronus Bestiary",
+    "page": "83",
+    "class": "Melee",
+    "dmg": "2d10",
+    "dmgType": "Rending",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [],
+    "attachedUpgrades": [],
+    "description": "<p>A swarm of Snotlings attacks with teeth, claws and improvised blades.</p>",
+    "modifiers": []
+  }
+}

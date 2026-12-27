@@ -27,6 +27,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Troops. Movement 8/16/24/48. The pack tracks prey by scent and sound. The printed bite includes +8 damage despite the absence of an Unnatural Strength trait. The weapon includes the extra +4 before Strength.</p><p><strong>Source:</strong> Mark of the Xenos, p. 23</p>",
+    "book": "Mark of the Xenos",
+    "page": "23",
     "classification": "xenos"
   },
   "items": [

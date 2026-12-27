@@ -1,0 +1,15 @@
+{
+  "_id": "orkGuardian00001",
+  "name": "Guardian (Master Only)",
+  "type": "talent",
+  "img": "systems/deathwatch/icons/talents/generic.webp",
+  "system": {
+    "book": "Rogue Trader: The Koronus Bestiary",
+    "page": "82",
+    "prerequisite": "",
+    "benefit": "Protect master from attacks",
+    "description": "<p>The Guard Squig is utterly loyal to its master and will protect him at all costs. This talent only applies to the Squig's designated master.</p>",
+    "compendiumId": "orkGuardian00001",
+    "modifiers": []
+  }
+}

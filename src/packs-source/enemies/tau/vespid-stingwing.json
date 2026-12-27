@@ -28,6 +28,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Troops. Movement 4/8/12/28. Flyer (10). Chitin provides 3 AP everywhere. Unnatural Senses cover visible, infrared and ultraviolet light. The claws use Rending because the profile omits the damage type. A Strain Leader uses these statistics with a Communion Helm.</p><p><strong>Specialist tests:</strong> Speak Language (Vespid) 25.</p><p>Only a Vespid can fire the neutron blaster (p. 5).</p><p><strong>Source:</strong> Mark of the Xenos, p. 26</p>",
+    "book": "Mark of the Xenos",
+    "page": "26",
     "classification": "xenos",
     "movementAdjustments": { "half": -2, "full": -4, "charge": -6, "run": -8 }
   },

@@ -1,0 +1,29 @@
+{
+  "_id": "ork0000000000009",
+  "name": "Twin-linked Shoota",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/ork-shoota.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "57",
+    "class": "Basic",
+    "dmg": "1d10+8",
+    "dmgType": "Impact",
+    "penetration": "2",
+    "range": "60",
+    "rof": "S/3/10",
+    "clip": "",
+    "reload": "Full",
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [
+      { "id": "inaccurate" },
+      { "id": "twin-linked" },
+      { "id": "unreliable" }
+    ],
+    "attachedUpgrades": [],
+    "description": "<p>A pair of crude Ork firearms bolted together, spraying a hail of inaccurate but devastating fire.</p>",
+    "modifiers": []
+  }
+}

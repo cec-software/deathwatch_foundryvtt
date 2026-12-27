@@ -1,0 +1,20 @@
+{
+  "_id": "ork0000000000019",
+  "name": "Flak Armour (Body)",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/armor/flak.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "57",
+    "head": 0,
+    "body": 2,
+    "left_arm": 0,
+    "right_arm": 0,
+    "left_leg": 0,
+    "right_leg": 0,
+    "req": 0,
+    "renown": "",
+    "attachedHistories": [],
+    "description": "<p>Battered and worn flak armour cobbled together from scraps, covering only the torso.</p>"
+  }
+}

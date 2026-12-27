@@ -36,6 +36,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>The Staff of Light starts equipped in both modes. Equip the selected alternate in place of the staff. The Resurrection Orb is optional.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 121 (PDF p. 122).</p>",
+    "book": "The Outer Reach",
+    "page": "121",
     "classification": "xenos"
   },
   "items": [

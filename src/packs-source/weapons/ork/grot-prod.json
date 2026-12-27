@@ -1,0 +1,25 @@
+{
+  "_id": "ork0000000000011",
+  "name": "Grot Prod",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "book": "Rogue Trader: The Koronus Bestiary",
+    "page": "81",
+    "class": "Melee",
+    "dmg": "1d5+2",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [{ "id": "shocking" }],
+    "attachedUpgrades": [],
+    "description": "<p>An electrified prod used by Runtherds to keep Gretchin and Snotlings in line. Equally effective against enemies.</p>",
+    "modifiers": []
+  }
+}

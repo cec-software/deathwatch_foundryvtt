@@ -35,6 +35,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>The Kroot are a species of almost limitless variety, having travelled countless evolutionary paths. While the form most associated with the species is referred to by the Imperium as the Kroot Carnivore, it is postulated that almost every single animal life form on their home world of Pech is related, albeit distantly, to the genus. Evolution in the Kroot has become a matter of rapid adaptation. The Kroot evolve so quickly that they are in danger of overtaking their own development and becoming so specialised that they are led down dead-end evolutionary paths. This has happened to many members of the genus, who have devolved into creatures only able to exist in a very specific environment or to eat only a particular prey. Even the slightest alteration in environmental factors can result in the extinction of these hyper-specialised sub-species.</p><p><strong>Skills:</strong> Acrobatics (Ag), Awareness (Per) +10, Barter (Fel), Climb (S) +10, Concealment (Ag) +20, Dodge (Ag) +10, Silent Move (Ag) +20, Speak Language (Low Gothic, Kroot, Tau) (Int), Tracking (Int) +10, Survival (Int) +20.</p><p><strong>Traits:</strong> Eater of the Dead, Fieldcraft, Kroot Physiology, Natural Weapon (Beak), Unnatural Perception (×2), Unnatural Strength (×2)</p><p><strong>Gear:</strong> Cut meat of varying freshness, bandolier of 30 charges for the Kroot Rifle, fetish pouch.</p><p><strong>Source:</strong> Mark Of the Xenos, p. 15</p>",
+    "book": "Mark of the Xenos",
+    "page": "15",
     "classification": "xenos"
   },
   "items": [
@@ -358,8 +360,8 @@
         "clip": "—",
         "reload": "—",
         "equipped": true,
-        "attachedUpgrades": [],
         "attachedQualities": [{ "id": "balanced" }],
+        "attachedUpgrades": [],
         "description": "<p>The Kroot Rifle's integrated bladed stock makes it an effective melee weapon. The balanced design allows Kroot warriors to seamlessly transition between ranged and close combat.</p>",
         "modifiers": []
       }

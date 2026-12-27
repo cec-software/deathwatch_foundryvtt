@@ -4,8 +4,8 @@
   "type": "weapon",
   "img": "systems/deathwatch/icons/weapons/ork-slugga.webp",
   "system": {
-    "book": "Deathwatch Core Rulebook",
-    "page": "366",
+    "book": "Mark of the Xenos",
+    "page": "57",
     "class": "Pistol",
     "dmg": "1d10+9",
     "dmgType": "Impact",
@@ -14,13 +14,12 @@
     "rof": "S/3/-",
     "clip": "18",
     "reload": "Full",
-    "equipped": true,
     "wt": 0,
     "req": 0,
     "renown": "",
     "attachedQualities": [{ "id": "inaccurate" }, { "id": "unreliable" }],
     "attachedUpgrades": [],
-    "description": "<p>A crude, loud, slug-firing pistol favoured by Ork Boyz. Sluggas are inaccurate and unreliable, but pack a considerable punch at close range.</p>",
+    "description": "<p>A crude, loud, slug-firing pistol favoured by Ork Boyz.</p>",
     "modifiers": []
   }
 }

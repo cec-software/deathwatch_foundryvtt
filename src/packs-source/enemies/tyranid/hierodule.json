@@ -26,6 +26,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Multiple Arms raises Toughness from 71 to 81. Ground movement 7/14/21/42. The dorsal weapon symbiote fires acid over the front line.</p><p><strong>Master.</strong> Source The Jericho Reach, p. 202.</p>",
+    "book": "The Jericho Reach",
+    "page": "202",
     "classification": "xenos"
   },
   "items": [

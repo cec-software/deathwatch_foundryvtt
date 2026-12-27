@@ -24,6 +24,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>The printed movement is 5/10/15/30 and the printed Hoverer trait is rated 4. The sheet shows the movement line. The Fabricator Array is the default gear choice. Select a different gear option as required.</p><p><strong>Hover movement:</strong> 5/10/15/30 m.</p><p>Fellowship is unlisted in the printed profile.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, pp. 132-133 (PDF pp. 133-134).</p>",
+    "book": "The Outer Reach",
+    "page": "132",
     "classification": "xenos"
   },
   "items": [

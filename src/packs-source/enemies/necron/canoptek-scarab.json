@@ -25,6 +25,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>A small tomb construct that flies on an anti-grav field and disassembles material with its cutting tools.</p><p><strong>Flight:</strong> 6/12/18/36 m by action. The movement computed from Agility and size is ground movement. Fellowship is unlisted in the source. Scarabs lack Regeneration.</p><p><strong>Strange Physiology:</strong> Adjudicate each hit as a Body hit. An individual Scarab is destroyed when damage taken reaches its maximum Wounds.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 134 (PDF p. 135).</p>",
+    "book": "The Outer Reach",
+    "page": "134",
     "classification": "xenos"
   },
   "items": [

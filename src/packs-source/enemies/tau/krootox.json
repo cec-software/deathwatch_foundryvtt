@@ -26,6 +26,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Elite. Movement 3/6/9/18. A separate Kroot Carnivore rides the Krootox and fires the Kroot Gun using the rider's BS. The beast can provide frontal cover. A missed shot against either target hits the other on one degree of failure or less (p. 20).</p><p><strong>Source:</strong> Mark of the Xenos, p. 18</p>",
+    "book": "Mark of the Xenos",
+    "page": "18",
     "classification": "xenos",
     "movementAdjustments": {
       "half": -5,

@@ -1,0 +1,25 @@
+{
+  "_id": "ork0000000000008",
+  "name": "'Uge Orky Wrench",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/ork-gear.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "59",
+    "class": "Melee",
+    "dmg": "1d10+5",
+    "dmgType": "Rending",
+    "penetration": "2",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [{ "id": "concussive" }, { "id": "unbalanced" }],
+    "attachedUpgrades": [],
+    "description": "<p>Ork Meks use these oversized wrenches to repair machinery and batter enemies.</p>",
+    "modifiers": []
+  }
+}

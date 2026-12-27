@@ -28,6 +28,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>A chittering swarm of Termagants, the most numerous of Tyranid bioforms. Each creature carries a living Fleshborer weapon that fires borer beetles at the enemy. While individually fragile, their overwhelming numbers and ranged firepower make them deadly.</p><p><strong>Magnitude:</strong> 30</p><p><strong>Traits:</strong> Tyranid, Natural Armour (3), Improved Natural Weapons (Teeth and Claws), Instinctive Behaviour (Lurk), Dark Sight</p><p><strong>Fleshborer Profile:</strong> This profile uses 1d10+5 R for the Fleshborer. The generic Living Errata weapon table (PDF p. 12) gives 1d10+9 R.</p><p><strong>Optional Biomorph and Loadout:</strong> The GM may add Toxic (1d10) to the natural attacks and Fleshborer. For a replacement ranged weapon, unequip the Fleshborer and equip either the Spike Rifle or the Strangleweb. Keep the other replacement unequipped.</p><p><strong>Source:</strong> Deathwatch Core Rulebook, pp. 371–372. Spike Rifle and Strangleweb: Mark of the Xenos, pp. 28–29.</p>",
+    "book": "Deathwatch Core Rulebook",
+    "page": "372",
     "gearArmor": 0,
     "classification": "xenos"
   },

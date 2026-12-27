@@ -22,6 +22,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Elite. Movement 8/16/24/48. Use a separate Kroot rider. A shot missing mount or rider by at most one degree hits the other. If the rider dies, apply Bestial. When the beast is hurt, startled or afraid, test Willpower to avoid fleeing unless it is starving or desperate.</p><p><strong>Source:</strong> Mark of the Xenos, p. 20</p>",
+    "book": "Mark of the Xenos",
+    "page": "20",
     "classification": "xenos",
     "movementAdjustments": { "half": 2, "full": 4, "charge": 6, "run": 12 }
   },
