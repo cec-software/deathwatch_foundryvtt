@@ -1,0 +1,26 @@
+{
+  "_id": "humanwpn00000010",
+  "name": "Fist (Servitor)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "attachedQualities": [
+      {
+        "id": "primitive"
+      }
+    ],
+    "attachedUpgrades": [],
+    "description": "<p>A heavy servo-enhanced fist used for basic melee attacks.</p>",
+    "modifiers": [],
+    "book": "Dark Heresy Core Rulebook",
+    "page": "338"
+  }
+}

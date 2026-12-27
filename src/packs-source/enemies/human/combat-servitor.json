@@ -21,7 +21,7 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>Combat servitors are armed with highly effective combat weaponry and programmed with basic weapon routines to use them. These lobotomised cyborgs serve as expendable shock troops and guardians, executing their programming with mechanical precision and no regard for self-preservation.</p><p><strong>Source:</strong> Dark Heresy Core Rulebook, p. 338</p>",
+    "description": "<p>Combat servitors are armed with highly effective combat weaponry and programmed with basic weapon routines to use them. These lobotomised cyborgs serve as expendable shock troops and guardians, executing their programming with mechanical precision and no regard for self-preservation.</p><p>The micro-bead is limited to receiving and relaying orders.</p><p>Machine (4) and Armour Plating supply the published 6 AP at every location. The carapace is included in that total and is recorded as unequipped to prevent stacking. The servitor is trained with chain and primitive melee weapons.</p><p><strong>Source:</strong> Dark Heresy Core Rulebook, p. 338</p>",
     "book": "Dark Heresy Core Rulebook",
     "page": "338",
     "classification": "human"
@@ -116,17 +116,20 @@
         "right_leg": 6,
         "attachedHistories": [],
         "description": "<p>Heavy carapace plates providing excellent protection to the combat servitor's vital systems.</p>",
-        "equipped": true
+        "equipped": false
       }
     },
     {
       "_id": "eihuman030000006",
+      "_sourceId": "humanwpn00000010",
       "name": "Fist",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
       "system": {
+        "book": "Dark Heresy Core Rulebook",
+        "page": "338",
         "class": "Melee",
-        "dmg": "1d10+5",
+        "dmg": "1d10",
         "dmgType": "Impact",
         "penetration": "0",
         "range": "",
@@ -142,12 +145,15 @@
     },
     {
       "_id": "eihuman030000007",
+      "_sourceId": "humanwpn00000011",
       "name": "Chain Axe",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/chain-axe.webp",
       "system": {
+        "book": "Dark Heresy Core Rulebook",
+        "page": "338",
         "class": "Melee",
-        "dmg": "1d10+9",
+        "dmg": "1d10+4",
         "dmgType": "Rending",
         "penetration": "2",
         "range": "",
@@ -159,6 +165,72 @@
         "attachedUpgrades": [],
         "description": "<p>A brutal melee weapon combining chainblade teeth with the momentum of an axe blade.</p>",
         "modifiers": []
+      }
+    },
+    {
+      "_id": "eihuman030000008",
+      "_sourceId": "trt000000000026",
+      "name": "Natural Weapon (Fist)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>This creature has sharp claws, teeth, spines or some other natural weapon with which it can slice and dice its foes. It counts as being armed even when not wielding weapons. Its attacks deal 1d10 points of damage plus its Strength Bonus. The creature may make attacks with its Natural Weapons using its Weapon Skill, though it cannot parry with its natural weapons, nor can it be disarmed—unless, of course, you hack off its limbs! Natural weapons always count as Primitive.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eihuman030000009",
+      "_sourceId": "ae61c46841d0d130",
+      "name": "Internal Micro-bead",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/gear/micro-bead.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "12",
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "shortDescription": "Tool",
+        "description": "<p>A personal communicator used for squad orders and short-range transmissions.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      }
+    },
+    {
+      "_id": "eihuman030000030",
+      "_sourceId": "tal00000000164",
+      "name": "Melee Weapon Training (Primitive)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Can use Primitive melee weapons without penalty",
+        "description": "<p>The character has trained extensively with hand-to-hand weaponry, becoming proficient in the use of virtually all hand-held close combat arms. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000164",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eihuman030000031",
+      "_sourceId": "tal00000000162",
+      "name": "Melee Weapon Training (Chain)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Can use Chain melee weapons without penalty",
+        "description": "<p>The character has trained extensively with hand-to-hand weaponry, becoming proficient in the use of virtually all hand-held close combat arms. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000162",
+        "modifiers": [],
+        "rankRequired": 1
       }
     }
   ],

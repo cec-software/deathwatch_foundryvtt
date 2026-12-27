@@ -1,0 +1,22 @@
+{
+  "_id": "humanwpn00000009",
+  "name": "Servo-fist (Erioch)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Impact",
+    "penetration": "6",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "attachedQualities": [],
+    "attachedUpgrades": [],
+    "description": "<p>A powered manipulator shared by Erioch-pattern battle and monotask servitors. Add Strength Bonus once when rolling damage.</p>",
+    "modifiers": [],
+    "book": "Deathwatch Core Rulebook",
+    "page": "376"
+  }
+}

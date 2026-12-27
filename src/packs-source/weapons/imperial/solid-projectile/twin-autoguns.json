@@ -1,0 +1,27 @@
+{
+  "_id": "humanwpn00000013",
+  "name": "Twin Autoguns",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/autogun.webp",
+  "system": {
+    "class": "Basic",
+    "dmg": "1d10+4",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "90",
+    "rof": "-/4/20",
+    "clip": "30",
+    "reload": "Full",
+    "attachedQualities": [
+      {
+        "id": "tearing"
+      }
+    ],
+    "attachedUpgrades": [],
+    "description": "<p>Two mounted autoguns fire as one weapon. Their combined rate of fire and Tearing are included in this profile.</p>",
+    "modifiers": [],
+    "book": "Dark Heresy Core Rulebook",
+    "page": "340",
+    "ammoFamily": "solid-projectile"
+  }
+}

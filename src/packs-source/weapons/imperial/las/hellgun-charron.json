@@ -1,0 +1,23 @@
+{
+  "_id": "humanwpn00000005",
+  "name": "Hellgun (Charron)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/hellgun.webp",
+  "system": {
+    "class": "Basic",
+    "dmg": "1d10+4",
+    "dmgType": "Energy",
+    "penetration": "7",
+    "range": "110",
+    "rof": "S/3/-",
+    "clip": "40",
+    "reload": "2 Full",
+    "attachedQualities": [],
+    "attachedUpgrades": [],
+    "description": "<p>A more powerful variant of the lasgun, used by elite Imperial troops.</p>",
+    "modifiers": [],
+    "book": "Rogue Trader Core Rulebook",
+    "page": "375",
+    "ammoFamily": "las"
+  }
+}

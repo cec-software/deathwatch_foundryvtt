@@ -1,0 +1,26 @@
+{
+  "_id": "humanwpn00000012",
+  "name": "Shock-pulse Claws",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Energy",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "attachedQualities": [
+      {
+        "id": "shocking"
+      }
+    ],
+    "attachedUpgrades": [],
+    "description": "<p>Electrified cybernetic talons that deliver a powerful electrical shock on contact, capable of stunning and incapacitating prey.</p>",
+    "modifiers": [],
+    "book": "Rogue Trader Core Rulebook",
+    "page": "375"
+  }
+}

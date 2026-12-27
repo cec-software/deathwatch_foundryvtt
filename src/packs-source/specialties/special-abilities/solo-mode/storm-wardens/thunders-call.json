@@ -14,7 +14,7 @@
     "requiredRank": 1,
     "chapter": "Storm Wardens",
     "abilityCategory": "chapter",
-    "chapterImg": "systems/deathwatch/icons/chapters/wtorm_wardens.webp",
+    "chapterImg": "systems/deathwatch/icons/chapters/storm_wardens.webp",
     "effect": "Challenge a single foe: +10 WS vs target; target suffers –10 to attack others and must test AG to disengage — Free Action (once per combat)",
     "improvements": [
       {

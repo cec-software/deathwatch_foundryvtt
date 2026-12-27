@@ -14,7 +14,7 @@
     "requiredRank": 0,
     "chapter": "Storm Wardens",
     "abilityCategory": "chapter",
-    "chapterImg": "systems/deathwatch/icons/chapters/wtorm_wardens.webp",
+    "chapterImg": "systems/deathwatch/icons/chapters/storm_wardens.webp",
     "effect": "At combat start (no Surprise): Kill-team in Support Range gains a Surprise Round",
     "improvements": [
       {
