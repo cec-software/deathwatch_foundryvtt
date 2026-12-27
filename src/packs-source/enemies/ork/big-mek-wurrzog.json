@@ -29,6 +29,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Some Orks possess a natural gift for engineering and tinkering with technology. These Orks are known as Meks or Mekaniaks, and it is they who build, modify, and maintain the machines and weapons of the greenskin race. Meks are often obsessed with creating ever more elaborate and powerful machines of war to unleash upon the enemy.</p><p>Big Mek Wurrzog has gathered a small warband around him and his workshop, located somewhere in the Slinnar Drift region of the Jericho Reach. Wurrzog has a fascination with the technology of the Tau Empire, and his band of Orks has made a number of raids against the Velk'han Sept. He has somehow discovered the presence of a number of Deathwatch Watch Stations, and he is currently planning a particularly 'kunning' raid to try and capture some of the Deathwatch's esoteric wargear for his own purposes.</p><p><strong>Wurrzog's Speshul Force Field:</strong> Built from a looted Tau Shield Drone kept attached to a thick chain. This device follows the rules for Force Fields (see page 166 in the Deathwatch Rulebook) with a strength of 35, but also provides the same benefit to other Orks or Ork vehicles within 15 metres. The Speshul Force Field does not work against melee attacks, and overloads on a roll of 01-05.</p><p><strong>Gear:</strong> Speshul Force Field, set of brutishly effective tools, 30 Ork Teeth ('teef'), lots of shiny bitz, six oil cans.</p><p><strong>Traits:</strong> Brutal Charge, Fear (2), Make It Work, Might Makes Right, Mob Rule, Size (Hulking), Sturdy, Unnatural Strength (x2), Unnatural Toughness (x2)</p><p><strong>Source:</strong> Mark of the Xenos, p. 59</p>",
+    "book": "Mark of the Xenos",
+    "page": "59",
     "classification": "xenos",
     "movementAdjustments": { "half": -1, "full": -2, "charge": -3, "run": -6 }
   },
@@ -588,9 +590,9 @@
     "displayName": 30,
     "actorLink": false,
     "disposition": -1,
-    "bar1": { "attribute": "wounds" },
     "width": 1,
     "height": 1,
+    "bar1": { "attribute": "wounds" },
     "texture": { "src": "systems/deathwatch/icons/enemies/ork/bigmek.webp" }
   }
 }

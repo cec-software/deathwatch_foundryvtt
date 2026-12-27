@@ -27,6 +27,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>A large and aggressive Ork Chieftain, a Warboss has proven himself as a leader of a warband. As such, the Warboss gets the pick of any wargear and loot the warband accumulates, and gathers the best Ork fighters from the warband as his bodyguard. Warbosses often have their own entourage of Squigs, Gretchin, or other slave creatures. A Warboss is often decorated with huge horns on his helmet, a crude banner affixed to his back or carried by a Grot, or a massive iron jaw bolted onto his skull. He keeps the other Orks in line with the force of his domineering personality and a brutal beating from time to time.</p><p><strong>Gear:</strong> 1d5 Space Marine Helmet trophies, 1d5 other trophies, crude banner, 1d5x10 Ork Teeth ('teef'), lots of shiny bitz. Some warbosses also own pet attack squigs.</p><p><strong>Traits:</strong> Brutal Charge, Fear (2), Make It Work, Might Makes Right, Mob Rule, Size (Hulking), Sturdy, Unnatural Strength (x2), Unnatural Toughness (x2), WAAAGH!</p><p><strong>Source:</strong> Mark of the Xenos, p. 58</p>",
+    "book": "Mark of the Xenos",
+    "page": "58",
     "classification": "xenos",
     "movementAdjustments": { "half": -1, "full": -2, "charge": -3, "run": -6 }
   },
@@ -616,9 +618,9 @@
     "displayName": 30,
     "actorLink": false,
     "disposition": -1,
-    "bar1": { "attribute": "wounds" },
     "width": 1,
     "height": 1,
+    "bar1": { "attribute": "wounds" },
     "texture": { "src": "systems/deathwatch/icons/enemies/ork/warboss.webp" }
   }
 }

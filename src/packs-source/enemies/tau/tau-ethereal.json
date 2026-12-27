@@ -33,6 +33,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Master. Movement 3/6/9/18. Choose one two-handed weapon. The Ethereal wears ceremonial robes and carries a micro-bead.</p><p><strong>Inspiring Presence.</strong> A successful +0 Fellowship test as a Free Action removes range limits from talents affecting Tau minions. Auxiliary species are excluded.</p><p><strong>The Price of Failure.</strong> On the Ethereal's death every other Tau character and Horde immediately takes a –30 Fear test. Success grants immediate Frenzy. On failure roll on the Shock table (Core Rulebook, p. 277). This excludes auxiliaries.</p><p><strong>Specialist tests:</strong> Forbidden Lore (Tau) 40.</p><p><strong>Drone Controller.</strong> At the GM’s discretion, equip the controller and assign up to two drones of any type.</p><p><strong>Source:</strong> Mark of the Xenos, p. 12</p>",
+    "book": "Mark of the Xenos",
+    "page": "12",
     "classification": "xenos"
   },
   "items": [

@@ -25,6 +25,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>A mass of Scarabs is dangerous to melee fighters and their equipment.</p><p><strong>Flight:</strong> 6/12/18/36 m by action. The movement computed from Agility and size is ground movement. Fellowship is unlisted in the source. Scarabs lack Regeneration.</p><p><strong>Strange Physiology:</strong> Adjudicate each hit as a Body hit. An individual Scarab is destroyed when damage taken reaches its maximum Wounds.</p><p><strong>Overwhelming:</strong> At Magnitude 20 or higher, add 1d10 to melee damage in addition to ordinary Horde damage dice. Use Ravenous for incoming melee hits.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 134 (PDF p. 135).</p>",
+    "book": "The Outer Reach",
+    "page": "134",
     "gearArmor": 0,
     "classification": "xenos"
   },

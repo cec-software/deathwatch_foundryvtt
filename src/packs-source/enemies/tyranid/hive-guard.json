@@ -34,6 +34,8 @@
     ],
     "conditions": {},
     "description": "<p>This sentry defends capillary towers and spore chimneys with guided cannon fire. A Hardened Carapace gives AP 6 at every location. The printed ground movement is 6/12/18/36.</p><p>The actor’s Impaler Cannon applies Mighty Shot once and resolves at the printed 2d10+5 R. The standalone cannon lists its printed damage.</p><p><strong>Elite.</strong> Source The Jericho Reach, pp. 179–180.</p>",
+    "book": "The Jericho Reach",
+    "page": "180",
     "classification": "xenos"
   },
   "items": [

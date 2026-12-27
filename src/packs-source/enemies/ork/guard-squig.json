@@ -25,6 +25,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Ork Kaptins have been breeding a form of Squig known as a Guard Squig, or Squig Hound to some. This creature has all the ferocity of an Attack Squig, but is bred to be utterly loyal to its master and to stay by his side and protect him at all costs. Squig Hounds can be almost affectionate with their keeper and tend to lie at his feet like a contented dog unless danger arises.</p><p><strong>Source:</strong> Rogue Trader: The Koronus Bestiary, p. 82</p>",
+    "book": "Rogue Trader: The Koronus Bestiary",
+    "page": "82",
     "classification": "xenos",
     "movementAdjustments": { "half": 0, "full": 0, "charge": 0, "run": 6 }
   },
@@ -156,9 +158,9 @@
     "displayName": 30,
     "actorLink": false,
     "disposition": -1,
+    "width": 0.5,
+    "height": 0.5,
     "bar1": { "attribute": "wounds" },
-    "width": 1,
-    "height": 1,
     "texture": {
       "src": "systems/deathwatch/icons/enemies/ork/guard-squig.webp"
     }

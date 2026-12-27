@@ -26,6 +26,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>The Tau make use of a staggering range of artificial intelligences, a fact that damns the entire race in the eyes of the Adeptus Mechanicus and much of the Imperial hierarchy. Such machine intelligences that have been imbued into a mobile device are referred to as Drones, and these can take many different forms. Some Drones are able to interact with their Masters, obeying simple instructions and even anticipating what duties are required of them. The Tau appear to value these Drone intelligences, and while they are not regarded as having an equal status to a Tau, they are treated with a degree of respect, perhaps akin to a favoured animal companion.</p><p>Gun Drones are disk-shaped machines that move around by way of a small anti-gravitic generator and are fitted with a pair of pulse carbines. While some Gun Drones serve individual Masters, they are most deadly when operating in a larger, independent squadron. When operating in such a capacity, the Gun Drones are able to network their processing, targeting and sensor systems together, making the whole far more deadly than the sum of the parts.</p><p><strong>Skills:</strong> Acrobatics (Ag), Awareness (Per), Dodge (Ag).</p><p><strong>Gear:</strong> Built-in micro-bead (for receiving instructions only).</p><p><strong>Networked Machine Intelligence:</strong> For every Gun Drone in the squadron, the BS, Int and Per statistics are increased by +2. This is recalculated immediately should any be destroyed.</p><p><strong>Traits:</strong> Flyer (12), Machine (5)</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 367</p>",
+    "book": "Deathwatch Core Rulebook",
+    "page": "367",
     "classification": "xenos"
   },
   "items": [

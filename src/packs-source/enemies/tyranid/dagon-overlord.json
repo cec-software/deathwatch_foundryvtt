@@ -26,6 +26,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>A recurring Hive Tyrant of Hive Fleet Dagon leads the assault and feeds selectively on worthy foes. Its armour is a Bonded Exoskeleton (AP 10 all). Gear is listed as none.</p><p>The Dagon Overlord uses the standard Tyranid Focus Power procedure from <em>Mark of the Xenos</em>, pp. 29–30. Apply 1d10 Energy damage to the Overlord, ignoring Armour and Toughness Bonus, if it would suffer Psychic Phenomena or Perils of the Warp. The power fails on that backlash. After a successful Psychic Scream, use the power’s description to resolve each eligible target manually. Measure 20 m from the Overlord and apply the Head hit and Shocking test separately to each target.</p><p>Optional biomorphs include Acid Blood, Adrenal Glands (Furious Assault), Toxin Sacs (Toxic 1d10 on melee and ranged attacks, in addition to Miasma of the Depths), and Regeneration (5). With Acid Blood, when a melee attack wounds the Overlord, every non-Tyranid engaged in melee with it tests Agility (+0) or takes 2d10 damage with Pen 5.</p><p><strong>Master.</strong> Source Mark of the Xenos, pp. 33–34.</p>",
+    "book": "Mark of the Xenos",
+    "page": "34",
     "classification": "xenos"
   },
   "items": [

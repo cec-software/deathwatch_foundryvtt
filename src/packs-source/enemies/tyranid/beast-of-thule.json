@@ -34,6 +34,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>This Lictor stalks Mortis Thule. Its printed movement is 12/24/36/72 despite its size and lack of Unnatural Speed. It carries two pairs of natural weapons.</p><p>Source Ark of Lost Souls, pp. 139-140 (PDF pp. 140-141).</p><p>Flesh Hooks start a grapple within 10 m. Each opposed Strength win pulls the victim 1 m plus 1 m per degree of success. Chameleonic Scales allow a Half Action Concealment Test in plain sight without cover. Visual detection takes -30, including infrared and ultraviolet. Memory Devourer reveals vivid recent memories from a consumed brain. Test Intelligence (+20) to retrieve obscure details.</p><p>Regeneration (6) restores six lost Wounds on a successful Toughness Test at the start of the Beast's turn.</p>",
+    "book": "Ark of Lost Souls",
+    "page": "139",
     "useBaseAgilityBonusForMovement": false,
     "classification": "xenos"
   },

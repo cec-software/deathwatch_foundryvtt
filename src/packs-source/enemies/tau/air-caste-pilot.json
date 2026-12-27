@@ -31,6 +31,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Movement 3/6/9/18. Use this profile for a Tau pilot or co-pilot on foot after ejection. The crew carry personal communicators and pulse pistols.</p><p><strong>Specialist tests:</strong> Common Lore (Tau Empire) 30.</p><p><strong>Source:</strong> Rites of Battle, p. 197</p>",
+    "book": "Rites of Battle",
+    "page": "197",
     "classification": "xenos"
   },
   "items": [

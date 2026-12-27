@@ -34,6 +34,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Resolve the Abyssal Staff through its equipment procedure. It inflicts characteristic damage and Insanity Points.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, pp. 122-123 (PDF pp. 123-124).</p>",
+    "book": "The Outer Reach",
+    "page": "122",
     "classification": "xenos"
   },
   "items": [

@@ -26,6 +26,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>The Marker Drone designates targets for the cadre. Use the Shield, Vox, Scanner or Medical Drone profiles for other loadouts.</p><p><strong>Slaved Devotion.</strong> Remain within 2 metres of the owner. If the owner dies, another Tau with a Drone Controller may take over with a Very Hard (–30) Tech-Use test.</p><p><strong>Source:</strong> Mark of the Xenos, p. 12</p>",
+    "book": "Mark of the Xenos",
+    "page": "12",
     "classification": "xenos"
   },
   "items": [

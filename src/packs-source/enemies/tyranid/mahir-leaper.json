@@ -29,6 +29,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>This armoured leaper hunts in swarms. Overwhelming applies when fielded as a Horde.</p><p>Source Rising Tempest, p. 126 (PDF p. 127).</p>",
+    "book": "Rising Tempest",
+    "page": "126",
     "classification": "xenos"
   },
   "items": [

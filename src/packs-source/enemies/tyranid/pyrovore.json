@@ -21,6 +21,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>This armoured digestive organism breaks down biomass and minerals for the hive fleet. Its Hardened Carapace gives AP 6 at every location.</p><p><strong>Elite.</strong> Source The Jericho Reach, pp. 186–187.</p>",
+    "book": "The Jericho Reach",
+    "page": "187",
     "classification": "xenos"
   },
   "items": [

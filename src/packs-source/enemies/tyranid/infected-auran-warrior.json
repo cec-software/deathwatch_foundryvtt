@@ -33,6 +33,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>This warrior serves the Auran brood under the influence of its Kiss. The characteristics follow the infected profile on p. 50. Wounds, skills, talents and equipment are provisional and use the standard warrior on p. 47. The bow comes with twelve arrows. The warrior wears Saurian Scale Armour and carries tribal trophies. A Bone Sword can replace the Talon Blade and a Gyrblade can replace the Bow.</p><p>Source The Emperor Protects, p. 47 (Auran Warrior). The infected profile is listed on p. 50.</p>",
+    "book": "The Emperor Protects",
+    "page": "50",
     "classification": "human"
   },
   "items": [

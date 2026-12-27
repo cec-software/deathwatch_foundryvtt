@@ -26,6 +26,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Protection 45, overload 01–10. The field covers the drone and anyone within 2 metres against attacks from outside that area.</p><p><strong>Slaved Devotion.</strong> Stay within 2 metres of the owner. After the owner dies, another Tau with a drone controller can take command with a –30 Tech-Use test.</p><p><strong>Source:</strong> Mark of the Xenos, p. 12</p>",
+    "book": "Mark of the Xenos",
+    "page": "12",
     "classification": "xenos"
   },
   "items": [

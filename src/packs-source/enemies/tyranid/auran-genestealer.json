@@ -30,6 +30,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Aurum's strain hunts from concealment. The Armour line specifies AP 6 throughout, while the Natural Armour trait lists 4. This profile uses the Armour line. A damaging Kiss requires a Toughness Test (+0) to avoid implantation. A fully equipped medical facility can remove the infection with a week of care and a Very Hard Medicae Test. Space Marines are immune.</p><p>Source The Emperor Protects, p. 47.</p>",
+    "book": "The Emperor Protects",
+    "page": "47",
     "useBaseAgilityBonusForMovement": true,
     "classification": "xenos"
   },

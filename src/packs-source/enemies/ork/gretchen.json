@@ -28,6 +28,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Amongst the most numerous of all the greenskins are the sub-race called Gretchin or Grots. Weak-willed, weak-limbed, wretched little creatures, Gretchin serve little purpose amongst other Orks than to be bullied, cajoled, and exploited. They serve their Ork masters with as good grace as they can muster, scuttling about and doing what they are told out of fear and awe.</p><p>Gretchin are much smaller than their orkish cousins, standing a little under half their height. In many ways, they are similar to Orks in physiology, if not physique. Their heads are bald and bulging, adorned with wide ears and jaws filled with sharp, pointy teeth rather than huge tusks.</p><p>Gretchin have a keen sense of self-preservation. This can take many forms, from hiding and running, to running and hiding. They have a low cunning and are sneaky to the extreme, often reasoning that if they are going to have to stab an enemy, it might as well be in the back.</p><p>Any encounter with Orks is likely to include Gretchin too, as these put-upon slaves and servants accompany their masters to war. Gretchin do the carrying, fetching, and guarding whilst their masters get on with the real business of war.</p><p><strong>Source:</strong> Dark Heresy: Creatures Anathema, p. 100</p>",
+    "book": "Dark Heresy: Creatures Anathema",
+    "page": "100",
     "classification": "xenos",
     "movementAdjustments": { "half": 2, "full": 4, "charge": 6, "run": 12 }
   },

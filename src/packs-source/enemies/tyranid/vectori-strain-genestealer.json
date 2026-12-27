@@ -32,6 +32,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Brood Telepathy: Members of this strain exchange information through barriers within 1 km. When the Genestealer implants a host, test Toughness (+0) immediately. Failure infects the host and binds it to the brood. Deathwatch Marines resist automatically. Optional adrenal glands grant Furious Assault and toxin sacs grant Toxic (1d10).</p><p>Source Ark of Lost Souls, pp. 131-132 (PDF pp. 132-133).</p>",
+    "book": "Ark of Lost Souls",
+    "page": "131",
     "useBaseAgilityBonusForMovement": true,
     "classification": "xenos"
   },

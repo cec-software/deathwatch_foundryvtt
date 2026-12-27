@@ -26,6 +26,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>A roaring mob of Ork Boyz, charging forward in a green tide of violence. Each Boy is a hulking brute armed with crude but deadly weapons, and together they form an overwhelming mass of muscle, tusks, and fury.</p><p><strong>Starting Magnitude:</strong> 30 (adjust for the encounter)</p><p><strong>Armour:</strong> Flak armour (Body 2)</p><p><strong>Gear:</strong> Shiny bitz, really small Squigs</p><p><strong>Source:</strong> Mark of the Xenos, p. 57</p>",
+    "book": "Mark of the Xenos",
+    "page": "57",
     "gearArmor": 2,
     "classification": "xenos"
   },
@@ -437,9 +439,9 @@
     "displayName": 30,
     "actorLink": false,
     "disposition": -1,
-    "bar1": { "attribute": "wounds" },
     "width": 1,
     "height": 1,
+    "bar1": { "attribute": "wounds" },
     "texture": {
       "src": "systems/deathwatch/icons/enemies/ork/ork-boy_horde.webp"
     }

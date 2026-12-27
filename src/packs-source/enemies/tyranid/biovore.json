@@ -24,6 +24,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>This living artillery organism saturates the field with drifting mines. Its Hardened Carapace gives AP 6 at every location.</p><p>The fragmentation launcher is equipped by default. For a bio-acid or poison load, unequip Spore Mine Launcher and equip the corresponding alternate. Use only the selected launcher’s Blast radius, damage, penetration and qualities.</p><p><strong>Elite.</strong> Source The Jericho Reach, pp. 184–186.</p>",
+    "book": "The Jericho Reach",
+    "page": "186",
     "classification": "xenos"
   },
   "items": [

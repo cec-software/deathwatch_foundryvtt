@@ -25,6 +25,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Ork Runtherds specialise in corralling and training Grots, primarily to drive them forward into enemy fire. Needless to say, many Gretchin would rather avoid this, so the Runtherd applies encouragement involving weapons fire and application of their Grot Prods or grabba-sticks. Some Runtherds, realising that the Grots are more willing should they actually have a chance of surviving, outfit their herdz with ramshackle, blunderbuss-style weapons. In reality, this rarely helps them, but for a Grot in combat it is better than nothing. Despite what would appear as an odious chore at best, Runtherds are proud of their occupation and know they contribute greatly to the wellbeing of their tribe or ship. Maintaining a well-trained population of Gretchin is a respectable position for an Ork, and Runtherds do their best to keep the little Grots properly in line.</p><p><strong>Armour:</strong> Flak armour (Body 2)</p><p><strong>Source:</strong> Rogue Trader: The Koronus Bestiary, p. 81</p>",
+    "book": "Rogue Trader: The Koronus Bestiary",
+    "page": "81",
     "classification": "xenos",
     "movementAdjustments": { "half": -1, "full": -2, "charge": 0, "run": -6 }
   },
@@ -365,9 +367,9 @@
     "displayName": 30,
     "actorLink": false,
     "disposition": -1,
-    "bar1": { "attribute": "wounds" },
     "width": 1,
     "height": 1,
+    "bar1": { "attribute": "wounds" },
     "texture": { "src": "systems/deathwatch/icons/enemies/ork/runtherd.webp" }
   }
 }

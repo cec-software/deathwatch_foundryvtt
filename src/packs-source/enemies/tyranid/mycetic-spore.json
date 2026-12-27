@@ -57,6 +57,8 @@
     ],
     "conditions": {},
     "description": "<p>A living assault transport delivers Tyranid broods from orbit. Its Hardened Carapace gives AP 6 at every location. Equipment is listed as none.</p><p><strong>Falling.</strong> Use Plummeting Spore and Brutal Impact. The sheet’s Pilot – Flyer +20 entry represents the printed Pilot (Mycetic Spore) +20 for this organism only.</p><p><strong>Grounded.</strong> It stays where it landed. Use Limited Sentience and Transport Spore to resolve its attacks and disembarkation.</p><p><strong>Elite.</strong> Source The Jericho Reach, pp. 192–193.</p>",
+    "book": "The Jericho Reach",
+    "page": "192",
     "classification": "xenos"
   },
   "items": [

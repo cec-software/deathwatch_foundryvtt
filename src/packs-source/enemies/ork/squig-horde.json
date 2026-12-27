@@ -25,6 +25,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>A seething mass of snapping, biting Squigs, propelled forward by powerful legs and insatiable hunger. Each one is mostly mouth and mostly teeth, and together they form a terrifying wave of fungal fury.</p><p><strong>Starting Magnitude:</strong> 30 (adjust for the encounter)</p><p><strong>Source:</strong> Dark Heresy: Creatures Anathema, p. 101</p>",
+    "book": "Dark Heresy: Creatures Anathema",
+    "page": "101",
     "gearArmor": 0,
     "classification": "xenos",
     "movementAdjustments": { "half": 0, "full": 0, "charge": 0, "run": 6 }
@@ -141,9 +143,9 @@
     "displayName": 30,
     "actorLink": false,
     "disposition": -1,
-    "bar1": { "attribute": "wounds" },
     "width": 1,
     "height": 1,
+    "bar1": { "attribute": "wounds" },
     "texture": {
       "src": "systems/deathwatch/icons/enemies/ork/squig_horde.webp"
     }

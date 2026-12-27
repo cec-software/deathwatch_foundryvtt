@@ -34,6 +34,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>The Voltaic Staff is equipped in both modes. The Ether Crystal and Lightning Field are optional.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 124 (PDF p. 125).</p>",
+    "book": "The Outer Reach",
+    "page": "124",
     "classification": "xenos"
   },
   "items": [

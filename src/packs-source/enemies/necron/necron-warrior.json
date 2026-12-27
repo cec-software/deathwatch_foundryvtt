@@ -25,6 +25,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>A Suhbekhar infantry automaton. It brings disciplined gauss fire to bear and follows its last order if its commander falls.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 128 (PDF p. 129).</p>",
+    "book": "The Outer Reach",
+    "page": "128",
     "classification": "xenos"
   },
   "items": [

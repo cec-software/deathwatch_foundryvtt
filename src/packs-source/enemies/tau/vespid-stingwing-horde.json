@@ -28,6 +28,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Troops. Movement 4/8/12/28. Flyer (10). Chitin provides 3 AP everywhere. Unnatural Senses cover visible, infrared and ultraviolet light. The claws use Rending because the profile omits the damage type. Each Stingwing has 15 Wounds. Designate one Strain Leader with the Communion Helm. While conscious the leader maintains coordination. After the leader dies, test Willpower every turn starting at Trivial (+60) and worsening by 10 each turn to –60. Success allows normal actions. On failure the GM chooses erratic behaviour such as flight or attacking allies. See p. 27.</p><p><strong>Specialist tests:</strong> Speak Language (Vespid) 25.</p><p>Only a Vespid can fire the neutron blaster (p. 5).</p><p><strong>Source:</strong> Mark of the Xenos, p. 26</p>",
+    "book": "Mark of the Xenos",
+    "page": "26",
     "magnitude": { "base": 30, "max": 30, "value": 30 },
     "gearArmor": 0,
     "classification": "xenos",

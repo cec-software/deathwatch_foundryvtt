@@ -33,6 +33,8 @@
     ],
     "conditions": {},
     "description": "<p>Ground movement 1/1/2/4. Use Flyer (20) in the air. The Harridan carries a brood beneath its wings.</p><p><strong>Master.</strong> Source The Jericho Reach, pp. 177–178.</p>",
+    "book": "The Jericho Reach",
+    "page": "177",
     "classification": "xenos",
     "movementAdjustments": { "charge": -1, "run": -2, "full": -1 }
   },

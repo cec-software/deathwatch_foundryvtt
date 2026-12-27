@@ -27,6 +27,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Blue Horrors are the result of a Pink Horror being slain in combat. When a Pink Horror is cleaved with a well-placed blow, it reveals a truly unique and bizarre defence—the Daemon simply splits into two halves, which reshape themselves into smaller, blue-hued copies of the original.</p><p>These two new Daemons change personalities as well as colours, becoming petty and morose, constantly whining and squabbling amongst each other about whose fault it was that they ended up Blue Horrors instead of Pink. However, they are just as dangerous as in their original form, continuing to hurl arcane missiles at their foes with the same deadly accuracy.</p><p><strong>Daemonic Presence:</strong> All enemies within 10 metres of a Blue Horror suffer a –10 penalty to Willpower Tests.</p><p><strong>Blessing of Tzeentch:</strong> Pink and Blue Horrors are blessed by their patron. This has the same effect as a Force Field with a Strength of 20 that does not overload.</p><p><strong>Skills:</strong> Awareness (Per), Dodge (Ag), Psyniscience (Per), Speak Language (Any one).</p><p><strong>Talents:</strong> None.</p><p><strong>Traits:</strong> Daemonic (3), Fear (2), From Beyond, Improved Natural Weapons, Multiple Arms, Strange Physiology, Warp Instability.</p><p><strong>Source:</strong> Black Crusade, p. 354</p>",
+    "book": "Black Crusade",
+    "page": "355",
     "classification": "chaos"
   },
   "items": [

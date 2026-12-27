@@ -61,6 +61,8 @@ export default class DeathwatchEnemy extends DeathwatchActorBase {
     });
     schema.conditions = new fields.ObjectField({ initial: {} });
     schema.description = new fields.HTMLField({ initial: "" });
+    schema.book = new fields.StringField({ initial: "", blank: true });
+    schema.page = new fields.StringField({ initial: "", blank: true });
     schema.gender = new fields.StringField({ initial: "", blank: true });
     schema.age = new fields.StringField({ initial: "", blank: true });
     schema.complexion = new fields.StringField({ initial: "", blank: true });

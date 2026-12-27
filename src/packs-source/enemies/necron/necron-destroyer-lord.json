@@ -44,6 +44,8 @@
     ],
     "conditions": {},
     "description": "<p>The Staff of Light starts equipped in both modes. Equip the selected alternate in place of the staff. The Resurrection Orb is optional.</p><p><strong>Hover movement:</strong> 6/12/18/36 m.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 136 (PDF p. 137).</p>",
+    "book": "The Outer Reach",
+    "page": "136",
     "classification": "xenos"
   },
   "items": [

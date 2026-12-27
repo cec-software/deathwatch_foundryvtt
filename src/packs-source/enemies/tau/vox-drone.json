@@ -26,6 +26,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Relays long-range transmissions for its controller.</p><p><strong>Slaved Devotion.</strong> Stay within 2 metres of the owner. After the owner dies, another Tau with a drone controller can take command with a –30 Tech-Use test.</p><p><strong>Source:</strong> Mark of the Xenos, p. 12</p>",
+    "book": "Mark of the Xenos",
+    "page": "12",
     "classification": "xenos"
   },
   "items": [

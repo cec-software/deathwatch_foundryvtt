@@ -27,6 +27,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>To say that Ork physiology is resilient would be something of an understatement; missing limbs, gaping holes, and even smashed heads can all be repaired by the insane science of the Mad Dok. These masters of the saw and stitch have perfected the art of putting an Ork back together again after it returns from the battlefield.</p><p>A Mad Dok is one of the Odd Boyz—Orks who embrace one of the paths of their society focused on something other than warfare (though even then, almost all Odd Boyz inventions and achievements are used solely for war). From the earliest days of sentience, the Dok spends its time experimenting on other greenskins. He usually begins his tinkering on Snotlings, as they are the easiest to capture, but he then quickly moves on to Grots and other Orks. As the Dok gains more and more notoriety, he soon finds himself with willing volunteers instead of having to seek out and capture subjects. When these \"'eksperimentz\" are complete, an Ork considers itself to be vastly improved over its regular brethren. Many of Orks sport shiny metal skulls, cyborg bodies, integrated weapon arms, and other upgrades thanks to the Dok's tinkering; those who did not fair so well on the operating table are often left mindless and drooling hulks.</p><p>Most Kaptins tend to keep a personal Dok in their Nobz retinue to tend to their battle wounds. While patching up the Kaptin, this personal \"physician\" is often overcome with an inexplicable need to enhance his leader in addition to ministering to his wounds. Most Kaptins view their new additions with a sense of pride; if, that is, they survive to become conscious of these modifications.</p><p><strong>Armour:</strong> Flak armour (Body 2)</p><p><strong>Gear:</strong> 2 Ammo clips, 2d10 Ork teeth (\"teef\"), Grot Orderly (adds +5 to any Medicae Skill Tests)</p><p><strong>Source:</strong> Rogue Trader: The Koronus Bestiary, p. 75</p>",
+    "book": "Rogue Trader: The Koronus Bestiary",
+    "page": "75",
     "classification": "xenos",
     "movementAdjustments": { "half": -1, "full": -2, "charge": -3, "run": -6 }
   },
@@ -488,9 +490,9 @@
     "displayName": 30,
     "actorLink": false,
     "disposition": -1,
-    "bar1": { "attribute": "wounds" },
     "width": 1,
     "height": 1,
+    "bar1": { "attribute": "wounds" },
     "texture": { "src": "systems/deathwatch/icons/enemies/ork/mad-dok.webp" }
   }
 }

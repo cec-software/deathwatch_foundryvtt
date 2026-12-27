@@ -25,6 +25,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Warriors advance in formation and fire in coordinated volleys.</p><p><strong>Fire Drill:</strong> Resolve one extra ranged attack beyond the Horde's usual allowance. The Horde has Fear (2).</p><p><strong>Regeneration:</strong> At the start of the Horde's own turn while above zero Magnitude, make a Challenging (+0) Toughness Test. Success restores its Regeneration rating (5) plus one per full 10 current Magnitude, up to starting Magnitude. At zero Magnitude use Reanimation Protocols instead. See <em>The Outer Reach</em>, p. 118 (PDF p. 119).</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 128 (PDF p. 129).</p>",
+    "book": "The Outer Reach",
+    "page": "128",
     "gearArmor": 0,
     "classification": "xenos"
   },

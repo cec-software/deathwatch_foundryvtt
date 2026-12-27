@@ -30,6 +30,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>A damaging Kiss forces a Toughness Test (+0) against infection. Space Marines are immune. This psychic patriarch leads the infected of Aurum. Its claws deal 1d10+16 including Strength and Crushing Blow.</p><p>Source The Emperor Protects, p. 46.</p>",
+    "book": "The Emperor Protects",
+    "page": "46",
     "useBaseAgilityBonusForMovement": true,
     "classification": "xenos"
   },

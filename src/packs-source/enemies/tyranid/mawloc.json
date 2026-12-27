@@ -33,6 +33,8 @@
     ],
     "conditions": {},
     "description": "<p>The Mawloc follows vibrations underground, attacks from beneath its quarry, and retreats through its tunnels. Its Thickened Scales give AP 10 at every location. It has no listed Ballistic Skill.</p><p>The GM may grant Toxin Sacs (Toxic 1d10 on all attacks) or Regeneration (5). Adrenal Glands are also listed and grant Furious Assault, which this profile already has.</p><p><strong>Master.</strong> Source The Jericho Reach, pp. 187–189.</p>",
+    "book": "The Jericho Reach",
+    "page": "188",
     "movementAdjustments": { "charge": 4, "run": 8 },
     "classification": "xenos"
   },

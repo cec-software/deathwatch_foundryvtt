@@ -28,6 +28,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>A shrieking cloud of winged Gargoyles, swooping and diving to pepper their foes with fleshborer fire before darting away. In great numbers they blot out the sky and sow confusion across the battlefield.</p><p><strong>Magnitude:</strong> 30</p><p><strong>Blinding Venom:</strong> Attacks in melee from a Gargoyle have a chance of blinding its foes. If a blow from a Gargoyle with its Teeth and Claws strikes an opponent's head, they must make an Easy (+20) Toughness Test or become Blinded for 1d5 turns. Enclosed helmets (such as those on a suit of power armour) negate this ability.</p><p><strong>Traits:</strong> Dark Sight, Flyer (20), Natural Armour (3), Natural Weapons (Teeth and Claws), Instinctive Behaviour (Lurk), Tyranid</p><p><strong>Fleshborer Profile:</strong> This profile uses 1d10+5 R for the Fleshborer. The generic Living Errata weapon table (PDF p. 12) gives 1d10+9 R.</p><p><strong>Optional Biomorphs:</strong> Adrenal Glands grant Furious Assault. Toxin Sacs grant Toxic (1d10) on melee and ranged attacks.</p><p><strong>Enclosed Spaces:</strong> If the flock is trapped where it cannot spread its wings or use Flyer, give it Frenzy and Furious Assault until it escapes.</p><p><strong>Source:</strong> Mark of the Xenos, p. 36</p>",
+    "book": "Mark of the Xenos",
+    "page": "36",
     "gearArmor": 0,
     "classification": "xenos"
   },

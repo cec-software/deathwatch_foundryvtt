@@ -35,6 +35,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>The Aeonstave is equipped. The Chronometron and Timesplinter Cloak are selectable loadout items.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 124 (PDF p. 125).</p>",
+    "book": "The Outer Reach",
+    "page": "123",
     "classification": "xenos"
   },
   "items": [

@@ -27,6 +27,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Ork culture is a seething morass of violence where the strong constantly assert their position over upstart, ambitious young orks. Only the largest, toughest, and most aggressive Orks rise to leadership amongst the greenskins. This makeshift 'nobility' results in a class of ork known as 'Nobz' in their guttural language. Nobz lead by example, fighting where the fighting is thickest and 'encouraging' any recalcitrant Orks or Grots with cuffs and blows to get them into the battle.</p><p>In many warbands, Nobz gain a favoured status for collecting loot or special wargear from the Meks, such as mega-armour. Such mega-armoured Nobz (known as Meganobz) often form an elite bodyguard for an Ork Warboss and accompany him into the heart of any fight with savage enthusiasm.</p><p><strong>Gear:</strong> 5d10 Ork Teeth ('teef'), lots of shiny bitz, small pet hair Squig.</p><p><strong>Traits:</strong> Auto-stabilised, Brutal Charge, Fear (1), Make It Work, Might Makes Right, Mob Rule, Size (Hulking), Sturdy, Unnatural Strength (x2), Unnatural Toughness (x2)</p><p><strong>Source:</strong> Mark of the Xenos, p. 57</p>",
+    "book": "Mark of the Xenos",
+    "page": "57",
     "classification": "xenos",
     "movementAdjustments": { "half": -1, "full": -2, "charge": -3, "run": -6 }
   },
@@ -582,9 +584,9 @@
     "displayName": 30,
     "actorLink": false,
     "disposition": -1,
-    "bar1": { "attribute": "wounds" },
     "width": 1,
     "height": 1,
+    "bar1": { "attribute": "wounds" },
     "texture": { "src": "systems/deathwatch/icons/enemies/ork/meganob.webp" }
   }
 }

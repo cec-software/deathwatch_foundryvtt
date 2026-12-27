@@ -50,6 +50,8 @@
     ],
     "conditions": {},
     "description": "<p>Set base Wounds before resolving damage. The starting 1 Wound is a placeholder for a single destructible section. The book assigns no fixed Wounds or Armour to the entire nest.</p><p>Use Concealed Entrance when the Kill-team crosses the surface. Resolve Spawn Ripper each turn until the trapped Marines escape.</p><p>Source The Jericho Reach, pp. 196–197 and 219.</p>",
+    "book": "The Jericho Reach",
+    "page": "196",
     "classification": "xenos"
   },
   "items": [

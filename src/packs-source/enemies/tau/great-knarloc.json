@@ -22,6 +22,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>Elite. Movement 6/12/18/36. Assign one to five Kroot handlers. Without a howdah the beast attacks with its beak. At least half carry goads and the rest carry rifles. A howdah can mount one of the two listed guns. Use a handler's BS.</p><p><strong>Irascible.</strong> After taking damage, test Willpower at +0 for Stampede. Failure by one or more degrees sends the beast at the closest creature, including allies. On a lesser failure it charges straight ahead. A handler riding it or within 2 metres can trigger this test with a goad.</p><p><strong>Source:</strong> Mark of the Xenos, p. 22</p>",
+    "book": "Mark of the Xenos",
+    "page": "22",
     "classification": "xenos",
     "movementAdjustments": { "half": 1, "full": 2, "charge": 3, "run": 6 }
   },

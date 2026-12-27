@@ -26,6 +26,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>The majority of Orks encountered throughout the galaxy are Ork Boyz, the common, foot-slogging warriors that make up the bulk of the greenskin horde. They are neither rulers nor leaders, for that role belongs to the Nobz, but nor are they servants or slaves, for the Gretchin fulfil that role. They exist for one purpose, and one purpose alone—to wage war. Orks care not where war is waged or against whom, and in the absence of a worthy foe, they happily fight amongst themselves.</p><p>Ork Boyz are tough, hulking brutes with thick, gnarly green hides. Fully erect they stand somewhere between six and seven feet tall, but most stand hunched over. Their bestial, almost porcine faces have beady little red eyes and a jutting jaw brimming with long tusks. Their skulls are thick, their arms long and ape-like, and their torsos extremely well muscled. They typically wear battered and worn clothing and armour, cobbled together from whatever scraps they can find, take, or steal, and wield crude weaponry ranging from loud slug-firing pistols to even louder rifles.</p><p><strong>Armour:</strong> Flak armour (Body 2)</p><p><strong>Gear:</strong> Shiny bitz, really small Squig</p><p><strong>Source:</strong> Mark of the Xenos, p. 57</p>",
+    "book": "Mark of the Xenos",
+    "page": "57",
     "classification": "xenos"
   },
   "items": [
@@ -444,9 +446,9 @@
     "displayName": 30,
     "actorLink": false,
     "disposition": -1,
-    "bar1": { "attribute": "wounds" },
     "width": 1,
     "height": 1,
+    "bar1": { "attribute": "wounds" },
     "texture": { "src": "systems/deathwatch/icons/enemies/ork/ork-boy.webp" }
   }
 }

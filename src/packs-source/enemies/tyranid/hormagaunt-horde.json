@@ -28,6 +28,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>A seething mass of Hormagaunts, bounding forward on powerful legs to overwhelm the enemy through sheer numbers. Each creature is a fast-moving assault organism armed with razor-sharp scything talons.</p><p><strong>Magnitude:</strong> 30</p><p><strong>Traits:</strong> Tyranid, Natural Armour (3), Improved Natural Weapons (Scything Talons), Instinctive Behaviour (Feed), Unnatural Speed</p><p><strong>Optional Biomorph:</strong> The GM may give the Hormagaunt Toxic (1d10) on its natural attacks.</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 371</p>",
+    "book": "Deathwatch Core Rulebook",
+    "page": "371",
     "gearArmor": 0,
     "classification": "xenos"
   },

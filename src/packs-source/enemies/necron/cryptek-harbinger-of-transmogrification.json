@@ -34,6 +34,8 @@
     "modifiers": [],
     "conditions": {},
     "description": "<p>The Harp of Dissonance is equipped. The Tremorstave melee base is normalized from Ozkan's printed profile on page 116. If you switch to the Tremorstave, equip its melee profile and use the separate ranged procedure.</p><p><strong>Source:</strong> <em>The Outer Reach</em>, p. 125 (PDF p. 126).</p>",
+    "book": "The Outer Reach",
+    "page": "125",
     "classification": "xenos"
   },
   "items": [
