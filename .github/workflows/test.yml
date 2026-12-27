@@ -7,6 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pull-requests: write
     
     steps:
     - uses: actions/checkout@v7
@@ -24,42 +25,19 @@ jobs:
       run: npm run build:validate
 
     - name: Run tests with coverage
-      id: jest
+      env:
+        JEST_JUNIT_OUTPUT_DIR: coverage
+      shell: bash
       run: |
-        npm run test:coverage -- --ci --reporters=default --reporters=github-actions \
-          --coverageReporters=json-summary --coverageReporters=text-summary \
-          --json --outputFile=coverage/jest-results.json
+        npm run test:coverage -- --ci --reporters=default --reporters=github-actions --reporters=jest-junit \
+          --coverageReporters=json-summary --coverageReporters=text | tee coverage.txt
 
-    - name: Publish test and coverage summary
-      if: ${{ !cancelled() && steps.jest.outcome != 'skipped' }}
-      run: |
-        node --input-type=module >> "$GITHUB_STEP_SUMMARY" <<'NODE'
-        import { existsSync, readFileSync } from 'node:fs';
-
-        console.log('## Jest results\n');
-        if (existsSync('coverage/jest-results.json')) {
-          const results = JSON.parse(readFileSync('coverage/jest-results.json', 'utf8'));
-          console.log('| Type | Passed | Failed | Skipped | Todo | Total |');
-          console.log('| --- | ---: | ---: | ---: | ---: | ---: |');
-          for (const [label, type] of [['Suites', 'TestSuites'], ['Tests', 'Tests']]) {
-            const todo = type === 'Tests' ? results.numTodoTests : '?';
-            console.log(`| ${type === 'Tests' ? 'Tests' : 'Suites'} | ${results['numPassed' + type]} | ${results['numFailed' + type]} | ${results['numPending' + type]} | ${todo} | ${results['numTotal' + type]} |`);
-          }
-        } else {
-          console.log('Jest produced no results. See the test log.');
-        }
-
-        const path = 'coverage/coverage-summary.json';
-        console.log('\n## Coverage\n');
-        if (existsSync(path)) {
-          const { total } = JSON.parse(readFileSync(path, 'utf8'));
-          console.log('| Metric | Covered | Total | Coverage |');
-          console.log('| --- | ---: | ---: | ---: |');
-          for (const metric of ['lines', 'statements', 'functions', 'branches']) {
-            const { covered, total: count, pct } = total[metric];
-            console.log(`| ${metric} | ${covered} | ${count} | ${pct}% |`);
-          }
-        } else {
-          console.log('Coverage unavailable. See the test log.');
-        }
-        NODE
+    - name: Jest Test Report
+      if: ${{ !cancelled() && hashFiles('coverage/coverage-summary.json') != '' }}
+      uses: greguintow/jest-coverage-comment@0e307ba978ef70d19e51b4e86554f3c7990f022c # 0.1.17
+      with:
+        hide-comment: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork || github.actor == 'dependabot[bot]' }}
+        coverage-summary-path: ./coverage/coverage-summary.json
+        junitxml-path: ./coverage/junit.xml
+        coverage-path: ./coverage.txt
+        report-only-changed-files: true
