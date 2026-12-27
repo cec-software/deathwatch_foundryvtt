@@ -1,0 +1,17 @@
+{
+  "_id": "orknew0000000044",
+  "name": "Rokkit Pack",
+  "type": "gear",
+  "img": "systems/deathwatch/icons/generic/gear.webp",
+  "system": {
+    "book": "Only War Core Rulebook",
+    "page": "365",
+    "equipped": false,
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "shortDescription": "Tool",
+    "description": "<p>Double base movement for one movement action, crossing obstacles in any direction. Land before the turn ends. Test Operate (Surface [Rokkit Pack]) at +0 on each use. On failure, suffer 1d10 Impact per two degrees of failure. Apply Toughness only.</p>",
+    "modifiers": []
+  }
+}

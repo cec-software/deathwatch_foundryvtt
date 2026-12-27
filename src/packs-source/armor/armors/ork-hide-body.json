@@ -1,0 +1,20 @@
+{
+  "_id": "orknew0000000043",
+  "name": "Hide Armour (Body)",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/generic/gear.webp",
+  "system": {
+    "book": "Rogue Trader: Stars of Inequity",
+    "page": "77",
+    "head": 0,
+    "body": 2,
+    "left_arm": 0,
+    "right_arm": 0,
+    "left_leg": 0,
+    "right_leg": 0,
+    "req": 0,
+    "renown": "",
+    "attachedHistories": [],
+    "description": "<p>Layers of cured animal hide protect the torso for 2 AP.</p>"
+  }
+}

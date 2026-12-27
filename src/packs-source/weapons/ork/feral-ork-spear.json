@@ -1,0 +1,25 @@
+{
+  "_id": "orknew0000000041",
+  "name": "Feral Ork Spear",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/gear.webp",
+  "system": {
+    "book": "Rogue Trader: Stars of Inequity",
+    "page": "77",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [{ "id": "primitive" }],
+    "attachedUpgrades": [],
+    "description": "<p>A long wooden shaft tipped with a chipped stone blade.</p>",
+    "modifiers": []
+  }
+}

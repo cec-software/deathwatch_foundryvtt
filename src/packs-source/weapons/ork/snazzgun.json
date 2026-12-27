@@ -1,0 +1,29 @@
+{
+  "_id": "orknew0000000036",
+  "name": "Snazzgun",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/ork-shoota.webp",
+  "system": {
+    "book": "Rogue Trader: The Koronus Bestiary",
+    "page": "72",
+    "class": "Basic",
+    "dmg": "2d10",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "100",
+    "rof": "S/2/-",
+    "clip": "",
+    "reload": "",
+    "wt": 0,
+    "req": 0,
+    "renown": "",
+    "attachedQualities": [
+      { "id": "inaccurate" },
+      { "id": "overheats" },
+      { "id": "unreliable" }
+    ],
+    "attachedUpgrades": [],
+    "description": "<p>Roll 1d10 for penetration on each hit. Choose Impact or Explosive damage to represent the custom ammunition. The profile leaves magazine capacity and reload time to the GM.</p>",
+    "modifiers": []
+  }
+}
