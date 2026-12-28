@@ -1,0 +1,29 @@
+{
+  "_id": "hprofarm00000004",
+  "name": "Work Overalls",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/generic/armor.webp",
+  "system": {
+    "book": "Dark Heresy Core Rulebook",
+    "page": "343",
+    "head": 2,
+    "body": 2,
+    "left_arm": 2,
+    "right_arm": 2,
+    "left_leg": 2,
+    "right_leg": 2,
+    "equipped": false,
+    "modifiers": [
+      {
+        "_id": "workoverallsag01",
+        "name": "Work Overalls",
+        "modifier": "-5",
+        "type": "equipment",
+        "effectType": "characteristic",
+        "valueAffected": "ag",
+        "enabled": true
+      }
+    ],
+    "attachedHistories": []
+  }
+}

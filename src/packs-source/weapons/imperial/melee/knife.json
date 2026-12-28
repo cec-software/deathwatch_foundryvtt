@@ -1,0 +1,27 @@
+{
+  "_id": "hprofwpn00000002",
+  "type": "weapon",
+  "name": "Knife",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "book": "Dark Heresy Core Rulebook",
+    "page": "344",
+    "class": "Melee",
+    "dmg": "1d5",
+    "dmgType": "Rending",
+    "penetration": "0",
+    "range": "3",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [
+      {
+        "id": "primitive"
+      }
+    ],
+    "attachedUpgrades": [],
+    "modifiers": [],
+    "description": "<p>For a throw, use the listed 3 m range and add Strength Bonus once to damage.</p>"
+  }
+}

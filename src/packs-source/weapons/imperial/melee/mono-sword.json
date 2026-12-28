@@ -1,0 +1,23 @@
+{
+  "_id": "hprofwpn00000014",
+  "type": "weapon",
+  "name": "Mono-sword",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "book": "Rogue Trader Core Rulebook",
+    "page": "372",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "2",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [],
+    "attachedUpgrades": [],
+    "modifiers": [],
+    "description": "<p>Foundry adds Strength Bonus on a melee hit.</p>"
+  }
+}

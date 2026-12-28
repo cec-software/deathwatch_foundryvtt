@@ -1,0 +1,130 @@
+{
+  "_id": "enmyhuman0000021",
+  "name": "Slaughterman",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/human/slaughterman.webp",
+  "system": {
+    "characteristics": {
+      "ws": {
+        "base": 25
+      },
+      "bs": {
+        "base": 20
+      },
+      "str": {
+        "base": 35
+      },
+      "tg": {
+        "base": 30
+      },
+      "ag": {
+        "base": 30
+      },
+      "int": {
+        "base": 20
+      },
+      "per": {
+        "base": 30
+      },
+      "wil": {
+        "base": 30
+      },
+      "fs": {
+        "base": 30
+      }
+    },
+    "wounds": {
+      "base": 10,
+      "max": 10,
+      "value": 0
+    },
+    "fatigue": {
+      "value": 0,
+      "max": 0
+    },
+    "skills": {
+      "awareness": {
+        "trained": true
+      },
+      "lore_common_imperium": {
+        "trained": true
+      },
+      "speak_language_low_gothic": {
+        "trained": true
+      },
+      "trade_armorer": {
+        "trained": true
+      }
+    },
+    "psyRating": {
+      "value": 0,
+      "base": 0
+    },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>An abattoir worker accustomed to chain tools. Use Trade (Butcher) in place of Armorer. The weapon is detailed on page 345.</p><p><strong>Source:</strong> Dark Heresy Core Rulebook, p. 344</p>",
+    "book": "Dark Heresy Core Rulebook",
+    "page": "344",
+    "classification": "human"
+  },
+  "items": [
+    {
+      "name": "Melee Weapon Training (Chain)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Can use Chain melee weapons without penalty",
+        "description": "<p>The character has trained extensively with hand-to-hand weaponry, becoming proficient in the use of virtually all hand-held close combat arms. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000162",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002101",
+      "_sourceId": "tal00000000162"
+    },
+    {
+      "name": "Chain Axe",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/chain-axe.webp",
+      "system": {
+        "book": "Dark Heresy Core Rulebook",
+        "page": "345",
+        "class": "Melee",
+        "dmg": "1d10+4",
+        "dmgType": "Rending",
+        "penetration": "2",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "wt": 15,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [
+          {
+            "id": "tearing"
+          }
+        ],
+        "description": "<p>A brutal melee weapon favoured by some Imperial forces, the chain axe combines the cutting power of chainblade teeth with the momentum of an axe blade. Less refined than the Astartes chainsword, it is nonetheless devastatingly effective in close combat.</p>",
+        "modifiers": []
+      },
+      "_id": "eihuman000002102",
+      "_sourceId": "melee0000000014"
+    }
+  ],
+  "prototypeToken": {
+    "name": "Slaughterman",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": {
+      "attribute": "wounds"
+    }
+  }
+}

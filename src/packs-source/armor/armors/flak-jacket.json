@@ -1,0 +1,19 @@
+{
+  "_id": "hprofarm00000005",
+  "name": "Flak Jacket",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/generic/armor.webp",
+  "system": {
+    "book": "Dark Heresy Core Rulebook",
+    "page": "343",
+    "head": 0,
+    "body": 3,
+    "left_arm": 3,
+    "right_arm": 3,
+    "left_leg": 0,
+    "right_leg": 0,
+    "equipped": false,
+    "modifiers": [],
+    "attachedHistories": []
+  }
+}

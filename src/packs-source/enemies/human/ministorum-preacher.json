@@ -1,0 +1,129 @@
+{
+  "_id": "enmyhuman0000015",
+  "name": "Ministorum Preacher",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/human/ministorum-preacher.webp",
+  "system": {
+    "characteristics": {
+      "ws": {
+        "base": 20
+      },
+      "bs": {
+        "base": 20
+      },
+      "str": {
+        "base": 30
+      },
+      "tg": {
+        "base": 30
+      },
+      "ag": {
+        "base": 30
+      },
+      "int": {
+        "base": 35
+      },
+      "per": {
+        "base": 30
+      },
+      "wil": {
+        "base": 35
+      },
+      "fs": {
+        "base": 35
+      }
+    },
+    "wounds": {
+      "base": 10,
+      "max": 10,
+      "value": 0
+    },
+    "fatigue": {
+      "value": 0,
+      "max": 0
+    },
+    "skills": {
+      "awareness": {
+        "trained": true
+      },
+      "charm": {
+        "trained": true
+      },
+      "lore_common_imperial_creed": {
+        "trained": true
+      },
+      "literacy": {
+        "trained": true
+      },
+      "lore_scholastic_imperial_creed": {
+        "mastered": true,
+        "trained": true
+      },
+      "speak_language_high_gothic": {
+        "trained": true
+      },
+      "speak_language_low_gothic": {
+        "trained": true
+      }
+    },
+    "psyRating": {
+      "value": 0,
+      "base": 0
+    },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>An itinerant priest rallies a congregation with sermons and a battered prayer book.</p><p><strong>Source:</strong> Dark Heresy Core Rulebook, p. 342</p>",
+    "book": "Dark Heresy Core Rulebook",
+    "page": "342",
+    "classification": "human"
+  },
+  "items": [
+    {
+      "name": "Air of Authority",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "113",
+        "prerequisite": "Fel 30",
+        "benefit": "Affect more targets with test",
+        "description": "<p>The character was born to command, either motivating or terrifying those under his charge. On a successful Command Test, the character may affect a number of targets equal to <b>1d10 plus his Fellowship Bonus</b>. Furthermore the character’s voice commands such respect that even those not in his retinue pay heed. The character may make a Command Test on those not under his authority with a –10 penalty. This Talent has no effect on hostile targets, and only affects NPCs.</p>",
+        "cost": 1000,
+        "compendiumId": "tal00000000010",
+        "modifiers": [],
+        "rankRequired": 2
+      },
+      "_id": "eihuman000001501",
+      "_sourceId": "tal00000000010"
+    },
+    {
+      "name": "Master Orator",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "Fellowship 30",
+        "benefit": "Fellowship Tests affect 10 times normal number of targets",
+        "description": "<p>The character has learned the techniques required to influence large audiences. <b>The character's Fellowship Tests and Fellowship-based Skill Tests affect 10 times the normal number of targets.</b></p>",
+        "cost": 1000,
+        "compendiumId": "tal00000000157",
+        "modifiers": [],
+        "rankRequired": 8
+      },
+      "_id": "eihuman000001502",
+      "_sourceId": "tal00000000157"
+    }
+  ],
+  "prototypeToken": {
+    "name": "Ministorum Preacher",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": {
+      "attribute": "wounds"
+    }
+  }
+}

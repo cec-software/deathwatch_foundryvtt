@@ -1,0 +1,27 @@
+{
+  "_id": "hprofwpn00000015",
+  "type": "weapon",
+  "name": "Officer Cutlass",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "book": "Rogue Trader Core Rulebook",
+    "page": "372",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [
+      {
+        "id": "shocking"
+      }
+    ],
+    "attachedUpgrades": [],
+    "modifiers": [],
+    "description": "<p>Foundry adds Strength Bonus on a melee hit.</p>"
+  }
+}

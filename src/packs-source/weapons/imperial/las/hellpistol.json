@@ -1,0 +1,23 @@
+{
+  "_id": "hprofwpn00000012",
+  "type": "weapon",
+  "name": "Hellpistol",
+  "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+  "system": {
+    "book": "Rogue Trader Core Rulebook",
+    "page": "371",
+    "class": "Pistol",
+    "dmg": "1d10+4",
+    "dmgType": "Energy",
+    "penetration": "7",
+    "range": "30",
+    "rof": "S/2/-",
+    "clip": "20",
+    "reload": "2 Full",
+    "equipped": false,
+    "attachedQualities": [],
+    "attachedUpgrades": [],
+    "modifiers": [],
+    "ammoFamily": "las"
+  }
+}

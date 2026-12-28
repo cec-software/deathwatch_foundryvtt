@@ -1,0 +1,272 @@
+{
+  "_id": "enmyhuman0000020",
+  "name": "Scum",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/human/scum.webp",
+  "system": {
+    "characteristics": {
+      "ws": {
+        "base": 28
+      },
+      "bs": {
+        "base": 28
+      },
+      "str": {
+        "base": 35
+      },
+      "tg": {
+        "base": 30
+      },
+      "ag": {
+        "base": 30
+      },
+      "int": {
+        "base": 20
+      },
+      "per": {
+        "base": 27
+      },
+      "wil": {
+        "base": 25
+      },
+      "fs": {
+        "base": 30
+      }
+    },
+    "wounds": {
+      "base": 10,
+      "max": 10,
+      "value": 0
+    },
+    "fatigue": {
+      "value": 0,
+      "max": 0
+    },
+    "skills": {
+      "awareness": {
+        "trained": true
+      },
+      "carouse": {
+        "trained": true
+      },
+      "lore_common_imperium": {
+        "trained": true
+      },
+      "deceive": {
+        "trained": true
+      },
+      "intimidate": {
+        "trained": true
+      },
+      "speak_language_low_gothic": {
+        "trained": true
+      },
+      "climb": {
+        "trained": true
+      },
+      "dodge": {
+        "mastered": true,
+        "trained": true
+      },
+      "concealment": {
+        "mastered": true,
+        "trained": true
+      },
+      "evaluate": {
+        "trained": true
+      },
+      "inquiry": {
+        "trained": true
+      },
+      "security": {
+        "trained": true
+      },
+      "shadowing": {
+        "trained": true
+      },
+      "silent_move": {
+        "mastered": true,
+        "trained": true
+      }
+    },
+    "psyRating": {
+      "value": 0,
+      "base": 0
+    },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>A street criminal with a worn knife and two spare pistol magazines.</p><p><strong>Source:</strong> Dark Heresy Core Rulebook, p. 344</p>",
+    "book": "Dark Heresy Core Rulebook",
+    "page": "344",
+    "classification": "human"
+  },
+  "items": [
+    {
+      "name": "Basic Weapon Training (Solid Projectile)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "113",
+        "prerequisite": "",
+        "benefit": "Use Solid Projectile weapons without penalty.",
+        "description": "<p>The character has received Basic Weapon Training in Solid Projectile weapons, and can use them without penalty. <b>Weapon Skill or Ballistic Skill Tests used with a weapon that a character does not have training for suffer a –20 penalty.</b></p>",
+        "compendiumId": "tal00000000023",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002001",
+      "_sourceId": "tal00000000023"
+    },
+    {
+      "name": "Melee Weapon Training (Primitive)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Can use Primitive melee weapons without penalty",
+        "description": "<p>The character has trained extensively with hand-to-hand weaponry, becoming proficient in the use of virtually all hand-held close combat arms. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000164",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002002",
+      "_sourceId": "tal00000000164"
+    },
+    {
+      "name": "Pistol Weapon Training (Las)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "",
+        "benefit": "Can use Las pistols without penalty",
+        "description": "<p>The character has practised with nearly every single-handed ranged weapon within the confines of the Imperium, and no small number without. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000193",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002003",
+      "_sourceId": "tal00000000193"
+    },
+    {
+      "name": "Pistol Weapon Training (SP)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "",
+        "benefit": "Can use SP pistols without penalty",
+        "description": "<p>The character has practised with nearly every single-handed ranged weapon within the confines of the Imperium, and no small number without. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000198",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002004",
+      "_sourceId": "tal00000000198"
+    },
+    {
+      "type": "weapon",
+      "name": "Knife",
+      "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+      "system": {
+        "book": "Dark Heresy Core Rulebook",
+        "page": "344",
+        "class": "Melee",
+        "dmg": "1d5",
+        "dmgType": "Rending",
+        "penetration": "0",
+        "range": "3",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "attachedQualities": [
+          {
+            "id": "primitive"
+          }
+        ],
+        "attachedUpgrades": [],
+        "modifiers": [],
+        "description": "<p>For a throw, use the listed 3 m range and add Strength Bonus once to damage.</p>"
+      },
+      "_id": "eihuman000002005",
+      "_sourceId": "hprofwpn00000002"
+    },
+    {
+      "type": "weapon",
+      "name": "Stub Automatic",
+      "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+      "system": {
+        "book": "Dark Heresy Core Rulebook",
+        "page": "344",
+        "class": "Pistol",
+        "dmg": "1d10+3",
+        "dmgType": "Impact",
+        "penetration": "0",
+        "range": "30",
+        "rof": "S/3/-",
+        "clip": "9",
+        "reload": "Full",
+        "equipped": true,
+        "attachedQualities": [],
+        "attachedUpgrades": [],
+        "modifiers": [],
+        "ammoFamily": "solid-projectile"
+      },
+      "_id": "eihuman000002006",
+      "_sourceId": "hprofwpn00000011"
+    },
+    {
+      "name": "Rapid Reaction",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "Agility 40",
+        "benefit": "Agility Test to act normally when surprised or ambushed",
+        "description": "<p>The character has honed his reactions to a razor's edge, allowing them to act while most stand dumbfounded. <b>When surprised or ambushed, a successful Agility Test allows the character to act normally.</b></p>",
+        "cost": 500,
+        "compendiumId": "tal00000000207",
+        "modifiers": [],
+        "rankRequired": 3
+      },
+      "_sourceId": "tal00000000207",
+      "_id": "eihuman000002007"
+    },
+    {
+      "name": "Sprint",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "126",
+        "prerequisite": "",
+        "benefit": "Full Move +AG Bonus metres, Run doubles movement for one Round",
+        "description": "<p>The character can move at great speeds. <b>When taking a Full Move Action, the character can move an extra number of metres equal to his Agility Bonus. When taking the Run Action, the character may double his movement for one Round. The character gains one level of Fatigue if he uses this Talent two Turns in a row.</b></p>",
+        "cost": 600,
+        "compendiumId": "tal00000000245",
+        "modifiers": [],
+        "rankRequired": 4
+      },
+      "_sourceId": "tal00000000245",
+      "_id": "eihuman000002008"
+    }
+  ],
+  "prototypeToken": {
+    "name": "Scum",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": {
+      "attribute": "wounds"
+    }
+  }
+}

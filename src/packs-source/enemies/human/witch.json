@@ -1,0 +1,276 @@
+{
+  "_id": "enmyhuman0000023",
+  "name": "Witch",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/human/witch.webp",
+  "system": {
+    "characteristics": {
+      "ws": {
+        "base": 25
+      },
+      "bs": {
+        "base": 25
+      },
+      "str": {
+        "base": 30
+      },
+      "tg": {
+        "base": 30
+      },
+      "ag": {
+        "base": 30
+      },
+      "int": {
+        "base": 41
+      },
+      "per": {
+        "base": 33
+      },
+      "wil": {
+        "base": 40
+      },
+      "fs": {
+        "base": 39
+      }
+    },
+    "wounds": {
+      "base": 15,
+      "max": 15,
+      "value": 0
+    },
+    "fatigue": {
+      "value": 0,
+      "max": 0
+    },
+    "skills": {
+      "awareness": {
+        "trained": true
+      },
+      "lore_common_imperium": {
+        "trained": true
+      },
+      "deceive": {
+        "mastered": true,
+        "trained": true
+      },
+      "lore_forbidden_warp": {
+        "mastered": true,
+        "trained": true
+      },
+      "speak_language_low_gothic": {
+        "trained": true
+      },
+      "trade_soothsayer": {
+        "trained": true
+      }
+    },
+    "psyRating": {
+      "value": 0,
+      "base": 0
+    },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>A clandestine psyker who reads nearby minds and can disrupt psychic observation. Use Sense Presence and White Noise plus one Dark Heresy package, defaulting to Pyrokine (Flash-Bang, Wither, Call Flame, Fire Bolt and Sculpt Flame). Knows occult signs and a secret language. Warp lore and fortune telling are selectable defaults.</p><p><strong>Source:</strong> Dark Heresy Core Rulebook, p. 345</p>",
+    "book": "Dark Heresy Core Rulebook",
+    "page": "345",
+    "classification": "human"
+  },
+  "items": [
+    {
+      "name": "Melee Weapon Training (Primitive)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Can use Primitive melee weapons without penalty",
+        "description": "<p>The character has trained extensively with hand-to-hand weaponry, becoming proficient in the use of virtually all hand-held close combat arms. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000164",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002301",
+      "_sourceId": "tal00000000164"
+    },
+    {
+      "name": "Pistol Weapon Training (SP)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "",
+        "benefit": "Can use SP pistols without penalty",
+        "description": "<p>The character has practised with nearly every single-handed ranged weapon within the confines of the Imperium, and no small number without. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000198",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002302",
+      "_sourceId": "tal00000000198"
+    },
+    {
+      "name": "Resistance (Psychic Powers)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "125",
+        "prerequisite": "",
+        "benefit": "+10 to resist Psychic Power effects",
+        "description": "<p>The character's background, experience, training, exposure, or plain stubbornness has developed a resistance within him. <b>The character gains a +10 bonus when making tests to resist the effects of this group.</b> The character's GM may wish to approve certain choices or have them justified by the character's past.</p>",
+        "cost": 0,
+        "compendiumId": "tal00000000213",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002303",
+      "_sourceId": "tal00000000213"
+    },
+    {
+      "name": "Strong Minded",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "127",
+        "prerequisite": "Willpower 30, Resistance (Psychic Powers)",
+        "benefit": "Re-roll failed Willpower Tests to resist mind-affecting Psychic Powers",
+        "description": "<p>The character's conditioned mind acts as a fortress against psychic attacks. <b>The character may re-roll failed Willpower Tests to resist any Psychic Powers that affect his mind. Psychic Powers that have a physical effect, such as Telekinesis, are unaffected by this Talent.</b></p>",
+        "cost": 1500,
+        "compendiumId": "tal00000000250",
+        "modifiers": [],
+        "rankRequired": 7
+      },
+      "_id": "eihuman000002304",
+      "_sourceId": "tal00000000250"
+    },
+    {
+      "name": "Unshakeable Faith",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "129",
+        "prerequisite": "",
+        "benefit": "Re-roll failed Willpower Tests to avoid Fear",
+        "description": "<p>The character's confidence in the Emperor is so strong that the character can face any danger. <b>The character may re-roll any failed Willpower Tests to avoid the effects of Fear (see page 276).</b></p>",
+        "compendiumId": "tal00000000267",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002305",
+      "_sourceId": "tal00000000267"
+    },
+    {
+      "name": "Psy Rating 3",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "",
+        "benefit": "Psy Rating 3",
+        "description": "<p>The character is a psyker with Psy Rating 3. A Librarian begins play with Psy Rating 3. See Chapter VI: Psychic Powers for detailed rules on the game mechanics of this ability.</p>",
+        "cost": -1,
+        "compendiumId": "tal00000000275",
+        "modifiers": [
+          {
+            "_id": "ca715db33c55fe01",
+            "name": "Psy Rating 3",
+            "modifier": "3",
+            "type": "talent",
+            "effectType": "psy-rating",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002306",
+      "_sourceId": "tal00000000275"
+    },
+    {
+      "name": "Mesh Vest",
+      "type": "armor",
+      "img": "systems/deathwatch/icons/generic/armor.webp",
+      "system": {
+        "book": "Dark Heresy Core Rulebook",
+        "page": "345",
+        "head": 0,
+        "body": 4,
+        "left_arm": 0,
+        "right_arm": 0,
+        "left_leg": 0,
+        "right_leg": 0,
+        "equipped": true,
+        "modifiers": [],
+        "attachedHistories": []
+      },
+      "_id": "eihuman000002307"
+    },
+    {
+      "type": "weapon",
+      "name": "Knife",
+      "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+      "system": {
+        "book": "Dark Heresy Core Rulebook",
+        "page": "345",
+        "class": "Melee",
+        "dmg": "1d5",
+        "dmgType": "Rending",
+        "penetration": "0",
+        "range": "3",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "attachedQualities": [
+          {
+            "id": "primitive"
+          }
+        ],
+        "attachedUpgrades": [],
+        "modifiers": [],
+        "description": "<p>For a throw, use the listed 3 m range and add Strength Bonus once to damage.</p>"
+      },
+      "_id": "eihuman000002308",
+      "_sourceId": "hprofwpn00000002"
+    },
+    {
+      "type": "weapon",
+      "name": "Stub Automatic",
+      "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+      "system": {
+        "book": "Dark Heresy Core Rulebook",
+        "page": "345",
+        "class": "Pistol",
+        "dmg": "1d10+3",
+        "dmgType": "Impact",
+        "penetration": "0",
+        "range": "30",
+        "rof": "S/3/-",
+        "clip": "9",
+        "reload": "Full",
+        "equipped": true,
+        "attachedQualities": [],
+        "attachedUpgrades": [],
+        "modifiers": [],
+        "ammoFamily": "solid-projectile"
+      },
+      "_id": "eihuman000002309",
+      "_sourceId": "hprofwpn00000011"
+    }
+  ],
+  "prototypeToken": {
+    "name": "Witch",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": {
+      "attribute": "wounds"
+    }
+  }
+}

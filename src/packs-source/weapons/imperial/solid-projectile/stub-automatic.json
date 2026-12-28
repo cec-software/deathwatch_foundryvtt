@@ -1,0 +1,23 @@
+{
+  "_id": "hprofwpn00000011",
+  "type": "weapon",
+  "name": "Stub Automatic",
+  "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+  "system": {
+    "book": "Dark Heresy Core Rulebook",
+    "page": "344",
+    "class": "Pistol",
+    "dmg": "1d10+3",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "30",
+    "rof": "S/3/-",
+    "clip": "9",
+    "reload": "Full",
+    "equipped": false,
+    "attachedQualities": [],
+    "attachedUpgrades": [],
+    "modifiers": [],
+    "ammoFamily": "solid-projectile"
+  }
+}

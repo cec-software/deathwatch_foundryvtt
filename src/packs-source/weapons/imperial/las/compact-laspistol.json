@@ -1,0 +1,27 @@
+{
+  "_id": "hprofwpn00000009",
+  "type": "weapon",
+  "name": "Compact Laspistol",
+  "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+  "system": {
+    "book": "Dark Heresy Core Rulebook",
+    "page": "342",
+    "class": "Pistol",
+    "dmg": "1d10+1",
+    "dmgType": "Energy",
+    "penetration": "0",
+    "range": "15",
+    "rof": "S/-/-",
+    "clip": "15",
+    "reload": "Full",
+    "equipped": false,
+    "attachedQualities": [
+      {
+        "id": "reliable"
+      }
+    ],
+    "attachedUpgrades": [],
+    "modifiers": [],
+    "ammoFamily": "las"
+  }
+}

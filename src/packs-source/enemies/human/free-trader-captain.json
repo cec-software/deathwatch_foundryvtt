@@ -1,0 +1,254 @@
+{
+  "_id": "enmyhuman0000011",
+  "name": "Free Trader Captain",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/human/free-trader-captain.webp",
+  "system": {
+    "characteristics": {
+      "ws": {
+        "base": 29
+      },
+      "bs": {
+        "base": 35
+      },
+      "str": {
+        "base": 31
+      },
+      "tg": {
+        "base": 35
+      },
+      "ag": {
+        "base": 32
+      },
+      "int": {
+        "base": 36
+      },
+      "per": {
+        "base": 32
+      },
+      "wil": {
+        "base": 37
+      },
+      "fs": {
+        "base": 33
+      }
+    },
+    "wounds": {
+      "base": 12,
+      "max": 12,
+      "value": 0
+    },
+    "fatigue": {
+      "value": 0,
+      "max": 0
+    },
+    "skills": {
+      "awareness": {
+        "trained": true
+      },
+      "lore_common_imperium": {
+        "trained": true
+      },
+      "navigation_stellar": {
+        "trained": true
+      },
+      "speak_language_high_gothic": {
+        "trained": true
+      },
+      "speak_language_low_gothic": {
+        "trained": true
+      },
+      "trade_trader": {
+        "mastered": true,
+        "trained": true
+      }
+    },
+    "psyRating": {
+      "value": 0,
+      "base": 0
+    },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>A merchant skipper with a personal vox, ship access key and spare charge pack. Apply Barter +10 and Trade (Voidfarer) +10 separately. The captain has Peer (Void Born) and knows merchant customs.</p><p><strong>Source:</strong> Rogue Trader Core Rulebook, p. 371</p>",
+    "book": "Rogue Trader Core Rulebook",
+    "page": "371",
+    "classification": "human"
+  },
+  "items": [
+    {
+      "name": "Basic Weapon Training (Las)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "113",
+        "prerequisite": "",
+        "benefit": "Use Las weapons without penalty.",
+        "description": "<p>The character has received Basic Weapon Training in Las weapons, and can use them without penalty. <b>Weapon Skill or Ballistic Skill Tests used with a weapon that a character does not have training for suffer a –20 penalty.</b></p>",
+        "compendiumId": "tal00000000018",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001101",
+      "_sourceId": "tal00000000018"
+    },
+    {
+      "name": "Basic Weapon Training (Solid Projectile)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "113",
+        "prerequisite": "",
+        "benefit": "Use Solid Projectile weapons without penalty.",
+        "description": "<p>The character has received Basic Weapon Training in Solid Projectile weapons, and can use them without penalty. <b>Weapon Skill or Ballistic Skill Tests used with a weapon that a character does not have training for suffer a –20 penalty.</b></p>",
+        "compendiumId": "tal00000000023",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001102",
+      "_sourceId": "tal00000000023"
+    },
+    {
+      "name": "Melee Weapon Training (Primitive)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Can use Primitive melee weapons without penalty",
+        "description": "<p>The character has trained extensively with hand-to-hand weaponry, becoming proficient in the use of virtually all hand-held close combat arms. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000164",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001103",
+      "_sourceId": "tal00000000164"
+    },
+    {
+      "name": "Melee Weapon Training (Universal)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Can use all melee weapons without penalty",
+        "description": "<p>The character has trained extensively with hand-to-hand weaponry, becoming proficient in the use of virtually all hand-held close combat arms. <b>The \"Universal\" group includes the Primitive, Chain, Shock and Power groups. When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000166",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001104",
+      "_sourceId": "tal00000000166"
+    },
+    {
+      "name": "Pistol Weapon Training (Universal)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "",
+        "benefit": "Can use all pistols without penalty",
+        "description": "<p>The character has practised with nearly every single-handed ranged weapon within the confines of the Imperium, and no small number without. This talent confers proficiency with most pistol-type weapons, including the Bolt, Las, Launcher, Melta, Plasma, Primitive, and SP groups. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000199",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001105",
+      "_sourceId": "tal00000000199"
+    },
+    {
+      "name": "Dataslate",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/gear/data-slate.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "174",
+        "wt": 0.5,
+        "req": 5,
+        "renown": "",
+        "shortDescription": "Tool",
+        "description": "<p>Data-slates are commonplace in the Imperium—the primary means of storing and reading printed text, schematics, and other media such as video (pict) or audio (vox) recordings. Models range from cheap, single purpose devices built to play only a certain recording, to sophisticated models that can rerecord new information and transmit and receive data from other devices.</p>"
+      },
+      "_id": "eihuman000001106",
+      "_sourceId": "dataslate000001"
+    },
+    {
+      "name": "Reinforced Uniform",
+      "type": "armor",
+      "img": "systems/deathwatch/icons/generic/armor.webp",
+      "system": {
+        "book": "Rogue Trader Core Rulebook",
+        "page": "371",
+        "head": 0,
+        "body": 2,
+        "left_arm": 1,
+        "right_arm": 1,
+        "left_leg": 1,
+        "right_leg": 1,
+        "equipped": true,
+        "modifiers": [],
+        "attachedHistories": []
+      },
+      "_id": "eihuman000001107"
+    },
+    {
+      "type": "weapon",
+      "name": "Hellpistol",
+      "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+      "system": {
+        "book": "Rogue Trader Core Rulebook",
+        "page": "371",
+        "class": "Pistol",
+        "dmg": "1d10+4",
+        "dmgType": "Energy",
+        "penetration": "7",
+        "range": "30",
+        "rof": "S/2/-",
+        "clip": "20",
+        "reload": "2 Full",
+        "equipped": true,
+        "attachedQualities": [],
+        "attachedUpgrades": [],
+        "modifiers": [],
+        "ammoFamily": "las"
+      },
+      "_id": "eihuman000001108",
+      "_sourceId": "hprofwpn00000012"
+    },
+    {
+      "name": "Micro-bead",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/gear/micro-bead.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "12",
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "shortDescription": "Tool",
+        "description": "<p>A personal communicator used for squad orders and short-range transmissions.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false,
+        "equipped": true
+      },
+      "_sourceId": "ae61c46841d0d130",
+      "_id": "eihuman000001109"
+    }
+  ],
+  "prototypeToken": {
+    "name": "Free Trader Captain",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": {
+      "attribute": "wounds"
+    }
+  }
+}

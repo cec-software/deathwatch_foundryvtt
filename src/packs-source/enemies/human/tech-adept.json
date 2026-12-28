@@ -1,0 +1,466 @@
+{
+  "_id": "enmyhuman0000022",
+  "name": "Tech Adept",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/human/tech-adept.webp",
+  "system": {
+    "characteristics": {
+      "ws": {
+        "base": 25
+      },
+      "bs": {
+        "base": 25
+      },
+      "str": {
+        "base": 30
+      },
+      "tg": {
+        "base": 30
+      },
+      "ag": {
+        "base": 30
+      },
+      "int": {
+        "base": 40
+      },
+      "per": {
+        "base": 35
+      },
+      "wil": {
+        "base": 35
+      },
+      "fs": {
+        "base": 20
+      }
+    },
+    "wounds": {
+      "base": 12,
+      "max": 12,
+      "value": 0
+    },
+    "fatigue": {
+      "value": 0,
+      "max": 0
+    },
+    "skills": {
+      "awareness": {
+        "trained": true
+      },
+      "chem_use": {
+        "trained": true
+      },
+      "lore_common_tech": {
+        "trained": true
+      },
+      "drive_ground": {
+        "trained": true
+      },
+      "logic": {
+        "mastered": true,
+        "trained": true
+      },
+      "pilot_flyer": {
+        "trained": true
+      },
+      "lore_scholastic_chymistry": {
+        "trained": true
+      },
+      "speak_language_low_gothic": {
+        "trained": true
+      },
+      "speak_language_techna_lingua": {
+        "mastered": true,
+        "trained": true
+      },
+      "tech_use": {
+        "mastered": true,
+        "trained": true
+      }
+    },
+    "psyRating": {
+      "value": 0,
+      "base": 0
+    },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>A Mechanicus technician with an interface unit, respirator, handheld cogitator and two spare laspistol packs. Choose 1d5 more implants. Ground vehicles, aircraft and Chymistry are the default Drive, Pilot and Scholastic Lore choices.</p><p><strong>Source:</strong> Dark Heresy Core Rulebook, p. 345</p>",
+    "book": "Dark Heresy Core Rulebook",
+    "page": "345",
+    "classification": "human"
+  },
+  "items": [
+    {
+      "name": "Binary Chatter",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "114",
+        "prerequisite": "",
+        "benefit": "+10 Bonus to Servitor control",
+        "description": "<p>The character has optimised his use of Techna-Lingua for controlling servitors. The character receives a <b>+10 bonus to any attempt to instruct, program, or communicate with servitors</b>.</p>",
+        "compendiumId": "tal00000000028",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002201",
+      "_sourceId": "tal00000000028"
+    },
+    {
+      "name": "Chem Geld",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "",
+        "benefit": "Immune to seduction, resistant to charm",
+        "description": "<p>Either chemical and surgical treatments or sheer will has rendered the character immune to most mundane temptations. Seduction attempts against him automatically fail, and <b>Charm Tests increase their Difficulty by one level</b>. Taking this Talent gives the character <b>one Insanity Point</b>.</p>",
+        "compendiumId": "tal00000000035",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002202",
+      "_sourceId": "tal00000000035"
+    },
+    {
+      "name": "Electrical Succour",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "116",
+        "prerequisite": "Techmarine or Mechanicus Implants",
+        "benefit": "Remove Fatigue via powered machines",
+        "description": "<p>The character can channel the sacred flow of energy from his Potentia Coil or other energy source to replenish his flesh. <b>Whilst in contact with a functioning, powered machine or fully charged battery or power cell, the character may make an Ordinary (+10) Toughness Test.</b> Success removes one level of Fatigue plus one additional level of Fatigue for each additional Degree of Success. This takes one minute of meditation and ritual incantation.</p>",
+        "compendiumId": "tal00000000056",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002203",
+      "_sourceId": "tal00000000056"
+    },
+    {
+      "name": "Energy Cache",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "117",
+        "prerequisite": "Techmarine or Mechanicus Implants",
+        "benefit": "No Fatigue from Luminen abilities",
+        "description": "<p>The character has learned to focus the power stored within his Potentia Coil with greater efficiency. <b>The character no longer gains Fatigue from using Luminen Charge, Luminen Shock, and Luminen Blast.</b></p>",
+        "compendiumId": "tal00000000078",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002204",
+      "_sourceId": "tal00000000078"
+    },
+    {
+      "name": "Gun Blessing",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "119",
+        "prerequisite": "Techmarine",
+        "benefit": "Un-jam weapons within 10m radius",
+        "description": "<p>Utilising his sacred ability to subtly affect ferrous materials, the character may un-jam a number of weapons equal to his Intelligence Bonus, so long as they are within a 10-meter radius. <b>A successful Intelligence Test indicates the character has appeased the spirits of the weapons.</b> This blessing requires a Full Action.</p>",
+        "compendiumId": "tal00000000112",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002205",
+      "_sourceId": "tal00000000112"
+    },
+    {
+      "name": "Luminen Charge",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "122",
+        "prerequisite": "Techmarine or Mechanicus Implants",
+        "benefit": "Toughness Test to recharge or power machinery",
+        "description": "<p>The character has mastered the union between his holy mechanical elements and his mortal flesh, allowing the former to power the latter. <b>With a successful Toughness Test, the character may recharge or power machinery with his internal coils. This requires one minute of meditation and ritual incantation.</b> The difficulty of the Toughness Test varies depending on the nature of the powered system:</p><table><thead><tr><th>Difficulty</th><th>Example</th></tr></thead><tbody><tr><td>Ordinary (+10)</td><td>Simple Power Cell, Illuminator</td></tr><tr><td>Challenging (+0)</td><td>Weapon Charge Pack, Data Slate, Bridge Terminal</td></tr><tr><td>Difficult (–10)</td><td>Hotshot Charge Pack, Shuttle Electronics, Servo-Skull</td></tr><tr><td>Hard (–20)</td><td>Lascannon Charge Pack, Servitor, Bridge Hololith</td></tr><tr><td>Very Hard (–30)</td><td>Ship's Cogitator Core, Reactor Machine Spirit, Xenos Tech</td></tr></tbody></table><p>The character must pass a Toughness Test when he uses this ability or gain a level of Fatigue. No matter the power bestowed upon the character by the Omnissiah, some systems are either too large or too alien for this Talent—the GM is the final judge.</p>",
+        "compendiumId": "tal00000000149",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002206",
+      "_sourceId": "tal00000000149"
+    },
+    {
+      "name": "Meditation",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Willpower Test and 10 minutes to remove one level of Fatigue",
+        "description": "<p>The character has mastered his body and its reactions by the practice of meditative techniques, shutting down unnecessary functions that enables him to refresh both body and mind. <b>Success on a Willpower Test and 10 minutes without interruptions removes one level of Fatigue.</b></p>",
+        "compendiumId": "tal00000000161",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002207",
+      "_sourceId": "tal00000000161"
+    },
+    {
+      "name": "Melee Weapon Training (Chain)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Can use Chain melee weapons without penalty",
+        "description": "<p>The character has trained extensively with hand-to-hand weaponry, becoming proficient in the use of virtually all hand-held close combat arms. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000162",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002208",
+      "_sourceId": "tal00000000162"
+    },
+    {
+      "name": "Melee Weapon Training (Power)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Can use Power melee weapons without penalty",
+        "description": "<p>The character has trained extensively with hand-to-hand weaponry, becoming proficient in the use of virtually all hand-held close combat arms. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000163",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002209",
+      "_sourceId": "tal00000000163"
+    },
+    {
+      "name": "Melee Weapon Training (Primitive)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Can use Primitive melee weapons without penalty",
+        "description": "<p>The character has trained extensively with hand-to-hand weaponry, becoming proficient in the use of virtually all hand-held close combat arms. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000164",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002210",
+      "_sourceId": "tal00000000164"
+    },
+    {
+      "name": "Pistol Weapon Training (Bolt)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "",
+        "benefit": "Can use Bolt pistols without penalty",
+        "description": "<p>The character has practised with nearly every single-handed ranged weapon within the confines of the Imperium, and no small number without. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000192",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002211",
+      "_sourceId": "tal00000000192"
+    },
+    {
+      "name": "Pistol Weapon Training (Las)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "",
+        "benefit": "Can use Las pistols without penalty",
+        "description": "<p>The character has practised with nearly every single-handed ranged weapon within the confines of the Imperium, and no small number without. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000193",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002212",
+      "_sourceId": "tal00000000193"
+    },
+    {
+      "name": "Pistol Weapon Training (Plasma)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "",
+        "benefit": "Can use Plasma pistols without penalty",
+        "description": "<p>The character has practised with nearly every single-handed ranged weapon within the confines of the Imperium, and no small number without. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000196",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002213",
+      "_sourceId": "tal00000000196"
+    },
+    {
+      "name": "Pistol Weapon Training (SP)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "",
+        "benefit": "Can use SP pistols without penalty",
+        "description": "<p>The character has practised with nearly every single-handed ranged weapon within the confines of the Imperium, and no small number without. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000198",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000002214",
+      "_sourceId": "tal00000000198"
+    },
+    {
+      "name": "Dataslate",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/gear/data-slate.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "174",
+        "wt": 0.5,
+        "req": 5,
+        "renown": "",
+        "shortDescription": "Tool",
+        "description": "<p>Data-slates are commonplace in the Imperium—the primary means of storing and reading printed text, schematics, and other media such as video (pict) or audio (vox) recordings. Models range from cheap, single purpose devices built to play only a certain recording, to sophisticated models that can rerecord new information and transmit and receive data from other devices.</p>"
+      },
+      "_id": "eihuman000002215",
+      "_sourceId": "dataslate000001"
+    },
+    {
+      "name": "Flak Cloak",
+      "type": "armor",
+      "img": "systems/deathwatch/icons/generic/armor.webp",
+      "system": {
+        "book": "Dark Heresy Core Rulebook",
+        "page": "345",
+        "head": 3,
+        "body": 3,
+        "left_arm": 3,
+        "right_arm": 3,
+        "left_leg": 3,
+        "right_leg": 3,
+        "equipped": true,
+        "modifiers": [],
+        "attachedHistories": []
+      },
+      "_id": "eihuman000002216"
+    },
+    {
+      "name": "Chain Axe",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/chain-axe.webp",
+      "system": {
+        "book": "Dark Heresy Core Rulebook",
+        "page": "345",
+        "class": "Melee",
+        "dmg": "1d10+4",
+        "dmgType": "Rending",
+        "penetration": "2",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "wt": 15,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [
+          {
+            "id": "tearing"
+          }
+        ],
+        "description": "<p>A brutal melee weapon favoured by some Imperial forces, the chain axe combines the cutting power of chainblade teeth with the momentum of an axe blade. Less refined than the Astartes chainsword, it is nonetheless devastatingly effective in close combat.</p>",
+        "modifiers": []
+      },
+      "_id": "eihuman000002217",
+      "_sourceId": "melee0000000014"
+    },
+    {
+      "name": "Laspistol",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/laspistol.webp",
+      "system": {
+        "book": "Dark Heresy Core Rulebook",
+        "page": "345",
+        "class": "Pistol",
+        "dmg": "1d10+2",
+        "dmgType": "Energy",
+        "penetration": "0",
+        "range": "30",
+        "rof": "S/-/-",
+        "clip": "30",
+        "reload": "Full",
+        "equipped": true,
+        "wt": 1.5,
+        "req": 0,
+        "renown": "",
+        "attachedQualities": [
+          {
+            "id": "reliable"
+          }
+        ],
+        "description": "<p>The laspistol is most commonly used by lower ranking Imperial officers and agents. On many worlds it is common for almost every member of society to be armed with one as a matter of course. Almost every Forge World has their own pattern and style, as the basic weapon is so simple that it allows a multitude of variations.</p>",
+        "modifiers": [],
+        "ammoFamily": "las"
+      },
+      "_id": "eihuman000002218",
+      "_sourceId": "lase00000000003"
+    },
+    {
+      "name": "Combi-Tool",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/gear/combi-tool.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "174",
+        "equipped": true,
+        "wt": 1,
+        "req": 15,
+        "renown": "",
+        "shortDescription": "Tool",
+        "description": "<p>Commonly found in the hands of Techmarines, combi-tools are versatile, if somewhat bizarre, mechanical devices. They are spindled with small implements that interface, cut, solder, and anoint, granting a <b>+10 bonus to Tech-Use Tests</b>.</p>",
+        "modifiers": [
+          {
+            "_id": "combitoolmod0001",
+            "name": "Tech-Use Bonus",
+            "modifier": "10",
+            "type": "equipment",
+            "effectType": "skill",
+            "valueAffected": "tech_use",
+            "enabled": true
+          }
+        ]
+      },
+      "_sourceId": "combitool000001",
+      "_id": "eihuman000002219"
+    }
+  ],
+  "prototypeToken": {
+    "name": "Tech Adept",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": {
+      "attribute": "wounds"
+    }
+  }
+}
