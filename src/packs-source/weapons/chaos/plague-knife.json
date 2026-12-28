@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000042",
+  "name": "Plague Knife",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/combat_knife.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "122",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "2",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "toxic" }],
+    "attachedUpgrades": [],
+    "description": "<p>Apply Toxic once per qualifying hit.</p>",
+    "modifiers": [],
+    "wieldingHands": "one"
+  }
+}

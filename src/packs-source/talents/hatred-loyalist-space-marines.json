@@ -1,0 +1,15 @@
+{
+  "_id": "talchaos00000001",
+  "name": "Hatred (Loyalist Space Marines)",
+  "type": "talent",
+  "img": "systems/deathwatch/icons/talents/generic.webp",
+  "system": {
+    "book": "DeathWatch Core Rulebook",
+    "page": "119",
+    "prerequisite": "",
+    "benefit": "+10 WS against Loyalist Space Marines in melee",
+    "description": "<p>The Chaos Space Marine's hatred of the Emperor's warriors is absolute. <b>When fighting Loyalist Space Marines in close combat, the Chaos Space Marine gains a +10 bonus to all Weapon Skill Tests made against them.</b></p>",
+    "compendiumId": "talchaos00000001",
+    "modifiers": []
+  }
+}

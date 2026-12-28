@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000046",
+  "name": "Atum Sum’s Force Staff",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/force-staff.webp",
+  "system": {
+    "book": "First Founding",
+    "page": "89",
+    "class": "Melee",
+    "dmg": "1d10-4",
+    "dmgType": "Rending",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "force" }],
+    "attachedUpgrades": [],
+    "description": "<p>Use the Force channel after a damaging strike. Reduce the displayed Pen by 1 to match the printed Pen 5 at PR 6. The Force and Strength bonuses are already included by the sheet.</p>",
+    "modifiers": [],
+    "wieldingHands": "two"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "_id": "psy00000000118",
+  "name": "Bolt of Change",
+  "type": "psychic-power",
+  "img": "systems/deathwatch/icons/psychic-powers/unaligned.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "127",
+    "key": "dw-bolt-of-change",
+    "range": "50 m × PR",
+    "sustained": "No",
+    "action": "Half Action",
+    "opposed": "No",
+    "class": "Unaligned",
+    "description": "<p>Multiply one d10 by PR. The victim tests Willpower (+0). Failure by five or more degrees kills the victim unless they burn Fate to avert death and mutation.</p>",
+    "damageFormula": "1d10*PR",
+    "penetrationFormula": "0",
+    "damageType": "Energy",
+    "attachedQualities": []
+  }
+}

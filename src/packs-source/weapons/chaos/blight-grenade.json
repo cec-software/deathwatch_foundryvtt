@@ -1,0 +1,26 @@
+{
+  "_id": "chaoswpn00000043",
+  "name": "Blight Grenade",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/frag-grenade.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "127",
+    "class": "Thrown",
+    "dmg": "3d10+5",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "SBx3",
+    "rof": "S/-/-",
+    "clip": "1",
+    "reload": "-",
+    "equipped": false,
+    "attachedQualities": [
+      { "id": "devastating", "value": 3 },
+      { "id": "toxic" }
+    ],
+    "attachedUpgrades": [],
+    "description": "<p>After damage, roll 1d10 for the duration. Each following round choose a random creature within 1d5 metres of the last victim and roll damage again. Stop on zero damage or when the duration expires.</p>",
+    "modifiers": []
+  }
+}
