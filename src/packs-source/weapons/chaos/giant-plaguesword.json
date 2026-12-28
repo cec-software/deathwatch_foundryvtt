@@ -1,0 +1,26 @@
+{
+  "_id": "chaoswpn00000025",
+  "name": "Giant Plaguesword",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/giant-plaguesword.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "357",
+    "class": "Melee",
+    "dmg": "2d10",
+    "dmgType": "Energy",
+    "penetration": "4",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [
+      { "id": "balanced" },
+      { "id": "toxic", "value": "4" }
+    ],
+    "attachedUpgrades": [],
+    "description": "<p>The Great Unclean One adds 10 from Strength and 2 from Crushing Blow. The rusted blade spreads disease through the wounds it inflicts.</p>",
+    "modifiers": []
+  }
+}

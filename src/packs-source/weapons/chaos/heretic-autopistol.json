@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000009",
+  "name": "Autopistol (Chaos Heretic)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/heretic-autopistol.webp",
+  "system": {
+    "book": "Deathwatch Core Rulebook",
+    "page": "364",
+    "class": "Pistol",
+    "dmg": "1d10+2",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "30",
+    "rof": "S/-/6",
+    "clip": "18",
+    "reload": "Full",
+    "equipped": false,
+    "attachedQualities": [],
+    "attachedUpgrades": [],
+    "description": "<p>A common solid-projectile sidearm, favored by cultists and heretics.</p>",
+    "modifiers": [],
+    "weaponModel": "autopistol"
+  }
+}

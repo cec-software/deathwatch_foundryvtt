@@ -127,18 +127,29 @@
     },
     {
       "_id": "eichaos050000006",
-      "_sourceId": "tal00000000055",
+      "_sourceId": "tal00000000044",
       "name": "Crushing Blow",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
       "system": {
         "book": "DeathWatch Core Rulebook",
-        "page": "116",
-        "prerequisite": "Strength 40",
-        "benefit": "Stunned results become normal hits",
-        "description": "<p>The character's will or faith can sustain him when his flesh fails. <b>He ignores the effects of injury, Fatigue, and Stunning during combat.</b> This Talent does not prevent the Damage, but allows the character to temporarily ignore its effects for the duration of the combat. Death still affects him normally.</p>",
-        "compendiumId": "tal00000000055",
-        "modifiers": []
+        "page": "115",
+        "prerequisite": "STR 40",
+        "benefit": "+2 melee damage",
+        "description": "<p>The character has the ability to focus his entire body into close combat attacks. <b>The character adds +2 to damage inflicted in melee.</b></p>",
+        "compendiumId": "tal00000000044",
+        "modifiers": [
+          {
+            "_id": "crushingblow0001",
+            "name": "Crushing Blow - Melee Damage",
+            "modifier": 2,
+            "type": "talent",
+            "effectType": "weapon-damage",
+            "valueAffected": "melee",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
       }
     },
     {
@@ -320,12 +331,15 @@
     },
     {
       "_id": "eichaos050000017",
+      "_sourceId": "chaoswpn00000004",
       "name": "Hellblade",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/chainsword.webp",
+      "img": "systems/deathwatch/icons/weapons/hellblade.webp",
       "system": {
+        "book": "Black Crusade",
+        "page": "352",
         "class": "Melee",
-        "dmg": "1d10+1",
+        "dmg": "1d10-1",
         "dmgType": "Rending",
         "penetration": "10",
         "range": "",
@@ -335,7 +349,7 @@
         "equipped": true,
         "attachedQualities": [{ "id": "balanced" }, { "id": "power-field" }],
         "attachedUpgrades": [],
-        "description": "<p>A great two-handed daemon weapon said to be as sharp as Khorne's own hatred. The blade deals an additional +2 damage for every foe it kills during combat.</p>",
+        "description": "<p>The Bloodletter adds 12 from Strength and 2 from Crushing Blow. For each enemy slain with this blade, add another 2 damage manually until combat ends.</p>",
         "modifiers": []
       }
     }

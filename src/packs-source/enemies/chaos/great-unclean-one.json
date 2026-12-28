@@ -66,18 +66,29 @@
     },
     {
       "_id": "eichaos120000002",
-      "_sourceId": "tal00000000055",
+      "_sourceId": "tal00000000044",
       "name": "Crushing Blow",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
       "system": {
         "book": "DeathWatch Core Rulebook",
-        "page": "116",
-        "prerequisite": "Strength 40",
-        "benefit": "Stunned results become normal hits",
-        "description": "<p>The character's will or faith can sustain him when his flesh fails. <b>He ignores the effects of injury, Fatigue, and Stunning during combat.</b> This Talent does not prevent the Damage, but allows the character to temporarily ignore its effects for the duration of the combat. Death still affects him normally.</p>",
-        "compendiumId": "tal00000000055",
-        "modifiers": []
+        "page": "115",
+        "prerequisite": "STR 40",
+        "benefit": "+2 melee damage",
+        "description": "<p>The character has the ability to focus his entire body into close combat attacks. <b>The character adds +2 to damage inflicted in melee.</b></p>",
+        "compendiumId": "tal00000000044",
+        "modifiers": [
+          {
+            "_id": "crushingblow0001",
+            "name": "Crushing Blow - Melee Damage",
+            "modifier": 2,
+            "type": "talent",
+            "effectType": "weapon-damage",
+            "valueAffected": "melee",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
       }
     },
     {
@@ -363,12 +374,15 @@
     },
     {
       "_id": "eichaos120000020",
+      "_sourceId": "chaoswpn00000025",
       "name": "Giant Plaguesword",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/powersword.webp",
+      "img": "systems/deathwatch/icons/weapons/giant-plaguesword.webp",
       "system": {
+        "book": "Black Crusade",
+        "page": "357",
         "class": "Melee",
-        "dmg": "2d10+2",
+        "dmg": "2d10",
         "dmgType": "Energy",
         "penetration": "4",
         "range": "",
@@ -381,7 +395,7 @@
           { "id": "toxic", "value": "4" }
         ],
         "attachedUpgrades": [],
-        "description": "<p>A massive, colossal rusty cleaver wielded by the Great Unclean One. The blade is infused with the vilest diseases of Nurgle and carries multiple deadly infections.</p>",
+        "description": "<p>The Great Unclean One adds 10 from Strength and 2 from Crushing Blow. The rusted blade spreads disease through the wounds it inflicts.</p>",
         "modifiers": []
       }
     }

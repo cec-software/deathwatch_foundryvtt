@@ -1,0 +1,19 @@
+{
+  "_id": "chaosarm00000015",
+  "name": "Flak Vest",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/armor/flak-vest.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "360",
+    "head": 0,
+    "body": 3,
+    "left_arm": 0,
+    "right_arm": 0,
+    "left_leg": 0,
+    "right_leg": 0,
+    "description": "<p>A crude flak vest offering minimal protection to the torso.</p>",
+    "modifiers": [],
+    "equipped": false
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "_id": "chaoswpn00000005",
+  "name": "Warpfire",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/warpfire.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "354",
+    "class": "Basic",
+    "dmg": "1d10+10",
+    "dmgType": "Energy",
+    "penetration": "6",
+    "range": "30",
+    "rof": "S/3/-",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [],
+    "attachedUpgrades": [],
+    "description": "<p>Pink and Blue Horrors hurl bolts of warp energy. The attack uses no ammunition.</p>",
+    "modifiers": []
+  }
+}

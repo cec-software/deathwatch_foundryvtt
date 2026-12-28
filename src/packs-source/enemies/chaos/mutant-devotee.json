@@ -142,9 +142,10 @@
     },
     {
       "_id": "eichaos150000006",
+      "_sourceId": "chaoswpn00000027",
       "name": "Chitinous Appendage",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/combat_knife.webp",
+      "img": "systems/deathwatch/icons/weapons/chitinous-appendage.webp",
       "system": {
         "book": "Black Crusade",
         "page": "360",
@@ -157,40 +158,45 @@
         "clip": "",
         "reload": "",
         "equipped": true,
-        "attachedQualities": [{ "id": "primitive" }],
+        "attachedQualities": [{ "id": "primitive", "value": "9" }],
         "attachedUpgrades": [],
-        "description": "<p>A mutated chitinous limb used as a weapon. Primitive (9).</p>",
+        "description": "<p>A hardened limb used to bludgeon an opponent. Choose this or the Venomous Barb when preparing the devotee. Primitive (9).</p>",
         "modifiers": []
       }
     },
     {
       "_id": "eichaos150000007",
+      "_sourceId": "chaoswpn00000028",
       "name": "Venomous Barb",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+      "img": "systems/deathwatch/icons/weapons/venomous-barb.webp",
       "system": {
         "book": "Black Crusade",
         "page": "360",
-        "class": "Basic",
-        "dmg": "1d10+4",
+        "class": "Melee",
+        "dmg": "1d10",
         "dmgType": "Rending",
         "penetration": "3",
-        "range": "10",
-        "rof": "S/-/-",
-        "clip": "1",
-        "reload": "Full",
-        "equipped": true,
-        "attachedQualities": [{ "id": "primitive" }, { "id": "toxic" }],
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": false,
+        "attachedQualities": [
+          { "id": "primitive", "value": "8" },
+          { "id": "toxic" }
+        ],
         "attachedUpgrades": [],
-        "description": "<p>A venomous projectile fired from a mutated limb. Primitive (8), Toxic.</p>",
+        "description": "<p>A mutant strikes with a venomous spine. Choose this or the Chitinous Appendage when preparing the devotee. Foundry adds Strength Bonus to melee damage. Primitive (8), Toxic.</p>",
         "modifiers": []
       }
     },
     {
       "_id": "eichaos150000008",
+      "_sourceId": "chaoswpn00000029",
       "name": "Shoddy Shotgun",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/shotgun.webp",
+      "img": "systems/deathwatch/icons/weapons/shoddy-shotgun.webp",
       "system": {
         "book": "Black Crusade",
         "page": "360",
@@ -209,7 +215,7 @@
           { "id": "unreliable" }
         ],
         "attachedUpgrades": [],
-        "description": "<p>A makeshift shotgun of crude construction. Inaccurate, Scatter, Unreliable.</p>",
+        "description": "<p>A crude shotgun prone to jamming. The Deathwatch profile uses Scatter and Unreliable.</p>",
         "modifiers": []
       }
     }

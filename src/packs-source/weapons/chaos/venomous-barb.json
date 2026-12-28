@@ -1,0 +1,26 @@
+{
+  "_id": "chaoswpn00000028",
+  "name": "Venomous Barb",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/venomous-barb.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "360",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "3",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [
+      { "id": "primitive", "value": "8" },
+      { "id": "toxic" }
+    ],
+    "attachedUpgrades": [],
+    "description": "<p>A mutant strikes with a venomous spine. Choose this or the Chitinous Appendage when preparing the devotee. Foundry adds Strength Bonus to melee damage. Primitive (8), Toxic.</p>",
+    "modifiers": []
+  }
+}

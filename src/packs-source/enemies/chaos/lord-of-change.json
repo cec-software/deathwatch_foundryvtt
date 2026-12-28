@@ -268,27 +268,6 @@
         "description": "<p>Some warp entities are so terribly powerful the will perpetuating their bodies in our reality is almost impossible to break or disrupt. Such entities are completely immune to the effects of poisons, diseases, the need to breathe, most environmental hazards, bleeding, stunning, and any critical result other than one that would destroy them outright, unless caused by a psychic power, force weapon, or holy attack.</p>",
         "modifiers": []
       }
-    },
-    {
-      "_id": "eichaos130000015",
-      "name": "Talons",
-      "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/tyranid-claws.webp",
-      "system": {
-        "class": "Melee",
-        "dmg": "1d10+0",
-        "dmgType": "Rending",
-        "penetration": "0",
-        "range": "",
-        "rof": "",
-        "clip": "",
-        "reload": "",
-        "equipped": true,
-        "attachedQualities": [{ "id": "razor-sharp" }],
-        "attachedUpgrades": [],
-        "description": "<p>The Lord of Change's vicious talons are sharp as razors and benefit from the creature's incredible reach. Despite preferring to wield psychic power, the Lord of Change is a deadly melee combatant when pressed into close quarters.</p>",
-        "modifiers": []
-      }
     }
   ],
   "prototypeToken": {

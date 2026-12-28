@@ -1,0 +1,23 @@
+{
+  "_id": "chaoswpn00000031",
+  "name": "Pink Horror Claws",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/pink-horror-claws.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "354",
+    "class": "Melee",
+    "dmg": "1d10+2",
+    "dmgType": "Rending",
+    "penetration": "2",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [],
+    "attachedUpgrades": [],
+    "description": "<p>The Pink Horror's wicked claws. Though they are nearly useless at fighting in melee, they can still inflict damage.</p>",
+    "modifiers": []
+  }
+}

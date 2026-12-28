@@ -138,10 +138,13 @@
     },
     {
       "_id": "eichaos100000008",
+      "_sourceId": "chaoswpn00000032",
       "name": "Claws and Teeth",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/tyranid-claws.webp",
+      "img": "systems/deathwatch/icons/weapons/claws-and-teeth.webp",
       "system": {
+        "book": "Black Crusade",
+        "page": "356",
         "class": "Melee",
         "dmg": "1d10+3",
         "dmgType": "Rending",
@@ -152,7 +155,7 @@
         "reload": "",
         "equipped": true,
         "attachedQualities": [
-          { "id": "primitive", "rating": 6 },
+          { "id": "primitive", "value": "6" },
           { "id": "tearing" },
           { "id": "toxic" }
         ],
@@ -163,10 +166,13 @@
     },
     {
       "_id": "eichaos100000009",
+      "_sourceId": "chaoswpn00000033",
       "name": "Plague Sword",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/powersword.webp",
+      "img": "systems/deathwatch/icons/weapons/plague-sword.webp",
       "system": {
+        "book": "Black Crusade",
+        "page": "356",
         "class": "Melee",
         "dmg": "1d10+4",
         "dmgType": "Rending",

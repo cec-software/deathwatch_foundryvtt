@@ -133,7 +133,7 @@ function validateWeaponQualityIds() {
 }
 
 function syncEmbeddedItems() {
-  const SOURCE_DIRS = ['traits', 'talents', 'psychic-powers', 'weapons', 'gear'];
+  const SOURCE_DIRS = ['traits', 'talents', 'psychic-powers', 'weapons', 'gear', 'armor'];
   const ACTOR_DIRS = ['enemies'];
 
   // Build lookup of compendium source items by _id
@@ -168,8 +168,8 @@ function syncEmbeddedItems() {
           continue;
         }
 
-        // Weapon and gear links identify the shared definition without replacing loadout data.
-        if (source.type === 'weapon' || source.type === 'gear') continue;
+        // Weapon, gear and armor links identify the shared definition without replacing loadout data.
+        if (source.type === 'weapon' || source.type === 'gear' || source.type === 'armor') continue;
 
         const fields = [];
         const srcMods = source.system?.modifiers || [];

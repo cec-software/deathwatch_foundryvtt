@@ -210,10 +210,13 @@
     },
     {
       "_id": "eichaos060000013",
+      "_sourceId": "chaoswpn00000021",
       "name": "Pincer Claw",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/chainsword.webp",
+      "img": "systems/deathwatch/icons/weapons/pincer-claw.webp",
       "system": {
+        "book": "Black Crusade",
+        "page": "354",
         "class": "Melee",
         "dmg": "1d10",
         "dmgType": "Rending",
@@ -225,7 +228,7 @@
         "equipped": true,
         "attachedQualities": [{ "id": "razor-sharp" }, { "id": "tearing" }],
         "attachedUpgrades": [],
-        "description": "<p>The Daemonette's wicked claws can slice through armor with ease. When rolling to attack with this weapon, if the attack roll results in two or more Degrees of Success, double the weapon's Penetration (Razor Sharp quality). The weapon's tearing quality allows rerolling damage dice.</p>",
+        "description": "<p>The claw bites deeper on a precise strike. Foundry adds Strength Bonus to melee damage.</p>",
         "modifiers": []
       }
     }

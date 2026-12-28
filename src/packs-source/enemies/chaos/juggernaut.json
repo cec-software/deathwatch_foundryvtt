@@ -265,10 +265,13 @@
     },
     {
       "_id": "eichaos090000015",
+      "_sourceId": "chaoswpn00000026",
       "name": "Horn and Hoof",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/chainsword.webp",
+      "img": "systems/deathwatch/icons/weapons/horn-and-hoof.webp",
       "system": {
+        "book": "Black Crusade",
+        "page": "355",
         "class": "Melee",
         "dmg": "1d10+0",
         "dmgType": "Impact",
@@ -278,7 +281,7 @@
         "clip": "",
         "reload": "",
         "equipped": true,
-        "attachedQualities": [{ "id": "concussive", "rating": 2 }],
+        "attachedQualities": [{ "id": "concussive", "value": "2" }],
         "attachedUpgrades": [],
         "description": "<p>The Juggernaut's powerful horns and hooves strike with tremendous force, capable of crushing armor and bone alike.</p>",
         "modifiers": []

@@ -1,0 +1,19 @@
+{
+  "_id": "chaosarm00000001",
+  "name": "Light Power Armour",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/armor/light-power-armour.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "362",
+    "head": 7,
+    "body": 7,
+    "left_arm": 7,
+    "right_arm": 7,
+    "left_leg": 7,
+    "right_leg": 7,
+    "description": "<p>Light power armour offering comprehensive protection to all body locations. This armour represents a fallen hero's personal wargear, maintained and enhanced by the dark powers.</p>",
+    "modifiers": [],
+    "equipped": false
+  }
+}

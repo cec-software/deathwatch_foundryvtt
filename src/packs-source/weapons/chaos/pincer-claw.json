@@ -1,0 +1,23 @@
+{
+  "_id": "chaoswpn00000021",
+  "name": "Pincer Claw",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/pincer-claw.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "354",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "3",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "razor-sharp" }, { "id": "tearing" }],
+    "attachedUpgrades": [],
+    "description": "<p>The claw bites deeper on a precise strike. Foundry adds Strength Bonus to melee damage.</p>",
+    "modifiers": []
+  }
+}

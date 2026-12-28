@@ -1,0 +1,19 @@
+{
+  "_id": "chaosarm00000010",
+  "name": "Astartes Power Armour (Chaos Space Marine)",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/armor/chaos-astartes-armour.webp",
+  "system": {
+    "book": "Deathwatch Core Rulebook",
+    "page": "363",
+    "head": 8,
+    "body": 10,
+    "left_arm": 8,
+    "right_arm": 8,
+    "left_leg": 8,
+    "right_leg": 8,
+    "description": "<p>Corrupted Space Marine power armour, offering excellent protection across all locations.</p>",
+    "modifiers": [],
+    "equipped": false
+  }
+}

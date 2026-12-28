@@ -1,0 +1,23 @@
+{
+  "_id": "chaoswpn00000030",
+  "name": "Nether Swarm Claws and Bites",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/claws-and-bites.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "351",
+    "class": "Melee",
+    "dmg": "2d10",
+    "dmgType": "Rending",
+    "penetration": "1d5",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "tearing" }],
+    "attachedUpgrades": [],
+    "description": "<p>A swarm attack of countless claws and needle-like teeth that tear through armor and flesh. The needle teeth break off and fester in wounds.</p>",
+    "modifiers": []
+  }
+}

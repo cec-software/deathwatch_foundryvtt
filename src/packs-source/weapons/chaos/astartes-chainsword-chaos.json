@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000014",
+  "name": "Astartes Chainsword (Chaos Space Marine)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/astartes-chainsword-chaos.webp",
+  "system": {
+    "book": "Deathwatch Core Rulebook",
+    "page": "363",
+    "class": "Melee",
+    "dmg": "1d10+2",
+    "dmgType": "Rending",
+    "penetration": "4",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "balanced" }, { "id": "tearing" }],
+    "attachedUpgrades": [],
+    "description": "<p>A corrupted chainsword with a reinforced cutting chain.</p>",
+    "modifiers": [],
+    "wieldingHands": "one"
+  }
+}

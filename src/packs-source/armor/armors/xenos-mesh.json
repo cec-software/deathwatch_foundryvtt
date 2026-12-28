@@ -1,0 +1,19 @@
+{
+  "_id": "chaosarm00000022",
+  "name": "Xenos Mesh",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/armor/xenos-mesh.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "361",
+    "head": 4,
+    "body": 4,
+    "left_arm": 4,
+    "right_arm": 4,
+    "left_leg": 4,
+    "right_leg": 4,
+    "description": "<p>Advanced xenos mesh armor providing 4 armor points to all locations.</p>",
+    "modifiers": [],
+    "equipped": false
+  }
+}

@@ -159,10 +159,13 @@
     },
     {
       "_id": "hichaos030000009",
+      "_sourceId": "chaoswpn00000030",
       "name": "Claws and Bites",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/tyranid-claws.webp",
+      "img": "systems/deathwatch/icons/weapons/claws-and-bites.webp",
       "system": {
+        "book": "Black Crusade",
+        "page": "351",
         "class": "Melee",
         "dmg": "2d10",
         "dmgType": "Rending",

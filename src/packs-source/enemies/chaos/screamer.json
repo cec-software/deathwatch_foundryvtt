@@ -109,10 +109,13 @@
     },
     {
       "_id": "eichaos110000007",
+      "_sourceId": "chaoswpn00000035",
       "name": "Warp Maw",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/tyranid-claws.webp",
+      "img": "systems/deathwatch/icons/weapons/warp-maw.webp",
       "system": {
+        "book": "Black Crusade",
+        "page": "356",
         "class": "Melee",
         "dmg": "1d10+1",
         "dmgType": "Energy",
@@ -123,7 +126,7 @@
         "reload": "",
         "equipped": true,
         "attachedQualities": [
-          { "id": "felling", "rating": 3 },
+          { "id": "felling", "value": "3" },
           { "id": "razor-sharp" },
           { "id": "tearing" }
         ],

@@ -136,10 +136,13 @@
     },
     {
       "_id": "eichaos170000007",
+      "_sourceId": "chaosarm00000022",
       "name": "Xenos Mesh",
       "type": "armor",
-      "img": "systems/deathwatch/icons/generic/armor.webp",
+      "img": "systems/deathwatch/icons/armor/xenos-mesh.webp",
       "system": {
+        "book": "Black Crusade",
+        "page": "361",
         "head": 4,
         "body": 4,
         "left_arm": 4,
@@ -153,10 +156,13 @@
     },
     {
       "_id": "eichaos170000008",
+      "_sourceId": "chaoswpn00000023",
       "name": "Xenos Altered Pistol",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/plasma-pistol.webp",
+      "img": "systems/deathwatch/icons/weapons/xenos-altered-pistol.webp",
       "system": {
+        "book": "Black Crusade",
+        "page": "361",
         "class": "Pistol",
         "dmg": "1d10+5",
         "dmgType": "Energy",
@@ -174,12 +180,15 @@
     },
     {
       "_id": "eichaos170000009",
+      "_sourceId": "chaoswpn00000024",
       "name": "Barbed Neural Whip",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/whip.webp",
+      "img": "systems/deathwatch/icons/weapons/barbed-neural-whip.webp",
       "system": {
+        "book": "Black Crusade",
+        "page": "361",
         "class": "Melee",
-        "dmg": "1d10+5",
+        "dmg": "1d10+1",
         "dmgType": "Rending",
         "penetration": "4",
         "range": "",
@@ -193,7 +202,7 @@
           { "id": "tearing" }
         ],
         "attachedUpgrades": [],
-        "description": "<p>A cruel weapon combining physical barbs with neural disruptors, causing excruciating pain with each strike.</p>",
+        "description": "<p>The Fallen Demagogue adds 4 from Strength. The profile omits the damage type, so this conversion uses Rending for the barbs.</p>",
         "modifiers": []
       }
     }

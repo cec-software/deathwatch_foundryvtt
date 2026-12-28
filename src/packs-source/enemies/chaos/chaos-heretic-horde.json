@@ -126,10 +126,13 @@
     },
     {
       "_id": "hichaos020000007",
+      "_sourceId": "chaoswpn00000008",
       "name": "Monoedged Blade",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/combat_knife.webp",
+      "img": "systems/deathwatch/icons/weapons/monoedged-blade.webp",
       "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "364",
         "class": "Melee",
         "dmg": "1d10+0",
         "dmgType": "Rending",
@@ -147,10 +150,13 @@
     },
     {
       "_id": "hichaos020000008",
+      "_sourceId": "chaoswpn00000009",
       "name": "Autopistol",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/autopistol.webp",
+      "img": "systems/deathwatch/icons/weapons/heretic-autopistol.webp",
       "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "364",
         "class": "Pistol",
         "dmg": "1d10+2",
         "dmgType": "Impact",

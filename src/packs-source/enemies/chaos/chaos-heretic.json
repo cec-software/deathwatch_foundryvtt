@@ -99,27 +99,33 @@
     },
     {
       "_id": "eichaos040000005",
+      "_sourceId": "chaosarm00000007",
       "name": "Flak Robes and Brazen Carapace",
       "type": "armor",
-      "img": "systems/deathwatch/icons/generic/armor.webp",
+      "img": "systems/deathwatch/icons/armor/brazen-carapace.webp",
       "system": {
-        "head": 4,
+        "book": "Deathwatch Core Rulebook",
+        "page": "364",
+        "head": 0,
         "body": 6,
         "left_arm": 5,
         "right_arm": 5,
         "left_leg": 4,
         "right_leg": 4,
-        "description": "<p>Makeshift armor composed of flak cloth robes and scavenged carapace plates bearing the blasphemous symbols of Chaos.</p>",
+        "description": "<p>The robes protect the legs and carapace plates cover the torso and arms. The head is exposed.</p>",
         "modifiers": [],
         "equipped": true
       }
     },
     {
       "_id": "eichaos040000006",
+      "_sourceId": "chaoswpn00000008",
       "name": "Monoedged Blade",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/combat_knife.webp",
+      "img": "systems/deathwatch/icons/weapons/monoedged-blade.webp",
       "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "364",
         "class": "Melee",
         "dmg": "1d10+0",
         "dmgType": "Rending",
@@ -137,10 +143,13 @@
     },
     {
       "_id": "eichaos040000007",
+      "_sourceId": "chaoswpn00000009",
       "name": "Autopistol",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/autopistol.webp",
+      "img": "systems/deathwatch/icons/weapons/heretic-autopistol.webp",
       "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "364",
         "class": "Pistol",
         "dmg": "1d10+2",
         "dmgType": "Impact",

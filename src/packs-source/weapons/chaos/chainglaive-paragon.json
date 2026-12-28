@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000002",
+  "name": "Chainglaive (Apostate Paragon)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/chainglaive-paragon.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "362",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "5",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "tearing" }],
+    "attachedUpgrades": [],
+    "description": "<p>The Paragon adds 10 from Strength and 2 from Crushing Blow. This two-handed chain weapon has a long haft.</p>",
+    "modifiers": [],
+    "wieldingHands": "two"
+  }
+}

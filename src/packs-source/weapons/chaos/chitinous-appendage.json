@@ -1,0 +1,23 @@
+{
+  "_id": "chaoswpn00000027",
+  "name": "Chitinous Appendage",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/chitinous-appendage.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "360",
+    "class": "Melee",
+    "dmg": "1d10+2",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "primitive", "value": "9" }],
+    "attachedUpgrades": [],
+    "description": "<p>A hardened limb used to bludgeon an opponent. Choose this or the Venomous Barb when preparing the devotee. Primitive (9).</p>",
+    "modifiers": []
+  }
+}

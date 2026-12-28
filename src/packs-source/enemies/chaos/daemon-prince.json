@@ -113,18 +113,29 @@
     },
     {
       "_id": "eichaos010000005",
-      "_sourceId": "tal00000000055",
+      "_sourceId": "tal00000000044",
       "name": "Crushing Blow",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
       "system": {
         "book": "DeathWatch Core Rulebook",
-        "page": "116",
-        "prerequisite": "Strength 40",
+        "page": "115",
+        "prerequisite": "STR 40",
         "benefit": "+2 melee damage",
-        "description": "<p>The character's will or faith can sustain him when his flesh fails. <b>He ignores the effects of injury, Fatigue, and Stunning during combat.</b> This Talent does not prevent the Damage, but allows the character to temporarily ignore its effects for the duration of the combat. Death still affects him normally.</p>",
-        "compendiumId": "tal00000000055",
-        "modifiers": []
+        "description": "<p>The character has the ability to focus his entire body into close combat attacks. <b>The character adds +2 to damage inflicted in melee.</b></p>",
+        "compendiumId": "tal00000000044",
+        "modifiers": [
+          {
+            "_id": "crushingblow0001",
+            "name": "Crushing Blow - Melee Damage",
+            "modifier": 2,
+            "type": "talent",
+            "effectType": "weapon-damage",
+            "valueAffected": "melee",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
       }
     },
     {
@@ -512,10 +523,13 @@
     },
     {
       "_id": "eichaos010000029",
+      "_sourceId": "chaosarm00000019",
       "name": "Armour of Chaos",
       "type": "armor",
-      "img": "systems/deathwatch/icons/generic/armor.webp",
+      "img": "systems/deathwatch/icons/armor/armour-of-chaos.webp",
       "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "362",
         "head": 12,
         "body": 12,
         "left_arm": 12,
@@ -529,12 +543,15 @@
     },
     {
       "_id": "eichaos010000030",
+      "_sourceId": "chaoswpn00000020",
       "name": "Chaos-forged Sword",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/powersword.webp",
+      "img": "systems/deathwatch/icons/weapons/chaos-forged-sword.webp",
       "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "362",
         "class": "Melee",
-        "dmg": "2d10+7",
+        "dmg": "2d10+5",
         "dmgType": "Rending",
         "penetration": "6",
         "range": "",
@@ -544,7 +561,7 @@
         "equipped": true,
         "attachedQualities": [{ "id": "felling" }, { "id": "unwieldy" }],
         "attachedUpgrades": [],
-        "description": "<p>A massive blade forged in the fires of the Warp, this weapon can cleave through the finest armor. The Daemon Prince can choose to deal Rending, Energy, or Impact damage with each attack (change the damage type as needed).</p>",
+        "description": "<p>Choose Rending, Energy or Impact for each strike. The Daemon Prince adds 18 from Strength and 2 from Crushing Blow.</p>",
         "modifiers": []
       }
     }

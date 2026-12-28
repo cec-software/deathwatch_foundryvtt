@@ -1,0 +1,23 @@
+{
+  "_id": "chaoswpn00000011",
+  "name": "Astartes Bolt Pistol (Chaos Space Marine)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/chaos-bolt-pistol.webp",
+  "system": {
+    "book": "Deathwatch Core Rulebook",
+    "page": "363",
+    "class": "Pistol",
+    "dmg": "2d10+5",
+    "dmgType": "Explosive",
+    "penetration": "5",
+    "range": "30",
+    "rof": "S/3/-",
+    "clip": "12",
+    "reload": "Full",
+    "equipped": false,
+    "attachedQualities": [{ "id": "tearing" }],
+    "attachedUpgrades": [],
+    "description": "<p>A corrupted bolt pistol taken into exile or looted from fallen Imperial forces.</p>",
+    "modifiers": []
+  }
+}
