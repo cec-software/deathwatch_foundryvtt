@@ -1,7 +1,7 @@
 {
   "_id": "hprofwpn00000006",
-  "type": "weapon",
   "name": "Shock Maul",
+  "type": "weapon",
   "img": "systems/deathwatch/icons/generic/generic-melee.webp",
   "system": {
     "book": "Dark Heresy Core Rulebook",
@@ -15,13 +15,9 @@
     "clip": "",
     "reload": "",
     "equipped": false,
-    "attachedQualities": [
-      {
-        "id": "shocking"
-      }
-    ],
+    "attachedQualities": [{ "id": "shocking" }],
     "attachedUpgrades": [],
-    "modifiers": [],
-    "description": "<p>Foundry adds Strength Bonus on a melee hit.</p>"
+    "description": "<p>Foundry adds Strength Bonus on a melee hit.</p>",
+    "modifiers": []
   }
 }

@@ -5,61 +5,25 @@
   "img": "systems/deathwatch/icons/enemies/human/slaughterman.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 25
-      },
-      "bs": {
-        "base": 20
-      },
-      "str": {
-        "base": 35
-      },
-      "tg": {
-        "base": 30
-      },
-      "ag": {
-        "base": 30
-      },
-      "int": {
-        "base": 20
-      },
-      "per": {
-        "base": 30
-      },
-      "wil": {
-        "base": 30
-      },
-      "fs": {
-        "base": 30
-      }
+      "ws": { "base": 25 },
+      "bs": { "base": 20 },
+      "str": { "base": 35 },
+      "tg": { "base": 30 },
+      "ag": { "base": 30 },
+      "int": { "base": 20 },
+      "per": { "base": 30 },
+      "wil": { "base": 30 },
+      "fs": { "base": 30 }
     },
-    "wounds": {
-      "base": 10,
-      "max": 10,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 10, "max": 10, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "awareness": {
-        "trained": true
-      },
-      "lore_common_imperium": {
-        "trained": true
-      },
-      "speak_language_low_gothic": {
-        "trained": true
-      },
-      "trade_armorer": {
-        "trained": true
-      }
+      "awareness": { "trained": true },
+      "lore_common_imperium": { "trained": true },
+      "speak_language_low_gothic": { "trained": true },
+      "trade_armorer": { "trained": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
     "description": "<p>An abattoir worker accustomed to chain tools. Use Trade (Butcher) in place of Armorer. The weapon is detailed on page 345.</p><p><strong>Source:</strong> Dark Heresy Core Rulebook, p. 344</p>",
@@ -69,6 +33,8 @@
   },
   "items": [
     {
+      "_id": "eihuman000002101",
+      "_sourceId": "tal00000000162",
       "name": "Melee Weapon Training (Chain)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -81,11 +47,11 @@
         "compendiumId": "tal00000000162",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002101",
-      "_sourceId": "tal00000000162"
+      }
     },
     {
+      "_id": "eihuman000002102",
+      "_sourceId": "melee0000000014",
       "name": "Chain Axe",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/chain-axe.webp",
@@ -104,16 +70,10 @@
         "wt": 15,
         "req": 0,
         "renown": "",
-        "attachedQualities": [
-          {
-            "id": "tearing"
-          }
-        ],
+        "attachedQualities": [{ "id": "tearing" }],
         "description": "<p>A brutal melee weapon favoured by some Imperial forces, the chain axe combines the cutting power of chainblade teeth with the momentum of an axe blade. Less refined than the Astartes chainsword, it is nonetheless devastatingly effective in close combat.</p>",
         "modifiers": []
-      },
-      "_id": "eihuman000002102",
-      "_sourceId": "melee0000000014"
+      }
     }
   ],
   "prototypeToken": {
@@ -123,8 +83,6 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    }
+    "bar1": { "attribute": "wounds" }
   }
 }

@@ -12,8 +12,8 @@
     "right_arm": 0,
     "left_leg": 0,
     "right_leg": 0,
-    "equipped": false,
+    "attachedHistories": [],
     "modifiers": [],
-    "attachedHistories": []
+    "equipped": false
   }
 }

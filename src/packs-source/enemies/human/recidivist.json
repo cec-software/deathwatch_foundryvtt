@@ -5,72 +5,28 @@
   "img": "systems/deathwatch/icons/enemies/human/recidivist.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 28
-      },
-      "bs": {
-        "base": 28
-      },
-      "str": {
-        "base": 35
-      },
-      "tg": {
-        "base": 30
-      },
-      "ag": {
-        "base": 30
-      },
-      "int": {
-        "base": 30
-      },
-      "per": {
-        "base": 33
-      },
-      "wil": {
-        "base": 35
-      },
-      "fs": {
-        "base": 40
-      }
+      "ws": { "base": 28 },
+      "bs": { "base": 28 },
+      "str": { "base": 35 },
+      "tg": { "base": 30 },
+      "ag": { "base": 30 },
+      "int": { "base": 30 },
+      "per": { "base": 33 },
+      "wil": { "base": 35 },
+      "fs": { "base": 40 }
     },
-    "wounds": {
-      "base": 12,
-      "max": 12,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 12, "max": 12, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "awareness": {
-        "trained": true
-      },
-      "carouse": {
-        "mastered": true,
-        "trained": true
-      },
-      "chem_use": {
-        "trained": true
-      },
-      "deceive": {
-        "mastered": true,
-        "trained": true
-      },
-      "intimidate": {
-        "trained": true
-      },
-      "security": {
-        "trained": true
-      },
-      "speak_language_low_gothic": {
-        "trained": true
-      }
+      "awareness": { "trained": true },
+      "carouse": { "mastered": true, "trained": true },
+      "chem_use": { "trained": true },
+      "deceive": { "mastered": true, "trained": true },
+      "intimidate": { "trained": true },
+      "security": { "trained": true },
+      "speak_language_low_gothic": { "trained": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
     "description": "<p>An experienced criminal trained in Barter, Blather and underworld lore. The pistol profile includes compact construction and penetrating ammunition.</p><p>Two spare magazines hold man-stopper rounds.</p><p><strong>Source:</strong> Dark Heresy Core Rulebook, p. 343</p>",
@@ -80,6 +36,8 @@
   },
   "items": [
     {
+      "_id": "eihuman000001801",
+      "_sourceId": "tal00000000023",
       "name": "Basic Weapon Training (Solid Projectile)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -92,11 +50,11 @@
         "compendiumId": "tal00000000023",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000001801",
-      "_sourceId": "tal00000000023"
+      }
     },
     {
+      "_id": "eihuman000001802",
+      "_sourceId": "tal00000000164",
       "name": "Melee Weapon Training (Primitive)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -109,11 +67,11 @@
         "compendiumId": "tal00000000164",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000001802",
-      "_sourceId": "tal00000000164"
+      }
     },
     {
+      "_id": "eihuman000001803",
+      "_sourceId": "tal00000000193",
       "name": "Pistol Weapon Training (Las)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -126,11 +84,11 @@
         "compendiumId": "tal00000000193",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000001803",
-      "_sourceId": "tal00000000193"
+      }
     },
     {
+      "_id": "eihuman000001804",
+      "_sourceId": "tal00000000198",
       "name": "Pistol Weapon Training (SP)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -143,11 +101,10 @@
         "compendiumId": "tal00000000198",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000001804",
-      "_sourceId": "tal00000000198"
+      }
     },
     {
+      "_id": "eihuman000001805",
       "name": "Flak Jacket",
       "type": "armor",
       "img": "systems/deathwatch/icons/generic/armor.webp",
@@ -160,15 +117,16 @@
         "right_arm": 3,
         "left_leg": 0,
         "right_leg": 0,
-        "equipped": true,
+        "attachedHistories": [],
         "modifiers": [],
-        "attachedHistories": []
-      },
-      "_id": "eihuman000001805"
+        "equipped": true
+      }
     },
     {
-      "type": "weapon",
+      "_id": "eihuman000001806",
+      "_sourceId": "hprofwpn00000010",
       "name": "Compact Autopistol (Man-stopper)",
+      "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
       "system": {
         "book": "Dark Heresy Core Rulebook",
@@ -186,13 +144,13 @@
         "attachedUpgrades": [],
         "modifiers": [],
         "ammoFamily": "solid-projectile"
-      },
-      "_id": "eihuman000001806",
-      "_sourceId": "hprofwpn00000010"
+      }
     },
     {
-      "type": "weapon",
+      "_id": "eihuman000001807",
+      "_sourceId": "hprofwpn00000003",
       "name": "Mono-knife",
+      "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
       "system": {
         "book": "Dark Heresy Core Rulebook",
@@ -208,11 +166,9 @@
         "equipped": true,
         "attachedQualities": [],
         "attachedUpgrades": [],
-        "modifiers": [],
-        "description": "<p>For a throw, use the listed 3 m range and add Strength Bonus once to damage.</p>"
-      },
-      "_id": "eihuman000001807",
-      "_sourceId": "hprofwpn00000003"
+        "description": "<p>For a throw, use the listed 3 m range and add Strength Bonus once to damage.</p>",
+        "modifiers": []
+      }
     }
   ],
   "prototypeToken": {
@@ -222,8 +178,6 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    }
+    "bar1": { "attribute": "wounds" }
   }
 }

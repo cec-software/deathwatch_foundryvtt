@@ -4,6 +4,8 @@
   "type": "weapon",
   "img": "systems/deathwatch/icons/generic/generic-melee.webp",
   "system": {
+    "book": "Deathwatch Core Rulebook",
+    "page": "376",
     "class": "Melee",
     "dmg": "1d10",
     "dmgType": "Impact",
@@ -15,8 +17,6 @@
     "attachedQualities": [],
     "attachedUpgrades": [],
     "description": "<p>A powered manipulator shared by Erioch-pattern battle and monotask servitors. Add Strength Bonus once when rolling damage.</p>",
-    "modifiers": [],
-    "book": "Deathwatch Core Rulebook",
-    "page": "376"
+    "modifiers": []
   }
 }

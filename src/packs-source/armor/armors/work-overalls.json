@@ -12,7 +12,7 @@
     "right_arm": 2,
     "left_leg": 2,
     "right_leg": 2,
-    "equipped": false,
+    "attachedHistories": [],
     "modifiers": [
       {
         "_id": "workoverallsag01",
@@ -24,6 +24,6 @@
         "enabled": true
       }
     ],
-    "attachedHistories": []
+    "equipped": false
   }
 }

@@ -1,7 +1,7 @@
 {
   "_id": "hprofwpn00000008",
-  "type": "weapon",
   "name": "Chainsword",
+  "type": "weapon",
   "img": "systems/deathwatch/icons/generic/generic-melee.webp",
   "system": {
     "book": "Dark Heresy Core Rulebook",
@@ -15,16 +15,9 @@
     "clip": "",
     "reload": "",
     "equipped": false,
-    "attachedQualities": [
-      {
-        "id": "balanced"
-      },
-      {
-        "id": "tearing"
-      }
-    ],
+    "attachedQualities": [{ "id": "balanced" }, { "id": "tearing" }],
     "attachedUpgrades": [],
-    "modifiers": [],
-    "description": "<p>Foundry adds Strength Bonus on a melee hit.</p>"
+    "description": "<p>Foundry adds Strength Bonus on a melee hit.</p>",
+    "modifiers": []
   }
 }

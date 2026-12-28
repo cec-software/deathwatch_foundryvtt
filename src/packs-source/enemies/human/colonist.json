@@ -5,64 +5,26 @@
   "img": "systems/deathwatch/icons/enemies/human/colonist.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 25
-      },
-      "bs": {
-        "base": 20
-      },
-      "str": {
-        "base": 30
-      },
-      "tg": {
-        "base": 30
-      },
-      "ag": {
-        "base": 30
-      },
-      "int": {
-        "base": 25
-      },
-      "per": {
-        "base": 25
-      },
-      "wil": {
-        "base": 25
-      },
-      "fs": {
-        "base": 30
-      }
+      "ws": { "base": 25 },
+      "bs": { "base": 20 },
+      "str": { "base": 30 },
+      "tg": { "base": 30 },
+      "ag": { "base": 30 },
+      "int": { "base": 25 },
+      "per": { "base": 25 },
+      "wil": { "base": 25 },
+      "fs": { "base": 30 }
     },
-    "wounds": {
-      "base": 9,
-      "max": 9,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 9, "max": 9, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "awareness": {
-        "trained": true
-      },
-      "lore_common_imperium": {
-        "trained": true
-      },
-      "drive_ground": {
-        "trained": true
-      },
-      "speak_language_low_gothic": {
-        "trained": true
-      },
-      "trade_armorer": {
-        "trained": true
-      }
+      "awareness": { "trained": true },
+      "lore_common_imperium": { "trained": true },
+      "drive_ground": { "trained": true },
+      "speak_language_low_gothic": { "trained": true },
+      "trade_armorer": { "trained": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
     "description": "<p>A frontier settler with worn clothing and a personal keepsake. Ground vehicles are the default Drive choice.</p><p>Armorer is the selected Trade. Awareness uses Intelligence in this profile.</p><p><strong>Source:</strong> Rogue Trader Core Rulebook, p. 370</p>",
@@ -72,6 +34,8 @@
   },
   "items": [
     {
+      "_id": "eihuman000001001",
+      "_sourceId": "tal00000000023",
       "name": "Basic Weapon Training (Solid Projectile)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -84,11 +48,11 @@
         "compendiumId": "tal00000000023",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000001001",
-      "_sourceId": "tal00000000023"
+      }
     },
     {
+      "_id": "eihuman000001002",
+      "_sourceId": "tal00000000164",
       "name": "Melee Weapon Training (Primitive)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -101,9 +65,7 @@
         "compendiumId": "tal00000000164",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000001002",
-      "_sourceId": "tal00000000164"
+      }
     }
   ],
   "prototypeToken": {
@@ -113,8 +75,6 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    }
+    "bar1": { "attribute": "wounds" }
   }
 }

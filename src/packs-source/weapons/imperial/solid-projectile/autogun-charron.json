@@ -4,6 +4,8 @@
   "type": "weapon",
   "img": "systems/deathwatch/icons/weapons/autogun.webp",
   "system": {
+    "book": "Rogue Trader Core Rulebook",
+    "page": "375",
     "class": "Basic",
     "dmg": "1d10+3",
     "dmgType": "Impact",
@@ -17,8 +19,6 @@
     "description": "<p>A reliable automatic weapon with full-auto capability.</p>",
     "modifiers": [],
     "weaponModel": "autogun",
-    "book": "Rogue Trader Core Rulebook",
-    "page": "375",
     "ammoFamily": "solid-projectile"
   }
 }

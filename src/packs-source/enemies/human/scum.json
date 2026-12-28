@@ -5,94 +5,35 @@
   "img": "systems/deathwatch/icons/enemies/human/scum.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 28
-      },
-      "bs": {
-        "base": 28
-      },
-      "str": {
-        "base": 35
-      },
-      "tg": {
-        "base": 30
-      },
-      "ag": {
-        "base": 30
-      },
-      "int": {
-        "base": 20
-      },
-      "per": {
-        "base": 27
-      },
-      "wil": {
-        "base": 25
-      },
-      "fs": {
-        "base": 30
-      }
+      "ws": { "base": 28 },
+      "bs": { "base": 28 },
+      "str": { "base": 35 },
+      "tg": { "base": 30 },
+      "ag": { "base": 30 },
+      "int": { "base": 20 },
+      "per": { "base": 27 },
+      "wil": { "base": 25 },
+      "fs": { "base": 30 }
     },
-    "wounds": {
-      "base": 10,
-      "max": 10,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 10, "max": 10, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "awareness": {
-        "trained": true
-      },
-      "carouse": {
-        "trained": true
-      },
-      "lore_common_imperium": {
-        "trained": true
-      },
-      "deceive": {
-        "trained": true
-      },
-      "intimidate": {
-        "trained": true
-      },
-      "speak_language_low_gothic": {
-        "trained": true
-      },
-      "climb": {
-        "trained": true
-      },
-      "dodge": {
-        "mastered": true,
-        "trained": true
-      },
-      "concealment": {
-        "mastered": true,
-        "trained": true
-      },
-      "evaluate": {
-        "trained": true
-      },
-      "inquiry": {
-        "trained": true
-      },
-      "security": {
-        "trained": true
-      },
-      "shadowing": {
-        "trained": true
-      },
-      "silent_move": {
-        "mastered": true,
-        "trained": true
-      }
+      "awareness": { "trained": true },
+      "carouse": { "trained": true },
+      "lore_common_imperium": { "trained": true },
+      "deceive": { "trained": true },
+      "intimidate": { "trained": true },
+      "speak_language_low_gothic": { "trained": true },
+      "climb": { "trained": true },
+      "dodge": { "mastered": true, "trained": true },
+      "concealment": { "mastered": true, "trained": true },
+      "evaluate": { "trained": true },
+      "inquiry": { "trained": true },
+      "security": { "trained": true },
+      "shadowing": { "trained": true },
+      "silent_move": { "mastered": true, "trained": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
     "description": "<p>A street criminal with a worn knife and two spare pistol magazines.</p><p><strong>Source:</strong> Dark Heresy Core Rulebook, p. 344</p>",
@@ -102,6 +43,8 @@
   },
   "items": [
     {
+      "_id": "eihuman000002001",
+      "_sourceId": "tal00000000023",
       "name": "Basic Weapon Training (Solid Projectile)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -114,11 +57,11 @@
         "compendiumId": "tal00000000023",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002001",
-      "_sourceId": "tal00000000023"
+      }
     },
     {
+      "_id": "eihuman000002002",
+      "_sourceId": "tal00000000164",
       "name": "Melee Weapon Training (Primitive)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -131,11 +74,11 @@
         "compendiumId": "tal00000000164",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002002",
-      "_sourceId": "tal00000000164"
+      }
     },
     {
+      "_id": "eihuman000002003",
+      "_sourceId": "tal00000000193",
       "name": "Pistol Weapon Training (Las)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -148,11 +91,11 @@
         "compendiumId": "tal00000000193",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002003",
-      "_sourceId": "tal00000000193"
+      }
     },
     {
+      "_id": "eihuman000002004",
+      "_sourceId": "tal00000000198",
       "name": "Pistol Weapon Training (SP)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -165,13 +108,13 @@
         "compendiumId": "tal00000000198",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002004",
-      "_sourceId": "tal00000000198"
+      }
     },
     {
-      "type": "weapon",
+      "_id": "eihuman000002005",
+      "_sourceId": "hprofwpn00000002",
       "name": "Knife",
+      "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
       "system": {
         "book": "Dark Heresy Core Rulebook",
@@ -185,21 +128,17 @@
         "clip": "",
         "reload": "",
         "equipped": true,
-        "attachedQualities": [
-          {
-            "id": "primitive"
-          }
-        ],
+        "attachedQualities": [{ "id": "primitive" }],
         "attachedUpgrades": [],
-        "modifiers": [],
-        "description": "<p>For a throw, use the listed 3 m range and add Strength Bonus once to damage.</p>"
-      },
-      "_id": "eihuman000002005",
-      "_sourceId": "hprofwpn00000002"
+        "description": "<p>For a throw, use the listed 3 m range and add Strength Bonus once to damage.</p>",
+        "modifiers": []
+      }
     },
     {
-      "type": "weapon",
+      "_id": "eihuman000002006",
+      "_sourceId": "hprofwpn00000011",
       "name": "Stub Automatic",
+      "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
       "system": {
         "book": "Dark Heresy Core Rulebook",
@@ -217,11 +156,11 @@
         "attachedUpgrades": [],
         "modifiers": [],
         "ammoFamily": "solid-projectile"
-      },
-      "_id": "eihuman000002006",
-      "_sourceId": "hprofwpn00000011"
+      }
     },
     {
+      "_id": "eihuman000002007",
+      "_sourceId": "tal00000000207",
       "name": "Rapid Reaction",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -235,11 +174,11 @@
         "compendiumId": "tal00000000207",
         "modifiers": [],
         "rankRequired": 3
-      },
-      "_sourceId": "tal00000000207",
-      "_id": "eihuman000002007"
+      }
     },
     {
+      "_id": "eihuman000002008",
+      "_sourceId": "tal00000000245",
       "name": "Sprint",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -253,9 +192,7 @@
         "compendiumId": "tal00000000245",
         "modifiers": [],
         "rankRequired": 4
-      },
-      "_sourceId": "tal00000000245",
-      "_id": "eihuman000002008"
+      }
     }
   ],
   "prototypeToken": {
@@ -265,8 +202,6 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    }
+    "bar1": { "attribute": "wounds" }
   }
 }
