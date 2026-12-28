@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000059",
+  "name": "Etherblade",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/etherblade.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "105",
+    "class": "Melee",
+    "dmg": "2d10",
+    "dmgType": "Rending",
+    "penetration": "8",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "unwieldy" }, { "id": "warp-weapon" }],
+    "attachedUpgrades": [],
+    "description": "<p>An elongated blade formed from the Warp. Use the claws for a separate natural attack.</p>",
+    "modifiers": [],
+    "wieldingHands": "one"
+  }
+}

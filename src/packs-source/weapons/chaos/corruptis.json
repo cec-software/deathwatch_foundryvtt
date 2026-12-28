@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000048",
+  "name": "Corruptis",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/corruptis.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "108",
+    "class": "Melee",
+    "dmg": "1d10+2",
+    "dmgType": "Rending",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "warp-weapon" }],
+    "attachedUpgrades": [],
+    "description": "<p>Kyrus drives this daemon axe through ordinary armour. Resolve Warp Weapon before applying protection.</p>",
+    "modifiers": [],
+    "wieldingHands": "one"
+  }
+}

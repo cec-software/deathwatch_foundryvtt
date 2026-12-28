@@ -1,0 +1,230 @@
+{
+  "_id": "enmychaos0000031",
+  "name": "Irradial Cogitator",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/chaos/irradial-cogitator.webp",
+  "system": {
+    "characteristics": {
+      "ws": { "base": 55 },
+      "bs": { "base": 55 },
+      "str": { "base": 0 },
+      "tg": { "base": 0 },
+      "ag": { "base": 0 },
+      "int": { "base": 80 },
+      "per": { "base": 60 },
+      "wil": { "base": 75 },
+      "fs": { "base": 50 }
+    },
+    "wounds": { "base": 0, "max": 0, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
+    "skills": {
+      "awareness": { "trained": true },
+      "charm": { "trained": true },
+      "deceive": { "trained": true, "mastered": true },
+      "lip_reading": { "trained": true },
+      "literacy": { "trained": true, "mastered": true, "expert": true },
+      "logic": { "trained": true, "mastered": true, "expert": true },
+      "lore_forbidden_adeptus_mechanicus": {
+        "trained": true,
+        "mastered": true,
+        "expert": true
+      },
+      "lore_forbidden_archeotech": {
+        "trained": true,
+        "mastered": true,
+        "expert": true
+      },
+      "lore_forbidden_daemonology": {
+        "trained": true,
+        "mastered": true,
+        "expert": true
+      },
+      "lore_forbidden_psykers": {
+        "trained": true,
+        "mastered": true,
+        "expert": true
+      },
+      "lore_forbidden_warp": {
+        "trained": true,
+        "mastered": true,
+        "expert": true
+      },
+      "lore_forbidden_xenos": {
+        "trained": true,
+        "mastered": true,
+        "expert": true
+      },
+      "speak_language_high_gothic": { "trained": true },
+      "speak_language_low_gothic": { "trained": true },
+      "speak_language_techna_lingua": { "trained": true },
+      "tech_use": { "trained": true, "mastered": true, "expert": true },
+      "lore_scholastic_archaic": { "trained": true },
+      "lore_scholastic_astromancy": { "trained": true },
+      "lore_scholastic_beasts": { "trained": true },
+      "lore_scholastic_bureaucracy": { "trained": true },
+      "lore_scholastic_chymistry": { "trained": true },
+      "lore_scholastic_codex_astartes": { "trained": true },
+      "lore_scholastic_cryptology": { "trained": true },
+      "lore_scholastic_heraldry": { "trained": true },
+      "lore_scholastic_imperial_creed": { "trained": true },
+      "lore_scholastic_judgement": { "trained": true },
+      "lore_scholastic_legend": { "trained": true },
+      "lore_scholastic_numerology": { "trained": true },
+      "lore_scholastic_occult": { "trained": true },
+      "lore_scholastic_philosophy": { "trained": true },
+      "lore_scholastic_tactica_imperialis": { "trained": true }
+    },
+    "psyRating": { "base": 0, "value": 0 },
+    "modifiers": [
+      {
+        "_id": "samechstationary",
+        "name": "Stationary host",
+        "modifier": -1,
+        "type": "trait",
+        "effectType": "movement",
+        "enabled": true
+      }
+    ],
+    "conditions": {},
+    "description": "<strong>Samech | Master</strong> | Mark of the Xenos, p. 88</p>Stationary and unarmed. Strength, Toughness, Agility, movement and wounds are unavailable. Ignore their numeric placeholders. Use Chaos ciphers, all Scholastic Lore groups and blasphemous tongues.</p><strong>Neural Installation.</strong> Select up to seven machines in this system bearing this pattern. Duplicate each host and keep its body, weapons, wounds, talents and traits. Add the cogitator's talents and traits. Use the higher WS and BS separately, with a minimum of 55 each. Substitute the cogitator's Int, Per, WP, Fel and skills.</p>Track each host separately. To sever control remove the implanted pattern or move the host outside the system. Restore its original mental profile and remove the borrowed abilities. Resolve damage against the host.</p><p>A device must already contain the pattern. With WP 75 the limit is seven machines. The selected host supplies its own weapons and movement.</p>",
+    "book": "Mark of the Xenos",
+    "page": "88",
+    "classification": "chaos"
+  },
+  "items": [
+    {
+      "_id": "eichaos310000001",
+      "_sourceId": "tal00000000038",
+      "name": "Combat Master",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "WS 30",
+        "benefit": "Opponents gain no bonuses for outnumbering",
+        "description": "<p>The character's weapon seems to be everywhere at once, keeping many more opponents at bay in close combat than would seem possible. <b>Opponents fighting the character in hand-to-hand combat gain no bonuses for outnumbering him.</b></p>",
+        "compendiumId": "tal00000000038",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos310000002",
+      "_sourceId": "tal00000000084",
+      "name": "Feedback Screech",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "118",
+        "prerequisite": "Techmarine or Mechanicus Implants",
+        "benefit": "Emit noise blast affecting 30m radius",
+        "description": "<p>The character can scramble his vox synthesizers, causing a hideous blast of noise that shocks and distracts others. <b>All unprotected creatures within a 30-meter radius who have the ability to hear must make a Willpower Test or lose a Half Action on their next turn</b> as they involuntarily react to the cacophonous shriek.</p>",
+        "compendiumId": "tal00000000084",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos310000003",
+      "_sourceId": "tal00000000006",
+      "name": "Inspire Wrath",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "120",
+        "prerequisite": "Fellowship 30",
+        "benefit": "+20 to Interaction Tests inspiring hatred, doubles affected individuals",
+        "description": "<p>The character knows just the turn of phrase that incites individuals or groups to rage against others. <b>The character's rhetoric grants him +20 to Interaction Tests when inspiring hatred or anger, and this Talent doubles the number of individuals affected. This Talent can be combined with Master Orator to further increase the number of listeners affected.</b></p>",
+        "compendiumId": "tal00000000006",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos310000004",
+      "_sourceId": "trt000000000010",
+      "name": "Daemonic",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>Daemonic creatures are creatures of the Warp, but can manifest in realspace either through sheer strength of will, hunger, or occult rituals. Creatures with this trait multiply their Toughness Bonus against all damage by the number indicated in parentheses after the trait in the same manner as an Unnatural Characteristic (see page 136). The effects of this trait stack with the effects of the Unnatural Characteristic trait. The effects of this trait are ignored for damage inflicted by force weapons, psychic powers, holy attacks, or other creatures with this trait. Daemonic creatures are also immune to poison and disease.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos310000005",
+      "_sourceId": "trt000000000022",
+      "name": "Machine (1)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>A creature with the Machine trait is fashioned from inorganic materials and is generally more rigourous than fleshy folks. Machines do not breathe, are immune to the effects of a vacuum, extremes of cold, any mind-influencing psychic effect, and their Armour Points apply toward fire damage. Machines are also resilient to injury, having 1 to 5 Armour Points for each location. This number is indicated next to the trait.</p>",
+        "modifiers": [
+          {
+            "_id": "machine-armour-mod",
+            "name": "Machine",
+            "modifier": "1",
+            "type": "trait",
+            "effectType": "armor",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eichaos310000006",
+      "_sourceId": "trt000000000040",
+      "name": "The Stuff of Nightmares",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "135",
+        "description": "<p>Some warp entities are so terribly powerful the will perpetuating their bodies in our reality is almost impossible to break or disrupt. Such entities are completely immune to the effects of poisons, diseases, the need to breathe, most environmental hazards, bleeding, stunning, and any critical result other than one that would destroy them outright, unless caused by a psychic power, force weapon, or holy attack.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos310000007",
+      "_sourceId": "trt000000000047",
+      "name": "Unnatural Intelligence (x2)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Intelligence Characteristic is unnatural. Each time this trait is gained, double its Intelligence Bonus. For example, a creature with Intelligence 41 normally has a 4 Intelligence Bonus. With this trait, its Intelligence Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Intelligence, the Bonus multiplier increases by 1. For example, one selection multiplies the Intelligence Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics simply improve the existing multiplier by 1.</p><p>When taking a Skill Test based upon Intelligence with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30). For example: the Archmagos Voltaic has a Dark Age of Technology cortical implant giving him Unnatural Intelligence (×3). He is called on to repair a damaged plasma core using his Intelligence based Tech Use skill. Normally this would be a Very Hard (–30) Test, but thanks to his Unnatural Intelligence the Difficulty is reduced by two stages to Difficult (–10), (–1 stage for ×2, and –1 for ×3).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "091b48200f805c4a",
+            "name": "Unnatural Intelligence",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "int",
+            "enabled": true
+          }
+        ]
+      }
+    }
+  ],
+  "prototypeToken": {
+    "name": "Irradial Cogitator",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": { "attribute": null },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/chaos/irradial-cogitator.webp"
+    }
+  }
+}

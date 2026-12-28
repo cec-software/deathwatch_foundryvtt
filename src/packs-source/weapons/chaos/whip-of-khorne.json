@@ -1,0 +1,28 @@
+{
+  "_id": "chaoswpn00000058",
+  "name": "Whip of Khorne",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/whip-of-khorne.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "101",
+    "class": "Melee",
+    "dmg": "1d10-2",
+    "dmgType": "Rending",
+    "penetration": "8",
+    "range": "10",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [
+      { "id": "snare" },
+      { "id": "tearing" },
+      { "id": "warp-weapon" }
+    ],
+    "attachedUpgrades": [],
+    "description": "<p>Check 10 m reach before attacking. After a hit resolve the snare. At SB 21 with Crushing Blow resolve 1d10+21.</p>",
+    "modifiers": [],
+    "wieldingHands": "one"
+  }
+}

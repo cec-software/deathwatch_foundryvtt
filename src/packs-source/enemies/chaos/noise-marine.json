@@ -567,7 +567,7 @@
       "_sourceId": "chaoswpn00000039",
       "name": "Blastmaster (Hail of Noise)",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/tyranid-sonic-screech.webp",
+      "img": "systems/deathwatch/icons/weapons/blastmaster.webp",
       "system": {
         "book": "Mark of the Xenos",
         "page": "118",
@@ -594,7 +594,7 @@
       "_sourceId": "chaoswpn00000040",
       "name": "Doom Siren",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/tyranid-sonic-screech.webp",
+      "img": "systems/deathwatch/icons/weapons/doom-siren.webp",
       "system": {
         "book": "Mark of the Xenos",
         "page": "118",
@@ -618,7 +618,7 @@
       "_sourceId": "chaoswpn00000041",
       "name": "Sonic Blaster",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/tyranid-sonic-screech.webp",
+      "img": "systems/deathwatch/icons/weapons/sonic-blaster.webp",
       "system": {
         "book": "Mark of the Xenos",
         "page": "118",

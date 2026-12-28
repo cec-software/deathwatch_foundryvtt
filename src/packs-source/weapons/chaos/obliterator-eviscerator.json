@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000050",
+  "name": "Obliterator Eviscerator",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/obliterator-eviscerator.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "120",
+    "class": "Melee",
+    "dmg": "1d10+10",
+    "dmgType": "Rending",
+    "penetration": "5",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "tearing" }, { "id": "unbalanced" }],
+    "attachedUpgrades": [],
+    "description": "<p>The chainblade replaces a formed weapon. Add Strength and Crushing Blow once.</p>",
+    "modifiers": [],
+    "wieldingHands": "one"
+  }
+}

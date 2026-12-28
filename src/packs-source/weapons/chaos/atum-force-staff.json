@@ -1,8 +1,8 @@
 {
   "_id": "chaoswpn00000046",
-  "name": "Atum Sum’s Force Staff",
+  "name": "Chaos Force Staff (PR 6)",
   "type": "weapon",
-  "img": "systems/deathwatch/icons/weapons/force-staff.webp",
+  "img": "systems/deathwatch/icons/weapons/atum-force-staff.webp",
   "system": {
     "book": "First Founding",
     "page": "89",

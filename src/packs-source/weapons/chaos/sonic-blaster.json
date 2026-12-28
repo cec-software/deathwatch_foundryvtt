@@ -2,7 +2,7 @@
   "_id": "chaoswpn00000041",
   "name": "Sonic Blaster",
   "type": "weapon",
-  "img": "systems/deathwatch/icons/weapons/tyranid-sonic-screech.webp",
+  "img": "systems/deathwatch/icons/weapons/sonic-blaster.webp",
   "system": {
     "book": "Mark of the Xenos",
     "page": "118",

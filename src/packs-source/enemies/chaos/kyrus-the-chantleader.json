@@ -1,0 +1,475 @@
+{
+  "_id": "enmychaos0000025",
+  "name": "Kyrus the Chantleader",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/chaos/kyrus-the-chantleader.webp",
+  "system": {
+    "characteristics": {
+      "ws": { "base": 55 },
+      "bs": { "base": 48 },
+      "str": { "base": 53 },
+      "tg": { "base": 54 },
+      "ag": { "base": 46 },
+      "int": { "base": 46 },
+      "per": { "base": 47 },
+      "wil": { "base": 51 },
+      "fs": { "base": 49 }
+    },
+    "wounds": { "base": 41, "max": 41, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
+    "skills": {
+      "awareness": { "trained": true, "mastered": true },
+      "charm": { "trained": true, "mastered": true, "expert": true },
+      "command": { "trained": true, "mastered": true, "expert": true },
+      "deceive": { "trained": true, "mastered": true, "expert": true },
+      "dodge": { "trained": true, "mastered": true, "expert": true },
+      "interrogation": { "trained": true },
+      "intimidate": { "trained": true, "mastered": true, "expert": true },
+      "lore_forbidden_heresy": {
+        "trained": true,
+        "mastered": true,
+        "expert": true
+      },
+      "lore_forbidden_warp": {
+        "trained": true,
+        "mastered": true,
+        "expert": true
+      },
+      "security": { "trained": true },
+      "tactics_air_combat": { "trained": true, "mastered": true },
+      "tactics_armoured": { "trained": true, "mastered": true },
+      "tactics_assault_doctrine": { "trained": true, "mastered": true },
+      "tactics_defensive_doctrine": { "trained": true, "mastered": true },
+      "tactics_orbital_drop": { "trained": true, "mastered": true },
+      "tactics_recon_and_stealth": { "trained": true, "mastered": true }
+    },
+    "psyRating": { "base": 0, "value": 0 },
+    "modifiers": [
+      {
+        "_id": "kyrusstrength001",
+        "name": "Corrupted power armour",
+        "modifier": "2",
+        "type": "armor",
+        "effectType": "characteristic-bonus",
+        "valueAffected": "str",
+        "enabled": true
+      }
+    ],
+    "conditions": {},
+    "description": "<strong>Master</strong> | Mark of the Xenos, p. 108</p><strong>Blessing of Chaos.</strong> For each incoming hit roll 1d100. On 01-33 discard the hit. The field stays active even on doubles. The additional wounds are included.</p><strong>Dark Wings.</strong> Extend or retract the wings at will. Use Flyer (15) only while extended. Ground movement remains 5/10/15/30.</p>Use Forbidden Lore (Heresy) for Chaos. All Tactics specialties receive +10. The profile includes +2 SB for the armour. Remove that bonus if stripped of armour.</p><p>Track aerial movement separately from the field. Revert to ground movement when the wings retract.</p>",
+    "book": "Mark of the Xenos",
+    "page": "108",
+    "classification": "chaos"
+  },
+  "items": [
+    {
+      "_id": "eichaos250000001",
+      "_sourceId": "tal00000000010",
+      "name": "Air of Authority",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "113",
+        "prerequisite": "Fel 30",
+        "benefit": "Affect more targets with test",
+        "description": "<p>The character was born to command, either motivating or terrifying those under his charge. On a successful Command Test, the character may affect a number of targets equal to <b>1d10 plus his Fellowship Bonus</b>. Furthermore the character’s voice commands such respect that even those not in his retinue pay heed. The character may make a Command Test on those not under his authority with a –10 penalty. This Talent has no effect on hostile targets, and only affects NPCs.</p>",
+        "cost": 1000,
+        "compendiumId": "tal00000000010",
+        "modifiers": [],
+        "rankRequired": 2
+      }
+    },
+    {
+      "_id": "eichaos250000002",
+      "_sourceId": "tal00000000029",
+      "name": "Blademaster",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "114",
+        "prerequisite": "WS 30, Melee Weapon Training (any) ",
+        "benefit": "Re-roll missed attack",
+        "description": "<p>The character’s mastery of bladed weapons and martial disciplines has no peer. When attacking with any bladed weapon, including chainswords and power swords, the character may re-roll one missed attack per Round.</p>",
+        "compendiumId": "tal00000000029",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos250000003",
+      "_sourceId": "tal00000000041",
+      "name": "Counter Attack",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "WS 40",
+        "benefit": "Attack after successful Parry",
+        "description": "<p>The character's lightning ripostes are things of deadly beauty, swift and invisible as the wind. fter successfully Parrying an opponent's attack, the character may immediately make an attack against that opponent using the weapon with which he Parried as a Free Action. This attack suffers a <b>–20 penalty</b>.</p>",
+        "compendiumId": "tal00000000041",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos250000004",
+      "_sourceId": "tal00000000038",
+      "name": "Combat Master",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "WS 30",
+        "benefit": "Opponents gain no bonuses for outnumbering",
+        "description": "<p>The character's weapon seems to be everywhere at once, keeping many more opponents at bay in close combat than would seem possible. <b>Opponents fighting the character in hand-to-hand combat gain no bonuses for outnumbering him.</b></p>",
+        "compendiumId": "tal00000000038",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos250000005",
+      "_sourceId": "tal00000000044",
+      "name": "Crushing Blow",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "STR 40",
+        "benefit": "+2 melee damage",
+        "description": "<p>The character has the ability to focus his entire body into close combat attacks. <b>The character adds +2 to damage inflicted in melee.</b></p>",
+        "compendiumId": "tal00000000044",
+        "modifiers": [
+          {
+            "_id": "crushingblow0001",
+            "name": "Crushing Blow - Melee Damage",
+            "modifier": 2,
+            "type": "talent",
+            "effectType": "weapon-damage",
+            "valueAffected": "melee",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos250000006",
+      "_sourceId": "tal00000000002",
+      "name": "Fearless",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "118",
+        "prerequisite": "",
+        "benefit": "Immune to Fear and Pinning",
+        "description": "<p>Through hard experience with horrifying situations, fear no longer commands the character's actions. <b>The character is immune to the effects of Fear and Pinning</b>, but disengaging from combat or backing down from a fight requires a successful Willpower Test.</p>",
+        "cost": 1000,
+        "compendiumId": "tal00000000002",
+        "modifiers": [],
+        "rankRequired": 7
+      }
+    },
+    {
+      "_id": "eichaos250000007",
+      "_sourceId": "tal00000000114",
+      "name": "Hammer Blow",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "119",
+        "prerequisite": "Adeptus Astartes",
+        "benefit": "Add half Strength Bonus to AP and Shocking quality on All Out Attack",
+        "description": "<p>The Battle-Brother strikes a single blow with such focus and force that it breaks armour and pulps flesh as it strikes. <b>When the Battle-Brother makes an All Out Attack manoeuvre to make a single melee attack, he may add half his Strength Bonus to the weapon's Armour Penetration. The attack also counts as having the Shocking quality to represent the concussive force of the blow's impact.</b></p>",
+        "cost": 1000,
+        "compendiumId": "tal00000000114",
+        "modifiers": [],
+        "rankRequired": 6
+      }
+    },
+    {
+      "_id": "eichaos250000008",
+      "_sourceId": "tal00000000137",
+      "name": "Into The Jaws of Hell",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "120",
+        "prerequisite": "Iron Discipline",
+        "benefit": "Followers immune to Fear and Pinning while visible to character",
+        "description": "<p>The character inspires loyalty and devotion in his followers such that they would follow him into the warp vortices of the Maw or on a boarding action against xenos corsairs. <b>In personal combat, while visible to the character, the followers are immune to Fear and Pinning.</b></p>",
+        "cost": 1500,
+        "compendiumId": "tal00000000137",
+        "modifiers": [],
+        "rankRequired": 8
+      }
+    },
+    {
+      "_id": "eichaos250000009",
+      "_sourceId": "tal00000000138",
+      "name": "Iron Discipline",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "120",
+        "prerequisite": "WIL 30, Command",
+        "benefit": "Reroll failed Willpower Tests",
+        "description": "<p>Iron sharpens iron. The character does not coddle his subordinates nor motivate them through kindness. The character’s stalwart example and stern leadership exhorts them with steel instead of spoils. If the character is visible to his followers, either in person or via vox- or pict-caster, they may <b>re-roll failed Willpower Tests made to resist Fear and Pinning</b>. Iron Discipline can affect a number of targets equal to the character’s Willpower Bonus, who must be under the character’s command. Player characters can benefit from Iron Discipline if the character with this Talent is the official group leader.</p>",
+        "cost": 1000,
+        "compendiumId": "tal00000000138",
+        "modifiers": [],
+        "rankRequired": 4
+      }
+    },
+    {
+      "_id": "eichaos250000010",
+      "_sourceId": "tal00000000145",
+      "name": "Lightning Attack",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "121",
+        "prerequisite": "Swift Attack",
+        "benefit": "Make three melee attacks as Full Action",
+        "description": "<p>The character's speed with weapons is legendary, allowing him to launch flurries of attacks in melee. <b>As a Full Action, the character may make three melee attacks on his turn. The effects of this Talent replace those of Swift Attack rather than adding to them. The use of Lightning Attack may not be combined with Dual Strike.</b> If the character has the Two-Weapon Wielder Talent and is wielding two melee weapons, the character gains the advantage of Lightning Attack with only one of the weapons, and a single attack with the other. If the character has the Two-Weapon Wielder Talent and is wielding a melee weapon in one hand and a gun in the other, they gain the advantage of Lightning Attack with the melee weapon and a single attack with the gun.</p>",
+        "compendiumId": "tal00000000145",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos250000011",
+      "_sourceId": "tal00000000157",
+      "name": "Master Orator",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "Fellowship 30",
+        "benefit": "Fellowship Tests affect 10 times normal number of targets",
+        "description": "<p>The character has learned the techniques required to influence large audiences. <b>The character's Fellowship Tests and Fellowship-based Skill Tests affect 10 times the normal number of targets.</b></p>",
+        "cost": 1000,
+        "compendiumId": "tal00000000157",
+        "modifiers": [],
+        "rankRequired": 8
+      }
+    },
+    {
+      "_id": "eichaos250000012",
+      "_sourceId": "tal00000000252",
+      "name": "Swift Attack",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "127",
+        "prerequisite": "Weapon Skill 35",
+        "benefit": "Make two melee attacks as Full Action",
+        "description": "<p>The character's speed and martial ability allows him to land flurries of blows. <b>As a Full Action, the character may make two melee attacks.</b> If the character has the Two-Weapon Wielder Talent and is wielding two melee weapons, the character gains the advantage of Swift Attack with only one of the weapons, and a single attack with the other. If the character had the Two-Weapon Wielder Talent and is wielding a melee weapon in one hand and a gun in the other, the character gets the advantage of Swift Attack with the melee weapon and a single attack with the gun.</p>",
+        "compendiumId": "tal00000000252",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos250000013",
+      "_sourceId": "tal00000000273",
+      "name": "Whirlwind of Death",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "129",
+        "prerequisite": "Adeptus Astartes",
+        "benefit": "Double Magnitude damage against Hordes in melee",
+        "description": "<p>When facing massed opponents in combat, the Battle-Brother becomes a whirlwind of death, moving, hacking, gutting, and beheading with ceaseless fury. <b>When attacking an enemy with the Horde trait in close combat, the Battle-Brother doubles any Damage dealt to the Horde's Magnitude. For example, if the Battle-Brother's attacks would reduce the Horde's Magnitude by 3, this amount is doubled to 6.</b></p>",
+        "compendiumId": "tal00000000273",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos250000014",
+      "_sourceId": "trt000000000060",
+      "name": "Size (Hulking)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>This creature is Hulking. Enemies gain +10 to hit it, and it suffers –10 to Concealment. Its base movement is Agility Bonus +1.</p>",
+        "modifiers": [
+          {
+            "_id": "b70df60aff07990c",
+            "name": "Size (Hulking)",
+            "modifier": 1,
+            "type": "trait",
+            "effectType": "movement",
+            "enabled": true
+          },
+          {
+            "_id": "273c48b2d24be279",
+            "name": "Size (Hulking)",
+            "modifier": -10,
+            "type": "trait",
+            "effectType": "skill",
+            "valueAffected": "concealment",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eichaos250000015",
+      "_sourceId": "trt000000000051",
+      "name": "Unnatural Strength (x2)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Strength Characteristic is unnatural. Each time this trait is gained, double its Strength Bonus. For example, a creature with Strength 41 normally has a 4 Strength Bonus. With this trait, its Strength Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Strength, the Bonus multiplier increases by 1. For example, one selection multiplies the Strength Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics (i.e., if a Space Marine with Unnatural Strength (x2) uses a Powerfist, which doubles the user's Strength Bonus), simply improves the existing multiplier by 1. For a Space Marine using a Powerfist, he would triple his Strength Bonus rather than doubling it and then doubling it again.</p><p>When taking a Skill Test based upon Strength with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "e2a1c8bc5e470bd0",
+            "name": "Unnatural Strength",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "str",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eichaos250000016",
+      "_sourceId": "trt000000000052",
+      "name": "Unnatural Toughness (x2)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Toughness Characteristic is unnatural. Each time this trait is gained, double its Toughness Bonus. For example, a creature with Toughness 41 normally has a 4 Toughness Bonus. With this trait, its Toughness Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Toughness, the Bonus multiplier increases by 1. For example, one selection multiplies the Toughness Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics simply improve the existing multiplier by 1.</p><p>When taking a Skill Test based upon Toughness with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "265336d1e56cc6ce",
+            "name": "Unnatural Toughness",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "tg",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eichaos250000017",
+      "_sourceId": "trt000000000017",
+      "name": "From Beyond",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos250000018",
+      "_sourceId": "chaosarm00000010",
+      "name": "Astartes Power Armour (Chaos Space Marine)",
+      "type": "armor",
+      "img": "systems/deathwatch/icons/armor/chaos-astartes-armour.webp",
+      "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "363",
+        "head": 8,
+        "body": 10,
+        "left_arm": 8,
+        "right_arm": 8,
+        "left_leg": 8,
+        "right_leg": 8,
+        "description": "<p>Corrupted Space Marine power armour, offering excellent protection across all locations.</p>",
+        "modifiers": [],
+        "equipped": true
+      }
+    },
+    {
+      "_id": "eichaos250000019",
+      "_sourceId": "chaoswpn00000047",
+      "name": "Hateblazer",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/hateblazer.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "108",
+        "class": "Pistol",
+        "dmg": "2d10+8",
+        "dmgType": "Energy",
+        "penetration": "8",
+        "range": "30",
+        "rof": "S/-/-",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "attachedQualities": [{ "id": "overheats" }],
+        "attachedUpgrades": [],
+        "description": "<p>Kyrus carries this relic plasma pistol. Check for overheating after firing.</p>",
+        "modifiers": [],
+        "wieldingHands": "one"
+      }
+    },
+    {
+      "_id": "eichaos250000020",
+      "_sourceId": "chaoswpn00000048",
+      "name": "Corruptis",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/corruptis.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "108",
+        "class": "Melee",
+        "dmg": "1d10+2",
+        "dmgType": "Rending",
+        "penetration": "0",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "attachedQualities": [{ "id": "warp-weapon" }],
+        "attachedUpgrades": [],
+        "description": "<p>Kyrus drives this daemon axe through ordinary armour. Resolve Warp Weapon before applying protection.</p>",
+        "modifiers": [],
+        "wieldingHands": "one"
+      }
+    }
+  ],
+  "prototypeToken": {
+    "name": "Kyrus the Chantleader",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/chaos/kyrus-the-chantleader.webp"
+    }
+  }
+}

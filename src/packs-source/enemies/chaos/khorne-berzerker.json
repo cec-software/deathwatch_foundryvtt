@@ -478,7 +478,7 @@
       "_sourceId": "chaoswpn00000036",
       "name": "Berzerker Axe",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/chain-axe.webp",
+      "img": "systems/deathwatch/icons/weapons/berzerker-axe.webp",
       "system": {
         "book": "Mark of the Xenos",
         "page": "116",

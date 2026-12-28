@@ -1,6 +1,5 @@
 System:
     Tabbing does not seem to work on the character sheets
-
     
 Mental State:
     TODO: still need to test the form out in combat.
@@ -10,7 +9,7 @@ Damage and Criticals
 
 Skills:
 
-Traits
+Traits:
 
 Talents:
     TODO: Apply Machinator Array's characteristic adjustments after Unnatural Characteristics. Verify that +10 Strength and Toughness add one bonus point each after multiplication and test the negative Agility and Fellowship adjustments, including threshold crossings and Unnatural variants. See Living Errata v1.1 PDF p. 3.
@@ -60,14 +59,10 @@ Specialties and mode abilities:
     TODO: Track the lifetime of Squad Mode activations, including non-sustained abilities that last the encounter. Spend Cohesion once per activation, allow eligible squad members to use the active ability, and expire it at combat end or as the individual ability specifies. Allow repeat activation and charge Cohesion again for short-duration exceptions as specified. Verify sustained abilities through mission end or voluntary deactivation, and cover Tactical Expertise's Command Test and sharing duration. See Living Errata v1.1 PDF pp. 2 and 5.
 
         Pending | Weapon qualities | Update the Deadly Snare and Drain Life citations, Proven errata citation, and Arm Weapon Mounting and Overheats descriptions. Update Charron-pattern Battle Servitor copies so the Plasma Cannon's attached quality ID is overheats instead of overheat. Preserve the weapon's embedded ID, other qualities, upgrades, and ammunition state.
-
         Pending | Weapon upgrades | Update Arm Weapon Mounting, both Astartes Melee Attachments, and Deathwatch Suspensor from p. 157 to p. 156. Add the Fire Selector FAQ on standard clip size, Storm Bolter compatibility, and equal clip Requisition. Match older sources by stable ID where available or an explicit mapping using system.key for entries with generated IDs. Preserve embedded upgrade IDs, attached weapons, and each loaded magazine's remaining rounds.
-
         Pending | Weapons | Migrate the corrected Tyranid quality lists, Tau Arm Weapon Mounting links and citations, Kroot Bolt Thrower profile, Rites of Battle title fixes, and Appendix I bolt weapon profiles. Match standalone weapons by stable pack ID and identify affected NPC weapons by actor and embedded weapon identity. Preserve variant profiles, equipped state, installed upgrades, loaded magazines, and ammunition already spent. Review loaded weapons when clip capacity changes. Keep the Tyranid Warrior's specific Devourer errata profile distinct from the standalone Appendix I Devourer.
 
 Modifier-System:
-
-Orks:
 
 Gameplay:
     TODO: Apply mechanical consequences when a critical injury is added, including Stun, Fatigue, and Blood Loss. Use the duration, dice rolls, and resistance tests specified by each critical effect.
@@ -81,6 +76,7 @@ Campaign Systems
 WOW:
     Tie flame attacks to cone template.
     Tie Flame attacks so cone size matches range
+
 Powers:
     We need to add Exalted Psychic Powers.   They are located in @src/rules/powers-Exalted.md  
 
@@ -94,3 +90,39 @@ Need to build an adventure for use with cohesion
 Combat pacing is still a little slow
 
 
+The following images are wierd
+
+src/icons/weapons/empyrean-forged-pinions.webp
+    • Physical Appearance & Function: Rather than handheld blades, "pinions" refer to the outer edge or primary flight feathers of a wing. In this context, the Spire Slayer’s wings themselves are armored and forged with warp-infused, razor-sharp metallic edges ("Empyrean-forged"), allowing it to slice through enemies in mid-air passes and close-quarters combat.
+    • Warp-Infused Nature: Forged in the fires of the Empyrean (the Warp), these bladed wings act as Warp Weapons. They phase partially through physical matter, allowing them to bypass conventional armor entirely unless that armor is specifically warded against psychic or daemonic forces.
+
+src/icons/weapons/possessed-pincer.webp
+    • Physical Appearance & Function: One or both of the Possessed Marine's hands are mutated into massive, chitinous crab-like pincers. These replace the creature's standard Warp Claws and are used to crush armor and sever limbs in close combat.
+    • Drawback: Because the hands are replaced with solid pincers, the Chaos Space Marine is completely unable to hold or use any weapons, grenades, or gear that require hands.
+
+src/icons/weapons/possessed-rending-weapons.webp
+    • Physical Appearance & Function: Instead of standard Warp Claws, the Possessed Marine’s limbs are twisted into grotesque, oversized blades, scythes, or jagged bony talons formed directly from warped flesh and fused ceramite.
+    • Drawback: Because the hands are completely reshaped into natural blades, the Possessed Marine cannot wield conventional weapons, throw grenades, or manipulate standard gear.
+
+src/icons/weapons/possessed-stinger.webp
+    • Physical Appearance & Function: Rather than replacing the hands like Pincer Claws or Rending Weapons, this mutation manifests as a long, segmented, scorpion-like tail or venomous spine bursting from the Chaos Space Marine's mutated spine or lower back, tipped with a barbed, toxin-dripping stinger.
+    • Combat Role: Because it is an extra limb, it allows the Possessed Marine to make surprise, venomous strikes in close combat alongside their standard claw attacks, injecting lethal warp-tainted poison directly into a target's bloodstream.
+
+src/icons/weapons/possessed-warp-claws.webp
+    • Physical Appearance & Function: The Possessed Marine’s hands and gauntlets are fused and warped into massive, razor-sharp talons of mutated bone, iron-hard chitin, and daemonic energy. Unlike traditional Lightning Claws, these are entirely biological and warp-forged extensions of the Marine's own body.
+    • Combat Role: They serve as the baseline melee weapon for Possessed Marines, designed to shred through Space Marine power armor using sheer strength and daemonic sharpness.
+
+This does not have an approved border - src/icons/enemies/chaos/blight-master-ussax.webp   
+Thsi seems curved slightly to the right and should be straight the blade can be wavy but the overall image looks warmped - src/icons/weapons/etherblade.webp
+Powerfist in Warhammer 40k Is like an ovreside mechanical gaunlet wringed in power.   This imeage is wrong - src/icons/weapons/obliterator-power-fist.webp
+
+
+
+Lets form a standard prompt template for iamge generation in this game.   It should state the basics.  
+    For enemies it needs to be a token format with border 
+    for weapons it needs to be stylized correctly based on faction
+    For armor 
+    for gear
+    for talent
+    for Traits
+    for psychic powers
