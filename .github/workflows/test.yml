@@ -33,6 +33,7 @@ jobs:
           --coverageReporters=json-summary --coverageReporters=text | tee coverage.txt
 
     - name: Jest Test Report
+      id: report
       if: ${{ !cancelled() && hashFiles('coverage/coverage-summary.json') != '' }}
       uses: greguintow/jest-coverage-comment@0e307ba978ef70d19e51b4e86554f3c7990f022c # 0.1.17
       with:
@@ -40,4 +41,19 @@ jobs:
         coverage-summary-path: ./coverage/coverage-summary.json
         junitxml-path: ./coverage/junit.xml
         coverage-path: ./coverage.txt
-        report-only-changed-files: true
+        report-only-changed-files: false
+        remove-links-to-lines: true
+        remove-links-to-files: true
+
+    - name: Publish Jest report to the job summary
+      if: ${{ !cancelled() && steps.report.outputs.summaryHtml != '' }}
+      env:
+        SUMMARY: ${{ steps.report.outputs.summaryHtml }}
+        COVERAGE: ${{ steps.report.outputs.coverageHtml }}
+        JUNIT: ${{ steps.report.outputs.junitHtml }}
+      run: |
+        {
+          echo '## Jest Test Report'
+          echo
+          printf '%s\n\n' "$SUMMARY" "$JUNIT" "$COVERAGE"
+        } >> "$GITHUB_STEP_SUMMARY"
