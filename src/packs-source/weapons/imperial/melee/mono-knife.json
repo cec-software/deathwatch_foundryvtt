@@ -1,0 +1,23 @@
+{
+  "_id": "hprofwpn00000003",
+  "type": "weapon",
+  "name": "Mono-knife",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "book": "Dark Heresy Core Rulebook",
+    "page": "343",
+    "class": "Melee",
+    "dmg": "1d5",
+    "dmgType": "Rending",
+    "penetration": "2",
+    "range": "3",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [],
+    "attachedUpgrades": [],
+    "modifiers": [],
+    "description": "<p>For a throw, use the listed 3 m range and add Strength Bonus once to damage.</p>"
+  }
+}

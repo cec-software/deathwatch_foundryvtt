@@ -24,7 +24,7 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>One of the more unusual servitor types, the grapplehawk is a large cyber-converted avian creature used to hunt and capture or kill human and animal prey. They are armoured, fitted with enhanced sensory equipment and grav-assisted flight systems. The Thulian Magos are known to favour this kind of construct both as scouts in the field and aggressive sample \"gatherers,\" and also have been known to sell examples to various Rogue Traders and Outlander nobles in return for their cooperation and support.</p><p><strong>Special:</strong> Inbuilt grappling units allow it to lift stunned prey as if it had Unnatural Strength (×2), although its speed will significantly decrease based on its load.</p><p><strong>Gear:</strong> Inbuilt vox and cogitator, Auspex</p><p><strong>Source:</strong> Rogue Trader Core Rulebook, p. 374</p>",
+    "description": "<p>One of the more unusual servitor types, the grapplehawk is a large cyber-converted avian creature used to hunt and capture or kill human and animal prey. They are armoured, fitted with enhanced sensory equipment and grav-assisted flight systems. The Thulian Magos are known to favour this kind of construct both as scouts in the field and aggressive sample \"gatherers,\" and also have been known to sell examples to various Rogue Traders and Outlander nobles in return for their cooperation and support.</p><p><strong>Special:</strong> Inbuilt grappling units allow it to lift stunned prey as if it had Unnatural Strength (×2), although its speed will significantly decrease based on its load.</p><p><strong>Gear:</strong> Inbuilt vox and cogitator.</p><p>The printed 4 AP at all locations includes the listed Armour Plating. Machine (4) supplies the full amount here.</p><p><strong>Source:</strong> Rogue Trader Core Rulebook, p. 375</p>",
     "book": "Rogue Trader Core Rulebook",
     "page": "375",
     "classification": "human"
@@ -60,28 +60,6 @@
         "description": "<p>The character's speed and martial ability allows him to land flurries of blows. <b>As a Full Action, the character may make two melee attacks.</b> If the character has the Two-Weapon Wielder Talent and is wielding two melee weapons, the character gains the advantage of Swift Attack with only one of the weapons, and a single attack with the other. If the character had the Two-Weapon Wielder Talent and is wielding a melee weapon in one hand and a gun in the other, the character gets the advantage of Swift Attack with the melee weapon and a single attack with the gun.</p>",
         "compendiumId": "tal00000000252",
         "modifiers": []
-      }
-    },
-    {
-      "_id": "eihuman060000003",
-      "_sourceId": "trt000000000002",
-      "name": "Armour Plating",
-      "type": "trait",
-      "img": "systems/deathwatch/icons/generic/traits.webp",
-      "system": {
-        "book": "Core Rulebook",
-        "page": "130",
-        "description": "<p>The creature is encased in armour plating, increasing its Armour Points by 2 to all locations.</p>",
-        "modifiers": [
-          {
-            "_id": "armour-plating-mod",
-            "name": "Armour Plating",
-            "modifier": 2,
-            "type": "trait",
-            "effectType": "armor",
-            "enabled": true
-          }
-        ]
       }
     },
     {
@@ -165,12 +143,15 @@
     },
     {
       "_id": "eihuman060000008",
+      "_sourceId": "humanwpn00000012",
       "name": "Shock-pulse Claws",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
       "system": {
+        "book": "Rogue Trader Core Rulebook",
+        "page": "375",
         "class": "Melee",
-        "dmg": "1d10+3",
+        "dmg": "1d10",
         "dmgType": "Energy",
         "penetration": "0",
         "range": "",
@@ -182,6 +163,34 @@
         "attachedUpgrades": [],
         "description": "<p>Electrified cybernetic talons that deliver a powerful electrical shock on contact, capable of stunning and incapacitating prey.</p>",
         "modifiers": []
+      }
+    },
+    {
+      "_id": "eihuman060000009",
+      "_sourceId": "auspex0000000001",
+      "name": "Auspex",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/gear/auspex.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "174",
+        "equipped": true,
+        "wt": 0.5,
+        "req": 12,
+        "renown": "",
+        "shortDescription": "Tool",
+        "description": "<p>These devices are used to detect energy emissions, motion, and biological life signs. A character using an auspex gains a +20 bonus to Awareness Tests and may make a Tech-Use Test to spot things not normally detectable to human senses alone, such as invisible gases, nerby bio-signs, or ambient radiation. THe standard range for an auspex is 50m, though walls more than 50cm thick and certain shielding materials can block the scanner.</p>",
+        "modifiers": [
+          {
+            "_id": "auspexmod0000001",
+            "name": "Auspex Awareness Bonus",
+            "modifier": "20",
+            "type": "equipment",
+            "effectType": "skill",
+            "valueAffected": "awareness",
+            "enabled": true
+          }
+        ]
       }
     }
   ],

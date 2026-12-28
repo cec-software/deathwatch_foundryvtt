@@ -1,0 +1,19 @@
+{
+  "_id": "hprofarm00000001",
+  "name": "Storm Trooper Carapace",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/generic/armor.webp",
+  "system": {
+    "book": "Dark Heresy Core Rulebook",
+    "page": "336",
+    "head": 6,
+    "body": 6,
+    "left_arm": 6,
+    "right_arm": 6,
+    "left_leg": 6,
+    "right_leg": 6,
+    "equipped": false,
+    "modifiers": [],
+    "attachedHistories": []
+  }
+}

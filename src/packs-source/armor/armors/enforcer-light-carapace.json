@@ -1,0 +1,19 @@
+{
+  "_id": "hprofarm00000002",
+  "name": "Enforcer Light Carapace",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/generic/armor.webp",
+  "system": {
+    "book": "Dark Heresy Core Rulebook",
+    "page": "337",
+    "head": 5,
+    "body": 5,
+    "left_arm": 5,
+    "right_arm": 5,
+    "left_leg": 5,
+    "right_leg": 5,
+    "equipped": false,
+    "modifiers": [],
+    "attachedHistories": []
+  }
+}

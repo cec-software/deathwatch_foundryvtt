@@ -1,0 +1,329 @@
+{
+  "_id": "enmyhuman0000012",
+  "name": "Arbitrator",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/human/arbitrator.webp",
+  "system": {
+    "characteristics": {
+      "ws": {
+        "base": 38
+      },
+      "bs": {
+        "base": 38
+      },
+      "str": {
+        "base": 38
+      },
+      "tg": {
+        "base": 38
+      },
+      "ag": {
+        "base": 35
+      },
+      "int": {
+        "base": 35
+      },
+      "per": {
+        "base": 34
+      },
+      "wil": {
+        "base": 33
+      },
+      "fs": {
+        "base": 30
+      }
+    },
+    "wounds": {
+      "base": 15,
+      "max": 15,
+      "value": 0
+    },
+    "fatigue": {
+      "value": 0,
+      "max": 0
+    },
+    "skills": {
+      "acrobatics": {
+        "trained": true
+      },
+      "awareness": {
+        "trained": true
+      },
+      "interrogation": {
+        "mastered": true,
+        "trained": true
+      },
+      "lore_scholastic_judgement": {
+        "mastered": true,
+        "trained": true
+      },
+      "scrutiny": {
+        "trained": true
+      },
+      "speak_language_low_gothic": {
+        "trained": true
+      }
+    },
+    "psyRating": {
+      "value": 0,
+      "base": 0
+    },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>An officer trained in underworld affairs. The micro-bead keeps the squad in contact. The officer carries a photo-visor, respirator and three spare shotgun magazines, one loaded with man-stopper ammunition.</p><p><strong>Source:</strong> Dark Heresy Core Rulebook, p. 336</p>",
+    "book": "Dark Heresy Core Rulebook",
+    "page": "336",
+    "classification": "human"
+  },
+  "items": [
+    {
+      "name": "Basic Weapon Training (Bolt)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "113",
+        "prerequisite": "",
+        "benefit": "Use Bolt weapons without penalty.",
+        "description": "<p>The character has received Basic Weapon Training in Bolt weapons, and can use them without penalty. <b>Weapon Skill or Ballistic Skill Tests used with a weapon that a character does not have training for suffer a –20 penalty.</b></p>",
+        "compendiumId": "tal00000000017",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001201",
+      "_sourceId": "tal00000000017"
+    },
+    {
+      "name": "Basic Weapon Training (Solid Projectile)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "113",
+        "prerequisite": "",
+        "benefit": "Use Solid Projectile weapons without penalty.",
+        "description": "<p>The character has received Basic Weapon Training in Solid Projectile weapons, and can use them without penalty. <b>Weapon Skill or Ballistic Skill Tests used with a weapon that a character does not have training for suffer a –20 penalty.</b></p>",
+        "compendiumId": "tal00000000023",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001202",
+      "_sourceId": "tal00000000023"
+    },
+    {
+      "name": "Disarm",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "116",
+        "prerequisite": "AG 30",
+        "benefit": "Disarm foes in close combat",
+        "description": "<p>The character can wrest weapons from his opponent's hands through practised technique or brute force. <b>If in close combat, the character may use a Full Action to disarm his foe by making an Opposed Weapon Skill Test.</b> If the character wins the Test, the enemy drops his weapon at his feet. Should the character obtain three or more Degrees of Success, he may take the enemy's weapon from him.</p>",
+        "compendiumId": "tal00000000050",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001203",
+      "_sourceId": "tal00000000050"
+    },
+    {
+      "name": "Melee Weapon Training (Shock)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Can use Shock melee weapons without penalty",
+        "description": "<p>The character has trained extensively with hand-to-hand weaponry, becoming proficient in the use of virtually all hand-held close combat arms. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000165",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001204",
+      "_sourceId": "tal00000000165"
+    },
+    {
+      "name": "Pistol Weapon Training (Bolt)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "",
+        "benefit": "Can use Bolt pistols without penalty",
+        "description": "<p>The character has practised with nearly every single-handed ranged weapon within the confines of the Imperium, and no small number without. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000192",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001205",
+      "_sourceId": "tal00000000192"
+    },
+    {
+      "name": "Pistol Weapon Training (SP)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "",
+        "benefit": "Can use SP pistols without penalty",
+        "description": "<p>The character has practised with nearly every single-handed ranged weapon within the confines of the Imperium, and no small number without. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000198",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001206",
+      "_sourceId": "tal00000000198"
+    },
+    {
+      "name": "Takedown",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "127",
+        "prerequisite": "",
+        "benefit": "Half Action to force Toughness Test or Stun, no penalty on Stun Actions",
+        "description": "<p>As a Half Action, the character may declare that he is attempting a takedown before making his Weapon Skill Test. <b>If the character hits and would have done at least 1 point of Damage, it is ignored, but the character's opponent must make a Toughness Test or be Stunned for 1 Round. In addition, when performing a Stun Action, the character does not suffer a –20 penalty to his Weapon Skill.</b></p>",
+        "compendiumId": "tal00000000253",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001207",
+      "_sourceId": "tal00000000253"
+    },
+    {
+      "name": "Storm Trooper Carapace",
+      "type": "armor",
+      "img": "systems/deathwatch/icons/generic/armor.webp",
+      "system": {
+        "book": "Dark Heresy Core Rulebook",
+        "page": "336",
+        "head": 6,
+        "body": 6,
+        "left_arm": 6,
+        "right_arm": 6,
+        "left_leg": 6,
+        "right_leg": 6,
+        "equipped": true,
+        "modifiers": [],
+        "attachedHistories": []
+      },
+      "_id": "eihuman000001208"
+    },
+    {
+      "type": "weapon",
+      "name": "Combat Shotgun",
+      "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+      "system": {
+        "book": "Dark Heresy Core Rulebook",
+        "page": "336",
+        "class": "Basic",
+        "dmg": "1d10+4",
+        "dmgType": "Impact",
+        "penetration": "0",
+        "range": "30",
+        "rof": "S/3/-",
+        "clip": "18",
+        "reload": "Full",
+        "equipped": true,
+        "attachedQualities": [
+          {
+            "id": "scatter"
+          }
+        ],
+        "attachedUpgrades": [],
+        "modifiers": [],
+        "ammoFamily": "solid-projectile"
+      },
+      "_id": "eihuman000001209",
+      "_sourceId": "hprofwpn00000004"
+    },
+    {
+      "type": "weapon",
+      "name": "Hand Cannon",
+      "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+      "system": {
+        "book": "Dark Heresy Core Rulebook",
+        "page": "336",
+        "class": "Pistol",
+        "dmg": "1d10+4",
+        "dmgType": "Impact",
+        "penetration": "2",
+        "range": "35",
+        "rof": "S/-/-",
+        "clip": "5",
+        "reload": "2 Full",
+        "equipped": true,
+        "attachedQualities": [],
+        "attachedUpgrades": [],
+        "modifiers": [],
+        "ammoFamily": "solid-projectile"
+      },
+      "_id": "eihuman000001210",
+      "_sourceId": "hprofwpn00000005"
+    },
+    {
+      "type": "weapon",
+      "name": "Shock Maul",
+      "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+      "system": {
+        "book": "Dark Heresy Core Rulebook",
+        "page": "336",
+        "class": "Melee",
+        "dmg": "1d10",
+        "dmgType": "Impact",
+        "penetration": "0",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "attachedQualities": [
+          {
+            "id": "shocking"
+          }
+        ],
+        "attachedUpgrades": [],
+        "modifiers": [],
+        "description": "<p>Foundry adds Strength Bonus on a melee hit.</p>"
+      },
+      "_id": "eihuman000001211",
+      "_sourceId": "hprofwpn00000006"
+    },
+    {
+      "name": "Micro-bead",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/gear/micro-bead.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "12",
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "shortDescription": "Tool",
+        "description": "<p>A personal communicator used for squad orders and short-range transmissions.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false,
+        "equipped": true
+      },
+      "_sourceId": "ae61c46841d0d130",
+      "_id": "eihuman000001212"
+    }
+  ],
+  "prototypeToken": {
+    "name": "Arbitrator",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": {
+      "attribute": "wounds"
+    }
+  }
+}

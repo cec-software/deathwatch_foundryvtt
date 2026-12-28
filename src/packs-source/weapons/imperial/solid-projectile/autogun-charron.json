@@ -1,0 +1,24 @@
+{
+  "_id": "humanwpn00000004",
+  "name": "Autogun (Charron)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/autogun.webp",
+  "system": {
+    "class": "Basic",
+    "dmg": "1d10+3",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "90",
+    "rof": "S/3/10",
+    "clip": "30",
+    "reload": "2 Full",
+    "attachedQualities": [],
+    "attachedUpgrades": [],
+    "description": "<p>A reliable automatic weapon with full-auto capability.</p>",
+    "modifiers": [],
+    "weaponModel": "autogun",
+    "book": "Rogue Trader Core Rulebook",
+    "page": "375",
+    "ammoFamily": "solid-projectile"
+  }
+}

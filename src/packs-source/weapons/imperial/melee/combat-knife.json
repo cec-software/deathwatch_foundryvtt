@@ -1,0 +1,27 @@
+{
+  "_id": "hprofwpn00000001",
+  "type": "weapon",
+  "name": "Combat Knife",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "book": "Deathwatch Core Rulebook",
+    "page": "376",
+    "class": "Melee",
+    "dmg": "1d5+3",
+    "dmgType": "Rending",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [
+      {
+        "id": "primitive"
+      }
+    ],
+    "attachedUpgrades": [],
+    "modifiers": [],
+    "description": "<p>The listed damage includes the blade bonus. Foundry adds Strength Bonus on a melee hit.</p>"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "_id": "hprofwpn00000010",
+  "type": "weapon",
+  "name": "Compact Autopistol (Man-stopper)",
+  "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+  "system": {
+    "book": "Dark Heresy Core Rulebook",
+    "page": "343",
+    "class": "Pistol",
+    "dmg": "1d10+1",
+    "dmgType": "Impact",
+    "penetration": "3",
+    "range": "15",
+    "rof": "-/-/6",
+    "clip": "9",
+    "reload": "Full",
+    "equipped": false,
+    "attachedQualities": [],
+    "attachedUpgrades": [],
+    "modifiers": [],
+    "ammoFamily": "solid-projectile"
+  }
+}

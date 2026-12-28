@@ -1,0 +1,157 @@
+{
+  "_id": "enmyhuman0000009",
+  "name": "Servitor Drone",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/human/servitor-drone.webp",
+  "system": {
+    "characteristics": {
+      "ws": {
+        "base": 15
+      },
+      "bs": {
+        "base": 15
+      },
+      "str": {
+        "base": 50
+      },
+      "tg": {
+        "base": 40
+      },
+      "ag": {
+        "base": 15
+      },
+      "int": {
+        "base": 10
+      },
+      "per": {
+        "base": 20
+      },
+      "wil": {
+        "base": 30
+      },
+      "fs": {
+        "base": 5
+      }
+    },
+    "wounds": {
+      "base": 10,
+      "max": 10,
+      "value": 0
+    },
+    "fatigue": {
+      "value": 0,
+      "max": 0
+    },
+    "skills": {
+      "trade_armorer": {
+        "mastered": true,
+        "trained": true
+      }
+    },
+    "psyRating": {
+      "value": 0,
+      "base": 0
+    },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>A single-purpose labourer receives instructions through an internal micro-bead. Substitute another Trade at +10 for Armorer as needed.</p><p><strong>Source:</strong> Rogue Trader Core Rulebook, p. 375</p>",
+    "book": "Rogue Trader Core Rulebook",
+    "page": "375",
+    "classification": "human"
+  },
+  "items": [
+    {
+      "name": "Machine (4)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>A creature with the Machine trait is fashioned from inorganic materials and is generally more rigourous than fleshy folks. Machines do not breathe, are immune to the effects of a vacuum, extremes of cold, any mind-influencing psychic effect, and their Armour Points apply toward fire damage. Machines are also resilient to injury, having 1 to 5 Armour Points for each location. This number is indicated next to the trait.</p>",
+        "modifiers": [
+          {
+            "_id": "machine-armour-mod",
+            "name": "Machine",
+            "modifier": "4",
+            "type": "trait",
+            "effectType": "armor",
+            "enabled": true
+          }
+        ]
+      },
+      "_id": "eihuman000000901",
+      "_sourceId": "trt000000000022"
+    },
+    {
+      "name": "Natural Weapons",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>This creature has sharp claws, teeth, spines or some other natural weapon with which it can slice and dice its foes. It counts as being armed even when not wielding weapons. Its attacks deal 1d10 points of damage plus its Strength Bonus. The creature may make attacks with its Natural Weapons using its Weapon Skill, though it cannot parry with its natural weapons, nor can it be disarmed—unless, of course, you hack off its limbs! Natural weapons always count as Primitive.</p>",
+        "modifiers": []
+      },
+      "_id": "eihuman000000902",
+      "_sourceId": "trt000000000026"
+    },
+    {
+      "name": "Micro-bead",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/gear/micro-bead.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "12",
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "shortDescription": "Tool",
+        "description": "<p>A personal communicator used for squad orders and short-range transmissions.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      },
+      "_id": "eihuman000000903",
+      "_sourceId": "ae61c46841d0d130"
+    },
+    {
+      "name": "Fist (Servitor)",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+      "system": {
+        "class": "Melee",
+        "dmg": "1d10",
+        "dmgType": "Impact",
+        "penetration": "0",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "attachedQualities": [
+          {
+            "id": "primitive"
+          }
+        ],
+        "attachedUpgrades": [],
+        "description": "<p>A heavy servo-enhanced fist used for basic melee attacks.</p>",
+        "modifiers": [],
+        "book": "Rogue Trader Core Rulebook",
+        "page": "375",
+        "equipped": true
+      },
+      "_id": "eihuman000000904",
+      "_sourceId": "humanwpn00000010"
+    }
+  ],
+  "prototypeToken": {
+    "name": "Servitor Drone",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": {
+      "attribute": "wounds"
+    }
+  }
+}

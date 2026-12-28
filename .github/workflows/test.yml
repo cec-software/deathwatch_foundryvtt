@@ -7,6 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pull-requests: write
     
     steps:
     - uses: actions/checkout@v7
@@ -22,14 +23,37 @@ jobs:
     
     - name: Validate packs
       run: npm run build:validate
-    
+
     - name: Run tests with coverage
-      run: npm run test:coverage
-    
-    - name: Coverage Report
-      if: always()
+      env:
+        JEST_JUNIT_OUTPUT_DIR: coverage
+      shell: bash
       run: |
-        echo "## Test Coverage" >> $GITHUB_STEP_SUMMARY
-        echo "\`\`\`" >> $GITHUB_STEP_SUMMARY
-        npm run test:coverage 2>&1 | sed -n '/^-*|/,$p' >> $GITHUB_STEP_SUMMARY
-        echo "\`\`\`" >> $GITHUB_STEP_SUMMARY
+        npm run test:coverage -- --ci --reporters=default --reporters=github-actions --reporters=jest-junit \
+          --coverageReporters=json-summary --coverageReporters=text | tee coverage.txt
+
+    - name: Jest Test Report
+      id: report
+      if: ${{ !cancelled() && hashFiles('coverage/coverage-summary.json') != '' }}
+      uses: greguintow/jest-coverage-comment@0e307ba978ef70d19e51b4e86554f3c7990f022c # 0.1.17
+      with:
+        hide-comment: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork || github.actor == 'dependabot[bot]' }}
+        coverage-summary-path: ./coverage/coverage-summary.json
+        junitxml-path: ./coverage/junit.xml
+        coverage-path: ./coverage.txt
+        report-only-changed-files: false
+        remove-links-to-lines: true
+        remove-links-to-files: true
+
+    - name: Publish Jest report to the job summary
+      if: ${{ !cancelled() && steps.report.outputs.summaryHtml != '' }}
+      env:
+        SUMMARY: ${{ steps.report.outputs.summaryHtml }}
+        COVERAGE: ${{ steps.report.outputs.coverageHtml }}
+        JUNIT: ${{ steps.report.outputs.junitHtml }}
+      run: |
+        {
+          echo '## Jest Test Report'
+          echo
+          printf '%s\n\n' "$SUMMARY" "$JUNIT" "$COVERAGE"
+        } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,30 @@
+{
+  "_id": "hprofwpn00000007",
+  "type": "weapon",
+  "name": "Staff",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "book": "Dark Heresy Core Rulebook",
+    "page": "336",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [
+      {
+        "id": "balanced"
+      },
+      {
+        "id": "primitive"
+      }
+    ],
+    "attachedUpgrades": [],
+    "modifiers": [],
+    "description": "<p>Foundry adds Strength Bonus on a melee hit.</p>"
+  }
+}

@@ -19,12 +19,13 @@
     "fatigue": { "value": 0, "max": 0 },
     "skills": {
       "awareness": { "trained": true },
-      "trade_technomat": { "mastered": true }
+      "trade_technomat": { "mastered": true },
+      "trade_armorer": { "mastered": true }
     },
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>Many Techmarines upgrade their servitors to assist in battle as well as mechanical rites. Such models are easy to recognise, not just by their bonded weaponry, but also by the muscle grafts and hardened tissues used to make them capable of dealing and withstanding the sort of punishment faced in the duties of the Adeptus Astartes. Servitors that frequently accompany their Masters into combat are often a patchwork of replaced flesh, metal plating, and scars.</p><p>If a Techmarine requisitions a battle servitor for a Mission, he may also requisition weaponry to install in place of one or both of its servo-fists. This process requires no Tests if performed at a Watch Station with the proper facilities, and takes one hour per weapon.</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 376</p>",
+    "description": "<p>Many Techmarines upgrade their servitors to assist in battle as well as mechanical rites. Such models are easy to recognise, not just by their bonded weaponry, but also by the muscle grafts and hardened tissues used to make them capable of dealing and withstanding the sort of punishment faced in the duties of the Adeptus Astartes. Servitors that frequently accompany their Masters into combat are often a patchwork of replaced flesh, metal plating, and scars.</p><p>If a Techmarine requisitions a battle servitor for a Mission, he may also requisition weaponry to install in place of one or both of its servo-fists. This process requires no Tests if performed at a Watch Station with the proper facilities, and takes one hour per weapon.</p><p>Armorer is the default for the selectable Trade at +10. The GM can substitute another Trade.</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 376</p>",
     "book": "Deathwatch Core Rulebook",
     "page": "376",
     "classification": "human"
@@ -118,7 +119,7 @@
           {
             "_id": "machine-armour-mod",
             "name": "Machine",
-            "modifier": "6",
+            "modifier": "4",
             "type": "trait",
             "effectType": "armor",
             "enabled": true
@@ -200,12 +201,15 @@
     },
     {
       "_id": "eihuman010000011",
+      "_sourceId": "humanwpn00000009",
       "name": "Servo-fist",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
       "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "376",
         "class": "Melee",
-        "dmg": "1d10+10",
+        "dmg": "1d10",
         "dmgType": "Impact",
         "penetration": "6",
         "range": "",
@@ -215,18 +219,21 @@
         "equipped": true,
         "attachedQualities": [],
         "attachedUpgrades": [],
-        "description": "<p>A powerful servo-augmented fist capable of crushing armor and bone. Techmarines may replace one or both servo-fists with other weapons as needed.</p>",
+        "description": "<p>A powered manipulator shared by Erioch-pattern battle and monotask servitors. Add Strength Bonus once when rolling damage.</p>",
         "modifiers": []
       }
     },
     {
       "_id": "eihuman010000012",
+      "_sourceId": "humanwpn00000009",
       "name": "Servo-fist",
       "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
       "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "376",
         "class": "Melee",
-        "dmg": "1d10+10",
+        "dmg": "1d10",
         "dmgType": "Impact",
         "penetration": "6",
         "range": "",
@@ -236,8 +243,66 @@
         "equipped": true,
         "attachedQualities": [],
         "attachedUpgrades": [],
-        "description": "<p>A powerful servo-augmented fist capable of crushing armor and bone. Techmarines may replace one or both servo-fists with other weapons as needed.</p>",
+        "description": "<p>A powered manipulator shared by Erioch-pattern battle and monotask servitors. Add Strength Bonus once when rolling damage.</p>",
         "modifiers": []
+      }
+    },
+    {
+      "_id": "eihuman010000013",
+      "_sourceId": "trt000000000002",
+      "name": "Armour Plating",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>The creature is encased in armour plating, increasing its Armour Points by 2 to all locations.</p>",
+        "modifiers": [
+          {
+            "_id": "armour-plating-mod",
+            "name": "Armour Plating",
+            "modifier": 2,
+            "type": "trait",
+            "effectType": "armor",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eihuman010000021",
+      "_sourceId": "ae61c46841d0d130",
+      "name": "Internal Vox",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/gear/micro-bead.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "12",
+        "wt": 0,
+        "req": 0,
+        "renown": "",
+        "shortDescription": "Tool",
+        "description": "<p>A personal communicator used for squad orders and short-range transmissions.</p>",
+        "modifiers": [],
+        "quantity": 1,
+        "stackable": false
+      }
+    },
+    {
+      "_id": "eihuman010000030",
+      "_sourceId": "tal00000000164",
+      "name": "Melee Weapon Training (Primitive)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Can use Primitive melee weapons without penalty",
+        "description": "<p>The character has trained extensively with hand-to-hand weaponry, becoming proficient in the use of virtually all hand-held close combat arms. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000164",
+        "modifiers": [],
+        "rankRequired": 1
       }
     }
   ],

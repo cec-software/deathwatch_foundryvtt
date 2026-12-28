@@ -1,0 +1,19 @@
+{
+  "_id": "hprofarm00000006",
+  "name": "Flak Cloak",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/generic/armor.webp",
+  "system": {
+    "book": "Dark Heresy Core Rulebook",
+    "page": "345",
+    "head": 3,
+    "body": 3,
+    "left_arm": 3,
+    "right_arm": 3,
+    "left_leg": 3,
+    "right_leg": 3,
+    "equipped": false,
+    "modifiers": [],
+    "attachedHistories": []
+  }
+}

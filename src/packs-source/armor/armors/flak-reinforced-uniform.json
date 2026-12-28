@@ -1,0 +1,19 @@
+{
+  "_id": "hprofarm00000008",
+  "name": "Flak Reinforced Uniform",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/generic/armor.webp",
+  "system": {
+    "book": "Rogue Trader Core Rulebook",
+    "page": "372",
+    "head": 0,
+    "body": 3,
+    "left_arm": 3,
+    "right_arm": 3,
+    "left_leg": 3,
+    "right_leg": 3,
+    "equipped": false,
+    "modifiers": [],
+    "attachedHistories": []
+  }
+}

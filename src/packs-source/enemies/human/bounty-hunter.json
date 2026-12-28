@@ -1,0 +1,474 @@
+{
+  "_id": "enmyhuman0000014",
+  "name": "Bounty Hunter",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/human/bounty-hunter.webp",
+  "system": {
+    "characteristics": {
+      "ws": {
+        "base": 43
+      },
+      "bs": {
+        "base": 43
+      },
+      "str": {
+        "base": 35
+      },
+      "tg": {
+        "base": 35
+      },
+      "ag": {
+        "base": 45
+      },
+      "int": {
+        "base": 30
+      },
+      "per": {
+        "base": 33
+      },
+      "wil": {
+        "base": 35
+      },
+      "fs": {
+        "base": 25
+      }
+    },
+    "wounds": {
+      "base": 15,
+      "max": 15,
+      "value": 0
+    },
+    "fatigue": {
+      "value": 0,
+      "max": 0
+    },
+    "skills": {
+      "awareness": {
+        "mastered": true,
+        "trained": true
+      },
+      "concealment": {
+        "trained": true
+      },
+      "dodge": {
+        "trained": true
+      },
+      "drive_ground": {
+        "trained": true
+      },
+      "inquiry": {
+        "trained": true
+      },
+      "interrogation": {
+        "trained": true
+      },
+      "intimidate": {
+        "mastered": true,
+        "trained": true
+      },
+      "medicae": {
+        "trained": true
+      },
+      "security": {
+        "trained": true
+      },
+      "shadowing": {
+        "trained": true
+      },
+      "silent_move": {
+        "trained": true
+      },
+      "speak_language_low_gothic": {
+        "trained": true
+      },
+      "tracking": {
+        "trained": true
+      },
+      "lore_common_imperium": {
+        "trained": true
+      }
+    },
+    "psyRating": {
+      "value": 0,
+      "base": 0
+    },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>A tracker with restraints, a photo-visor, a respirator and three spare hand cannon clips. The equipment list continues on page 337.</p><p><strong>Source:</strong> Dark Heresy Core Rulebook, p. 336</p>",
+    "book": "Dark Heresy Core Rulebook",
+    "page": "336",
+    "classification": "human"
+  },
+  "items": [
+    {
+      "name": "Basic Weapon Training (Las)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "113",
+        "prerequisite": "",
+        "benefit": "Use Las weapons without penalty.",
+        "description": "<p>The character has received Basic Weapon Training in Las weapons, and can use them without penalty. <b>Weapon Skill or Ballistic Skill Tests used with a weapon that a character does not have training for suffer a –20 penalty.</b></p>",
+        "compendiumId": "tal00000000018",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001401",
+      "_sourceId": "tal00000000018"
+    },
+    {
+      "name": "Basic Weapon Training (Solid Projectile)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "113",
+        "prerequisite": "",
+        "benefit": "Use Solid Projectile weapons without penalty.",
+        "description": "<p>The character has received Basic Weapon Training in Solid Projectile weapons, and can use them without penalty. <b>Weapon Skill or Ballistic Skill Tests used with a weapon that a character does not have training for suffer a –20 penalty.</b></p>",
+        "compendiumId": "tal00000000023",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001402",
+      "_sourceId": "tal00000000023"
+    },
+    {
+      "name": "Disarm",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "116",
+        "prerequisite": "AG 30",
+        "benefit": "Disarm foes in close combat",
+        "description": "<p>The character can wrest weapons from his opponent's hands through practised technique or brute force. <b>If in close combat, the character may use a Full Action to disarm his foe by making an Opposed Weapon Skill Test.</b> If the character wins the Test, the enemy drops his weapon at his feet. Should the character obtain three or more Degrees of Success, he may take the enemy's weapon from him.</p>",
+        "compendiumId": "tal00000000050",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001403",
+      "_sourceId": "tal00000000050"
+    },
+    {
+      "name": "Hip Shooting",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "120",
+        "prerequisite": "Ballistic Skill 40, Agility 40",
+        "benefit": "Move Full Move and make single ranged attack as Full Action",
+        "description": "<p>The character's prowess with ranged weapons is such that he can still fire accurately without his eye behind the weapon's sights. <b>As a Full Action, the character may both move up to his Full Move rate and make a single attack with a ranged weapon. This attack can only be a single shot—no automatic fire.</b></p>",
+        "compendiumId": "tal00000000132",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001404",
+      "_sourceId": "tal00000000132"
+    },
+    {
+      "name": "Melee Weapon Training (Chain)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Can use Chain melee weapons without penalty",
+        "description": "<p>The character has trained extensively with hand-to-hand weaponry, becoming proficient in the use of virtually all hand-held close combat arms. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000162",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001405",
+      "_sourceId": "tal00000000162"
+    },
+    {
+      "name": "Melee Weapon Training (Primitive)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Can use Primitive melee weapons without penalty",
+        "description": "<p>The character has trained extensively with hand-to-hand weaponry, becoming proficient in the use of virtually all hand-held close combat arms. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000164",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001406",
+      "_sourceId": "tal00000000164"
+    },
+    {
+      "name": "Melee Weapon Training (Shock)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Can use Shock melee weapons without penalty",
+        "description": "<p>The character has trained extensively with hand-to-hand weaponry, becoming proficient in the use of virtually all hand-held close combat arms. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000165",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001407",
+      "_sourceId": "tal00000000165"
+    },
+    {
+      "name": "Nerves of Steel",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Re-roll failed Willpower Tests to avoid or recover from Pinning",
+        "description": "<p>Long years on the battlefield enable the character to remain calm as fire impacts all around them. <b>The character may re-roll failed Willpower Tests to avoid or recover from Pinning.</b></p>",
+        "cost": 0,
+        "compendiumId": "tal00000000170",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001408",
+      "_sourceId": "tal00000000170"
+    },
+    {
+      "name": "Pistol Weapon Training (Bolt)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "",
+        "benefit": "Can use Bolt pistols without penalty",
+        "description": "<p>The character has practised with nearly every single-handed ranged weapon within the confines of the Imperium, and no small number without. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000192",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001409",
+      "_sourceId": "tal00000000192"
+    },
+    {
+      "name": "Pistol Weapon Training (Las)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "",
+        "benefit": "Can use Las pistols without penalty",
+        "description": "<p>The character has practised with nearly every single-handed ranged weapon within the confines of the Imperium, and no small number without. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000193",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001410",
+      "_sourceId": "tal00000000193"
+    },
+    {
+      "name": "Pistol Weapon Training (SP)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "",
+        "benefit": "Can use SP pistols without penalty",
+        "description": "<p>The character has practised with nearly every single-handed ranged weapon within the confines of the Imperium, and no small number without. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000198",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001411",
+      "_sourceId": "tal00000000198"
+    },
+    {
+      "name": "Rapid Reaction",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "Agility 40",
+        "benefit": "Agility Test to act normally when surprised or ambushed",
+        "description": "<p>The character has honed his reactions to a razor's edge, allowing them to act while most stand dumbfounded. <b>When surprised or ambushed, a successful Agility Test allows the character to act normally.</b></p>",
+        "cost": 500,
+        "compendiumId": "tal00000000207",
+        "modifiers": [],
+        "rankRequired": 3
+      },
+      "_id": "eihuman000001412",
+      "_sourceId": "tal00000000207"
+    },
+    {
+      "name": "Enforcer Light Carapace",
+      "type": "armor",
+      "img": "systems/deathwatch/icons/generic/armor.webp",
+      "system": {
+        "book": "Dark Heresy Core Rulebook",
+        "page": "337",
+        "head": 5,
+        "body": 5,
+        "left_arm": 5,
+        "right_arm": 5,
+        "left_leg": 5,
+        "right_leg": 5,
+        "equipped": true,
+        "modifiers": [],
+        "attachedHistories": []
+      },
+      "_id": "eihuman000001413"
+    },
+    {
+      "type": "weapon",
+      "name": "Chainsword",
+      "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+      "system": {
+        "book": "Dark Heresy Core Rulebook",
+        "page": "337",
+        "class": "Melee",
+        "dmg": "1d10+2",
+        "dmgType": "Rending",
+        "penetration": "2",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "attachedQualities": [
+          {
+            "id": "balanced"
+          },
+          {
+            "id": "tearing"
+          }
+        ],
+        "attachedUpgrades": [],
+        "modifiers": [],
+        "description": "<p>Foundry adds Strength Bonus on a melee hit.</p>"
+      },
+      "_id": "eihuman000001414",
+      "_sourceId": "hprofwpn00000008"
+    },
+    {
+      "type": "weapon",
+      "name": "Hand Cannon",
+      "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+      "system": {
+        "book": "Dark Heresy Core Rulebook",
+        "page": "337",
+        "class": "Pistol",
+        "dmg": "1d10+4",
+        "dmgType": "Impact",
+        "penetration": "2",
+        "range": "35",
+        "rof": "S/-/-",
+        "clip": "5",
+        "reload": "2 Full",
+        "equipped": true,
+        "attachedQualities": [],
+        "attachedUpgrades": [],
+        "modifiers": [],
+        "ammoFamily": "solid-projectile"
+      },
+      "_id": "eihuman000001415",
+      "_sourceId": "hprofwpn00000005"
+    },
+    {
+      "type": "weapon",
+      "name": "Shock Maul",
+      "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+      "system": {
+        "book": "Dark Heresy Core Rulebook",
+        "page": "337",
+        "class": "Melee",
+        "dmg": "1d10",
+        "dmgType": "Impact",
+        "penetration": "0",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "attachedQualities": [
+          {
+            "id": "shocking"
+          }
+        ],
+        "attachedUpgrades": [],
+        "modifiers": [],
+        "description": "<p>Foundry adds Strength Bonus on a melee hit.</p>"
+      },
+      "_id": "eihuman000001416",
+      "_sourceId": "hprofwpn00000006"
+    },
+    {
+      "name": "Restraints",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/gear/restraints.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "176",
+        "wt": 4,
+        "req": 10,
+        "renown": "",
+        "shortDescription": "Tool",
+        "description": "<p>Despite their designation, Kill-teams’ Mission objectives are far more varied than simple target elimination. Live capture may be the means to an end or the goal itself. Simple but effective, Deathwatch restraints size to most roughly human-shaped bodies and are strong enough to hold even a thrashing Ork.</p>",
+        "equipped": true
+      },
+      "_sourceId": "restraints0000001",
+      "_id": "eihuman000001417"
+    },
+    {
+      "name": "Heavy Weapon Training (Launcher)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "119",
+        "prerequisite": "",
+        "benefit": "Can use Heavy Launcher weapons without penalty",
+        "description": "<p>The character can employ some of the most devastating weapons of the battlefield. <b>The character can use weapons of the groups for which he has selected this Talent, choosing one new group each time the character obtains it. When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000122",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_sourceId": "tal00000000122",
+      "_id": "eihuman000001418"
+    },
+    {
+      "name": "Heavy Weapon Training (SP)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "119",
+        "prerequisite": "",
+        "benefit": "Can use Heavy SP weapons without penalty",
+        "description": "<p>The character can employ some of the most devastating weapons of the battlefield. <b>The character can use weapons of the groups for which he has selected this Talent, choosing one new group each time the character obtains it. When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000126",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_sourceId": "tal00000000126",
+      "_id": "eihuman000001419"
+    }
+  ],
+  "prototypeToken": {
+    "name": "Bounty Hunter",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": {
+      "attribute": "wounds"
+    }
+  }
+}

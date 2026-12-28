@@ -1,0 +1,209 @@
+{
+  "_id": "enmyhuman0000013",
+  "name": "Astropath",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/human/astropath.webp",
+  "system": {
+    "characteristics": {
+      "ws": {
+        "base": 10
+      },
+      "bs": {
+        "base": 15
+      },
+      "str": {
+        "base": 20
+      },
+      "tg": {
+        "base": 20
+      },
+      "ag": {
+        "base": 20
+      },
+      "int": {
+        "base": 40
+      },
+      "per": {
+        "base": 35
+      },
+      "wil": {
+        "base": 30
+      },
+      "fs": {
+        "base": 25
+      }
+    },
+    "wounds": {
+      "base": 8,
+      "max": 8,
+      "value": 0
+    },
+    "fatigue": {
+      "value": 0,
+      "max": 0
+    },
+    "skills": {
+      "lore_common_imperium": {
+        "trained": true
+      },
+      "lore_forbidden_warp": {
+        "mastered": true,
+        "trained": true
+      },
+      "psyniscience": {
+        "expert": true,
+        "trained": true
+      },
+      "speak_language_high_gothic": {
+        "mastered": true,
+        "trained": true
+      },
+      "speak_language_low_gothic": {
+        "mastered": true,
+        "trained": true
+      }
+    },
+    "psyRating": {
+      "value": 0,
+      "base": 0
+    },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>A blind, soul-bound telepath who knows the acolytes private cant. Resolve Power Well, minor techniques and the following psychic powers manually using Dark Heresy rules: Enhance Phenomena, Precognition, Projection, Resist Possession, Sense Presence and Telepathy.</p><p><strong>Source:</strong> Dark Heresy Core Rulebook, p. 336</p>",
+    "book": "Dark Heresy Core Rulebook",
+    "page": "336",
+    "classification": "human"
+  },
+  "items": [
+    {
+      "name": "Meditation",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Willpower Test and 10 minutes to remove one level of Fatigue",
+        "description": "<p>The character has mastered his body and its reactions by the practice of meditative techniques, shutting down unnecessary functions that enables him to refresh both body and mind. <b>Success on a Willpower Test and 10 minutes without interruptions removes one level of Fatigue.</b></p>",
+        "compendiumId": "tal00000000161",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001301",
+      "_sourceId": "tal00000000161"
+    },
+    {
+      "name": "Melee Weapon Training (Primitive)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "123",
+        "prerequisite": "",
+        "benefit": "Can use Primitive melee weapons without penalty",
+        "description": "<p>The character has trained extensively with hand-to-hand weaponry, becoming proficient in the use of virtually all hand-held close combat arms. <b>When a character attempts to use a weapon he does not have the correct Weapon Training Talent for, he suffers a –20 penalty to any relevant Weapon Skill or Ballistic Skill Test.</b></p>",
+        "compendiumId": "tal00000000164",
+        "modifiers": [],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001302",
+      "_sourceId": "tal00000000164"
+    },
+    {
+      "name": "Psy Rating 3",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "",
+        "benefit": "Psy Rating 3",
+        "description": "<p>The character is a psyker with Psy Rating 3. A Librarian begins play with Psy Rating 3. See Chapter VI: Psychic Powers for detailed rules on the game mechanics of this ability.</p>",
+        "cost": -1,
+        "compendiumId": "tal00000000275",
+        "modifiers": [
+          {
+            "_id": "ca715db33c55fe01",
+            "name": "Psy Rating 3",
+            "modifier": "3",
+            "type": "talent",
+            "effectType": "psy-rating",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
+      },
+      "_id": "eihuman000001303",
+      "_sourceId": "tal00000000275"
+    },
+    {
+      "name": "Blind",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>Blind creatures automatically fail all tests based on vision and automatically fail all Ballistic Skill Tests. Such creatures take a –30 penalty to Weapon Skill Tests and most other tests that ordinarily involve or are benefited by vision.</p>",
+        "modifiers": [],
+        "key": "blind"
+      },
+      "_id": "eihuman000001304",
+      "_sourceId": "trt000000000005"
+    },
+    {
+      "name": "Soul-Bound",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "135",
+        "description": "<p>The soul of this creature is bound to a higher purpose or being, in return for a measure of protection. When this trait is first gained, the entity to which the soul is bound must be decided. Many Imperial psykers, especially Astropaths, are soul-bound to the Emperor, for example, whereas Chaos Sorcerers may be bound to one of the ruinous powers. A soul-bound psyker rolls an additional die when forced to roll on the Perils of the Warp table, discarding whichever one he chooses to get a more favourable result.</p><p>Upon becoming soul-bound, a character must choose one of the following effects: 1d10 Insanity Points, the permanent loss of their sight, permanent loss of 1d10 from one Characteristic, or a random mutation.</p><p>In addition, a soul-bound character is permanently indebted to the entity, which undoubtedly entails all manner of other duties and consequences.</p>",
+        "modifiers": []
+      },
+      "_id": "eihuman000001305",
+      "_sourceId": "trt000000000035"
+    },
+    {
+      "type": "weapon",
+      "name": "Staff",
+      "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+      "system": {
+        "book": "Dark Heresy Core Rulebook",
+        "page": "336",
+        "class": "Melee",
+        "dmg": "1d10",
+        "dmgType": "Impact",
+        "penetration": "0",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "attachedQualities": [
+          {
+            "id": "balanced"
+          },
+          {
+            "id": "primitive"
+          }
+        ],
+        "attachedUpgrades": [],
+        "modifiers": [],
+        "description": "<p>Foundry adds Strength Bonus on a melee hit.</p>"
+      },
+      "_id": "eihuman000001306",
+      "_sourceId": "hprofwpn00000007"
+    }
+  ],
+  "prototypeToken": {
+    "name": "Astropath",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": {
+      "attribute": "wounds"
+    }
+  }
+}

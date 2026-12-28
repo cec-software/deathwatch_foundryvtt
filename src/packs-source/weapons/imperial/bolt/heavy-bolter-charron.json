@@ -1,0 +1,27 @@
+{
+  "_id": "humanwpn00000006",
+  "name": "Heavy Bolter (Charron)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/bolter-heavy.webp",
+  "system": {
+    "class": "Heavy",
+    "dmg": "2d10+2",
+    "dmgType": "Explosive",
+    "penetration": "5",
+    "range": "120",
+    "rof": "-/-/10",
+    "clip": "60",
+    "reload": "Full",
+    "attachedQualities": [
+      {
+        "id": "tearing"
+      }
+    ],
+    "attachedUpgrades": [],
+    "description": "<p>A standard Imperial heavy bolter capable of devastating firepower.</p>",
+    "modifiers": [],
+    "book": "Rogue Trader Core Rulebook",
+    "page": "375",
+    "ammoFamily": "bolt"
+  }
+}

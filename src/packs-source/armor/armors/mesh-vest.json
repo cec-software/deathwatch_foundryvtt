@@ -1,0 +1,19 @@
+{
+  "_id": "hprofarm00000003",
+  "name": "Mesh Vest",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/generic/armor.webp",
+  "system": {
+    "book": "Dark Heresy Core Rulebook",
+    "page": "345",
+    "head": 0,
+    "body": 4,
+    "left_arm": 0,
+    "right_arm": 0,
+    "left_leg": 0,
+    "right_leg": 0,
+    "equipped": false,
+    "modifiers": [],
+    "attachedHistories": []
+  }
+}

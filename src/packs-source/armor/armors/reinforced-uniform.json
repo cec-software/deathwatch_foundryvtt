@@ -1,0 +1,19 @@
+{
+  "_id": "hprofarm00000007",
+  "name": "Reinforced Uniform",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/generic/armor.webp",
+  "system": {
+    "book": "Rogue Trader Core Rulebook",
+    "page": "371",
+    "head": 0,
+    "body": 2,
+    "left_arm": 1,
+    "right_arm": 1,
+    "left_leg": 1,
+    "right_leg": 1,
+    "equipped": false,
+    "modifiers": [],
+    "attachedHistories": []
+  }
+}

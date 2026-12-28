@@ -1,0 +1,23 @@
+{
+  "_id": "hprofwpn00000005",
+  "type": "weapon",
+  "name": "Hand Cannon",
+  "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+  "system": {
+    "book": "Dark Heresy Core Rulebook",
+    "page": "336",
+    "class": "Pistol",
+    "dmg": "1d10+4",
+    "dmgType": "Impact",
+    "penetration": "2",
+    "range": "35",
+    "rof": "S/-/-",
+    "clip": "5",
+    "reload": "2 Full",
+    "equipped": false,
+    "attachedQualities": [],
+    "attachedUpgrades": [],
+    "modifiers": [],
+    "ammoFamily": "solid-projectile"
+  }
+}

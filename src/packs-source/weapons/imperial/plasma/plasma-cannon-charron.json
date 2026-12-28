@@ -1,0 +1,34 @@
+{
+  "_id": "humanwpn00000007",
+  "name": "Plasma Cannon (Charron)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/plasma-cannon.webp",
+  "system": {
+    "class": "Heavy",
+    "dmg": "2d10+10",
+    "dmgType": "Energy",
+    "penetration": "8",
+    "range": "120",
+    "rof": "S/-/-",
+    "clip": "16",
+    "reload": "5 Full",
+    "attachedQualities": [
+      {
+        "id": "blast",
+        "value": "1"
+      },
+      {
+        "id": "overheats"
+      },
+      {
+        "id": "unreliable"
+      }
+    ],
+    "attachedUpgrades": [],
+    "description": "<p>A portable plasma weapon that fires miniature suns of superheated matter.</p>",
+    "modifiers": [],
+    "book": "Rogue Trader Core Rulebook",
+    "page": "375",
+    "ammoFamily": "plasma"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "_id": "enmyhuman0000017",
+  "name": "Rating",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/human/rating.webp",
+  "system": {
+    "characteristics": {
+      "ws": {
+        "base": 20
+      },
+      "bs": {
+        "base": 20
+      },
+      "str": {
+        "base": 35
+      },
+      "tg": {
+        "base": 35
+      },
+      "ag": {
+        "base": 25
+      },
+      "int": {
+        "base": 20
+      },
+      "per": {
+        "base": 35
+      },
+      "wil": {
+        "base": 30
+      },
+      "fs": {
+        "base": 30
+      }
+    },
+    "wounds": {
+      "base": 10,
+      "max": 10,
+      "value": 0
+    },
+    "fatigue": {
+      "value": 0,
+      "max": 0
+    },
+    "skills": {
+      "awareness": {
+        "trained": true
+      },
+      "lore_common_tech": {
+        "trained": true
+      },
+      "speak_language_low_gothic": {
+        "trained": true
+      },
+      "tech_use": {
+        "trained": true
+      },
+      "trade_technomat": {
+        "trained": true
+      }
+    },
+    "psyRating": {
+      "value": 0,
+      "base": 0
+    },
+    "modifiers": [],
+    "conditions": {},
+    "description": "<p>A shipboard worker carrying tools. Technomat is the default Trade. The equipped overalls reduce Agility by 5. Use the built-in unarmed strike. At Strength 30 the total is 1d5.</p><p><strong>Source:</strong> Dark Heresy Core Rulebook, p. 343</p>",
+    "book": "Dark Heresy Core Rulebook",
+    "page": "343",
+    "classification": "human"
+  },
+  "items": [
+    {
+      "name": "Combi-Tool",
+      "type": "gear",
+      "img": "systems/deathwatch/icons/gear/combi-tool.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "174",
+        "equipped": false,
+        "wt": 1,
+        "req": 15,
+        "renown": "",
+        "shortDescription": "Tool",
+        "description": "<p>Commonly found in the hands of Techmarines, combi-tools are versatile, if somewhat bizarre, mechanical devices. They are spindled with small implements that interface, cut, solder, and anoint, granting a <b>+10 bonus to Tech-Use Tests</b>.</p>",
+        "modifiers": [
+          {
+            "_id": "combitoolmod0001",
+            "name": "Tech-Use Bonus",
+            "modifier": "10",
+            "type": "equipment",
+            "effectType": "skill",
+            "valueAffected": "tech_use",
+            "enabled": true
+          }
+        ]
+      },
+      "_id": "eihuman000001701",
+      "_sourceId": "combitool000001"
+    },
+    {
+      "name": "Work Overalls",
+      "type": "armor",
+      "img": "systems/deathwatch/icons/generic/armor.webp",
+      "system": {
+        "book": "Dark Heresy Core Rulebook",
+        "page": "343",
+        "head": 2,
+        "body": 2,
+        "left_arm": 2,
+        "right_arm": 2,
+        "left_leg": 2,
+        "right_leg": 2,
+        "equipped": true,
+        "modifiers": [
+          {
+            "_id": "workoverallsag01",
+            "name": "Work Overalls",
+            "modifier": "-5",
+            "type": "equipment",
+            "effectType": "characteristic",
+            "valueAffected": "ag",
+            "enabled": true
+          }
+        ],
+        "attachedHistories": []
+      },
+      "_id": "eihuman000001702"
+    }
+  ],
+  "prototypeToken": {
+    "name": "Rating",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": {
+      "attribute": "wounds"
+    }
+  }
+}

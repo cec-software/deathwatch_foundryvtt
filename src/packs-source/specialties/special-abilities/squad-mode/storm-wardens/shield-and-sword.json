@@ -14,7 +14,7 @@
     "requiredRank": 0,
     "chapter": "Storm Wardens",
     "abilityCategory": "chapter",
-    "chapterImg": "systems/deathwatch/icons/chapters/wtorm_wardens.webp",
+    "chapterImg": "systems/deathwatch/icons/chapters/storm_wardens.webp",
     "effect": "Kill-team may Parry for allies within 2m; when struck in melee, may Reaction attack back",
     "improvements": [
       {

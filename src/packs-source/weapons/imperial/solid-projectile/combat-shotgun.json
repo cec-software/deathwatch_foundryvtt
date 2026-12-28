@@ -1,0 +1,27 @@
+{
+  "_id": "hprofwpn00000004",
+  "type": "weapon",
+  "name": "Combat Shotgun",
+  "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
+  "system": {
+    "book": "Dark Heresy Core Rulebook",
+    "page": "336",
+    "class": "Basic",
+    "dmg": "1d10+4",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "30",
+    "rof": "S/3/-",
+    "clip": "18",
+    "reload": "Full",
+    "equipped": false,
+    "attachedQualities": [
+      {
+        "id": "scatter"
+      }
+    ],
+    "attachedUpgrades": [],
+    "modifiers": [],
+    "ammoFamily": "solid-projectile"
+  }
+}

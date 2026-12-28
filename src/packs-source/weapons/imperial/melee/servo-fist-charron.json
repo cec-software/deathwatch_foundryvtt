@@ -1,0 +1,26 @@
+{
+  "_id": "humanwpn00000001",
+  "name": "Servo-fist (Charron)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+  "system": {
+    "class": "Melee",
+    "dmg": "1d5",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "attachedQualities": [
+      {
+        "id": "primitive"
+      }
+    ],
+    "attachedUpgrades": [],
+    "description": "<p>A servo-augmented fist for close combat.</p>",
+    "modifiers": [],
+    "book": "Rogue Trader Core Rulebook",
+    "page": "375"
+  }
+}
