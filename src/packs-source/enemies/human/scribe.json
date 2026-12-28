@@ -5,68 +5,27 @@
   "img": "systems/deathwatch/icons/enemies/human/scribe.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 20
-      },
-      "bs": {
-        "base": 20
-      },
-      "str": {
-        "base": 30
-      },
-      "tg": {
-        "base": 30
-      },
-      "ag": {
-        "base": 30
-      },
-      "int": {
-        "base": 20
-      },
-      "per": {
-        "base": 30
-      },
-      "wil": {
-        "base": 30
-      },
-      "fs": {
-        "base": 30
-      }
+      "ws": { "base": 20 },
+      "bs": { "base": 20 },
+      "str": { "base": 30 },
+      "tg": { "base": 30 },
+      "ag": { "base": 30 },
+      "int": { "base": 20 },
+      "per": { "base": 30 },
+      "wil": { "base": 30 },
+      "fs": { "base": 30 }
     },
-    "wounds": {
-      "base": 10,
-      "max": 10,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 10, "max": 10, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "awareness": {
-        "trained": true
-      },
-      "lore_common_imperium": {
-        "trained": true
-      },
-      "literacy": {
-        "mastered": true,
-        "trained": true
-      },
-      "speak_language_high_gothic": {
-        "trained": true
-      },
-      "speak_language_low_gothic": {
-        "trained": true
-      },
-      "trade_remembrancer": {
-        "trained": true
-      }
+      "awareness": { "trained": true },
+      "lore_common_imperium": { "trained": true },
+      "literacy": { "mastered": true, "trained": true },
+      "speak_language_high_gothic": { "trained": true },
+      "speak_language_low_gothic": { "trained": true },
+      "trade_remembrancer": { "trained": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
     "description": "<p>An archive clerk carrying writing supplies and a dataslate. Remembrancer is the selectable Trade. Use the built-in unarmed strike. At Strength 30 the total is 1d5.</p><p><strong>Source:</strong> Dark Heresy Core Rulebook, p. 343</p>",
@@ -76,6 +35,8 @@
   },
   "items": [
     {
+      "_id": "eihuman000001901",
+      "_sourceId": "dataslate000001",
       "name": "Dataslate",
       "type": "gear",
       "img": "systems/deathwatch/icons/gear/data-slate.webp",
@@ -87,9 +48,7 @@
         "renown": "",
         "shortDescription": "Tool",
         "description": "<p>Data-slates are commonplace in the Imperium—the primary means of storing and reading printed text, schematics, and other media such as video (pict) or audio (vox) recordings. Models range from cheap, single purpose devices built to play only a certain recording, to sophisticated models that can rerecord new information and transmit and receive data from other devices.</p>"
-      },
-      "_id": "eihuman000001901",
-      "_sourceId": "dataslate000001"
+      }
     }
   ],
   "prototypeToken": {
@@ -99,8 +58,6 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    }
+    "bar1": { "attribute": "wounds" }
   }
 }

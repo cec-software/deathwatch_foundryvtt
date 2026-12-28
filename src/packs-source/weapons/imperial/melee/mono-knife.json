@@ -1,7 +1,7 @@
 {
   "_id": "hprofwpn00000003",
-  "type": "weapon",
   "name": "Mono-knife",
+  "type": "weapon",
   "img": "systems/deathwatch/icons/generic/generic-melee.webp",
   "system": {
     "book": "Dark Heresy Core Rulebook",
@@ -17,7 +17,7 @@
     "equipped": false,
     "attachedQualities": [],
     "attachedUpgrades": [],
-    "modifiers": [],
-    "description": "<p>For a throw, use the listed 3 m range and add Strength Bonus once to damage.</p>"
+    "description": "<p>For a throw, use the listed 3 m range and add Strength Bonus once to damage.</p>",
+    "modifiers": []
   }
 }

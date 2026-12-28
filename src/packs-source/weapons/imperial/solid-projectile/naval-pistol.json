@@ -1,7 +1,7 @@
 {
   "_id": "hprofwpn00000013",
-  "type": "weapon",
   "name": "Naval Pistol",
+  "type": "weapon",
   "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
   "system": {
     "book": "Rogue Trader Core Rulebook",
@@ -15,11 +15,7 @@
     "clip": "6",
     "reload": "Full",
     "equipped": false,
-    "attachedQualities": [
-      {
-        "id": "tearing"
-      }
-    ],
+    "attachedQualities": [{ "id": "tearing" }],
     "attachedUpgrades": [],
     "modifiers": [],
     "ammoFamily": "solid-projectile"

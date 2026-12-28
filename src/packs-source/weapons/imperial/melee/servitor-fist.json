@@ -4,6 +4,8 @@
   "type": "weapon",
   "img": "systems/deathwatch/icons/generic/generic-melee.webp",
   "system": {
+    "book": "Dark Heresy Core Rulebook",
+    "page": "338",
     "class": "Melee",
     "dmg": "1d10",
     "dmgType": "Impact",
@@ -12,15 +14,9 @@
     "rof": "",
     "clip": "",
     "reload": "",
-    "attachedQualities": [
-      {
-        "id": "primitive"
-      }
-    ],
+    "attachedQualities": [{ "id": "primitive" }],
     "attachedUpgrades": [],
     "description": "<p>A heavy servo-enhanced fist used for basic melee attacks.</p>",
-    "modifiers": [],
-    "book": "Dark Heresy Core Rulebook",
-    "page": "338"
+    "modifiers": []
   }
 }

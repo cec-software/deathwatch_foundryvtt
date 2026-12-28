@@ -5,93 +5,35 @@
   "img": "systems/deathwatch/icons/enemies/human/bounty-hunter.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 43
-      },
-      "bs": {
-        "base": 43
-      },
-      "str": {
-        "base": 35
-      },
-      "tg": {
-        "base": 35
-      },
-      "ag": {
-        "base": 45
-      },
-      "int": {
-        "base": 30
-      },
-      "per": {
-        "base": 33
-      },
-      "wil": {
-        "base": 35
-      },
-      "fs": {
-        "base": 25
-      }
+      "ws": { "base": 43 },
+      "bs": { "base": 43 },
+      "str": { "base": 35 },
+      "tg": { "base": 35 },
+      "ag": { "base": 45 },
+      "int": { "base": 30 },
+      "per": { "base": 33 },
+      "wil": { "base": 35 },
+      "fs": { "base": 25 }
     },
-    "wounds": {
-      "base": 15,
-      "max": 15,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 15, "max": 15, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "awareness": {
-        "mastered": true,
-        "trained": true
-      },
-      "concealment": {
-        "trained": true
-      },
-      "dodge": {
-        "trained": true
-      },
-      "drive_ground": {
-        "trained": true
-      },
-      "inquiry": {
-        "trained": true
-      },
-      "interrogation": {
-        "trained": true
-      },
-      "intimidate": {
-        "mastered": true,
-        "trained": true
-      },
-      "medicae": {
-        "trained": true
-      },
-      "security": {
-        "trained": true
-      },
-      "shadowing": {
-        "trained": true
-      },
-      "silent_move": {
-        "trained": true
-      },
-      "speak_language_low_gothic": {
-        "trained": true
-      },
-      "tracking": {
-        "trained": true
-      },
-      "lore_common_imperium": {
-        "trained": true
-      }
+      "awareness": { "mastered": true, "trained": true },
+      "concealment": { "trained": true },
+      "dodge": { "trained": true },
+      "drive_ground": { "trained": true },
+      "inquiry": { "trained": true },
+      "interrogation": { "trained": true },
+      "intimidate": { "mastered": true, "trained": true },
+      "medicae": { "trained": true },
+      "security": { "trained": true },
+      "shadowing": { "trained": true },
+      "silent_move": { "trained": true },
+      "speak_language_low_gothic": { "trained": true },
+      "tracking": { "trained": true },
+      "lore_common_imperium": { "trained": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
     "description": "<p>A tracker with restraints, a photo-visor, a respirator and three spare hand cannon clips. The equipment list continues on page 337.</p><p><strong>Source:</strong> Dark Heresy Core Rulebook, p. 336</p>",
@@ -101,6 +43,8 @@
   },
   "items": [
     {
+      "_id": "eihuman000001401",
+      "_sourceId": "tal00000000018",
       "name": "Basic Weapon Training (Las)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -113,11 +57,11 @@
         "compendiumId": "tal00000000018",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000001401",
-      "_sourceId": "tal00000000018"
+      }
     },
     {
+      "_id": "eihuman000001402",
+      "_sourceId": "tal00000000023",
       "name": "Basic Weapon Training (Solid Projectile)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -130,11 +74,11 @@
         "compendiumId": "tal00000000023",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000001402",
-      "_sourceId": "tal00000000023"
+      }
     },
     {
+      "_id": "eihuman000001403",
+      "_sourceId": "tal00000000050",
       "name": "Disarm",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -147,11 +91,11 @@
         "compendiumId": "tal00000000050",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000001403",
-      "_sourceId": "tal00000000050"
+      }
     },
     {
+      "_id": "eihuman000001404",
+      "_sourceId": "tal00000000132",
       "name": "Hip Shooting",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -164,11 +108,11 @@
         "compendiumId": "tal00000000132",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000001404",
-      "_sourceId": "tal00000000132"
+      }
     },
     {
+      "_id": "eihuman000001405",
+      "_sourceId": "tal00000000162",
       "name": "Melee Weapon Training (Chain)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -181,11 +125,11 @@
         "compendiumId": "tal00000000162",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000001405",
-      "_sourceId": "tal00000000162"
+      }
     },
     {
+      "_id": "eihuman000001406",
+      "_sourceId": "tal00000000164",
       "name": "Melee Weapon Training (Primitive)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -198,11 +142,11 @@
         "compendiumId": "tal00000000164",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000001406",
-      "_sourceId": "tal00000000164"
+      }
     },
     {
+      "_id": "eihuman000001407",
+      "_sourceId": "tal00000000165",
       "name": "Melee Weapon Training (Shock)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -215,11 +159,11 @@
         "compendiumId": "tal00000000165",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000001407",
-      "_sourceId": "tal00000000165"
+      }
     },
     {
+      "_id": "eihuman000001408",
+      "_sourceId": "tal00000000170",
       "name": "Nerves of Steel",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -233,11 +177,11 @@
         "compendiumId": "tal00000000170",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000001408",
-      "_sourceId": "tal00000000170"
+      }
     },
     {
+      "_id": "eihuman000001409",
+      "_sourceId": "tal00000000192",
       "name": "Pistol Weapon Training (Bolt)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -250,11 +194,11 @@
         "compendiumId": "tal00000000192",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000001409",
-      "_sourceId": "tal00000000192"
+      }
     },
     {
+      "_id": "eihuman000001410",
+      "_sourceId": "tal00000000193",
       "name": "Pistol Weapon Training (Las)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -267,11 +211,11 @@
         "compendiumId": "tal00000000193",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000001410",
-      "_sourceId": "tal00000000193"
+      }
     },
     {
+      "_id": "eihuman000001411",
+      "_sourceId": "tal00000000198",
       "name": "Pistol Weapon Training (SP)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -284,11 +228,11 @@
         "compendiumId": "tal00000000198",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000001411",
-      "_sourceId": "tal00000000198"
+      }
     },
     {
+      "_id": "eihuman000001412",
+      "_sourceId": "tal00000000207",
       "name": "Rapid Reaction",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -302,11 +246,10 @@
         "compendiumId": "tal00000000207",
         "modifiers": [],
         "rankRequired": 3
-      },
-      "_id": "eihuman000001412",
-      "_sourceId": "tal00000000207"
+      }
     },
     {
+      "_id": "eihuman000001413",
       "name": "Enforcer Light Carapace",
       "type": "armor",
       "img": "systems/deathwatch/icons/generic/armor.webp",
@@ -319,15 +262,16 @@
         "right_arm": 5,
         "left_leg": 5,
         "right_leg": 5,
-        "equipped": true,
+        "attachedHistories": [],
         "modifiers": [],
-        "attachedHistories": []
-      },
-      "_id": "eihuman000001413"
+        "equipped": true
+      }
     },
     {
-      "type": "weapon",
+      "_id": "eihuman000001414",
+      "_sourceId": "hprofwpn00000008",
       "name": "Chainsword",
+      "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
       "system": {
         "book": "Dark Heresy Core Rulebook",
@@ -341,24 +285,17 @@
         "clip": "",
         "reload": "",
         "equipped": true,
-        "attachedQualities": [
-          {
-            "id": "balanced"
-          },
-          {
-            "id": "tearing"
-          }
-        ],
+        "attachedQualities": [{ "id": "balanced" }, { "id": "tearing" }],
         "attachedUpgrades": [],
-        "modifiers": [],
-        "description": "<p>Foundry adds Strength Bonus on a melee hit.</p>"
-      },
-      "_id": "eihuman000001414",
-      "_sourceId": "hprofwpn00000008"
+        "description": "<p>Foundry adds Strength Bonus on a melee hit.</p>",
+        "modifiers": []
+      }
     },
     {
-      "type": "weapon",
+      "_id": "eihuman000001415",
+      "_sourceId": "hprofwpn00000005",
       "name": "Hand Cannon",
+      "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
       "system": {
         "book": "Dark Heresy Core Rulebook",
@@ -376,13 +313,13 @@
         "attachedUpgrades": [],
         "modifiers": [],
         "ammoFamily": "solid-projectile"
-      },
-      "_id": "eihuman000001415",
-      "_sourceId": "hprofwpn00000005"
+      }
     },
     {
-      "type": "weapon",
+      "_id": "eihuman000001416",
+      "_sourceId": "hprofwpn00000006",
       "name": "Shock Maul",
+      "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
       "system": {
         "book": "Dark Heresy Core Rulebook",
@@ -396,36 +333,32 @@
         "clip": "",
         "reload": "",
         "equipped": true,
-        "attachedQualities": [
-          {
-            "id": "shocking"
-          }
-        ],
+        "attachedQualities": [{ "id": "shocking" }],
         "attachedUpgrades": [],
-        "modifiers": [],
-        "description": "<p>Foundry adds Strength Bonus on a melee hit.</p>"
-      },
-      "_id": "eihuman000001416",
-      "_sourceId": "hprofwpn00000006"
+        "description": "<p>Foundry adds Strength Bonus on a melee hit.</p>",
+        "modifiers": []
+      }
     },
     {
+      "_id": "eihuman000001417",
+      "_sourceId": "restraints0000001",
       "name": "Restraints",
       "type": "gear",
       "img": "systems/deathwatch/icons/gear/restraints.webp",
       "system": {
         "book": "Core Rulebook",
         "page": "176",
+        "equipped": true,
         "wt": 4,
         "req": 10,
         "renown": "",
         "shortDescription": "Tool",
-        "description": "<p>Despite their designation, Kill-teams’ Mission objectives are far more varied than simple target elimination. Live capture may be the means to an end or the goal itself. Simple but effective, Deathwatch restraints size to most roughly human-shaped bodies and are strong enough to hold even a thrashing Ork.</p>",
-        "equipped": true
-      },
-      "_sourceId": "restraints0000001",
-      "_id": "eihuman000001417"
+        "description": "<p>Despite their designation, Kill-teams’ Mission objectives are far more varied than simple target elimination. Live capture may be the means to an end or the goal itself. Simple but effective, Deathwatch restraints size to most roughly human-shaped bodies and are strong enough to hold even a thrashing Ork.</p>"
+      }
     },
     {
+      "_id": "eihuman000001418",
+      "_sourceId": "tal00000000122",
       "name": "Heavy Weapon Training (Launcher)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -438,11 +371,11 @@
         "compendiumId": "tal00000000122",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000122",
-      "_id": "eihuman000001418"
+      }
     },
     {
+      "_id": "eihuman000001419",
+      "_sourceId": "tal00000000126",
       "name": "Heavy Weapon Training (SP)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -455,9 +388,7 @@
         "compendiumId": "tal00000000126",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_sourceId": "tal00000000126",
-      "_id": "eihuman000001419"
+      }
     }
   ],
   "prototypeToken": {
@@ -467,8 +398,6 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    }
+    "bar1": { "attribute": "wounds" }
   }
 }

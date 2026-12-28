@@ -5,67 +5,27 @@
   "img": "systems/deathwatch/icons/enemies/human/imperial-guardsman.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 30
-      },
-      "bs": {
-        "base": 30
-      },
-      "str": {
-        "base": 30
-      },
-      "tg": {
-        "base": 35
-      },
-      "ag": {
-        "base": 30
-      },
-      "int": {
-        "base": 20
-      },
-      "per": {
-        "base": 30
-      },
-      "wil": {
-        "base": 35
-      },
-      "fs": {
-        "base": 20
-      }
+      "ws": { "base": 30 },
+      "bs": { "base": 30 },
+      "str": { "base": 30 },
+      "tg": { "base": 35 },
+      "ag": { "base": 30 },
+      "int": { "base": 20 },
+      "per": { "base": 30 },
+      "wil": { "base": 35 },
+      "fs": { "base": 20 }
     },
-    "wounds": {
-      "base": 10,
-      "max": 10,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 10, "max": 10, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "awareness": {
-        "trained": true
-      },
-      "climb": {
-        "trained": true
-      },
-      "lore_common_war": {
-        "trained": true
-      },
-      "speak_language_low_gothic": {
-        "trained": true
-      },
-      "swim": {
-        "trained": true
-      },
-      "survival": {
-        "trained": true
-      }
+      "awareness": { "trained": true },
+      "climb": { "trained": true },
+      "lore_common_war": { "trained": true },
+      "speak_language_low_gothic": { "trained": true },
+      "swim": { "trained": true },
+      "survival": { "trained": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
     "description": "<p>A line infantryman with a respirator and three spare lasgun packs. Disciplined applies when fighting as a Horde.</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 376</p>",
@@ -75,6 +35,8 @@
   },
   "items": [
     {
+      "_id": "eihuman000000701",
+      "_sourceId": "tal00000000018",
       "name": "Basic Weapon Training (Las)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -87,11 +49,11 @@
         "compendiumId": "tal00000000018",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000000701",
-      "_sourceId": "tal00000000018"
+      }
     },
     {
+      "_id": "eihuman000000702",
+      "_sourceId": "tal00000000023",
       "name": "Basic Weapon Training (Solid Projectile)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -104,11 +66,11 @@
         "compendiumId": "tal00000000023",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000000702",
-      "_sourceId": "tal00000000023"
+      }
     },
     {
+      "_id": "eihuman000000703",
+      "_sourceId": "tal00000000164",
       "name": "Melee Weapon Training (Primitive)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -121,11 +83,11 @@
         "compendiumId": "tal00000000164",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000000703",
-      "_sourceId": "tal00000000164"
+      }
     },
     {
+      "_id": "eihuman000000704",
+      "_sourceId": "tal00000000193",
       "name": "Pistol Weapon Training (Las)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -138,11 +100,11 @@
         "compendiumId": "tal00000000193",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000000704",
-      "_sourceId": "tal00000000193"
+      }
     },
     {
+      "_id": "eihuman000000705",
+      "_sourceId": "tal00000000198",
       "name": "Pistol Weapon Training (SP)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -155,11 +117,11 @@
         "compendiumId": "tal00000000198",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000000705",
-      "_sourceId": "tal00000000198"
+      }
     },
     {
+      "_id": "eihuman000000706",
+      "_sourceId": "trt000000000012",
       "name": "Disciplined (Horde)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
@@ -169,11 +131,10 @@
         "description": "<p>Hardened, disciplined troops can hold even after severe casualties. Below 50% of its starting Magnitude, the Horde makes its Willpower Test to resist breaking without the usual –10 penalty. Below 25% of its starting Magnitude, it makes a Willpower Test at –10 to resist breaking (see page 360).</p>",
         "modifiers": [],
         "key": "trt000000000012"
-      },
-      "_id": "eihuman000000706",
-      "_sourceId": "trt000000000012"
+      }
     },
     {
+      "_id": "eihuman000000707",
       "name": "Flak Armour",
       "type": "armor",
       "img": "systems/deathwatch/icons/armor/flak.webp",
@@ -191,12 +152,13 @@
         "attachedHistories": [],
         "description": "<p>Relatively lightweight and cheap to produce, flak armour is one of the most common types of armour in the galaxy. It can be found protecting countless human factions and xenos species. It is also standard issue to the millions of Imperial Guard adding their names to the memorial of the fallen on Karlack. Many layers of ablative and impact absorbent material go into making each suit, enough to deflect or negate most low-level attacks such as small arms, shrapnel, and proximity blasts. A great many foes in the Jericho Reach have dreaded weapons powerful enough to completely negate flak armour, but a guardsman who discovers the dark terrors absent from his Primer usually doesn’t live long enough to tell others. As long as the wearer is not on the target spot of the blast, <b>Flak armour counts as AP 5 against weapons with the Blast Quality</b>.</p>",
         "equipped": true
-      },
-      "_id": "eihuman000000707"
+      }
     },
     {
-      "type": "weapon",
+      "_id": "eihuman000000708",
+      "_sourceId": "hprofwpn00000001",
       "name": "Combat Knife",
+      "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
       "system": {
         "book": "Deathwatch Core Rulebook",
@@ -210,19 +172,15 @@
         "clip": "",
         "reload": "",
         "equipped": true,
-        "attachedQualities": [
-          {
-            "id": "primitive"
-          }
-        ],
+        "attachedQualities": [{ "id": "primitive" }],
         "attachedUpgrades": [],
-        "modifiers": [],
-        "description": "<p>The listed damage includes the blade bonus. Foundry adds Strength Bonus on a melee hit.</p>"
-      },
-      "_id": "eihuman000000708",
-      "_sourceId": "hprofwpn00000001"
+        "description": "<p>The listed damage includes the blade bonus. Foundry adds Strength Bonus on a melee hit.</p>",
+        "modifiers": []
+      }
     },
     {
+      "_id": "eihuman000000709",
+      "_sourceId": "lase00000000002",
       "name": "Lasgun",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/lasgun.webp",
@@ -241,17 +199,11 @@
         "wt": 4,
         "req": 0,
         "renown": "",
-        "attachedQualities": [
-          {
-            "id": "reliable"
-          }
-        ],
+        "attachedQualities": [{ "id": "reliable" }],
         "description": "<p>Produced in a multitude of different styles and patterns, the lasgun can be found on almost every world of the Imperium, where its robust design and dependability make it a favoured weapon of both the Emperor’s faithful and many of their foes.</p>",
         "modifiers": [],
         "ammoFamily": "las"
-      },
-      "_id": "eihuman000000709",
-      "_sourceId": "lase00000000002"
+      }
     }
   ],
   "prototypeToken": {
@@ -261,8 +213,6 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    }
+    "bar1": { "attribute": "wounds" }
   }
 }

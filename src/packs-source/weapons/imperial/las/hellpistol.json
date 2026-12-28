@@ -1,7 +1,7 @@
 {
   "_id": "hprofwpn00000012",
-  "type": "weapon",
   "name": "Hellpistol",
+  "type": "weapon",
   "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
   "system": {
     "book": "Rogue Trader Core Rulebook",

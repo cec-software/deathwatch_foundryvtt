@@ -5,69 +5,27 @@
   "img": "systems/deathwatch/icons/enemies/human/witch.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 25
-      },
-      "bs": {
-        "base": 25
-      },
-      "str": {
-        "base": 30
-      },
-      "tg": {
-        "base": 30
-      },
-      "ag": {
-        "base": 30
-      },
-      "int": {
-        "base": 41
-      },
-      "per": {
-        "base": 33
-      },
-      "wil": {
-        "base": 40
-      },
-      "fs": {
-        "base": 39
-      }
+      "ws": { "base": 25 },
+      "bs": { "base": 25 },
+      "str": { "base": 30 },
+      "tg": { "base": 30 },
+      "ag": { "base": 30 },
+      "int": { "base": 41 },
+      "per": { "base": 33 },
+      "wil": { "base": 40 },
+      "fs": { "base": 39 }
     },
-    "wounds": {
-      "base": 15,
-      "max": 15,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 15, "max": 15, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "awareness": {
-        "trained": true
-      },
-      "lore_common_imperium": {
-        "trained": true
-      },
-      "deceive": {
-        "mastered": true,
-        "trained": true
-      },
-      "lore_forbidden_warp": {
-        "mastered": true,
-        "trained": true
-      },
-      "speak_language_low_gothic": {
-        "trained": true
-      },
-      "trade_soothsayer": {
-        "trained": true
-      }
+      "awareness": { "trained": true },
+      "lore_common_imperium": { "trained": true },
+      "deceive": { "mastered": true, "trained": true },
+      "lore_forbidden_warp": { "mastered": true, "trained": true },
+      "speak_language_low_gothic": { "trained": true },
+      "trade_soothsayer": { "trained": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
     "description": "<p>A clandestine psyker who reads nearby minds and can disrupt psychic observation. Use Sense Presence and White Noise plus one Dark Heresy package, defaulting to Pyrokine (Flash-Bang, Wither, Call Flame, Fire Bolt and Sculpt Flame). Knows occult signs and a secret language. Warp lore and fortune telling are selectable defaults.</p><p><strong>Source:</strong> Dark Heresy Core Rulebook, p. 345</p>",
@@ -77,6 +35,8 @@
   },
   "items": [
     {
+      "_id": "eihuman000002301",
+      "_sourceId": "tal00000000164",
       "name": "Melee Weapon Training (Primitive)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -89,11 +49,11 @@
         "compendiumId": "tal00000000164",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002301",
-      "_sourceId": "tal00000000164"
+      }
     },
     {
+      "_id": "eihuman000002302",
+      "_sourceId": "tal00000000198",
       "name": "Pistol Weapon Training (SP)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -106,11 +66,11 @@
         "compendiumId": "tal00000000198",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002302",
-      "_sourceId": "tal00000000198"
+      }
     },
     {
+      "_id": "eihuman000002303",
+      "_sourceId": "tal00000000213",
       "name": "Resistance (Psychic Powers)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -124,11 +84,11 @@
         "compendiumId": "tal00000000213",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002303",
-      "_sourceId": "tal00000000213"
+      }
     },
     {
+      "_id": "eihuman000002304",
+      "_sourceId": "tal00000000250",
       "name": "Strong Minded",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -142,11 +102,11 @@
         "compendiumId": "tal00000000250",
         "modifiers": [],
         "rankRequired": 7
-      },
-      "_id": "eihuman000002304",
-      "_sourceId": "tal00000000250"
+      }
     },
     {
+      "_id": "eihuman000002305",
+      "_sourceId": "tal00000000267",
       "name": "Unshakeable Faith",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -159,11 +119,11 @@
         "compendiumId": "tal00000000267",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002305",
-      "_sourceId": "tal00000000267"
+      }
     },
     {
+      "_id": "eihuman000002306",
+      "_sourceId": "tal00000000275",
       "name": "Psy Rating 3",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -186,11 +146,10 @@
           }
         ],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002306",
-      "_sourceId": "tal00000000275"
+      }
     },
     {
+      "_id": "eihuman000002307",
       "name": "Mesh Vest",
       "type": "armor",
       "img": "systems/deathwatch/icons/generic/armor.webp",
@@ -203,15 +162,16 @@
         "right_arm": 0,
         "left_leg": 0,
         "right_leg": 0,
-        "equipped": true,
+        "attachedHistories": [],
         "modifiers": [],
-        "attachedHistories": []
-      },
-      "_id": "eihuman000002307"
+        "equipped": true
+      }
     },
     {
-      "type": "weapon",
+      "_id": "eihuman000002308",
+      "_sourceId": "hprofwpn00000002",
       "name": "Knife",
+      "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
       "system": {
         "book": "Dark Heresy Core Rulebook",
@@ -225,21 +185,17 @@
         "clip": "",
         "reload": "",
         "equipped": true,
-        "attachedQualities": [
-          {
-            "id": "primitive"
-          }
-        ],
+        "attachedQualities": [{ "id": "primitive" }],
         "attachedUpgrades": [],
-        "modifiers": [],
-        "description": "<p>For a throw, use the listed 3 m range and add Strength Bonus once to damage.</p>"
-      },
-      "_id": "eihuman000002308",
-      "_sourceId": "hprofwpn00000002"
+        "description": "<p>For a throw, use the listed 3 m range and add Strength Bonus once to damage.</p>",
+        "modifiers": []
+      }
     },
     {
-      "type": "weapon",
+      "_id": "eihuman000002309",
+      "_sourceId": "hprofwpn00000011",
       "name": "Stub Automatic",
+      "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
       "system": {
         "book": "Dark Heresy Core Rulebook",
@@ -257,9 +213,7 @@
         "attachedUpgrades": [],
         "modifiers": [],
         "ammoFamily": "solid-projectile"
-      },
-      "_id": "eihuman000002309",
-      "_sourceId": "hprofwpn00000011"
+      }
     }
   ],
   "prototypeToken": {
@@ -269,8 +223,6 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    }
+    "bar1": { "attribute": "wounds" }
   }
 }

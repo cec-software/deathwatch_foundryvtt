@@ -5,71 +5,28 @@
   "img": "systems/deathwatch/icons/enemies/human/ministorum-preacher.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 20
-      },
-      "bs": {
-        "base": 20
-      },
-      "str": {
-        "base": 30
-      },
-      "tg": {
-        "base": 30
-      },
-      "ag": {
-        "base": 30
-      },
-      "int": {
-        "base": 35
-      },
-      "per": {
-        "base": 30
-      },
-      "wil": {
-        "base": 35
-      },
-      "fs": {
-        "base": 35
-      }
+      "ws": { "base": 20 },
+      "bs": { "base": 20 },
+      "str": { "base": 30 },
+      "tg": { "base": 30 },
+      "ag": { "base": 30 },
+      "int": { "base": 35 },
+      "per": { "base": 30 },
+      "wil": { "base": 35 },
+      "fs": { "base": 35 }
     },
-    "wounds": {
-      "base": 10,
-      "max": 10,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 10, "max": 10, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "awareness": {
-        "trained": true
-      },
-      "charm": {
-        "trained": true
-      },
-      "lore_common_imperial_creed": {
-        "trained": true
-      },
-      "literacy": {
-        "trained": true
-      },
-      "lore_scholastic_imperial_creed": {
-        "mastered": true,
-        "trained": true
-      },
-      "speak_language_high_gothic": {
-        "trained": true
-      },
-      "speak_language_low_gothic": {
-        "trained": true
-      }
+      "awareness": { "trained": true },
+      "charm": { "trained": true },
+      "lore_common_imperial_creed": { "trained": true },
+      "literacy": { "trained": true },
+      "lore_scholastic_imperial_creed": { "mastered": true, "trained": true },
+      "speak_language_high_gothic": { "trained": true },
+      "speak_language_low_gothic": { "trained": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
     "description": "<p>An itinerant priest rallies a congregation with sermons and a battered prayer book.</p><p><strong>Source:</strong> Dark Heresy Core Rulebook, p. 342</p>",
@@ -79,6 +36,8 @@
   },
   "items": [
     {
+      "_id": "eihuman000001501",
+      "_sourceId": "tal00000000010",
       "name": "Air of Authority",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -92,11 +51,11 @@
         "compendiumId": "tal00000000010",
         "modifiers": [],
         "rankRequired": 2
-      },
-      "_id": "eihuman000001501",
-      "_sourceId": "tal00000000010"
+      }
     },
     {
+      "_id": "eihuman000001502",
+      "_sourceId": "tal00000000157",
       "name": "Master Orator",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -110,9 +69,7 @@
         "compendiumId": "tal00000000157",
         "modifiers": [],
         "rankRequired": 8
-      },
-      "_id": "eihuman000001502",
-      "_sourceId": "tal00000000157"
+      }
     }
   ],
   "prototypeToken": {
@@ -122,8 +79,6 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    }
+    "bar1": { "attribute": "wounds" }
   }
 }

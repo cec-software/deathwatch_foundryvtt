@@ -5,64 +5,26 @@
   "img": "systems/deathwatch/icons/enemies/human/rating.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 20
-      },
-      "bs": {
-        "base": 20
-      },
-      "str": {
-        "base": 35
-      },
-      "tg": {
-        "base": 35
-      },
-      "ag": {
-        "base": 25
-      },
-      "int": {
-        "base": 20
-      },
-      "per": {
-        "base": 35
-      },
-      "wil": {
-        "base": 30
-      },
-      "fs": {
-        "base": 30
-      }
+      "ws": { "base": 20 },
+      "bs": { "base": 20 },
+      "str": { "base": 35 },
+      "tg": { "base": 35 },
+      "ag": { "base": 25 },
+      "int": { "base": 20 },
+      "per": { "base": 35 },
+      "wil": { "base": 30 },
+      "fs": { "base": 30 }
     },
-    "wounds": {
-      "base": 10,
-      "max": 10,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 10, "max": 10, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "awareness": {
-        "trained": true
-      },
-      "lore_common_tech": {
-        "trained": true
-      },
-      "speak_language_low_gothic": {
-        "trained": true
-      },
-      "tech_use": {
-        "trained": true
-      },
-      "trade_technomat": {
-        "trained": true
-      }
+      "awareness": { "trained": true },
+      "lore_common_tech": { "trained": true },
+      "speak_language_low_gothic": { "trained": true },
+      "tech_use": { "trained": true },
+      "trade_technomat": { "trained": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
     "description": "<p>A shipboard worker carrying tools. Technomat is the default Trade. The equipped overalls reduce Agility by 5. Use the built-in unarmed strike. At Strength 30 the total is 1d5.</p><p><strong>Source:</strong> Dark Heresy Core Rulebook, p. 343</p>",
@@ -72,6 +34,8 @@
   },
   "items": [
     {
+      "_id": "eihuman000001701",
+      "_sourceId": "combitool000001",
       "name": "Combi-Tool",
       "type": "gear",
       "img": "systems/deathwatch/icons/gear/combi-tool.webp",
@@ -95,11 +59,10 @@
             "enabled": true
           }
         ]
-      },
-      "_id": "eihuman000001701",
-      "_sourceId": "combitool000001"
+      }
     },
     {
+      "_id": "eihuman000001702",
       "name": "Work Overalls",
       "type": "armor",
       "img": "systems/deathwatch/icons/generic/armor.webp",
@@ -112,7 +75,7 @@
         "right_arm": 2,
         "left_leg": 2,
         "right_leg": 2,
-        "equipped": true,
+        "attachedHistories": [],
         "modifiers": [
           {
             "_id": "workoverallsag01",
@@ -124,9 +87,8 @@
             "enabled": true
           }
         ],
-        "attachedHistories": []
-      },
-      "_id": "eihuman000001702"
+        "equipped": true
+      }
     }
   ],
   "prototypeToken": {
@@ -136,8 +98,6 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    }
+    "bar1": { "attribute": "wounds" }
   }
 }

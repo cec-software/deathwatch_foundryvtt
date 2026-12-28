@@ -5,80 +5,31 @@
   "img": "systems/deathwatch/icons/enemies/human/merchant-magnate.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 25
-      },
-      "bs": {
-        "base": 25
-      },
-      "str": {
-        "base": 30
-      },
-      "tg": {
-        "base": 30
-      },
-      "ag": {
-        "base": 30
-      },
-      "int": {
-        "base": 35
-      },
-      "per": {
-        "base": 30
-      },
-      "wil": {
-        "base": 35
-      },
-      "fs": {
-        "base": 35
-      }
+      "ws": { "base": 25 },
+      "bs": { "base": 25 },
+      "str": { "base": 30 },
+      "tg": { "base": 30 },
+      "ag": { "base": 30 },
+      "int": { "base": 35 },
+      "per": { "base": 30 },
+      "wil": { "base": 35 },
+      "fs": { "base": 35 }
     },
-    "wounds": {
-      "base": 10,
-      "max": 10,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 10, "max": 10, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "awareness": {
-        "trained": true
-      },
-      "command": {
-        "trained": true
-      },
-      "lore_common_imperium": {
-        "trained": true
-      },
-      "deceive": {
-        "trained": true
-      },
-      "evaluate": {
-        "mastered": true,
-        "trained": true
-      },
-      "literacy": {
-        "trained": true
-      },
-      "logic": {
-        "trained": true
-      },
-      "speak_language_high_gothic": {
-        "trained": true
-      },
-      "speak_language_low_gothic": {
-        "trained": true
-      },
-      "trade_trader": {
-        "trained": true
-      }
+      "awareness": { "trained": true },
+      "command": { "trained": true },
+      "lore_common_imperium": { "trained": true },
+      "deceive": { "trained": true },
+      "evaluate": { "mastered": true, "trained": true },
+      "literacy": { "trained": true },
+      "logic": { "trained": true },
+      "speak_language_high_gothic": { "trained": true },
+      "speak_language_low_gothic": { "trained": true },
+      "trade_trader": { "trained": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
     "description": "<p>A guild negotiator with Barter +10, an encrypted micro-bead and a dataslate. Merchant is the default Trade. The concealed vest protects the torso with 3 AP.</p><p><strong>Source:</strong> Dark Heresy Core Rulebook, p. 342</p>",
@@ -88,6 +39,8 @@
   },
   "items": [
     {
+      "_id": "eihuman000001601",
+      "_sourceId": "tal00000000164",
       "name": "Melee Weapon Training (Primitive)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -100,11 +53,11 @@
         "compendiumId": "tal00000000164",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000001601",
-      "_sourceId": "tal00000000164"
+      }
     },
     {
+      "_id": "eihuman000001602",
+      "_sourceId": "tal00000000193",
       "name": "Pistol Weapon Training (Las)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -117,11 +70,11 @@
         "compendiumId": "tal00000000193",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000001602",
-      "_sourceId": "tal00000000193"
+      }
     },
     {
+      "_id": "eihuman000001603",
+      "_sourceId": "tal00000000198",
       "name": "Pistol Weapon Training (SP)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -134,11 +87,10 @@
         "compendiumId": "tal00000000198",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000001603",
-      "_sourceId": "tal00000000198"
+      }
     },
     {
+      "_id": "eihuman000001604",
       "name": "Mesh Vest",
       "type": "armor",
       "img": "systems/deathwatch/icons/generic/armor.webp",
@@ -151,15 +103,16 @@
         "right_arm": 0,
         "left_leg": 0,
         "right_leg": 0,
-        "equipped": true,
+        "attachedHistories": [],
         "modifiers": [],
-        "attachedHistories": []
-      },
-      "_id": "eihuman000001604"
+        "equipped": true
+      }
     },
     {
-      "type": "weapon",
+      "_id": "eihuman000001605",
+      "_sourceId": "hprofwpn00000009",
       "name": "Compact Laspistol",
+      "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
       "system": {
         "book": "Dark Heresy Core Rulebook",
@@ -173,25 +126,22 @@
         "clip": "15",
         "reload": "Full",
         "equipped": true,
-        "attachedQualities": [
-          {
-            "id": "reliable"
-          }
-        ],
+        "attachedQualities": [{ "id": "reliable" }],
         "attachedUpgrades": [],
         "modifiers": [],
         "ammoFamily": "las"
-      },
-      "_id": "eihuman000001605",
-      "_sourceId": "hprofwpn00000009"
+      }
     },
     {
+      "_id": "eihuman000001606",
+      "_sourceId": "ae61c46841d0d130",
       "name": "Micro-bead",
       "type": "gear",
       "img": "systems/deathwatch/icons/gear/micro-bead.webp",
       "system": {
         "book": "Mark of the Xenos",
         "page": "12",
+        "equipped": true,
         "wt": 0,
         "req": 0,
         "renown": "",
@@ -199,28 +149,25 @@
         "description": "<p>A personal communicator used for squad orders and short-range transmissions.</p>",
         "modifiers": [],
         "quantity": 1,
-        "stackable": false,
-        "equipped": true
-      },
-      "_sourceId": "ae61c46841d0d130",
-      "_id": "eihuman000001606"
+        "stackable": false
+      }
     },
     {
+      "_id": "eihuman000001607",
+      "_sourceId": "dataslate000001",
       "name": "Dataslate",
       "type": "gear",
       "img": "systems/deathwatch/icons/gear/data-slate.webp",
       "system": {
         "book": "Core Rulebook",
         "page": "174",
+        "equipped": true,
         "wt": 0.5,
         "req": 5,
         "renown": "",
         "shortDescription": "Tool",
-        "description": "<p>Data-slates are commonplace in the Imperium—the primary means of storing and reading printed text, schematics, and other media such as video (pict) or audio (vox) recordings. Models range from cheap, single purpose devices built to play only a certain recording, to sophisticated models that can rerecord new information and transmit and receive data from other devices.</p>",
-        "equipped": true
-      },
-      "_sourceId": "dataslate000001",
-      "_id": "eihuman000001607"
+        "description": "<p>Data-slates are commonplace in the Imperium—the primary means of storing and reading printed text, schematics, and other media such as video (pict) or audio (vox) recordings. Models range from cheap, single purpose devices built to play only a certain recording, to sophisticated models that can rerecord new information and transmit and receive data from other devices.</p>"
+      }
     }
   ],
   "prototypeToken": {
@@ -230,8 +177,6 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    }
+    "bar1": { "attribute": "wounds" }
   }
 }

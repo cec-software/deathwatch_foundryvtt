@@ -4,6 +4,8 @@
   "type": "weapon",
   "img": "systems/deathwatch/icons/weapons/chain-axe.webp",
   "system": {
+    "book": "Rogue Trader Core Rulebook",
+    "page": "375",
     "class": "Melee",
     "dmg": "1d10+4",
     "dmgType": "Rending",
@@ -12,15 +14,9 @@
     "rof": "",
     "clip": "",
     "reload": "",
-    "attachedQualities": [
-      {
-        "id": "tearing"
-      }
-    ],
+    "attachedQualities": [{ "id": "tearing" }],
     "attachedUpgrades": [],
     "description": "<p>A brutal melee weapon combining chainblade teeth with the momentum of an axe blade.</p>",
-    "modifiers": [],
-    "book": "Rogue Trader Core Rulebook",
-    "page": "375"
+    "modifiers": []
   }
 }

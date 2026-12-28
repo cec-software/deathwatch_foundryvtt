@@ -5,82 +5,31 @@
   "img": "systems/deathwatch/icons/enemies/human/tech-adept.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 25
-      },
-      "bs": {
-        "base": 25
-      },
-      "str": {
-        "base": 30
-      },
-      "tg": {
-        "base": 30
-      },
-      "ag": {
-        "base": 30
-      },
-      "int": {
-        "base": 40
-      },
-      "per": {
-        "base": 35
-      },
-      "wil": {
-        "base": 35
-      },
-      "fs": {
-        "base": 20
-      }
+      "ws": { "base": 25 },
+      "bs": { "base": 25 },
+      "str": { "base": 30 },
+      "tg": { "base": 30 },
+      "ag": { "base": 30 },
+      "int": { "base": 40 },
+      "per": { "base": 35 },
+      "wil": { "base": 35 },
+      "fs": { "base": 20 }
     },
-    "wounds": {
-      "base": 12,
-      "max": 12,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 12, "max": 12, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "awareness": {
-        "trained": true
-      },
-      "chem_use": {
-        "trained": true
-      },
-      "lore_common_tech": {
-        "trained": true
-      },
-      "drive_ground": {
-        "trained": true
-      },
-      "logic": {
-        "mastered": true,
-        "trained": true
-      },
-      "pilot_flyer": {
-        "trained": true
-      },
-      "lore_scholastic_chymistry": {
-        "trained": true
-      },
-      "speak_language_low_gothic": {
-        "trained": true
-      },
-      "speak_language_techna_lingua": {
-        "mastered": true,
-        "trained": true
-      },
-      "tech_use": {
-        "mastered": true,
-        "trained": true
-      }
+      "awareness": { "trained": true },
+      "chem_use": { "trained": true },
+      "lore_common_tech": { "trained": true },
+      "drive_ground": { "trained": true },
+      "logic": { "mastered": true, "trained": true },
+      "pilot_flyer": { "trained": true },
+      "lore_scholastic_chymistry": { "trained": true },
+      "speak_language_low_gothic": { "trained": true },
+      "speak_language_techna_lingua": { "mastered": true, "trained": true },
+      "tech_use": { "mastered": true, "trained": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
     "description": "<p>A Mechanicus technician with an interface unit, respirator, handheld cogitator and two spare laspistol packs. Choose 1d5 more implants. Ground vehicles, aircraft and Chymistry are the default Drive, Pilot and Scholastic Lore choices.</p><p><strong>Source:</strong> Dark Heresy Core Rulebook, p. 345</p>",
@@ -90,6 +39,8 @@
   },
   "items": [
     {
+      "_id": "eihuman000002201",
+      "_sourceId": "tal00000000028",
       "name": "Binary Chatter",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -102,11 +53,11 @@
         "compendiumId": "tal00000000028",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002201",
-      "_sourceId": "tal00000000028"
+      }
     },
     {
+      "_id": "eihuman000002202",
+      "_sourceId": "tal00000000035",
       "name": "Chem Geld",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -119,11 +70,11 @@
         "compendiumId": "tal00000000035",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002202",
-      "_sourceId": "tal00000000035"
+      }
     },
     {
+      "_id": "eihuman000002203",
+      "_sourceId": "tal00000000056",
       "name": "Electrical Succour",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -136,11 +87,11 @@
         "compendiumId": "tal00000000056",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002203",
-      "_sourceId": "tal00000000056"
+      }
     },
     {
+      "_id": "eihuman000002204",
+      "_sourceId": "tal00000000078",
       "name": "Energy Cache",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -153,11 +104,11 @@
         "compendiumId": "tal00000000078",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002204",
-      "_sourceId": "tal00000000078"
+      }
     },
     {
+      "_id": "eihuman000002205",
+      "_sourceId": "tal00000000112",
       "name": "Gun Blessing",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -170,11 +121,11 @@
         "compendiumId": "tal00000000112",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002205",
-      "_sourceId": "tal00000000112"
+      }
     },
     {
+      "_id": "eihuman000002206",
+      "_sourceId": "tal00000000149",
       "name": "Luminen Charge",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -187,11 +138,11 @@
         "compendiumId": "tal00000000149",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002206",
-      "_sourceId": "tal00000000149"
+      }
     },
     {
+      "_id": "eihuman000002207",
+      "_sourceId": "tal00000000161",
       "name": "Meditation",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -204,11 +155,11 @@
         "compendiumId": "tal00000000161",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002207",
-      "_sourceId": "tal00000000161"
+      }
     },
     {
+      "_id": "eihuman000002208",
+      "_sourceId": "tal00000000162",
       "name": "Melee Weapon Training (Chain)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -221,11 +172,11 @@
         "compendiumId": "tal00000000162",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002208",
-      "_sourceId": "tal00000000162"
+      }
     },
     {
+      "_id": "eihuman000002209",
+      "_sourceId": "tal00000000163",
       "name": "Melee Weapon Training (Power)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -238,11 +189,11 @@
         "compendiumId": "tal00000000163",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002209",
-      "_sourceId": "tal00000000163"
+      }
     },
     {
+      "_id": "eihuman000002210",
+      "_sourceId": "tal00000000164",
       "name": "Melee Weapon Training (Primitive)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -255,11 +206,11 @@
         "compendiumId": "tal00000000164",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002210",
-      "_sourceId": "tal00000000164"
+      }
     },
     {
+      "_id": "eihuman000002211",
+      "_sourceId": "tal00000000192",
       "name": "Pistol Weapon Training (Bolt)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -272,11 +223,11 @@
         "compendiumId": "tal00000000192",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002211",
-      "_sourceId": "tal00000000192"
+      }
     },
     {
+      "_id": "eihuman000002212",
+      "_sourceId": "tal00000000193",
       "name": "Pistol Weapon Training (Las)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -289,11 +240,11 @@
         "compendiumId": "tal00000000193",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002212",
-      "_sourceId": "tal00000000193"
+      }
     },
     {
+      "_id": "eihuman000002213",
+      "_sourceId": "tal00000000196",
       "name": "Pistol Weapon Training (Plasma)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -306,11 +257,11 @@
         "compendiumId": "tal00000000196",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002213",
-      "_sourceId": "tal00000000196"
+      }
     },
     {
+      "_id": "eihuman000002214",
+      "_sourceId": "tal00000000198",
       "name": "Pistol Weapon Training (SP)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -323,11 +274,11 @@
         "compendiumId": "tal00000000198",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002214",
-      "_sourceId": "tal00000000198"
+      }
     },
     {
+      "_id": "eihuman000002215",
+      "_sourceId": "dataslate000001",
       "name": "Dataslate",
       "type": "gear",
       "img": "systems/deathwatch/icons/gear/data-slate.webp",
@@ -339,11 +290,10 @@
         "renown": "",
         "shortDescription": "Tool",
         "description": "<p>Data-slates are commonplace in the Imperium—the primary means of storing and reading printed text, schematics, and other media such as video (pict) or audio (vox) recordings. Models range from cheap, single purpose devices built to play only a certain recording, to sophisticated models that can rerecord new information and transmit and receive data from other devices.</p>"
-      },
-      "_id": "eihuman000002215",
-      "_sourceId": "dataslate000001"
+      }
     },
     {
+      "_id": "eihuman000002216",
       "name": "Flak Cloak",
       "type": "armor",
       "img": "systems/deathwatch/icons/generic/armor.webp",
@@ -356,13 +306,14 @@
         "right_arm": 3,
         "left_leg": 3,
         "right_leg": 3,
-        "equipped": true,
+        "attachedHistories": [],
         "modifiers": [],
-        "attachedHistories": []
-      },
-      "_id": "eihuman000002216"
+        "equipped": true
+      }
     },
     {
+      "_id": "eihuman000002217",
+      "_sourceId": "melee0000000014",
       "name": "Chain Axe",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/chain-axe.webp",
@@ -381,18 +332,14 @@
         "wt": 15,
         "req": 0,
         "renown": "",
-        "attachedQualities": [
-          {
-            "id": "tearing"
-          }
-        ],
+        "attachedQualities": [{ "id": "tearing" }],
         "description": "<p>A brutal melee weapon favoured by some Imperial forces, the chain axe combines the cutting power of chainblade teeth with the momentum of an axe blade. Less refined than the Astartes chainsword, it is nonetheless devastatingly effective in close combat.</p>",
         "modifiers": []
-      },
-      "_id": "eihuman000002217",
-      "_sourceId": "melee0000000014"
+      }
     },
     {
+      "_id": "eihuman000002218",
+      "_sourceId": "lase00000000003",
       "name": "Laspistol",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/laspistol.webp",
@@ -411,19 +358,15 @@
         "wt": 1.5,
         "req": 0,
         "renown": "",
-        "attachedQualities": [
-          {
-            "id": "reliable"
-          }
-        ],
+        "attachedQualities": [{ "id": "reliable" }],
         "description": "<p>The laspistol is most commonly used by lower ranking Imperial officers and agents. On many worlds it is common for almost every member of society to be armed with one as a matter of course. Almost every Forge World has their own pattern and style, as the basic weapon is so simple that it allows a multitude of variations.</p>",
         "modifiers": [],
         "ammoFamily": "las"
-      },
-      "_id": "eihuman000002218",
-      "_sourceId": "lase00000000003"
+      }
     },
     {
+      "_id": "eihuman000002219",
+      "_sourceId": "combitool000001",
       "name": "Combi-Tool",
       "type": "gear",
       "img": "systems/deathwatch/icons/gear/combi-tool.webp",
@@ -447,9 +390,7 @@
             "enabled": true
           }
         ]
-      },
-      "_sourceId": "combitool000001",
-      "_id": "eihuman000002219"
+      }
     }
   ],
   "prototypeToken": {
@@ -459,8 +400,6 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    }
+    "bar1": { "attribute": "wounds" }
   }
 }

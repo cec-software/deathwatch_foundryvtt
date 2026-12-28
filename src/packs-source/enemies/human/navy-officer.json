@@ -5,77 +5,30 @@
   "img": "systems/deathwatch/icons/enemies/human/navy-officer.webp",
   "system": {
     "characteristics": {
-      "ws": {
-        "base": 38
-      },
-      "bs": {
-        "base": 32
-      },
-      "str": {
-        "base": 30
-      },
-      "tg": {
-        "base": 30
-      },
-      "ag": {
-        "base": 35
-      },
-      "int": {
-        "base": 35
-      },
-      "per": {
-        "base": 30
-      },
-      "wil": {
-        "base": 38
-      },
-      "fs": {
-        "base": 31
-      }
+      "ws": { "base": 38 },
+      "bs": { "base": 32 },
+      "str": { "base": 30 },
+      "tg": { "base": 30 },
+      "ag": { "base": 35 },
+      "int": { "base": 35 },
+      "per": { "base": 30 },
+      "wil": { "base": 38 },
+      "fs": { "base": 31 }
     },
-    "wounds": {
-      "base": 12,
-      "max": 12,
-      "value": 0
-    },
-    "fatigue": {
-      "value": 0,
-      "max": 0
-    },
+    "wounds": { "base": 12, "max": 12, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "awareness": {
-        "trained": true
-      },
-      "climb": {
-        "trained": true
-      },
-      "command": {
-        "mastered": true,
-        "trained": true
-      },
-      "lore_common_imperium": {
-        "trained": true
-      },
-      "lore_common_imperial_navy": {
-        "trained": true
-      },
-      "lore_common_war": {
-        "trained": true
-      },
-      "navigation_stellar": {
-        "trained": true
-      },
-      "speak_language_high_gothic": {
-        "trained": true
-      },
-      "speak_language_low_gothic": {
-        "trained": true
-      }
+      "awareness": { "trained": true },
+      "climb": { "trained": true },
+      "command": { "mastered": true, "trained": true },
+      "lore_common_imperium": { "trained": true },
+      "lore_common_imperial_navy": { "trained": true },
+      "lore_common_war": { "trained": true },
+      "navigation_stellar": { "trained": true },
+      "speak_language_high_gothic": { "trained": true },
+      "speak_language_low_gothic": { "trained": true }
     },
-    "psyRating": {
-      "value": 0,
-      "base": 0
-    },
+    "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
     "description": "<p>A voidship commander versed in naval procedure and void lore. The mono-sword is equipped by default. The alternative is a shock cutlass. The officer carries two spare clips, a personal vox, a command seal and a respirator.</p><p><strong>Source:</strong> Rogue Trader Core Rulebook, p. 372</p>",
@@ -85,6 +38,8 @@
   },
   "items": [
     {
+      "_id": "eihuman000002401",
+      "_sourceId": "tal00000000018",
       "name": "Basic Weapon Training (Las)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -97,11 +52,11 @@
         "compendiumId": "tal00000000018",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002401",
-      "_sourceId": "tal00000000018"
+      }
     },
     {
+      "_id": "eihuman000002402",
+      "_sourceId": "tal00000000023",
       "name": "Basic Weapon Training (Solid Projectile)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -114,11 +69,11 @@
         "compendiumId": "tal00000000023",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002402",
-      "_sourceId": "tal00000000023"
+      }
     },
     {
+      "_id": "eihuman000002403",
+      "_sourceId": "tal00000000170",
       "name": "Nerves of Steel",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -132,11 +87,11 @@
         "compendiumId": "tal00000000170",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002403",
-      "_sourceId": "tal00000000170"
+      }
     },
     {
+      "_id": "eihuman000002404",
+      "_sourceId": "tal00000000164",
       "name": "Melee Weapon Training (Primitive)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -149,11 +104,11 @@
         "compendiumId": "tal00000000164",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002404",
-      "_sourceId": "tal00000000164"
+      }
     },
     {
+      "_id": "eihuman000002405",
+      "_sourceId": "tal00000000166",
       "name": "Melee Weapon Training (Universal)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -166,11 +121,11 @@
         "compendiumId": "tal00000000166",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002405",
-      "_sourceId": "tal00000000166"
+      }
     },
     {
+      "_id": "eihuman000002406",
+      "_sourceId": "tal00000000183",
       "name": "Peer (Imperial Navy)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -183,11 +138,11 @@
         "compendiumId": "tal00000000183",
         "modifiers": [],
         "rankRequired": 5
-      },
-      "_id": "eihuman000002406",
-      "_sourceId": "tal00000000183"
+      }
     },
     {
+      "_id": "eihuman000002407",
+      "_sourceId": "tal00000000199",
       "name": "Pistol Weapon Training (Universal)",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
@@ -200,11 +155,10 @@
         "compendiumId": "tal00000000199",
         "modifiers": [],
         "rankRequired": 1
-      },
-      "_id": "eihuman000002407",
-      "_sourceId": "tal00000000199"
+      }
     },
     {
+      "_id": "eihuman000002408",
       "name": "Flak Reinforced Uniform",
       "type": "armor",
       "img": "systems/deathwatch/icons/generic/armor.webp",
@@ -217,15 +171,16 @@
         "right_arm": 3,
         "left_leg": 3,
         "right_leg": 3,
-        "equipped": true,
+        "attachedHistories": [],
         "modifiers": [],
-        "attachedHistories": []
-      },
-      "_id": "eihuman000002408"
+        "equipped": true
+      }
     },
     {
-      "type": "weapon",
+      "_id": "eihuman000002409",
+      "_sourceId": "hprofwpn00000013",
       "name": "Naval Pistol",
+      "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-ranged.webp",
       "system": {
         "book": "Rogue Trader Core Rulebook",
@@ -239,21 +194,17 @@
         "clip": "6",
         "reload": "Full",
         "equipped": true,
-        "attachedQualities": [
-          {
-            "id": "tearing"
-          }
-        ],
+        "attachedQualities": [{ "id": "tearing" }],
         "attachedUpgrades": [],
         "modifiers": [],
         "ammoFamily": "solid-projectile"
-      },
-      "_id": "eihuman000002409",
-      "_sourceId": "hprofwpn00000013"
+      }
     },
     {
-      "type": "weapon",
+      "_id": "eihuman000002410",
+      "_sourceId": "hprofwpn00000014",
       "name": "Mono-sword",
+      "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
       "system": {
         "book": "Rogue Trader Core Rulebook",
@@ -269,15 +220,15 @@
         "equipped": true,
         "attachedQualities": [],
         "attachedUpgrades": [],
-        "modifiers": [],
-        "description": "<p>Foundry adds Strength Bonus on a melee hit.</p>"
-      },
-      "_id": "eihuman000002410",
-      "_sourceId": "hprofwpn00000014"
+        "description": "<p>Foundry adds Strength Bonus on a melee hit.</p>",
+        "modifiers": []
+      }
     },
     {
-      "type": "weapon",
+      "_id": "eihuman000002411",
+      "_sourceId": "hprofwpn00000015",
       "name": "Officer Cutlass",
+      "type": "weapon",
       "img": "systems/deathwatch/icons/generic/generic-melee.webp",
       "system": {
         "book": "Rogue Trader Core Rulebook",
@@ -291,25 +242,22 @@
         "clip": "",
         "reload": "",
         "equipped": false,
-        "attachedQualities": [
-          {
-            "id": "shocking"
-          }
-        ],
+        "attachedQualities": [{ "id": "shocking" }],
         "attachedUpgrades": [],
-        "modifiers": [],
-        "description": "<p>Foundry adds Strength Bonus on a melee hit.</p>"
-      },
-      "_id": "eihuman000002411",
-      "_sourceId": "hprofwpn00000015"
+        "description": "<p>Foundry adds Strength Bonus on a melee hit.</p>",
+        "modifiers": []
+      }
     },
     {
+      "_id": "eihuman000002412",
+      "_sourceId": "ae61c46841d0d130",
       "name": "Micro-bead",
       "type": "gear",
       "img": "systems/deathwatch/icons/gear/micro-bead.webp",
       "system": {
         "book": "Mark of the Xenos",
         "page": "12",
+        "equipped": true,
         "wt": 0,
         "req": 0,
         "renown": "",
@@ -317,11 +265,8 @@
         "description": "<p>A personal communicator used for squad orders and short-range transmissions.</p>",
         "modifiers": [],
         "quantity": 1,
-        "stackable": false,
-        "equipped": true
-      },
-      "_sourceId": "ae61c46841d0d130",
-      "_id": "eihuman000002412"
+        "stackable": false
+      }
     }
   ],
   "prototypeToken": {
@@ -331,8 +276,6 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": {
-      "attribute": "wounds"
-    }
+    "bar1": { "attribute": "wounds" }
   }
 }
