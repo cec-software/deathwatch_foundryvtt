@@ -86,35 +86,6 @@ Need to build an adventure for use with cohesion
 
 Combat pacing is still a little slow
 
-
-The following images are wierd
-
-src/icons/weapons/empyrean-forged-pinions.webp
-    • Physical Appearance & Function: Rather than handheld blades, "pinions" refer to the outer edge or primary flight feathers of a wing. In this context, the Spire Slayer’s wings themselves are armored and forged with warp-infused, razor-sharp metallic edges ("Empyrean-forged"), allowing it to slice through enemies in mid-air passes and close-quarters combat.
-    • Warp-Infused Nature: Forged in the fires of the Empyrean (the Warp), these bladed wings act as Warp Weapons. They phase partially through physical matter, allowing them to bypass conventional armor entirely unless that armor is specifically warded against psychic or daemonic forces.
-
-src/icons/weapons/possessed-pincer.webp
-    • Physical Appearance & Function: One or both of the Possessed Marine's hands are mutated into massive, chitinous crab-like pincers. These replace the creature's standard Warp Claws and are used to crush armor and sever limbs in close combat.
-    • Drawback: Because the hands are replaced with solid pincers, the Chaos Space Marine is completely unable to hold or use any weapons, grenades, or gear that require hands.
-
-src/icons/weapons/possessed-rending-weapons.webp
-    • Physical Appearance & Function: Instead of standard Warp Claws, the Possessed Marine’s limbs are twisted into grotesque, oversized blades, scythes, or jagged bony talons formed directly from warped flesh and fused ceramite.
-    • Drawback: Because the hands are completely reshaped into natural blades, the Possessed Marine cannot wield conventional weapons, throw grenades, or manipulate standard gear.
-
-src/icons/weapons/possessed-stinger.webp
-    • Physical Appearance & Function: Rather than replacing the hands like Pincer Claws or Rending Weapons, this mutation manifests as a long, segmented, scorpion-like tail or venomous spine bursting from the Chaos Space Marine's mutated spine or lower back, tipped with a barbed, toxin-dripping stinger.
-    • Combat Role: Because it is an extra limb, it allows the Possessed Marine to make surprise, venomous strikes in close combat alongside their standard claw attacks, injecting lethal warp-tainted poison directly into a target's bloodstream.
-
-src/icons/weapons/possessed-warp-claws.webp
-    • Physical Appearance & Function: The Possessed Marine’s hands and gauntlets are fused and warped into massive, razor-sharp talons of mutated bone, iron-hard chitin, and daemonic energy. Unlike traditional Lightning Claws, these are entirely biological and warp-forged extensions of the Marine's own body.
-    • Combat Role: They serve as the baseline melee weapon for Possessed Marines, designed to shred through Space Marine power armor using sheer strength and daemonic sharpness.
-
-This does not have an approved border - src/icons/enemies/chaos/blight-master-ussax.webp   
-Thsi seems curved slightly to the right and should be straight the blade can be wavy but the overall image looks warmped - src/icons/weapons/etherblade.webp
-Powerfist in Warhammer 40k Is like an ovreside mechanical gaunlet wringed in power.   This imeage is wrong - src/icons/weapons/obliterator-power-fist.webp
-
-
-
 Lets form a standard prompt template for iamge generation in this game.   It should state the basics.  
     For enemies it needs to be a token format with border 
     for weapons it needs to be stylized correctly based on faction
