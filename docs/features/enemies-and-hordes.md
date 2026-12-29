@@ -8,11 +8,21 @@
 - Batch damage application with collapsible hit-by-hit summary messages
 - Natural Armour system with ignores-natural-armour ammunition support
 - Enemy classification (human/xenos/chaos) for Deathwatch Training integration
-- **107 pre-built enemies and Hordes** in the Enemies compendium:
+- **181 pre-built enemies and Hordes** in the Enemies compendium:
   - **Tyranids**: Termagants, Hormagaunts, Warriors, Carnifex, Hive Tyrant, and more
   - **Orks**: Boyz, Sluggas, Nobz, Warboss, Meganobz, and horde variants
-  - **Chaos**: 27 enemies including Daemon Princes, Bloodletters, Plaguebearers, Chaos Space Marines, Heretics, Cultists, Horrors, and more
+  - **Chaos**: 34 individuals and five Hordes, including Traitor Legion specialists, named commanders, Greater Daemons and Samech machines
   - **Necron encounters**: 26 entries from *The Outer Reach*, including a generated C’tan Shard example
+
+## Chaos roster and loadouts
+
+The [native profile guide](../superpowers/plans/enemies/2026-12-27-chaos-native.md) lists 16 Deathwatch encounters. The pack also includes earlier Black Crusade conversions. Check the book and page on each sheet when selecting a profile.
+
+Import a separate copy for each loadout. Unequip the current choice before equipping its replacement. The Obliterator begins with a power fist and lascannon. Spend a Half Action to form a replacement and keep two weapons formed at most. On the Possessed Marine choose one mutation. Only a new natural attack replaces the claws.
+
+For Samech, use the Cogitator as an unarmed controller. Track wounds on each connected host. Mark the Servitor's shield and each of the Spire Slayer's two projectors separately. Only one field can intercept a hit.
+
+The current Chaos Heretic Horde starts at Magnitude 30. The published example at Magnitude 34 is a separate GM choice.
 
 ## Necron roster and loadouts
 

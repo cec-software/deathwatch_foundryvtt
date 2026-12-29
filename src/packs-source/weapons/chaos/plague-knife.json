@@ -15,7 +15,7 @@
     "clip": "",
     "reload": "",
     "equipped": false,
-    "attachedQualities": [{ "id": "toxic" }],
+    "attachedQualities": [{ "id": "toxic", "formula": "1d10" }],
     "attachedUpgrades": [],
     "description": "<p>Apply Toxic once per qualifying hit.</p>",
     "modifiers": [],
