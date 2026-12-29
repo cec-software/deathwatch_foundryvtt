@@ -1,0 +1,450 @@
+{
+  "_id": "enmychaos0000035",
+  "name": "Brazen Myrmidon",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/chaos/brazen-myrmidon.webp",
+  "system": {
+    "characteristics": {
+      "ws": { "base": 50 },
+      "bs": { "base": 12 },
+      "str": { "base": 42 },
+      "tg": { "base": 52 },
+      "ag": { "base": 30 },
+      "int": { "base": 26 },
+      "per": { "base": 33 },
+      "wil": { "base": 20 },
+      "fs": { "base": 14 }
+    },
+    "wounds": { "base": 30, "max": 30, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
+    "skills": {
+      "athletics": { "trained": true },
+      "awareness": { "trained": true },
+      "dodge": { "trained": true },
+      "intimidate": { "trained": true, "mastered": true },
+      "parry": { "trained": true, "mastered": true, "expert": true },
+      "survival": { "trained": true }
+    },
+    "psyRating": { "base": 0, "value": 0 },
+    "modifiers": [
+      {
+        "_id": "bcbonus35str",
+        "name": "Black Crusade Unnatural str",
+        "modifier": "+3",
+        "type": "trait",
+        "effectType": "characteristic-bonus",
+        "valueAffected": "str",
+        "enabled": true
+      }
+    ],
+    "conditions": {},
+    "description": "<p><b>Black Crusade conversion - Elite</b> (PDF 353). Movement 3/6/9/18 m. Use these rates manually.</p><p>Forge Castir binds a Bloodletter inside brass. SB 7 includes +3. TB 5 gains 4 against ordinary attacks only. Equip either the Pen 0 Hellblade (1d10+15 with Crushing Blow, +2 per kill until encounter end) or both Flame-blades (1d10+7 each, remove the automatic +2 manually).</p><p>Talents and traits - Ambidextrous, Battle Rage, Berserk Charge, Blademaster, Combat Master, Crippling Strike, Crushing Blow, Frenzy, Furious Assault, Lightning Attack, Swift Attack, Two-Weapon Wielder (Melee), Daemonic:4, Fear:2, From Beyond, Size (Hulking).</p>",
+    "book": "Black Crusade",
+    "page": "352",
+    "classification": "chaos"
+  },
+  "items": [
+    {
+      "_id": "eichaos350000001",
+      "_sourceId": "tal00000000011",
+      "name": "Ambidextrous",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "113",
+        "prerequisite": "Ag 30",
+        "benefit": "Use either hand equally well",
+        "description": "<p>This Talent does not represent true ambidexterity so much as sufficient training with both hands to make the distinction moot. The character may use either hand equally well for any task, and does not suffer the <b>–20 penalty for actions using his off hand</b>.</p><p>Special: When combined with a Two-Weapon Wielder Talent, the penalty for making attacks with both weapons in the same turn drops to –10.</p>",
+        "cost": 0,
+        "compendiumId": "tal00000000011",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos350000002",
+      "_sourceId": "tal00000000026",
+      "name": "Battle Rage",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "114",
+        "prerequisite": "Frenzy",
+        "benefit": "Parry while frenzied",
+        "description": "<p>Long experience and indomitable will have allowed the character to master the beast within him, directing its rage while keeping a clear head. The character may Parry while Frenzied.</p>",
+        "compendiumId": "tal00000000026",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos350000003",
+      "_sourceId": "tal00000000027",
+      "name": "Berserk Charge",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "114",
+        "prerequisite": "",
+        "benefit": "+20 Bonus when Charging",
+        "description": "<p>The character has learned to put the whole force of his momentum behind his weapon blows. When the character charges into combat, few can stand before him. If the character uses the Charge Action, he gains a <b>+20 bonus to Weapon Skill instead of +10</b>.</p>",
+        "compendiumId": "tal00000000027",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos350000004",
+      "_sourceId": "tal00000000029",
+      "name": "Blademaster",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "114",
+        "prerequisite": "WS 30, Melee Weapon Training (any) ",
+        "benefit": "Re-roll missed attack",
+        "description": "<p>The character’s mastery of bladed weapons and martial disciplines has no peer. When attacking with any bladed weapon, including chainswords and power swords, the character may re-roll one missed attack per Round.</p>",
+        "compendiumId": "tal00000000029",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos350000005",
+      "_sourceId": "tal00000000038",
+      "name": "Combat Master",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "WS 30",
+        "benefit": "Opponents gain no bonuses for outnumbering",
+        "description": "<p>The character's weapon seems to be everywhere at once, keeping many more opponents at bay in close combat than would seem possible. <b>Opponents fighting the character in hand-to-hand combat gain no bonuses for outnumbering him.</b></p>",
+        "compendiumId": "tal00000000038",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos350000006",
+      "_sourceId": "tal00000000043",
+      "name": "Crippling Strike",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "WS 50",
+        "benefit": "+4 Critical Damage",
+        "description": "<p>The character can land his blows precisely where they inflict the most harm, cutting into seams or hammering at weak points. <b>When the character's melee attack causes Critical Damage add +4 Damage.</b></p>",
+        "compendiumId": "tal00000000043",
+        "modifiers": [
+          {
+            "_id": "crippstrike00001",
+            "name": "Crippling Strike - Critical Damage",
+            "modifier": 4,
+            "type": "talent",
+            "effectType": "critical-damage",
+            "valueAffected": "melee",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos350000007",
+      "_sourceId": "tal00000000044",
+      "name": "Crushing Blow",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "STR 40",
+        "benefit": "+2 melee damage",
+        "description": "<p>The character has the ability to focus his entire body into close combat attacks. <b>The character adds +2 to damage inflicted in melee.</b></p>",
+        "compendiumId": "tal00000000044",
+        "modifiers": [
+          {
+            "_id": "crushingblow0001",
+            "name": "Crushing Blow - Melee Damage",
+            "modifier": 2,
+            "type": "talent",
+            "effectType": "weapon-damage",
+            "valueAffected": "melee",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos350000008",
+      "_sourceId": "tal00000000090",
+      "name": "Frenzy",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "119",
+        "prerequisite": "",
+        "benefit": "Enter rage for combat bonuses",
+        "description": "<p>The character's temper and passion boil just below the surface of his psyche, mostly held in check by his rational mind, but easily released when needed. <b>If the character spends one full Round fuelling his anger—by flagellation, drugs, or other means—on the next Round he goes into an uncontrolled rage, gaining a +10 bonus to Weapon Skill, Strength, Toughness, and Willpower, but suffering a –20 penalty to Ballistic Skill and Intelligence.</b></p><p>The character must attack the nearest enemy in melee combat if possible. If he is not engaged with the nearest enemy, he must move towards that enemy and engage it if possible. The character will not take obviously suicidal actions such as leaping off a building in order to engage someone on the ground, but he will take any actions that have a reasonable opportunity to engage in melee with the nearest enemy.</p><p>While Frenzied, he is immune to Fear, Pinning, Stunning effects, the effects of Fatigue, and he may not Parry, retreat, or flee. He remains Frenzied for the duration of the combat. Unless the character has a Talent that allows him to do so, he may not use Psychic Techniques whilst in Frenzy. Some beings are either permanently Frenzied or can Frenzy at will.</p>",
+        "compendiumId": "tal00000000090",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos350000009",
+      "_sourceId": "tal00000000091",
+      "name": "Furious Assault",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "119",
+        "prerequisite": "WS 35",
+        "benefit": "Extra attack on All Out Attack hit",
+        "description": "<p>The character's speed and martial prowess allow him to land several blows where lesser combatants land one. <b>If the character successfully hits his target using the All Out Attack Action, he may spend his Reaction to make an additional attack using the same bonuses or penalties as the original attack.</b></p>",
+        "compendiumId": "tal00000000091",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos350000010",
+      "_sourceId": "tal00000000145",
+      "name": "Lightning Attack",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "121",
+        "prerequisite": "Swift Attack",
+        "benefit": "Make three melee attacks as Full Action",
+        "description": "<p>The character's speed with weapons is legendary, allowing him to launch flurries of attacks in melee. <b>As a Full Action, the character may make three melee attacks on his turn. The effects of this Talent replace those of Swift Attack rather than adding to them. The use of Lightning Attack may not be combined with Dual Strike.</b> If the character has the Two-Weapon Wielder Talent and is wielding two melee weapons, the character gains the advantage of Lightning Attack with only one of the weapons, and a single attack with the other. If the character has the Two-Weapon Wielder Talent and is wielding a melee weapon in one hand and a gun in the other, they gain the advantage of Lightning Attack with the melee weapon and a single attack with the gun.</p>",
+        "compendiumId": "tal00000000145",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos350000011",
+      "_sourceId": "tal00000000252",
+      "name": "Swift Attack",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "127",
+        "prerequisite": "Weapon Skill 35",
+        "benefit": "Make two melee attacks as Full Action",
+        "description": "<p>The character's speed and martial ability allows him to land flurries of blows. <b>As a Full Action, the character may make two melee attacks.</b> If the character has the Two-Weapon Wielder Talent and is wielding two melee weapons, the character gains the advantage of Swift Attack with only one of the weapons, and a single attack with the other. If the character had the Two-Weapon Wielder Talent and is wielding a melee weapon in one hand and a gun in the other, the character gets the advantage of Swift Attack with the melee weapon and a single attack with the gun.</p>",
+        "compendiumId": "tal00000000252",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos350000012",
+      "_sourceId": "tal00000000263",
+      "name": "Two-Weapon Wielder (Melee)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "128",
+        "prerequisite": "Weapon Skill 35, Agility 35",
+        "benefit": "Attack with two melee weapons as Full Action with -20 penalty",
+        "description": "<p>Years of training allow the character to use a weapon in each hand when needed. <b>When armed with two weapons of the same type, the character may spend a Full Action to attack with both. Both tests made to attack with the weapons suffer a –20 penalty (see Chapter VIII: Combat for more details on fighting with two weapons). The character must possess Two-Weapon Wielder (Melee) and Two-Weapon Wielder (Ballistic) if he wishes to use a gun and hand weapon with this Talent.</b></p>",
+        "compendiumId": "tal00000000263",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos350000013",
+      "_sourceId": "trt000000000010",
+      "name": "Daemonic (4)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>Daemonic creatures are creatures of the Warp, but can manifest in realspace either through sheer strength of will, hunger, or occult rituals. Creatures with this trait multiply their Toughness Bonus against all damage by the number indicated in parentheses after the trait in the same manner as an Unnatural Characteristic (see page 136). The effects of this trait stack with the effects of the Unnatural Characteristic trait. The effects of this trait are ignored for damage inflicted by force weapons, psychic powers, holy attacks, or other creatures with this trait. Daemonic creatures are also immune to poison and disease.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos350000014",
+      "_sourceId": "trt000000000013",
+      "name": "Fear (2)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "131",
+        "description": "<p>A creature with this trait has an unnerving appearance. The fear of it always has an associated rating (1–4) to reflect just how awful the creature is to behold. See page 277 for the effects of Fear on Space Marines.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos350000015",
+      "_sourceId": "trt000000000017",
+      "name": "From Beyond",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos350000016",
+      "_sourceId": "trt000000000060",
+      "name": "Size (Hulking)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>This creature is Hulking. Enemies gain +10 to hit it, and it suffers –10 to Concealment. Its base movement is Agility Bonus +1.</p>",
+        "modifiers": [
+          {
+            "_id": "b70df60aff07990c",
+            "name": "Size (Hulking)",
+            "modifier": 1,
+            "type": "trait",
+            "effectType": "movement",
+            "enabled": true
+          },
+          {
+            "_id": "273c48b2d24be279",
+            "name": "Size (Hulking)",
+            "modifier": -10,
+            "type": "trait",
+            "effectType": "skill",
+            "valueAffected": "concealment",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eichaos350000017",
+      "_sourceId": "chaoswpn00000070",
+      "name": "Myrmidon Hellblade",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/myrmidon-hellblade.webp",
+      "system": {
+        "book": "Black Crusade",
+        "page": "352",
+        "class": "Melee",
+        "dmg": "1d10+6",
+        "dmgType": "Rending",
+        "penetration": "0",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "attachedQualities": [{ "id": "balanced" }, { "id": "power-field" }],
+        "attachedUpgrades": [],
+        "description": "<p>Add 2 per kill with this blade. Clear the tally after combat.</p>",
+        "modifiers": [],
+        "wieldingHands": "one"
+      }
+    },
+    {
+      "_id": "eichaos350000018",
+      "_sourceId": "chaoswpn00000071",
+      "name": "Flame-blade",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/flame-blade.webp",
+      "system": {
+        "book": "Black Crusade",
+        "page": "352",
+        "class": "Melee",
+        "dmg": "1d10",
+        "dmgType": "Rending",
+        "penetration": "3",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": false,
+        "attachedQualities": [{ "id": "flame" }, { "id": "razor-sharp" }],
+        "attachedUpgrades": [],
+        "description": "<p>Use a pair in place of the Hellblade. The damage type is a Rending conversion.</p>",
+        "modifiers": [],
+        "wieldingHands": "one"
+      }
+    },
+    {
+      "_id": "eichaos350000019",
+      "_sourceId": "chaoswpn00000071",
+      "name": "Flame-blade",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/flame-blade.webp",
+      "system": {
+        "book": "Black Crusade",
+        "page": "352",
+        "class": "Melee",
+        "dmg": "1d10",
+        "dmgType": "Rending",
+        "penetration": "3",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": false,
+        "attachedQualities": [{ "id": "flame" }, { "id": "razor-sharp" }],
+        "attachedUpgrades": [],
+        "description": "<p>Use a pair in place of the Hellblade. The damage type is a Rending conversion.</p>",
+        "modifiers": [],
+        "wieldingHands": "one"
+      }
+    },
+    {
+      "_id": "eichaos350000020",
+      "_sourceId": "chaosarm00000023",
+      "name": "Brass Armour",
+      "type": "armor",
+      "img": "systems/deathwatch/icons/armor/brass-armour.webp",
+      "system": {
+        "book": "Black Crusade",
+        "page": "352",
+        "head": 8,
+        "body": 8,
+        "left_arm": 8,
+        "right_arm": 8,
+        "left_leg": 8,
+        "right_leg": 8,
+        "description": "<p>Sealed brass plating surrounds the bound daemon.</p>",
+        "modifiers": [],
+        "equipped": true
+      }
+    }
+  ],
+  "prototypeToken": {
+    "name": "Brazen Myrmidon",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/chaos/brazen-myrmidon.webp"
+    }
+  }
+}

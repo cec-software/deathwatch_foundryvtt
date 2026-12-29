@@ -1,0 +1,19 @@
+{
+  "_id": "chaosarm00000024",
+  "name": "Flesh-fused Power Armour",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/armor/flesh-fused-power-armour.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "359",
+    "head": 0,
+    "body": 8,
+    "left_arm": 8,
+    "right_arm": 8,
+    "left_leg": 8,
+    "right_leg": 8,
+    "description": "<p>Living plate leaves the head exposed. The conversion includes no extra Strength.</p>",
+    "modifiers": [],
+    "equipped": false
+  }
+}

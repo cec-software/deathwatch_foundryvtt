@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000070",
+  "name": "Myrmidon Hellblade",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/myrmidon-hellblade.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "352",
+    "class": "Melee",
+    "dmg": "1d10+6",
+    "dmgType": "Rending",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "balanced" }, { "id": "power-field" }],
+    "attachedUpgrades": [],
+    "description": "<p>Add 2 per kill with this blade. Clear the tally after combat.</p>",
+    "modifiers": [],
+    "wieldingHands": "one"
+  }
+}

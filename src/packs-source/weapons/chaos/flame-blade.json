@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000071",
+  "name": "Flame-blade",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/flame-blade.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "352",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "3",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "flame" }, { "id": "razor-sharp" }],
+    "attachedUpgrades": [],
+    "description": "<p>Use a pair in place of the Hellblade. The damage type is a Rending conversion.</p>",
+    "modifiers": [],
+    "wieldingHands": "one"
+  }
+}

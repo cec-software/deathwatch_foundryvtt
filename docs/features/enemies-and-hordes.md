@@ -8,13 +8,20 @@
 - Batch damage application with collapsible hit-by-hit summary messages
 - Natural Armour system with ignores-natural-armour ammunition support
 - Enemy classification (human/xenos/chaos) for Deathwatch Training integration
-- **181 pre-built enemies and Hordes** in the Enemies compendium:
+- **186 pre-built enemies and Hordes** in the Enemies compendium:
   - **Tyranids**: Termagants, Hormagaunts, Warriors, Carnifex, Hive Tyrant, and more
   - **Orks**: Boyz, Sluggas, Nobz, Warboss, Meganobz, and horde variants
-  - **Chaos**: 34 individuals and five Hordes, including Traitor Legion specialists, named commanders, Greater Daemons and Samech machines
+  - **Chaos**: 39 individuals and five Hordes, including Traitor Legion specialists, named commanders, Greater Daemons and Samech machines
   - **Necron encounters**: 26 entries from *The Outer Reach*, including a generated C’tan Shard example
 
 ## Chaos roster and loadouts
+
+Five [Black Crusade conversions](../superpowers/plans/enemies/2026-12-27-chaos.md#2-black-crusade-profiles) use fixed bonuses on the actor. Check the sheet notes for movement and conditional protection. Apply the Daemonic bonus once against ordinary damage and omit it against attacks that bypass it.
+
+- **Brazen Myrmidon** starts with the Hellblade. Track kills separately and reset after combat. To switch, unequip it and equip both Flame-blades. Subtract 2 from each Flame-blade roll to cancel Crushing Blow.
+- **Cackling Abomination** affects everyone within 10 m. Track its outburst once per encounter.
+- **Ax’senaea the Thrice-Possessed** can strike at 3 m with the whip. Use +10 only on its Lightning Attack and clear the adjustment before attacking with claws.
+- **Tech-Assassin** imposes −20 on incoming ranged attacks. Import each **Velocireaper** separately. Record its sensor lock on that copy and apply Blind to that creature when its array takes damage.
 
 The [native profile guide](../superpowers/plans/enemies/2026-12-27-chaos-native.md) lists 16 Deathwatch encounters. The pack also includes earlier Black Crusade conversions. Check the book and page on each sheet when selecting a profile.
 

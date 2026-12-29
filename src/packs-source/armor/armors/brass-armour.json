@@ -1,0 +1,19 @@
+{
+  "_id": "chaosarm00000023",
+  "name": "Brass Armour",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/armor/brass-armour.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "352",
+    "head": 8,
+    "body": 8,
+    "left_arm": 8,
+    "right_arm": 8,
+    "left_leg": 8,
+    "right_leg": 8,
+    "description": "<p>Sealed brass plating surrounds the bound daemon.</p>",
+    "modifiers": [],
+    "equipped": false
+  }
+}

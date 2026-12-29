@@ -217,3 +217,46 @@ test.each([
   expect(item._sourceId).toBe(weapon._id);
   expect(item.system).toEqual({ ...weapon.system, equipped: true, wieldingHands: 'one' });
 });
+
+test.each([
+  ['brazen-myrmidon', 7, 5, [70]],
+  ['cackling-abomination', 3, 5, [72]],
+  ['axsenaea-the-thrice-possessed', 11, 11, [73, 74]],
+  ['tech-assassin', 8, 8, [75, 75, 76, 77]],
+  ['velocireaper', 5, 6, [78]]
+])('%s prepares Black Crusade bonuses and loadout', (stem, strength, toughness, weapons) => {
+  const actor = readActor(stem);
+  const system = prepareActor(actor);
+  expect(system.characteristics.str.mod).toBe(strength);
+  expect(system.characteristics.tg.mod).toBe(toughness);
+  expect(actor.items.filter(i => i.type === 'weapon' && i.system.equipped)
+    .map(i => i._sourceId)).toEqual(weapons.map(n => 'chaoswpn000000' + n));
+  expect(actor.prototypeToken.texture.src).toBe(actor.img);
+});
+
+test.each([
+  ['brazen-myrmidon', 70, '1d10', 15],
+  ['brazen-myrmidon', 71, '1d10', 9],
+  ['cackling-abomination', 72, '1d10', 4],
+  ['axsenaea-the-thrice-possessed', 73, '2d10', 8],
+  ['axsenaea-the-thrice-possessed', 74, '1d10', 8],
+  ['tech-assassin', 75, '1d10', 8],
+  ['velocireaper', 78, '1d10', 5]
+])('%s weapon %i resolves converted melee damage', (stem, number, dice, total) => {
+  const actor = readActor(stem);
+  const system = prepareActor(actor);
+  const weapon = actor.items.find(item => item._sourceId === 'chaoswpn000000' + number);
+  const isMelee = weapon.system.class === 'Melee';
+  const formula = CombatDialogHelper.buildDamageFormula({
+    baseDmg: weapon.system.dmg,
+    degreesOfSuccess: 0,
+    hitIndex: 0,
+    isMelee,
+    strBonus: system.characteristics.str.mod,
+    isPowerFist: weapon.system.attachedQualities.some(q => q.id === 'power-fist'),
+    weaponDamageBonus: CombatHelper.getWeaponDamageBonus(system.parent, isMelee)
+  });
+  expect(formula.startsWith(dice)).toBe(true);
+  const terms = formula.slice(dice.length).replaceAll(' ', '').match(/[+-][0-9]+/g);
+  expect(terms.map(Number).reduce((sum, n) => sum + n, 0)).toBe(total);
+});
