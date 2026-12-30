@@ -16,6 +16,13 @@
 
 ## Chaos roster and loadouts
 
+The **Great Unclean One, Lord of Change, Bloodletter, Daemonette, Pink Horror, Blue Horror and Plaguebearer** use *Mark of the Xenos*. To review changes in an existing encounter, import a separate copy first and compare its Wounds, traits and equipped attacks. Existing world copies keep their previous statistics until you update or replace them. Earlier Black Crusade weapons remain available in Weapons.
+
+- **Daemonic protection** depends on the attacker. Check the prepared Toughness Bonus and the total in the actor notes. Apply only the difference manually on ordinary hits. Force weapons, psychic powers, holy attacks and daemonic attackers bypass that difference. The **Daemon Prince** already prepares TB 8. Use TB 4 for a bypassing hit. Each Marine entering its aura tests Willpower with the aura penalty. Losing Cohesion on failure is separate from testing Fear.
+- **Pink and Blue Horrors** can use Warpfire or claws. When an individual Pink Horror dies, place two unlinked Blue Horrors within 1 m if space allows. For a Pink Horror Horde, halve Magnitude damage and round up instead. Roll the Strength 20 field manually. It cannot overload.
+- **Bloodletters** use the fixed Hellblade bonus. Give a Bloodletter Horde Disciplined and Blood Soaked Tide. The **Lord of Change** uses the staff or claws and beak. Track psychic powers and Fate effects on the sheet. Check Warp Weapon armour bypass manually.
+- **Plaguebearers** use Deathwatch Toxic. Use the numeric Toxic rank on Black Crusade weapons such as the Giant Plaguesword. Resolve the Juggernaut’s Concussive (2) and the Mutant Devotee’s Primitive damage caps manually.
+
 Five [Black Crusade conversions](../superpowers/plans/enemies/2026-12-27-chaos.md#2-black-crusade-profiles) use fixed bonuses on the actor. Check the sheet notes for movement and conditional protection. Apply the Daemonic bonus once against ordinary damage and omit it against attacks that bypass it.
 
 - **Brazen Myrmidon** starts with the Hellblade. Track kills separately and reset after combat. To switch, unequip it and equip both Flame-blades. Subtract 2 from each Flame-blade roll to cancel Crushing Blow.
@@ -29,7 +36,7 @@ Import a separate copy for each loadout. Unequip the current choice before equip
 
 For Samech, use the Cogitator as an unarmed controller. Track wounds on each connected host. Mark the Servitor's shield and each of the Spire Slayer's two projectors separately. Only one field can intercept a hit.
 
-The current Chaos Heretic Horde starts at Magnitude 30. The published example at Magnitude 34 is a separate GM choice.
+The **Chaos Heretic Horde** ships as one GM adaptation with Magnitude 30, WS 28 and AP 5. To run the published encounter, duplicate it, set WS to 35 and Magnitude to 34, and retain BS 25, AP 5, Size (Massive), Blood Soaked Tide and movement 3/6/9/18. Each fighter has a monoedged blade, autopistol, three reloads and respirator. See *Deathwatch Core Rulebook*, PDF pp. 361 and 365.
 
 ## Necron roster and loadouts
 

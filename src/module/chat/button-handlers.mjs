@@ -10,6 +10,7 @@ import { ForceChannel } from "../helpers/combat/force-channel.mjs";
 import { MODIFIER_TYPES } from "../helpers/constants/modifier-constants.mjs";
 import { DEFAULT_TOXIC_DAMAGE_FORMULA } from "../helpers/constants/combat-constants.mjs";
 import { DamageCard } from "../helpers/ui/damage-card.mjs";
+import { WeaponQualityHelper } from "../helpers/combat/weapon-quality-helper.mjs";
 import { DamageCardActions } from "./damage-card-actions.mjs";
 import { createUnarmedStrike } from "../helpers/combat/unarmed-strike.mjs";
 
@@ -183,10 +184,11 @@ export class ChatButtonHandlers {
       const targetActor = this._resolveActor(button);
       Validation.requireDocument(targetActor, 'Target Actor', 'Apply Damage');
 
-      await CombatHelper.applyDamageWithPermissionCheck(targetActor, { damage, penetration, location, damageType, felling: 0, isPrimitive, isRazorSharp, degreesOfSuccess, isScatter, isLongOrExtremeRange, isShocking, isToxic, isMeltaRange, charDamageEffect, forceWeaponData, tokenInfo, magnitudeBonusDamage, ignoresNaturalArmour, criticalDamageBonus, coverArmorPoints });
-
       const weaponQualitiesRaw = d.weaponQualities;
       const weaponQualities = weaponQualitiesRaw ? (typeof weaponQualitiesRaw === 'string' ? Validation.parseJSON(weaponQualitiesRaw, 'Weapon Qualities') : weaponQualitiesRaw) : [];
+      const felling = WeaponQualityHelper.getFellingValue(weaponQualities) ?? 0;
+      await CombatHelper.applyDamageWithPermissionCheck(targetActor, { damage, penetration, location, damageType, felling, isPrimitive, isRazorSharp, degreesOfSuccess, isScatter, isLongOrExtremeRange, isShocking, isToxic, isMeltaRange, charDamageEffect, forceWeaponData, tokenInfo, magnitudeBonusDamage, ignoresNaturalArmour, criticalDamageBonus, coverArmorPoints });
+
       if (targetActor.type === 'character' && CohesionHelper.shouldTriggerCohesionDamage(damage, weaponQualities)) {
         await CohesionHelper.handleCohesionDamage(`${Sanitizer.escape(targetActor.name)} took ${damage} raw damage from a qualifying weapon.`);
       }
