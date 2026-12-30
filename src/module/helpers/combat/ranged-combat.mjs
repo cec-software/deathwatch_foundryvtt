@@ -404,7 +404,7 @@ export class RangedCombatHelper {
 
       // Check for blast and explosive after horde calculation
       if (blastValue > 0) {
-        hitsParts.push(`Blast [${blastValue}]: +${blastValue}`);
+        hitsParts.push(`Blast [${blastValue}]: ${baseHits} x ${blastValue} = ${baseHits * blastValue}`);
       }
 
       const isExplosive = damageType.toLowerCase() === 'explosive';

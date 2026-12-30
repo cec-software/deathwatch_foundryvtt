@@ -20,8 +20,8 @@ const pendingMagnitudeUpdates = new WeakMap();
  *
  * **Horde combat rules** (Deathwatch Core p. 357):
  * - Melee DoS-based hits: 1 DoS = 1 hit, 3 DoS = 1d5 hits, 5 DoS = 1d10 hits
- * - Blast/Flame: Hits multiplied by 1.5×
- * - Explosive: +1d10 damage per hit
+ * - Blast: Each impact scores hits equal to its rating×
+ * - Explosive: One additional hit per successful ranged attack
  * - Power Field: +1d5 magnitude damage
  *
  * @extends {DeathwatchEnemy}

@@ -24,7 +24,7 @@ Weapon and psychic damage keep evaluated rolls on a single chat message with the
 
 ## Hordes
 
-Hordes track Magnitude lost in `system.wounds.value`. A hit that deals damage after armor and Toughness normally removes one Magnitude. Blast adds its rating in hits, Explosive damage adds one hit on the applicable ranged paths, and melee gets one hit per two degrees of success with a minimum of one on success. Power Field adds one melee hit. Flame uses `ceil(range / 4) + 1d5`. The psychic Horde hit calculation uses effective Psy Rating. A Horde's outgoing damage bonus is one d10 per ten points of remaining Magnitude, capped at two dice. See [HordeCombatHelper](../../src/module/helpers/combat/horde-combat.mjs).
+Hordes track Magnitude lost in `system.wounds.value`. A hit that deals damage after armor and Toughness normally removes one Magnitude. Each successful Blast impact scores hits equal to its rating, Explosive damage adds one hit per successful ranged attack after Blast, and melee gets one hit per two degrees of success with a minimum of one on success. Power Field adds one melee hit. Flame uses `ceil(range / 4) + 1d5`. The psychic Horde hit calculation uses effective Psy Rating. A Horde's outgoing damage bonus is one d10 per ten points of remaining Magnitude, capped at two dice. See [HordeCombatHelper](../../src/module/helpers/combat/horde-combat.mjs).
 
 Devastating adds its rating to Magnitude damage on each hit, including hits whose ordinary damage is absorbed. The damage breakdown reports absorption independently of the Devastating bonus. Penetration-gated Magnitude modifiers still require the hit to deal ordinary damage. Flame cards carry the rated quality into the Flame Attack macro.
 

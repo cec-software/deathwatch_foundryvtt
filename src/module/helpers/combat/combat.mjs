@@ -1080,7 +1080,7 @@ export class CombatHelper {
       </div>
       <div class="form-group">
         <label>Hits:</label>
-        <input type="number" id="numHits" name="numHits" value="${defaultHits}" min="1" max="10" />
+        <input type="number" id="numHits" name="numHits" value="${defaultHits}" min="1" max="${Math.max(10, defaultHits)}" />
       </div>
       <div class="form-group">
         <label>Modifier:</label>

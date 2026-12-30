@@ -6,44 +6,27 @@ describe('HordeCombatHelper', () => {
   describe('calculateHordeHits', () => {
 
     describe('Blast weapons', () => {
-      it('Blast adds to default 1 baseHit', () => {
-        // Default baseHits(1) + Blast(4) = 5
-        expect(HordeCombatHelper.calculateHordeHits({ blastValue: 4 })).toBe(5);
+      it('counts a single Blast (4) grenade as four hits', () => {
+        expect(HordeCombatHelper.calculateHordeHits({ blastValue: 4 })).toBe(4);
       });
 
-      it('Blast(3) adds to default baseHit', () => {
-        // Default baseHits(1) + Blast(3) = 4
-        expect(HordeCombatHelper.calculateHordeHits({ blastValue: 3 })).toBe(4);
+      it.each([
+        [0, 0],
+        [1, 3],
+        [2, 5],
+        [3, 7],
+        [4, 9],
+        [5, 11]
+      ])('resolves %i Metal Storm impacts as %i hits including Explosive once', (baseHits, expected) => {
+        expect(HordeCombatHelper.calculateHordeHits({
+          baseHits, blastValue: 2, damageType: 'Explosive'
+        })).toBe(expected);
       });
 
-      it('Blast with Explosive damage type stacks both bonuses', () => {
-        // Default baseHits(1) + Blast(4) + Explosive(1) = 6
-        expect(HordeCombatHelper.calculateHordeHits({ blastValue: 4, damageType: 'Explosive' })).toBe(6);
-      });
-
-      it('Blast with non-Explosive damage type gets no explosive bonus', () => {
-        // Default baseHits(1) + Blast(4) = 5
-        expect(HordeCombatHelper.calculateHordeHits({ blastValue: 4, damageType: 'Energy' })).toBe(5);
-      });
-
-      it('Full Auto + Blast is additive (baseHits + blastValue)', () => {
-        // Full Auto lands 5 hits, Blast(2) adds 2 more - total 7
-        expect(HordeCombatHelper.calculateHordeHits({ blastValue: 2, baseHits: 5 })).toBe(7);
-      });
-
-      it('Blast adds to baseHits additively', () => {
-        // 2 baseHits + Blast(10) - total 12
-        expect(HordeCombatHelper.calculateHordeHits({ blastValue: 10, baseHits: 2 })).toBe(12);
-      });
-
-      it('Full Auto + Blast(2) + Explosive stacks all bonuses', () => {
-        // baseHits(5) + Blast(2) + Explosive(1) = 8
-        expect(HordeCombatHelper.calculateHordeHits({ blastValue: 2, baseHits: 5, damageType: 'Explosive' })).toBe(8);
-      });
-
-      it('Blast(2) with 3 capped baseHits + Explosive = 6 total', () => {
-        // baseHits(3) + Blast(2) + Explosive(1) = 6
-        expect(HordeCombatHelper.calculateHordeHits({ blastValue: 2, baseHits: 3, damageType: 'Explosive' })).toBe(6);
+      it('applies the full radius per impact without an Explosive bonus for Energy', () => {
+        expect(HordeCombatHelper.calculateHordeHits({
+          baseHits: 2, blastValue: 10, damageType: 'Energy'
+        })).toBe(20);
       });
     });
 
