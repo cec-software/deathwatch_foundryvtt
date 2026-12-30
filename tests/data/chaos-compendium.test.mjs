@@ -1,4 +1,5 @@
 import DeathwatchEnemy from '../../src/module/data/actor/enemy.mjs';
+import { WeaponQualityHelper } from '../../src/module/helpers/combat/weapon-quality-helper.mjs';
 import DeathwatchHorde from '../../src/module/data/actor/horde.mjs';
 import DeathwatchWeapon from '../../src/module/data/item/weapon.mjs';
 import { CombatDialogHelper } from '../../src/module/helpers/combat/combat-dialog.mjs';
@@ -77,7 +78,7 @@ test.each(nativeRoster)('%s is a linked Chaos enemy', stem => {
   expect(artwork.toString('ascii', 8, 12)).toBe('WEBP');
 });
 
-test('native profiles have unique IDs and linked weapon mechanics', () => {
+test('Chaos profiles have unique IDs and linked weapon mechanics', () => {
   const directory = new URL('../../src/packs-source/weapons/', import.meta.url);
   const sources = new Map();
   for (const path of readdirSync(directory, { recursive: true })) {
@@ -85,14 +86,20 @@ test('native profiles have unique IDs and linked weapon mechanics', () => {
     const item = JSON.parse(readFileSync(new URL(path.replaceAll('\\', '/'), directory), 'utf8'));
     if (item.type === 'weapon') sources.set(item._id, item);
   }
-  const actors = nativeRoster.map(readActor);
-  expect(new Set(actors.map(actor => actor._id)).size).toBe(16);
+  // The human presets use their own portraits for two generic weapons.
+  const localArt = {
+    hprofwpn00000011: 'systems/deathwatch/icons/weapons/autopistol.webp',
+    hprofwpn00000001: 'systems/deathwatch/icons/weapons/combat_knife.webp'
+  };
+  const actors = chaosRoster();
+  expect(new Set(actors.map(actor => actor._id)).size).toBe(44);
   const items = actors.flatMap(actor => actor.items);
   expect(new Set(items.map(item => item._id)).size).toBe(items.length);
   for (const item of items.filter(item => item.type === 'weapon')) {
+    expect(sources.has(item._sourceId)).toBe(true);
     const source = sources.get(item._sourceId);
-    expect(source?.img).toBe(item.img);
-    for (const field of ['class', 'dmg', 'dmgType', 'penetration', 'rof', 'attachedQualities']) {
+    expect(item.img).toBe(localArt[item._sourceId] ?? source.img);
+    for (const field of ['class', 'dmg', 'dmgType', 'penetration', 'range', 'rof', 'clip', 'reload', 'attachedQualities']) {
       expect(item.system[field]).toEqual(source.system[field]);
     }
   }
@@ -259,4 +266,158 @@ test.each([
   expect(formula.startsWith(dice)).toBe(true);
   const terms = formula.slice(dice.length).replaceAll(' ', '').match(/[+-][0-9]+/g);
   expect(terms.map(Number).reduce((sum, n) => sum + n, 0)).toBe(total);
+});
+
+test.each([
+  ['great-unclean-one', 273, 18, 14, 4, [21, 21]],
+  ['lord-of-change', 180, 18, 6, 8, [12, 14]],
+  ['bloodletter', 25, 8, 4, 4, [12, 10]],
+  ['daemonette', 20, 4, 3, 5, [6]],
+  ['pink-horror', 18, 3, 3, 3, [5]],
+  ['blue-horror', 9, 2, 3, 3, [3]],
+  ['plaguebearer', 30, 8, 10, 3, [8, 13]]
+])('%s prepares Mark of the Xenos melee profiles', (stem, wounds, str, tg, move, totals) => {
+  const system = prepareActor(readActor(stem));
+  expect(system.book).toBe('Mark of the Xenos');
+  expect(system.wounds.max).toBe(wounds);
+  expect(system.characteristics.str.mod).toBe(str);
+  expect(system.characteristics.tg.mod).toBe(tg);
+  expect(system.movement.half).toBe(move);
+  const melee = system.parent.items.filter(i => i.type === 'weapon' && i.system.class === 'Melee');
+  expect(melee.map(i => meleeTotal(system, i))).toEqual(totals);
+});
+
+function meleeTotal(system, item) {
+  const formula = CombatDialogHelper.buildDamageFormula({
+    baseDmg: item.system.effectiveDamage ?? item.system.dmg, degreesOfSuccess: 0, hitIndex: 0, isMelee: true,
+    strBonus: system.characteristics.str.mod, isPowerFist: false,
+    weaponDamageBonus: CombatHelper.getWeaponDamageBonus(system.parent, true)
+  });
+  const terms = formula.replace(/^\d+d10/, '').replaceAll(' ', '').match(/[+-]\d+/g);
+  return terms.map(Number).reduce((sum, value) => sum + value, 0);
+}
+
+test.each([
+  ['apostate-paragon', 12], ['bloodletter', 12], ['daemon-prince', 25], ['great-unclean-one', 21]
+])('%s applies the shared Crushing Blow once', (stem, total) => {
+  const system = prepareActor(readActor(stem));
+  const talents = system.parent.items.filter(i => i._sourceId === 'tal00000000044');
+  expect(talents.map(i => i.name)).toEqual(['Crushing Blow']);
+  expect(CombatHelper.getWeaponDamageBonus(system.parent, true)).toBe(2);
+  expect(meleeTotal(system, system.parent.items.find(i => i.type === 'weapon'))).toBe(total);
+});
+
+test('Daemon Prince uses the printed TB 8 and retains its natural TB 4 on bypass', () => {
+  const system = prepareActor(readActor('daemon-prince'));
+  const defenses = system.getDefenses('Body');
+  expect(system.characteristics.tg.mod).toBe(8);
+  const hit = { ...defenses, damage: 30, penetration: 20 };
+  expect(CombatDialogHelper.calculateDamageResult(hit).effectiveTB).toBe(8);
+  expect(CombatDialogHelper.calculateDamageResult({ ...hit, felling: 1 }).effectiveTB).toBe(4);
+});
+
+test('generic Heretic Horde retains its adaptation and size', () => {
+  const actor = readActor('chaos-heretic-horde');
+  expect(actor.system.wounds.base).toBe(30);
+  expect(actor.system.characteristics.ws.base).toBe(28);
+  expect(actor.items.filter(i => i.name === 'Size (Massive)')).toHaveLength(1);
+  const system = prepareActor(actor);
+  expect(system.armor).toBe(5);
+  expect(system.movement.half).toBe(3);
+  expect(system.wounds.max).toBe(30);
+  expect(actor.items.filter(i => i.name.startsWith('Blood Soaked Tide'))).toHaveLength(1);
+});
+
+test('the Paragon equipment is on the continuation page', () => {
+  const actor = readActor('apostate-paragon');
+  const weapons = actor.items.filter(i => i.type === 'weapon');
+  expect(weapons.map(i => i.system.page)).toEqual(['362', '362']);
+  expect(weapons[1].system).toMatchObject({ clip: '24', rof: 'S/3/-', reload: 'Full' });
+  expect(actor.items.filter(i => i.type === 'trait').map(i => i._sourceId)).toEqual([
+    'trt000000000051', 'trt000000000052', 'trt000000000066'
+  ]);
+});
+
+test('the retained Black Crusade weapons keep edition-specific quality ranks', async () => {
+  const weapon = stem => JSON.parse(readFileSync(new URL(
+    '../../src/packs-source/weapons/chaos/' + stem + '.json', import.meta.url
+  )));
+  const claws = weapon('plaguebearer-claws-and-teeth');
+  expect(claws.system.attachedQualities).toContainEqual({ id: 'primitive', value: '6' });
+  for (const [stem, value] of [['plague-sword', '2'], ['giant-plaguesword', '4']]) {
+    const blade = weapon(stem);
+    expect(blade.system.attachedQualities).toContainEqual({ id: 'toxic', value });
+    expect(await WeaponQualityHelper.getToxicTest(blade)).toEqual({
+      damageFormula: '1d10', fixedPenalty: Number(value) * 10
+    });
+  }
+  const plagueBlade = weapon('plague-blade');
+  expect(plagueBlade.system.attachedQualities).toContainEqual({ id: 'toxic' });
+});
+
+test.each([
+  ['juggernaut', 26, 'concussive', '2'],
+  ['screamer', 35, 'felling', '3'],
+  ['great-unclean-one', 80, 'felling', '2'],
+  ['plaguebearer', 89, 'felling', '1']
+])('%s carries the weapon rank through preparation', (stem, id, key, value) => {
+  const system = prepareActor(readActor(stem));
+  const weapon = system.parent.items.find(i => i._sourceId === 'chaoswpn000000' + id);
+  expect(weapon.system.attachedQualities).toContainEqual({ id: key, value });
+  if (key === 'felling') expect(WeaponQualityHelper.getFellingValue(weapon.system.attachedQualities)).toBe(Number(value));
+});
+
+test.each(['mutant-devotee', 'mutant-devotee-horde'])('%s can switch between mutations independently', stem => {
+  const original = readActor(stem);
+  const copy = structuredClone(original);
+  const attacks = actor => actor.items.filter(i => i.type === 'weapon' && i.system.class === 'Melee');
+  for (const item of attacks(copy)) item.system.equipped = !item.system.equipped;
+  expect(attacks(original).map(i => i.system.equipped)).toEqual([true, false]);
+  expect(attacks(copy).map(i => i.system.equipped)).toEqual([false, true]);
+  const [appendage, barb] = attacks(copy);
+  expect(appendage.system.attachedQualities).toEqual([{ id: 'primitive', value: '9' }]);
+  expect(barb.system).toMatchObject({
+    dmg: '1d10', penetration: '3', range: '', clip: '', reload: '', rof: '',
+    attachedQualities: [{ id: 'primitive', value: '8' }, { id: 'toxic' }]
+  });
+  const system = prepareActor(copy);
+  expect(meleeTotal(system, barb)).toBe(4);
+  if (copy.type === 'horde') {
+    expect(system.gearArmor).toBe(0);
+    expect(system.armor).toBe(2);
+  }
+});
+
+test('individual Heretic has an exposed head and the whip applies Strength once', () => {
+  expect(prepareActor(readActor('chaos-heretic')).getArmorValue('Head')).toBe(0);
+  const system = prepareActor(readActor('fallen-demagogue'));
+  const whip = system.parent.items.find(i => i._sourceId === 'chaoswpn00000024');
+  expect(whip.system.dmgType).toBe('Rending');
+  expect(meleeTotal(system, whip)).toBe(5);
+});
+
+test.each(['pink-horror', 'blue-horror'])('%s keeps both attack choices on independent copies', stem => {
+  const original = readActor(stem);
+  const copy = structuredClone(original);
+  const weapons = actor => actor.items.filter(item => item.type === 'weapon');
+  expect(weapons(copy).map(i => i.system.class)).toEqual(['Basic', 'Melee']);
+  weapons(copy)[0].system.equipped = false;
+  expect(weapons(original)[0].system.equipped).toBe(true);
+  expect(weapons(copy)[1].system.equipped).toBe(true);
+  expect(weapons(copy).map(i => i._id)).toEqual(weapons(original).map(i => i._id));
+});
+
+function chaosRoster() {
+  const files = readdirSync(new URL('../../src/packs-source/enemies/chaos/', import.meta.url));
+  return files.filter(f => f.endsWith('.json')).map(file => readActor(file.slice(0, -5)));
+}
+
+test('the Chaos roster uses independent prototype textures and distinct embedded identities', () => {
+  const roster = chaosRoster();
+  expect(roster.filter(a => a.type === 'enemy')).toHaveLength(39);
+  expect(roster.filter(a => a.type === 'horde')).toHaveLength(5);
+  for (const actor of roster) {
+    expect(actor.prototypeToken.texture.src).toBe(actor.img);
+    expect(actor.prototypeToken.actorLink).toBe(false);
+  }
 });

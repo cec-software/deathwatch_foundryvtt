@@ -21,7 +21,12 @@
       "athletics": { "trained": true },
       "awareness": { "trained": true },
       "charm": { "trained": true },
-      "command": { "trained": true },
+      "command": {
+        "trained": true,
+        "mastered": true,
+        "expert": true,
+        "modifier": 10
+      },
       "dodge": { "trained": true },
       "intimidate": { "expert": true },
       "parry": { "expert": true },
@@ -29,7 +34,7 @@
     },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>A fiery demagogue might turn the hearts of men from the commands of their masters and a powerful witch might wreak havoc throughout an entire system, but there are few men more able to demoralise an entire people than a hero turned traitor. The Imperium has its fair share of heroes—fighting men and women whose grit and daring have foiled evil, crushed rebellion, and spread the dominion of man through the stars. Stories of such figures are told throughout the Imperium, and local heroes gain the stature of saints among the people of their system. These heroes are often said to be without flaw, peerless in their devotion to mankind and above reproach. Despite the stories of their heroics, all men have weaknesses; all men have desires and dark dreams. It is just these sorts of men whom the powers of Chaos most enjoy preying upon, twisting their sense of pride and self-aggrandisement until they are little more than slaves to their own jealous ambitions. Figures such as Horus and Goge Vandire still stand in the minds of the populace, sewing doubt and paranoia to counter the hope and faith in such heroes.</p><p>Prior to their fall, figures of such reputation and standing are afforded every luxury. When they finally turn on their one-time allies, they often bring the full might of those resources to bear, wielding mighty weaponry and armour against their new foes. These paragons of war match skill and armament with the gifts granted them by their new masters.</p><p><strong>Skills:</strong> Athletics (S), Awareness (Per), Charm (Fel), Command (Fel) +30, Dodge (Ag), Intimidate (S) +20, Parry (WS) +20, Survival (Per).</p><p><strong>Talents:</strong> Blademaster, Combat Master, Crippling Strike, Crushing Blow, Swift Attack.</p><p><strong>Traits:</strong> Unnatural Strength (2), Unnatural Toughness (1), Unnatural Weapon Skill (2).</p><p><strong>Gear:</strong> 5 bolter clips, any items of Extremely Rare scarcity or lower, as appropriate to the character. May possess a voidship.</p><p><strong>Source:</strong> Black Crusade, p. 361</p>",
+    "description": "<p>A fiery demagogue might turn the hearts of men from the commands of their masters and a powerful witch might wreak havoc throughout an entire system, but there are few men more able to demoralise an entire people than a hero turned traitor. The Imperium has its fair share of heroes—fighting men and women whose grit and daring have foiled evil, crushed rebellion, and spread the dominion of man through the stars. Stories of such figures are told throughout the Imperium, and local heroes gain the stature of saints among the people of their system. These heroes are often said to be without flaw, peerless in their devotion to mankind and above reproach. Despite the stories of their heroics, all men have weaknesses; all men have desires and dark dreams. It is just these sorts of men whom the powers of Chaos most enjoy preying upon, twisting their sense of pride and self-aggrandisement until they are little more than slaves to their own jealous ambitions. Figures such as Horus and Goge Vandire still stand in the minds of the populace, sewing doubt and paranoia to counter the hope and faith in such heroes.</p><p>Prior to their fall, figures of such reputation and standing are afforded every luxury. When they finally turn on their one-time allies, they often bring the full might of those resources to bear, wielding mighty weaponry and armour against their new foes. These paragons of war match skill and armament with the gifts granted them by their new masters.</p><p><strong>Skills:</strong> Athletics (S), Awareness (Per), Charm (Fel), Command (Fel) +30, Dodge (Ag), Intimidate (S) +20, Parry (WS) +20, Survival (Per).</p><p><strong>Talents:</strong> Blademaster, Combat Master, Crippling Strike, Crushing Blow, Swift Attack.</p><p><strong>Traits:</strong> Unnatural Strength (2), Unnatural Toughness (1), Unnatural Weapon Skill (2).</p><p><strong>Gear:</strong> 5 bolter clips, any items of Extremely Rare scarcity or lower, as appropriate to the character. May possess a voidship.</p><p><strong>Source:</strong> Black Crusade, p. 361</p><p>Equipment continues on Black Crusade PDF 363 (printed 362). Carry five spare magazines of 24 regular rounds. The bolter uses S/3/- with a Full Action reload. The sheet adds SB 10 and Crushing Blow +2 to the chainglaive.</p>",
     "book": "Black Crusade",
     "page": "361",
     "classification": "chaos"
@@ -282,6 +287,9 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": { "attribute": "wounds" }
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/chaos/apostate-paragon.webp"
+    }
   }
 }

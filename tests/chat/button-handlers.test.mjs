@@ -283,6 +283,15 @@ describe('ChatButtonHandlers', () => {
       );
     });
 
+    it('uses the attached Felling rank when applying a weapon hit', async () => {
+      mockButton.dataset.weaponQualities = JSON.stringify([{ id: 'felling', value: '3' }]);
+      ChatButtonHandlers._registerApplyDamageButton(mockHtml);
+      await mockButton.addEventListener.mock.calls[0][1]({ currentTarget: mockButton });
+      expect(CombatHelper.applyDamageWithPermissionCheck).toHaveBeenCalledWith(
+        expect.anything(), expect.objectContaining({ felling: 3 })
+      );
+    });
+
     it('should register click event listener on apply-damage-btn', () => {
       ChatButtonHandlers._registerApplyDamageButton(mockHtml);
 

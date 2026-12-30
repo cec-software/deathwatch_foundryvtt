@@ -1,0 +1,23 @@
+{
+  "_id": "chaoswpn00000079",
+  "name": "Tooth and Nail",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/tooth-and-nail.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "103",
+    "class": "Melee",
+    "dmg": "1d10+1",
+    "dmgType": "Rending",
+    "penetration": "2",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "felling", "value": "2" }, { "id": "toxic" }],
+    "attachedUpgrades": [],
+    "description": "<p>Use the prepared Strength Bonus once on melee hits. Use Deathwatch Toxic after a wound penetrates defences.</p>",
+    "modifiers": []
+  }
+}

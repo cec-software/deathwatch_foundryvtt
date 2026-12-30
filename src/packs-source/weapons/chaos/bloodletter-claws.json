@@ -1,0 +1,23 @@
+{
+  "_id": "chaoswpn00000084",
+  "name": "Bloodletter Claws",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/bloodletter-claws.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "109",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "2",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [],
+    "attachedUpgrades": [],
+    "description": "<p>Use the prepared Strength Bonus once on melee hits.</p>",
+    "modifiers": []
+  }
+}
