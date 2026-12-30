@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import DeathwatchEnemy from '../../src/module/data/actor/enemy.mjs';
 import { WeaponQualityHelper } from '../../src/module/helpers/combat/weapon-quality-helper.mjs';
 import DeathwatchHorde from '../../src/module/data/actor/horde.mjs';
@@ -125,13 +126,18 @@ test('the Cogitator is a stationary controller with no weapon or wound pool', ()
   expect(actor.items.some(item => item.type === 'weapon')).toBe(false);
 });
 
+// Pin the approved artwork so clean checkouts do not need local planning assets.
+const approvedPilotHashes = {
+  'atum-sum': 'dfd1a66a7e79462880bced6714001f8aba8b191877ba069cba90fad048dad570',
+  'chaos-space-marine-sorcerer': 'd7a95c0722b75cef220ee5984d5b986a4a6223af1857ced12f5e58a79e8150fa',
+  'khorne-berzerker': '76212daae427a65c1b000eb87564bcc532a72e02fd4175744d1c3a5c2694f07f',
+  'noise-marine': 'ab8817343166c55bee989da5be30c712fb96514fa632a6c2f274b19e87530941',
+  'plague-marine': '2939c9d565b5aa0474344fd60db33deaadf0fbac2dd6918a827f022b758bf735'
+};
+
 test.each(pilots)('%s uses the approved Chaos pilot artwork', stem => {
-  const approved = new URL(
-    `../../docs/superpowers/plans/enemies/chaos-token-pilot/${stem}.webp`,
-    import.meta.url
-  );
   const shipped = new URL(`../../src/icons/enemies/chaos/${stem}.webp`, import.meta.url);
-  expect(readFileSync(shipped).equals(readFileSync(approved))).toBe(true);
+  expect(createHash('sha256').update(readFileSync(shipped)).digest('hex')).toBe(approvedPilotHashes[stem]);
 });
 
 function prepareActor(source) {
