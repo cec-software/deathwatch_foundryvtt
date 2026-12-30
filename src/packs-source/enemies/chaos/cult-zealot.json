@@ -50,10 +50,13 @@
     },
     {
       "_id": "eichaos140000002",
+      "_sourceId": "chaosarm00000015",
       "name": "Flak Vest",
       "type": "armor",
-      "img": "systems/deathwatch/icons/generic/armor.webp",
+      "img": "systems/deathwatch/icons/armor/flak-vest.webp",
       "system": {
+        "book": "Black Crusade",
+        "page": "360",
         "head": 0,
         "body": 3,
         "left_arm": 0,
@@ -67,10 +70,13 @@
     },
     {
       "_id": "eichaos140000003",
+      "_sourceId": "chaoswpn00000016",
       "name": "Makeshift Sword",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/combat_knife.webp",
+      "img": "systems/deathwatch/icons/weapons/makeshift-sword.webp",
       "system": {
+        "book": "Black Crusade",
+        "page": "360",
         "class": "Melee",
         "dmg": "1d10+0",
         "dmgType": "Rending",
@@ -88,10 +94,13 @@
     },
     {
       "_id": "eichaos140000004",
+      "_sourceId": "hprofwpn00000011",
       "name": "Stub Automatic",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/autopistol.webp",
       "system": {
+        "book": "Black Crusade",
+        "page": "360",
         "class": "Pistol",
         "dmg": "1d10+3",
         "dmgType": "Impact",
@@ -115,6 +124,9 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": { "attribute": "wounds" }
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/chaos/cult-zealot.webp"
+    }
   }
 }

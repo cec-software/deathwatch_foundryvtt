@@ -1,0 +1,28 @@
+{
+  "_id": "chaoswpn00000064",
+  "name": "Techxorcism Cannon",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/graviton-cannon.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "91",
+    "class": "Heavy",
+    "dmg": "2d10+6",
+    "dmgType": "Energy",
+    "penetration": "0",
+    "range": "60",
+    "rof": "S/-/-",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [
+      { "id": "haywire", "value": 1 },
+      { "id": "recharge" },
+      { "id": "shocking" }
+    ],
+    "attachedUpgrades": [],
+    "description": "<p>Ignore all armour. Apply -20 to the Shocking Toughness test if the victim has any cybernetics. Resolve Haywire (1) and wait one round before firing again.</p>",
+    "modifiers": [],
+    "wieldingHands": "two"
+  }
+}

@@ -5,113 +5,120 @@
   "img": "systems/deathwatch/icons/enemies/chaos/daemonette.webp",
   "system": {
     "characteristics": {
-      "ws": { "base": 37 },
-      "bs": { "base": 22 },
-      "str": { "base": 38 },
-      "tg": { "base": 44 },
-      "ag": { "base": 51 },
-      "int": { "base": 13 },
-      "per": { "base": 14 },
-      "wil": { "base": 28 },
-      "fs": { "base": 8 }
+      "ws": { "base": 45 },
+      "bs": { "base": 30 },
+      "str": { "base": 43 },
+      "tg": { "base": 35 },
+      "ag": { "base": 50 },
+      "int": { "base": 30 },
+      "per": { "base": 30 },
+      "wil": { "base": 30 },
+      "fs": { "base": 50 }
     },
-    "wounds": { "base": 18, "max": 18, "value": 0 },
+    "wounds": { "base": 20, "max": 20, "value": 0 },
     "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "acrobatics": { "trained": true },
-      "athletics": { "trained": true },
       "awareness": { "trained": true },
-      "dodge": { "trained": true },
-      "parry": { "trained": true },
-      "psyniscience": { "trained": true }
+      "charm": { "trained": true, "mastered": true, "expert": true },
+      "dodge": { "trained": true, "mastered": true, "expert": true },
+      "psyniscience": { "trained": true },
+      "speak_language": { "trained": true }
     },
-    "psyRating": { "value": 0, "base": 0 },
+    "psyRating": { "base": 0, "value": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>Desire is universal. Desire is the single thing which drives every soul in the Galaxy—desire for position, for favour, for power, for glory, for physical gratification, for slaughter. The Lord of Dark Delights knows this and his power is bolstered by each and every greedy soul. Slaanesh is made stronger by each gluttonous excess, by each narcissistic perfection, by every pleasure experienced at the expense of one's soul.</p><p>To this end, the Prince of Pleasure created the Daemonettes, beings of pure desire and temptation. Daemonettes are twisted mockeries of both male and female forms, combined into a hermaphroditic whole which is both alluring and revolting. Their large, opaline eyes burn with malicious lust and their cruel, fanged mouths water at the thought of another corrupted soul. Despite their obviously daemonic visage, mortals cannot help but be drawn to Daemonettes, whose unearthly features always appear irresistibly attractive to the viewer. Clouded by the heady musk which these beguiling daemons exude, mortals find themselves enthralled and driven mad by desire and passion.</p><p>The daemonic nature of these creatures becomes unmistakable when provoked, as their faces twist into terrifying snarls and cackling grins, their arms form wicked claws and their enticing voices become shrieks of sadistic glee. Dancing from foe to foe, packs of Daemonettes scythe through the battlefield, their enemies defenceless as stalks of wheat, entranced by their seductive movements and intoxicating musk.</p><p><strong>Soporific Musk:</strong> The tantalising allure of the Daemonette entrances and beguiles victims. Dodge and Parry Tests made against attacks made by a Daemonette suffer a –10 penalty.</p><p><strong>Daemonic Presence:</strong> All enemies within 10 metres of a Daemonette suffer –10 penalty to Willpower Tests.</p><p><strong>Skills:</strong> Acrobatics (Ag), Athletics (S), Awareness (Per), Dodge (Ag), Parry (WS), Psyniscience (Per).</p><p><strong>Talents:</strong> Heightened Senses (All), Swift Attack.</p><p><strong>Traits:</strong> Daemonic (4), Dark Sight, Fear 2, From Beyond, Natural Weapon (Pincer Claw), Warp Instability.</p><p><strong>Source:</strong> Black Crusade, p. 353</p>",
-    "book": "Black Crusade",
-    "page": "353",
-    "classification": "chaos"
+    "description": "<p><strong>Mark of the Xenos (PDF 111, printed 110)</strong> - Elite. Enemies within 10 m take -10 on Willpower tests.</p><p>Prepared TB 3. Against ordinary hits subtract another 3 damage manually before applying wounds for TB 6. Bypass this extra protection for force weapons, psychic powers, holy hits and daemonic attackers. Immune to poison and disease.</p><p>Apply Preternatural Speed when eligible. Resolve Razor Sharp on the claws.</p><p>Movement 5/10/15/30. Test against Fear 2.</p>",
+    "book": "Mark of the Xenos",
+    "page": "110",
+    "classification": "chaos",
+    "useBaseAgilityBonusForMovement": true
   },
   "items": [
     {
-      "_id": "eichaos060000001",
-      "_sourceId": "tal00000000127",
-      "name": "Heightened Senses (Sight)",
+      "_id": "eichaos060000070",
+      "_sourceId": "tal00000000002",
+      "name": "Fearless",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
       "system": {
-        "book": "Deathwatch Core Rulebook",
-        "page": "120",
-        "prerequisite": "Perception 30",
-        "benefit": "+10 to Perception Tests involving sight",
-        "description": "<p>Either genetics or augmetics have made one of the character’s senses are superior to others. When the character gains this Talent, select one of the five senses. The character gains a <b>+10 bonus to any tests specifically involving this sense</b>. Thus, Heightened Senses (Sight) would apply to an Awareness Test to see a distant flock of shale crows, but <b>not to a Ballistic Skill Test or a Weapon Skill Test simply because the character is using his eyes</b>.</p>",
-        "compendiumId": "tal00000000127",
-        "modifiers": []
+        "book": "DeathWatch Core Rulebook",
+        "page": "118",
+        "prerequisite": "",
+        "benefit": "Immune to Fear and Pinning",
+        "description": "<p>Through hard experience with horrifying situations, fear no longer commands the character's actions. <b>The character is immune to the effects of Fear and Pinning</b>, but disengaging from combat or backing down from a fight requires a successful Willpower Test.</p>",
+        "cost": 1000,
+        "compendiumId": "tal00000000002",
+        "modifiers": [],
+        "rankRequired": 7
       }
     },
     {
-      "_id": "eichaos060000002",
-      "_sourceId": "tal00000000128",
-      "name": "Heightened Senses (Smell)",
+      "_id": "eichaos060000071",
+      "_sourceId": "tal00000000145",
+      "name": "Lightning Attack",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
       "system": {
-        "book": "Deathwatch Core Rulebook",
-        "page": "120",
-        "prerequisite": "Perception 30",
-        "benefit": "+10 to Perception Tests involving smell",
-        "description": "<p>Either genetics or augmetics have made one of the character's senses are superior to others. When the character gains this Talent, select one of the five senses. The character gains a <b>+10 bonus to any tests specifically involving this sense</b>. Thus, Heightened Senses (Smell) would apply to an Awareness Test to detect a faint odor, but <b>not to a Ballistic Skill Test or a Weapon Skill Test simply because the character is using his nose</b>.</p>",
-        "compendiumId": "tal00000000128",
-        "modifiers": []
+        "book": "DeathWatch Core Rulebook",
+        "page": "121",
+        "prerequisite": "Swift Attack",
+        "benefit": "Make three melee attacks as Full Action",
+        "description": "<p>The character's speed with weapons is legendary, allowing him to launch flurries of attacks in melee. <b>As a Full Action, the character may make three melee attacks on his turn. The effects of this Talent replace those of Swift Attack rather than adding to them. The use of Lightning Attack may not be combined with Dual Strike.</b> If the character has the Two-Weapon Wielder Talent and is wielding two melee weapons, the character gains the advantage of Lightning Attack with only one of the weapons, and a single attack with the other. If the character has the Two-Weapon Wielder Talent and is wielding a melee weapon in one hand and a gun in the other, they gain the advantage of Lightning Attack with the melee weapon and a single attack with the gun.</p>",
+        "compendiumId": "tal00000000145",
+        "modifiers": [],
+        "rankRequired": 1
       }
     },
     {
-      "_id": "eichaos060000003",
-      "_sourceId": "tal00000000129",
-      "name": "Heightened Senses (Sound)",
+      "_id": "eichaos060000072",
+      "_sourceId": "tal00000000146",
+      "name": "Lightning Reflexes",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
       "system": {
-        "book": "Deathwatch Core Rulebook",
-        "page": "120",
-        "prerequisite": "Perception 30",
-        "benefit": "+10 to Perception Tests involving sound",
-        "description": "<p>Either genetics or augmetics have made one of the character's senses are superior to others. When the character gains this Talent, select one of the five senses. The character gains a <b>+10 bonus to any tests specifically involving this sense</b>. Thus, Heightened Senses (Sound) would apply to an Awareness Test to hear distant footsteps, but <b>not to a Ballistic Skill Test or a Weapon Skill Test simply because the character is using his ears</b>.</p>",
-        "compendiumId": "tal00000000129",
-        "modifiers": []
+        "book": "DeathWatch Core Rulebook",
+        "page": "121",
+        "prerequisite": "",
+        "benefit": "Add twice Agility Bonus to Initiative",
+        "description": "<p>The character always expects trouble, even in the most innocuous situations, allowing him to act quickly when needed. <b>Add twice the character's Agility Bonus when rolling for Initiative. If the character has Unnatural Agility, then add one to the multiplier before factoring the bonus into the character's Initiative roll.</b></p>",
+        "compendiumId": "tal00000000146",
+        "modifiers": [],
+        "rankRequired": 1
       }
     },
     {
-      "_id": "eichaos060000004",
-      "_sourceId": "tal00000000130",
-      "name": "Heightened Senses (Taste)",
+      "_id": "eichaos060000073",
+      "_sourceId": "tal00000000245",
+      "name": "Sprint",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
       "system": {
-        "book": "Deathwatch Core Rulebook",
-        "page": "120",
-        "prerequisite": "Perception 30",
-        "benefit": "+10 to Perception Tests involving taste",
-        "description": "<p>Either genetics or augmetics have made one of the character's senses are superior to others. When the character gains this Talent, select one of the five senses. The character gains a <b>+10 bonus to any tests specifically involving this sense</b>. Thus, Heightened Senses (Taste) would apply to an Awareness Test to detect poison in food, but <b>not to a Ballistic Skill Test or a Weapon Skill Test simply because the character is using his tongue</b>.</p>",
-        "compendiumId": "tal00000000130",
-        "modifiers": []
+        "book": "DeathWatch Core Rulebook",
+        "page": "126",
+        "prerequisite": "",
+        "benefit": "Full Move +AG Bonus metres, Run doubles movement for one Round",
+        "description": "<p>The character can move at great speeds. <b>When taking a Full Move Action, the character can move an extra number of metres equal to his Agility Bonus. When taking the Run Action, the character may double his movement for one Round. The character gains one level of Fatigue if he uses this Talent two Turns in a row.</b></p>",
+        "cost": 600,
+        "compendiumId": "tal00000000245",
+        "modifiers": [],
+        "rankRequired": 4
       }
     },
     {
-      "_id": "eichaos060000005",
-      "_sourceId": "tal00000000131",
-      "name": "Heightened Senses (Touch)",
+      "_id": "eichaos060000074",
+      "_sourceId": "tal00000000247",
+      "name": "Step Aside",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
       "system": {
-        "book": "Deathwatch Core Rulebook",
-        "page": "120",
-        "prerequisite": "Perception 30",
-        "benefit": "+10 to Perception Tests involving touch",
-        "description": "<p>Either genetics or augmetics have made one of the character's senses are superior to others. When the character gains this Talent, select one of the five senses. The character gains a <b>+10 bonus to any tests specifically involving this sense</b>. Thus, Heightened Senses (Touch) would apply to an Awareness Test to feel vibrations or textures, but <b>not to a Ballistic Skill Test or a Weapon Skill Test simply because the character is using his hands</b>.</p>",
-        "compendiumId": "tal00000000131",
-        "modifiers": []
+        "book": "DeathWatch Core Rulebook",
+        "page": "127",
+        "prerequisite": "Agility 40, Dodge",
+        "benefit": "Make one additional Dodge per Round",
+        "description": "<p>The character can sway his body out of the path of an attack, causing it to pass through thin air. <b>The character may make an additional Dodge once per Round. In effect, this gives the character a second Reaction that may only be used to Dodge, allowing two Dodges in a Turn. However, the character may still only attempt a single Dodge against one attack.</b></p>",
+        "compendiumId": "tal00000000247",
+        "modifiers": [],
+        "rankRequired": 1
       }
     },
     {
@@ -127,32 +134,20 @@
         "benefit": "Make two melee attacks as Full Action",
         "description": "<p>The character's speed and martial ability allows him to land flurries of blows. <b>As a Full Action, the character may make two melee attacks.</b> If the character has the Two-Weapon Wielder Talent and is wielding two melee weapons, the character gains the advantage of Swift Attack with only one of the weapons, and a single attack with the other. If the character had the Two-Weapon Wielder Talent and is wielding a melee weapon in one hand and a gun in the other, the character gets the advantage of Swift Attack with the melee weapon and a single attack with the gun.</p>",
         "compendiumId": "tal00000000252",
-        "modifiers": []
+        "modifiers": [],
+        "rankRequired": 1
       }
     },
     {
       "_id": "eichaos060000007",
       "_sourceId": "trt000000000010",
-      "name": "Daemonic (4)",
+      "name": "Daemonic (TB 6)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
       "system": {
         "book": "Core Rulebook",
         "page": "130",
         "description": "<p>Daemonic creatures are creatures of the Warp, but can manifest in realspace either through sheer strength of will, hunger, or occult rituals. Creatures with this trait multiply their Toughness Bonus against all damage by the number indicated in parentheses after the trait in the same manner as an Unnatural Characteristic (see page 136). The effects of this trait stack with the effects of the Unnatural Characteristic trait. The effects of this trait are ignored for damage inflicted by force weapons, psychic powers, holy attacks, or other creatures with this trait. Daemonic creatures are also immune to poison and disease.</p>",
-        "modifiers": []
-      }
-    },
-    {
-      "_id": "eichaos060000008",
-      "_sourceId": "trt000000000011",
-      "name": "Dark Sight",
-      "type": "trait",
-      "img": "systems/deathwatch/icons/generic/traits.webp",
-      "system": {
-        "book": "Core Rulebook",
-        "page": "130",
-        "description": "<p>A creature with this trait sees normally even in areas of total darkness, and never takes a penalty for fighting in areas of dim or no lighting.</p>",
         "modifiers": []
       }
     },
@@ -183,19 +178,6 @@
       }
     },
     {
-      "_id": "eichaos060000011",
-      "_sourceId": "trt000000000026",
-      "name": "Natural Weapons (Pincer Claw)",
-      "type": "trait",
-      "img": "systems/deathwatch/icons/generic/traits.webp",
-      "system": {
-        "book": "Core Rulebook",
-        "page": "133",
-        "description": "<p>This creature has sharp claws, teeth, spines or some other natural weapon with which it can slice and dice its foes. It counts as being armed even when not wielding weapons. Its attacks deal 1d10 points of damage plus its Strength Bonus. The creature may make attacks with its Natural Weapons using its Weapon Skill, though it cannot parry with its natural weapons, nor can it be disarmed—unless, of course, you hack off its limbs! Natural weapons always count as Primitive.</p>",
-        "modifiers": []
-      }
-    },
-    {
       "_id": "eichaos060000012",
       "_sourceId": "trt000000000054",
       "name": "Warp Instability",
@@ -209,23 +191,88 @@
       }
     },
     {
-      "_id": "eichaos060000013",
-      "name": "Pincer Claw",
-      "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/chainsword.webp",
+      "_id": "eichaos060000075",
+      "_sourceId": "trt000000000019",
+      "name": "Improved Natural Weapons",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
       "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>This creature's attacks are powerful enough to crush plasteel or punch through armour. The creature gains all the benefits of the Natural Weapons Trait, except that its attacks do not count as Primitive.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos060000011",
+      "_sourceId": "trt000000000026",
+      "name": "Natural Weapons",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>This creature has sharp claws, teeth, spines or some other natural weapon with which it can slice and dice its foes. It counts as being armed even when not wielding weapons. Its attacks deal 1d10 points of damage plus its Strength Bonus. The creature may make attacks with its Natural Weapons using its Weapon Skill, though it cannot parry with its natural weapons, nor can it be disarmed—unless, of course, you hack off its limbs! Natural weapons always count as Primitive.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos060000076",
+      "_sourceId": "trt000000000037",
+      "name": "Strange Physiology",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "135",
+        "description": "<p>A creature with this trait has an unusual, alien, or altogether bizarre anatomy. All hits count as Body hits and death results when damage equals or exceeds the creature's Wounds.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos060000077",
+      "_sourceId": "trt000000000045",
+      "name": "Unnatural Characteristic (Agility)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Agility Characteristic is unnatural. Each time this trait is gained, double its Agility Bonus. For example, a creature with Agility 41 normally has a 4 Agility Bonus. With this trait, its Agility Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Agility, the Bonus multiplier increases by 1. For example, one selection multiplies the Agility Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics simply improve the existing multiplier by 1.</p><p>When taking a Skill Test based upon Agility with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "231cf0a6fc0768dd",
+            "name": "Unnatural Agility",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "ag",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eichaos060000013",
+      "_sourceId": "chaoswpn00000085",
+      "name": "Daemonette Claws",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/daemonette-claws.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "110",
         "class": "Melee",
-        "dmg": "1d10",
+        "dmg": "1d10+2",
         "dmgType": "Rending",
-        "penetration": "3",
+        "penetration": "6",
         "range": "",
         "rof": "",
         "clip": "",
         "reload": "",
         "equipped": true,
-        "attachedQualities": [{ "id": "razor-sharp" }, { "id": "tearing" }],
+        "attachedQualities": [{ "id": "razor-sharp" }],
         "attachedUpgrades": [],
-        "description": "<p>The Daemonette's wicked claws can slice through armor with ease. When rolling to attack with this weapon, if the attack roll results in two or more Degrees of Success, double the weapon's Penetration (Razor Sharp quality). The weapon's tearing quality allows rerolling damage dice.</p>",
+        "description": "<p>Use the prepared Strength Bonus once on melee hits.</p>",
         "modifiers": []
       }
     }
@@ -237,6 +284,9 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": { "attribute": "wounds" }
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/chaos/daemonette.webp"
+    }
   }
 }

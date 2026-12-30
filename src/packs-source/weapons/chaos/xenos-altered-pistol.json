@@ -1,0 +1,23 @@
+{
+  "_id": "chaoswpn00000023",
+  "name": "Xenos Altered Pistol",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/xenos-altered-pistol.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "361",
+    "class": "Pistol",
+    "dmg": "1d10+5",
+    "dmgType": "Energy",
+    "penetration": "4",
+    "range": "30",
+    "rof": "S/3/-",
+    "clip": "20",
+    "reload": "2Full",
+    "equipped": false,
+    "attachedQualities": [],
+    "attachedUpgrades": [],
+    "description": "<p>An alien pistol of unknown origin, modified with dark technology to deliver devastating energy bolts.</p>",
+    "modifiers": []
+  }
+}

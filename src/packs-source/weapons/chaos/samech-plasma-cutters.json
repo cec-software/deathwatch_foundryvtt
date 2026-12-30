@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000063",
+  "name": "Plasma Cutters (Samech)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/samech-plasma-cutters.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "91",
+    "class": "Pistol",
+    "dmg": "1d10+8",
+    "dmgType": "Energy",
+    "penetration": "8",
+    "range": "10",
+    "rof": "S/2/-",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "volatile" }],
+    "attachedUpgrades": [],
+    "description": "<p>The built-in cells supply the cutters without a reload.</p>",
+    "modifiers": [],
+    "wieldingHands": "one"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "_id": "chaoswpn00000090",
+  "name": "Plaguebearer Claws",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/plaguebearer-claws.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "112",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "2",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "toxic" }],
+    "attachedUpgrades": [],
+    "description": "<p>Use the prepared Strength Bonus once on melee hits. Use Deathwatch Toxic after a wound penetrates defences. The profile omits a type. Use Rending for the cutting edge.</p>",
+    "modifiers": []
+  }
+}

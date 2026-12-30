@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000067",
+  "name": "Possessed Stinger",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/possessed-stinger.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "124",
+    "class": "Melee",
+    "dmg": "1d10+2",
+    "dmgType": "Rending",
+    "penetration": "2",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "felling", "value": 1 }, { "id": "toxic" }],
+    "attachedUpgrades": [],
+    "description": "<p>Replace Warp Claws. Use the Toxic test after damage.</p>",
+    "modifiers": [],
+    "wieldingHands": "one"
+  }
+}

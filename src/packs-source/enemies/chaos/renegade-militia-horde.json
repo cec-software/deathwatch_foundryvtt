@@ -127,10 +127,13 @@
     },
     {
       "_id": "hichaos010000007",
+      "_sourceId": "hprofwpn00000001",
       "name": "Combat Knife",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/combat_knife.webp",
       "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "364",
         "class": "Melee",
         "dmg": "1d5+3",
         "dmgType": "Rending",
@@ -148,10 +151,13 @@
     },
     {
       "_id": "hichaos010000008",
+      "_sourceId": "chaoswpn00000034",
       "name": "Autogun",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/autogun.webp",
+      "img": "systems/deathwatch/icons/weapons/militia-autogun.webp",
       "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "364",
         "class": "Basic",
         "dmg": "1d10+3",
         "dmgType": "Impact",
@@ -170,10 +176,13 @@
     },
     {
       "_id": "hichaos010000009",
+      "_sourceId": "lase00000000002",
       "name": "Lasgun",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/lasgun.webp",
       "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "364",
         "class": "Basic",
         "dmg": "1d10+3",
         "dmgType": "Energy",
@@ -197,6 +206,9 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": { "attribute": "wounds" }
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/chaos/renegade-militia-horde.webp"
+    }
   }
 }

@@ -51,6 +51,7 @@ export class WeaponQualityHelper {
       qualities,
       toxicTest: toxic ? this.#buildToxicTest(toxic.attachment, toxic.value) : null,
       provenRating: rating('proven'),
+      felling: rating('felling'),
       devastatingRating: rating('devastating'),
       blast: effectiveBlast || rating('blast')
     };
@@ -203,12 +204,12 @@ export class WeaponQualityHelper {
 
   /**
    * Extract the Felling value from attached qualities array.
-   * Used for psychic powers that apply weapon qualities.
-   * @param {Array<Object>} attachedQualities - Array of quality objects with key and value
+   * @param {Array<Object>} attachedQualities - Psychic power keys or weapon attachment IDs and their ranks.
    * @returns {number|null} Felling value or null if not found
    */
   static getFellingValue(attachedQualities) {
-    const quality = attachedQualities?.find(q => q.key === 'felling');
-    return quality?.value || null;
+    const quality = attachedQualities?.find(q => q?.key === 'felling' || q?.id === 'felling');
+    const rating = Number(quality?.value);
+    return Number.isInteger(rating) && rating > 0 ? rating : null;
   }
 }

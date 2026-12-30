@@ -12,7 +12,7 @@
       "ag": { "base": 30 },
       "int": { "base": 30 },
       "per": { "base": 30 },
-      "wil": { "base": 32 },
+      "wil": { "base": 30 },
       "fs": { "base": 10 }
     },
     "wounds": { "base": 9, "max": 9, "value": 0 },
@@ -23,19 +23,38 @@
       "psyniscience": { "trained": true },
       "speak_language": { "trained": true }
     },
-    "psyRating": { "value": 0, "base": 0 },
+    "psyRating": { "base": 0, "value": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>Blue Horrors are the result of a Pink Horror being slain in combat. When a Pink Horror is cleaved with a well-placed blow, it reveals a truly unique and bizarre defence—the Daemon simply splits into two halves, which reshape themselves into smaller, blue-hued copies of the original.</p><p>These two new Daemons change personalities as well as colours, becoming petty and morose, constantly whining and squabbling amongst each other about whose fault it was that they ended up Blue Horrors instead of Pink. However, they are just as dangerous as in their original form, continuing to hurl arcane missiles at their foes with the same deadly accuracy.</p><p><strong>Daemonic Presence:</strong> All enemies within 10 metres of a Blue Horror suffer a –10 penalty to Willpower Tests.</p><p><strong>Blessing of Tzeentch:</strong> Pink and Blue Horrors are blessed by their patron. This has the same effect as a Force Field with a Strength of 20 that does not overload.</p><p><strong>Skills:</strong> Awareness (Per), Dodge (Ag), Psyniscience (Per), Speak Language (Any one).</p><p><strong>Talents:</strong> None.</p><p><strong>Traits:</strong> Daemonic (3), Fear (2), From Beyond, Improved Natural Weapons, Multiple Arms, Strange Physiology, Warp Instability.</p><p><strong>Source:</strong> Black Crusade, p. 354</p>",
-    "book": "Black Crusade",
-    "page": "355",
-    "classification": "chaos"
+    "description": "<p><strong>Mark of the Xenos (PDF 112, printed 111)</strong> - Elite. Enemies within 10 m take -10 on Willpower tests.</p><p>Prepared TB 3. Against ordinary hits subtract another 3 damage manually before applying wounds for TB 6. Bypass this extra protection for force weapons, psychic powers, holy hits and daemonic attackers. Immune to poison and disease.</p><p>Use a Strength 20 field without overload. Choose claws or Warpfire for each attack. This is the smaller offspring. Remove it normally when killed.</p><p>Movement 3/6/9/18. Test against Fear 2.</p><p>The profile gives no claw damage type. This sheet uses Rending. Warpfire needs no ammunition.</p>",
+    "book": "Mark of the Xenos",
+    "page": "111",
+    "classification": "chaos",
+    "useBaseAgilityBonusForMovement": false
   },
   "items": [
     {
+      "_id": "eichaos080000070",
+      "_sourceId": "tal00000000002",
+      "name": "Fearless",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "118",
+        "prerequisite": "",
+        "benefit": "Immune to Fear and Pinning",
+        "description": "<p>Through hard experience with horrifying situations, fear no longer commands the character's actions. <b>The character is immune to the effects of Fear and Pinning</b>, but disengaging from combat or backing down from a fight requires a successful Willpower Test.</p>",
+        "cost": 1000,
+        "compendiumId": "tal00000000002",
+        "modifiers": [],
+        "rankRequired": 7
+      }
+    },
+    {
       "_id": "eichaos080000001",
       "_sourceId": "trt000000000010",
-      "name": "Daemonic (3)",
+      "name": "Daemonic (TB 6)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
       "system": {
@@ -72,6 +91,19 @@
       }
     },
     {
+      "_id": "eichaos080000007",
+      "_sourceId": "trt000000000054",
+      "name": "Warp Instability",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>Most warp-entities have a tenuous hold on our reality, often maintained only by horror and bloodshed, and may be disrupted if sufficient harm can be done to their manifested forms. If a creature with this trait takes damage and does not deal damage or Insanity Points on other creatures by the end of its next turn, it must make a Willpower Test. The creature takes 1 damage for failure, plus 1 damage for each degree of failure. If this would deal damage equal to or in excess of the creature's Wounds, it is cast back into the warp.</p>",
+        "modifiers": []
+      }
+    },
+    {
       "_id": "eichaos080000004",
       "_sourceId": "trt000000000019",
       "name": "Improved Natural Weapons",
@@ -85,26 +117,16 @@
       }
     },
     {
-      "_id": "eichaos080000005",
-      "_sourceId": "trt000000000024",
-      "name": "Multiple Arms",
+      "_id": "eichaos080000071",
+      "_sourceId": "trt000000000026",
+      "name": "Natural Weapons",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
       "system": {
         "book": "Core Rulebook",
         "page": "133",
-        "description": "<p>This creature has more than one pair of arms. It increases its Toughness Characteristic by +10 and gains a +10 bonus on Strength Tests involving movement such as Climb and Swim. Finally, the creature may use the Multiple Attack action to gain two attacks on its turn. If the creature also has the Swift or Lightning Attack Talent, this trait increases the number of attacks they make with a multiple attack action by +1.</p>",
-        "modifiers": [
-          {
-            "_id": "29dcf414f9344eb5",
-            "name": "Multiple Arms",
-            "modifier": 10,
-            "type": "trait",
-            "effectType": "characteristic",
-            "valueAffected": "tg",
-            "enabled": true
-          }
-        ]
+        "description": "<p>This creature has sharp claws, teeth, spines or some other natural weapon with which it can slice and dice its foes. It counts as being armed even when not wielding weapons. Its attacks deal 1d10 points of damage plus its Strength Bonus. The creature may make attacks with its Natural Weapons using its Weapon Skill, though it cannot parry with its natural weapons, nor can it be disarmed—unless, of course, you hack off its limbs! Natural weapons always count as Primitive.</p>",
+        "modifiers": []
       }
     },
     {
@@ -121,45 +143,38 @@
       }
     },
     {
-      "_id": "eichaos080000007",
-      "_sourceId": "trt000000000054",
-      "name": "Warp Instability",
-      "type": "trait",
-      "img": "systems/deathwatch/icons/generic/traits.webp",
-      "system": {
-        "book": "Core Rulebook",
-        "page": "136",
-        "description": "<p>Most warp-entities have a tenuous hold on our reality, often maintained only by horror and bloodshed, and may be disrupted if sufficient harm can be done to their manifested forms. If a creature with this trait takes damage and does not deal damage or Insanity Points on other creatures by the end of its next turn, it must make a Willpower Test. The creature takes 1 damage for failure, plus 1 damage for each degree of failure. If this would deal damage equal to or in excess of the creature's Wounds, it is cast back into the warp.</p>",
-        "modifiers": []
-      }
-    },
-    {
       "_id": "eichaos080000008",
+      "_sourceId": "chaoswpn00000005",
       "name": "Warpfire",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/bolter.webp",
+      "img": "systems/deathwatch/icons/weapons/warpfire.webp",
       "system": {
-        "class": "Ranged",
+        "book": "Black Crusade",
+        "page": "354",
+        "class": "Basic",
         "dmg": "1d10+10",
         "dmgType": "Energy",
         "penetration": "6",
-        "range": "30m",
-        "rof": "S/3/–",
-        "clip": "–",
-        "reload": "–",
+        "range": "30",
+        "rof": "S/3/-",
+        "clip": "",
+        "reload": "",
         "equipped": true,
         "attachedQualities": [],
         "attachedUpgrades": [],
-        "description": "<p>The Blue Horror hurls a barrage of arcane missiles of ever-changing hues. This ranged weapon deals Energy damage.</p>",
+        "description": "<p>Black Crusade conversion. The same mechanics apply in Mark of the Xenos, PDF 112. This attack draws on the Warp and requires no ammunition.</p>",
         "modifiers": []
       }
     },
     {
       "_id": "eichaos080000009",
-      "name": "Claws",
+      "_sourceId": "chaoswpn00000006",
+      "name": "Blue Horror Claws",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/chainsword.webp",
+      "img": "systems/deathwatch/icons/weapons/blue-horror-claws.webp",
       "system": {
+        "book": "Black Crusade",
+        "page": "355",
         "class": "Melee",
         "dmg": "1d10+1",
         "dmgType": "Rending",
@@ -171,7 +186,7 @@
         "equipped": true,
         "attachedQualities": [],
         "attachedUpgrades": [],
-        "description": "<p>The Blue Horror's wicked claws. Though they are nearly useless at fighting in melee, they can still inflict damage.</p>",
+        "description": "<p>Black Crusade conversion. The same mechanics apply in Mark of the Xenos, PDF 112. Use Rending for the unspecified type. Add the current Strength Bonus once.</p>",
         "modifiers": []
       }
     }
@@ -183,6 +198,9 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": { "attribute": "wounds" }
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/chaos/blue-horror.webp"
+    }
   }
 }

@@ -1,0 +1,23 @@
+{
+  "_id": "chaoswpn00000018",
+  "name": "Sword (Cursed Oracle)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/oracle-sword.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "361",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [],
+    "attachedUpgrades": [],
+    "description": "<p>A standard sword wielded by the oracle in combat.</p>",
+    "modifiers": []
+  }
+}

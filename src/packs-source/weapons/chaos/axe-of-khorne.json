@@ -1,0 +1,30 @@
+{
+  "_id": "chaoswpn00000057",
+  "name": "Axe of Khorne",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/axe-of-khorne.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "101",
+    "class": "Melee",
+    "dmg": "3d10-2",
+    "dmgType": "Rending",
+    "penetration": "10",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [
+      { "id": "devastating", "value": 3 },
+      { "id": "felling", "value": 2 },
+      { "id": "razor-sharp" },
+      { "id": "unbalanced" },
+      { "id": "warp-weapon" }
+    ],
+    "attachedUpgrades": [],
+    "description": "<p>At SB 21 with Crushing Blow, resolve 3d10+21. Use Felling against unnatural defenders.</p>",
+    "modifiers": [],
+    "wieldingHands": "one"
+  }
+}

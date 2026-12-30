@@ -1,0 +1,19 @@
+{
+  "_id": "chaosarm00000007",
+  "name": "Flak Robes and Brazen Carapace",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/armor/brazen-carapace.webp",
+  "system": {
+    "book": "Deathwatch Core Rulebook",
+    "page": "364",
+    "head": 0,
+    "body": 6,
+    "left_arm": 5,
+    "right_arm": 5,
+    "left_leg": 4,
+    "right_leg": 4,
+    "description": "<p>The robes protect the legs and carapace plates cover the torso and arms. The head is exposed.</p>",
+    "modifiers": [],
+    "equipped": false
+  }
+}

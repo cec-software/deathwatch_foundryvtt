@@ -99,10 +99,13 @@
     },
     {
       "_id": "eichaos030000005",
+      "_sourceId": "armor00000000005",
       "name": "Flak Armour",
       "type": "armor",
-      "img": "systems/deathwatch/icons/generic/armor.webp",
+      "img": "systems/deathwatch/icons/armor/flak.webp",
       "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "364",
         "head": 4,
         "body": 4,
         "left_arm": 4,
@@ -116,10 +119,13 @@
     },
     {
       "_id": "eichaos030000006",
+      "_sourceId": "hprofwpn00000001",
       "name": "Combat Knife",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/combat_knife.webp",
       "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "364",
         "class": "Melee",
         "dmg": "1d5+3",
         "dmgType": "Rending",
@@ -137,10 +143,13 @@
     },
     {
       "_id": "eichaos030000007",
+      "_sourceId": "chaoswpn00000034",
       "name": "Autogun",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/autogun.webp",
+      "img": "systems/deathwatch/icons/weapons/militia-autogun.webp",
       "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "364",
         "class": "Basic",
         "dmg": "1d10+3",
         "dmgType": "Impact",
@@ -159,10 +168,13 @@
     },
     {
       "_id": "eichaos030000008",
+      "_sourceId": "lase00000000002",
       "name": "Lasgun",
       "type": "weapon",
       "img": "systems/deathwatch/icons/weapons/lasgun.webp",
       "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "364",
         "class": "Basic",
         "dmg": "1d10+3",
         "dmgType": "Energy",
@@ -186,6 +198,9 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": { "attribute": "wounds" }
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/chaos/renegade-militia.webp"
+    }
   }
 }

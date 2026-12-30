@@ -31,14 +31,14 @@ describe('weapon damage cards', () => {
         attackResult: {
           roll: 30, targetNumber: 30 + degreesOfSuccess * 10, hits: 1, aim: 10, effectiveAim,
           fireMode, degreesOfSuccess, distance: 30,
-          damageProfile: { formula: '1d10', weaponClass, range: 100, penetration: 5, qualities: ['accurate', 'melta'] }
+          damageProfile: { formula: '1d10', weaponClass, range: 100, penetration: 5, qualities: ['accurate', 'melta', 'felling'], felling: 3 }
         },
         targetToken: { id: 'token', parent: { id: 'scene' }, actor: { id: 'target', name: 'Target' } },
         visibility: { whisper: [] }
       });
       expect(global.Roll).toHaveBeenCalledWith(formula);
       const [message] = ChatMessage.create.mock.calls.at(-1);
-      expect(message.flags.deathwatch.damageCard.hits[0]).toMatchObject({ penetration: 5, isMeltaRange: true });
+      expect(message.flags.deathwatch.damageCard.hits[0]).toMatchObject({ penetration: 5, isMeltaRange: true, felling: 3 });
     } finally {
       wait.mockRestore();
       global.Roll = originalRoll;

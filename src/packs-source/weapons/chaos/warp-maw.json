@@ -1,0 +1,27 @@
+{
+  "_id": "chaoswpn00000035",
+  "name": "Warp Maw",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/warp-maw.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "356",
+    "class": "Melee",
+    "dmg": "1d10+1",
+    "dmgType": "Energy",
+    "penetration": "12",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [
+      { "id": "felling", "value": "3" },
+      { "id": "razor-sharp" },
+      { "id": "tearing" }
+    ],
+    "attachedUpgrades": [],
+    "description": "<p>The Screamer's fanged maw is infused with warp energy, capable of biting through starship hulls and the thickest armor. Its razor-sharp teeth and supernatural properties make it a devastating weapon.</p>",
+    "modifiers": []
+  }
+}

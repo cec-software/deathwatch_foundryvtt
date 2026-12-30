@@ -27,11 +27,12 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>Few prosper or survive in the service and worship of the Dark Gods thanks to their cruelty, capriciousness and thirst for human life. Those that do are fanatics, dark souls who have given themselves over utterly to the worship of Chaos, steeped in sin and depravity and far from sane. Although often undisciplined and unskilled in the arts of warfare, they are nevertheless extraordinarily dangerous, particularly in large numbers, because they are without fear and willing to die for their foul gods. They stop at nothing, no matter how horrific the deed, in the name of Chaos.</p><p><strong>Skills:</strong> Awareness (Per), Climb (S), Speak Language (Low Gothic, Unholy Tongue) (Int), Swim (S), Survival (Int).</p><p><strong>Talents:</strong> Berserk Charge, Furious Assault, Melee Weapon Training (Primitive), Pistol Training (SP).</p><p><strong>Traits:</strong> Blood Soaked Tide (Horde), Horde, Resistance (Fear).</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 364</p>",
+    "description": "<p>GM adaptation of the individual Chaos Heretic (Deathwatch Core Rulebook PDF 365). Start at Magnitude 30 and WS 28. Use AP 5 and 3/6/9/18 movement. Each fighter carries a respirator and three spare magazines. The movement adjustment offsets Size (Massive) to preserve the printed rates.</p><p>Few prosper or survive in the service and worship of the Dark Gods thanks to their cruelty, capriciousness and thirst for human life. Those that do are fanatics, dark souls who have given themselves over utterly to the worship of Chaos, steeped in sin and depravity and far from sane. Although often undisciplined and unskilled in the arts of warfare, they are nevertheless extraordinarily dangerous, particularly in large numbers, because they are without fear and willing to die for their foul gods. They stop at nothing, no matter how horrific the deed, in the name of Chaos.</p><p><strong>Skills:</strong> Awareness (Per), Climb (S), Speak Language (Low Gothic, Unholy Tongue) (Int), Swim (S), Survival (Int).</p><p><strong>Talents:</strong> Berserk Charge, Furious Assault, Melee Weapon Training (Primitive), Pistol Training (SP).</p><p><strong>Traits:</strong> Blood Soaked Tide (Horde), Horde, Size (Massive), Resistance (Fear).</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 364</p>",
     "book": "Deathwatch Core Rulebook",
     "page": "364",
     "gearArmor": 5,
-    "classification": "chaos"
+    "classification": "chaos",
+    "movementAdjustments": { "half": -3, "full": -6, "charge": -9, "run": -18 }
   },
   "items": [
     {
@@ -126,10 +127,13 @@
     },
     {
       "_id": "hichaos020000007",
+      "_sourceId": "chaoswpn00000008",
       "name": "Monoedged Blade",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/combat_knife.webp",
+      "img": "systems/deathwatch/icons/weapons/monoedged-blade.webp",
       "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "364",
         "class": "Melee",
         "dmg": "1d10+0",
         "dmgType": "Rending",
@@ -147,10 +151,13 @@
     },
     {
       "_id": "hichaos020000008",
+      "_sourceId": "chaoswpn00000009",
       "name": "Autopistol",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/autopistol.webp",
+      "img": "systems/deathwatch/icons/weapons/heretic-autopistol.webp",
       "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "364",
         "class": "Pistol",
         "dmg": "1d10+2",
         "dmgType": "Impact",
@@ -166,6 +173,37 @@
         "modifiers": [],
         "weaponModel": "autopistol"
       }
+    },
+    {
+      "_id": "hichaos020000009",
+      "_sourceId": "trt000000000061",
+      "name": "Size (Massive)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>This creature is Massive. Enemies gain +30 to hit it, and it suffers –30 to Concealment. Its base movement is Agility Bonus +3.</p>",
+        "modifiers": [
+          {
+            "_id": "fb6cf4eab4c7408c",
+            "name": "Size (Massive)",
+            "modifier": 3,
+            "type": "trait",
+            "effectType": "movement",
+            "enabled": true
+          },
+          {
+            "_id": "5ccb70d838bd26e3",
+            "name": "Size (Massive)",
+            "modifier": -30,
+            "type": "trait",
+            "effectType": "skill",
+            "valueAffected": "concealment",
+            "enabled": true
+          }
+        ]
+      }
     }
   ],
   "prototypeToken": {
@@ -175,6 +213,9 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": { "attribute": "wounds" }
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/chaos/chaos-heretic-horde.webp"
+    }
   }
 }

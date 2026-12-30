@@ -1,0 +1,21 @@
+{
+  "_id": "psy00000000117",
+  "name": "Doombolt",
+  "type": "psychic-power",
+  "img": "systems/deathwatch/icons/psychic-powers/unaligned.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "127",
+    "key": "dw-doombolt",
+    "range": "20 m × PR",
+    "sustained": "No",
+    "action": "Half Action",
+    "opposed": "No",
+    "class": "Unaligned",
+    "description": "<p>Choose a visible target. On success score one hit and add a hit per further degree, up to twice PR extra hits. Allocate extras within 2 m of the target and in sight and range. Dodge as full auto.</p>",
+    "damageFormula": "1d10+10",
+    "penetrationFormula": "8",
+    "damageType": "Energy",
+    "attachedQualities": []
+  }
+}

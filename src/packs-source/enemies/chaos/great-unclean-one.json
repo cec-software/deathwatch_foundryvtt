@@ -5,216 +5,145 @@
   "img": "systems/deathwatch/icons/enemies/chaos/great-unclean-one.webp",
   "system": {
     "characteristics": {
-      "ws": { "base": 49 },
+      "ws": { "base": 64 },
       "bs": { "base": 42 },
-      "str": { "base": 56 },
+      "str": { "base": 65 },
       "tg": { "base": 77 },
-      "ag": { "base": 21 },
-      "int": { "base": 56 },
+      "ag": { "base": 40 },
+      "int": { "base": 61 },
       "per": { "base": 43 },
-      "wil": { "base": 70 },
-      "fs": { "base": 28 }
+      "wil": { "base": 61 },
+      "fs": { "base": 35 }
     },
-    "wounds": { "base": 232, "max": 232, "value": 0 },
+    "wounds": { "base": 273, "max": 273, "value": 0 },
     "fatigue": { "value": 0, "max": 0 },
     "skills": {
-      "awareness": { "trained": true, "mastered": true },
-      "command": { "trained": true },
-      "forbidden_lore": { "trained": true, "mastered": true, "expert": true },
-      "intimidate": { "trained": true, "mastered": true, "expert": true },
-      "logic": { "trained": true },
-      "medicae": { "trained": true },
-      "parry": { "trained": true },
-      "psyniscience": { "trained": true, "mastered": true, "expert": true },
-      "scrutiny": { "trained": true },
-      "survival": { "trained": true }
+      "awareness": { "trained": true },
+      "scrutiny": { "trained": true, "mastered": true },
+      "search": { "trained": true },
+      "forbidden_lore": { "trained": true },
+      "deceive": { "trained": true },
+      "speak_language": { "trained": true }
     },
-    "psyRating": { "value": 7, "base": 7 },
+    "psyRating": { "base": 0, "value": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>Great Unclean Ones long ago became inured to pain, a result of their abundant infections, plagues, and virulent sores. Their truly massive size and their ability to withstand injury and pain make them dangerous adversaries, as they can withstand astounding amounts of damage before finally falling to the attacks of their foes. These daemon-lords possess a hellish prowess, which seems at odds with their bulk and squat stature. They barrel into their enemies, laughing boisterously, all the while laying about them with colossal rusty cleavers and seven-headed flails.</p><p>The thick cloud of flies which feast at their open sores disrupt the attacks of their enemies and spread the putrid diseases of their host. All the while, the cooing Nurglings form a hideous vanguard for their Papa and in a playful gesture do all they can to help spread their Father's beloved plagues to those nearest him.</p><p>Great Unclean Ones conduct the affairs of Nurgle with tenacity and paternal guidance. They encourage their underlings to revel in Nurgle's decay and pestilence, while jumping on every chance to spread new plagues. When leading the armies of the Father of Plagues, Great Unclean Ones fight with a good-natured joy that suggests they know that their cause will eventually win out. They may even be right, for there is only one true constant in the galaxy: decay.</p><p><strong>Daemonic Presence:</strong> All enemies within 20 metres of a Great Unclean One suffer –10 penalty to Willpower Tests and Toughness Tests (not, however, an enemy's Toughness Characteristic).</p><p><strong>Touched By Nurgle:</strong> The Great Unclean One may use any Nurgle Psychic Power and passes the Focus Power Test automatically with 1d5 Degrees of Success. He counts as having a Psy Rating of 7.</p><p><strong>Amphibious:</strong> The Great Unclean One can move through water and other liquids without penalty.</p><p><strong>Skills:</strong> Awareness (Per) +10, Command (Fel), Forbidden Lore (Daemonology) (Int) +20, Intimidate (S) +20, Logic (Int), Medicae (Int), Parry (WS), Psyniscience (Per) +20, Scrutiny (Per), Survival (Per).</p><p><strong>Talents:</strong> Crippling Strike, Crushing Blow, Disturbing Voice, Hammer Blow, Hardy, Swift Attack, Takedown, Thunder Charge, Unarmed Master.</p><p><strong>Traits:</strong> Daemonic (+5), Dark Sight, Fear (4), From Beyond, Regeneration (5), Size (Immense), Sturdy, Unnatural Strength (+5), Unnatural Toughness (+10), The Stuff of Nightmares.</p><p><strong>Source:</strong> Black Crusade, p. 356</p>",
-    "book": "Black Crusade",
-    "page": "357",
-    "classification": "chaos"
+    "description": "<p><strong>Mark of the Xenos (PDF 104, printed 103)</strong> - Master. Enemies within 25 m take -20 on Willpower tests.</p><p>Prepared TB 14 already includes Unnatural Toughness. Use the printed total for damage. Keep Unnatural Toughness even against attacks that bypass Daemonic. Immune to poison and disease.</p><p>Regenerate 5 on a successful test. Within 5 m flies impose -10 WS and BS on everyone. Choose suitable core or Chaos powers before play and resolve them manually. On Righteous Fury replace the extra damage die with 1d10 permanent Toughness loss. Both attacks include Crushing Blow.</p><p>Movement 4/8/12/24. Test against Fear 4.</p><p>Forbidden Lore covers the Warp and Daemonology. Speak all known languages.</p>",
+    "book": "Mark of the Xenos",
+    "page": "103",
+    "classification": "chaos",
+    "useBaseAgilityBonusForMovement": false,
+    "movementAdjustments": { "half": -3, "full": -6, "charge": -9, "run": -18 }
   },
   "items": [
     {
-      "_id": "eichaos120000001",
-      "_sourceId": "tal00000000043",
-      "name": "Crippling Strike",
+      "_id": "eichaos120000070",
+      "_sourceId": "tal00000000261",
+      "name": "True Grit",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
       "system": {
         "book": "DeathWatch Core Rulebook",
-        "page": "115",
-        "prerequisite": "WS 50",
-        "benefit": "+4 Critical Damage",
-        "description": "<p>The character can land his blows precisely where they inflict the most harm, cutting into seams or hammering at weak points. <b>When the character's melee attack causes Critical Damage add +4 Damage.</b></p>",
-        "compendiumId": "tal00000000043",
-        "modifiers": [
-          {
-            "_id": "crippstrike00001",
-            "name": "Crippling Strike - Critical Damage",
-            "modifier": 4,
-            "type": "talent",
-            "effectType": "critical-damage",
-            "valueAffected": "melee",
-            "enabled": true
-          }
-        ]
+        "page": "128",
+        "prerequisite": "Toughness 40",
+        "benefit": "Halve Critical Damage (rounding up)",
+        "description": "<p>The character is able to shrug off wounds that would fell lesser men. <b>Whenever the character suffers Critical Damage, halve the result (rounding up).</b></p><p><b>Example:</b> Agamemnon takes a grievous wound from a tyranid warrior. After reduction for Armour and Toughness, the Scything Talon strike still does 8 Damage. Unfortunately, it's been tough going and Agamemnon only has 4 Wounds remaining, which would normally result in 4 points of Critical Damage. However, since he has the True Grit Talent, he only takes 2 points of Critical Damage.</p>",
+        "cost": 0,
+        "compendiumId": "tal00000000261",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos120000071",
+      "_sourceId": "tal00000000250",
+      "name": "Strong Minded",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "127",
+        "prerequisite": "Willpower 30, Resistance (Psychic Powers)",
+        "benefit": "Re-roll failed Willpower Tests to resist mind-affecting Psychic Powers",
+        "description": "<p>The character's conditioned mind acts as a fortress against psychic attacks. <b>The character may re-roll failed Willpower Tests to resist any Psychic Powers that affect his mind. Psychic Powers that have a physical effect, such as Telekinesis, are unaffected by this Talent.</b></p>",
+        "cost": 1500,
+        "compendiumId": "tal00000000250",
+        "modifiers": [],
+        "rankRequired": 7
+      }
+    },
+    {
+      "_id": "eichaos120000072",
+      "_sourceId": "tal00000000032",
+      "name": "Bulging Biceps",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "114",
+        "prerequisite": "Str 45",
+        "benefit": "Remove Bracing",
+        "description": "<p>Whereas a weaker man would be sent flying when using heavy weapons, the character’s strong physique allows him to remain standing . <b>The character can fire heavy weapons using Semi-Auto Burst or Full Auto Burst without bracing, and he does not suffer the –30 penalty for failing to brace</b>.</p>",
+        "cost": 0,
+        "compendiumId": "tal00000000032",
+        "modifiers": [],
+        "rankRequired": 1
       }
     },
     {
       "_id": "eichaos120000002",
-      "_sourceId": "tal00000000055",
+      "_sourceId": "tal00000000044",
       "name": "Crushing Blow",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
       "system": {
         "book": "DeathWatch Core Rulebook",
-        "page": "116",
-        "prerequisite": "Strength 40",
-        "benefit": "Stunned results become normal hits",
-        "description": "<p>The character's will or faith can sustain him when his flesh fails. <b>He ignores the effects of injury, Fatigue, and Stunning during combat.</b> This Talent does not prevent the Damage, but allows the character to temporarily ignore its effects for the duration of the combat. Death still affects him normally.</p>",
-        "compendiumId": "tal00000000055",
-        "modifiers": []
+        "page": "115",
+        "prerequisite": "STR 40",
+        "benefit": "+2 melee damage",
+        "description": "<p>The character has the ability to focus his entire body into close combat attacks. <b>The character adds +2 to damage inflicted in melee.</b></p>",
+        "compendiumId": "tal00000000044",
+        "modifiers": [
+          {
+            "_id": "crushingblow0001",
+            "name": "Crushing Blow - Melee Damage",
+            "modifier": 2,
+            "type": "talent",
+            "effectType": "weapon-damage",
+            "valueAffected": "melee",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
       }
     },
     {
-      "_id": "eichaos120000003",
-      "_sourceId": "tal00000000051",
-      "name": "Disturbing Voice",
+      "_id": "eichaos120000073",
+      "_sourceId": "tal00000000049",
+      "name": "Die Hard",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
       "system": {
         "book": "DeathWatch Core Rulebook",
         "page": "116",
-        "prerequisite": "",
-        "benefit": "+10 Intimidate/Interrogation, –10 Fellowship",
-        "description": "<p>The character's voice has particularly baleful or menacing qualities, causing others to quail before it. <b>The character gains a +10 bonus to all Intimidate or Interrogation Tests when employing this talent, but suffers a –10 penalty to Fellowship Tests when dealing with others in a non-threatening manner</b>, such as animals, children, or the easily startled.</p>",
-        "compendiumId": "tal00000000051",
-        "modifiers": []
-      }
-    },
-    {
-      "_id": "eichaos120000004",
-      "_sourceId": "tal00000000114",
-      "name": "Hammer Blow",
-      "type": "talent",
-      "img": "systems/deathwatch/icons/talents/generic.webp",
-      "system": {
-        "book": "DeathWatch Core Rulebook",
-        "page": "119",
-        "prerequisite": "Adeptus Astartes",
-        "benefit": "Add half Strength Bonus to AP and Shocking quality on All Out Attack",
-        "description": "<p>The Battle-Brother strikes a single blow with such focus and force that it breaks armour and pulps flesh as it strikes. <b>When the Battle-Brother makes an All Out Attack manoeuvre to make a single melee attack, he may add half his Strength Bonus to the weapon's Armour Penetration. The attack also counts as having the Shocking quality to represent the concussive force of the blow's impact.</b></p>",
-        "compendiumId": "tal00000000114",
-        "modifiers": []
-      }
-    },
-    {
-      "_id": "eichaos120000005",
-      "_sourceId": "tal00000000116",
-      "name": "Hardy",
-      "type": "talent",
-      "img": "systems/deathwatch/icons/talents/generic.webp",
-      "system": {
-        "book": "DeathWatch Core Rulebook",
-        "page": "119",
-        "prerequisite": "Toughness 40",
-        "benefit": "Recover damage as if Lightly Damaged",
-        "description": "<p>The character's constitution rebounds quickly from shock or injury. <b>When undergoing medical treatment or healing from injures, the character recovers Damage as if Lightly Damaged.</b></p>",
-        "compendiumId": "tal00000000116",
-        "modifiers": []
-      }
-    },
-    {
-      "_id": "eichaos120000006",
-      "_sourceId": "tal00000000252",
-      "name": "Swift Attack",
-      "type": "talent",
-      "img": "systems/deathwatch/icons/talents/generic.webp",
-      "system": {
-        "book": "DeathWatch Core Rulebook",
-        "page": "127",
-        "prerequisite": "WS 35",
-        "benefit": "Half Action melee attack twice",
-        "description": "<p>The character's speed and martial ability allows him to land flurries of blows. <b>As a Full Action, the character may make two melee attacks.</b> If the character has the Two-Weapon Wielder Talent and is wielding two melee weapons, the character gains the advantage of Swift Attack with only one of the weapons, and a single attack with the other. If the character had the Two-Weapon Wielder Talent and is wielding a melee weapon in one hand and a gun in the other, the character gets the advantage of Swift Attack with the melee weapon and a single attack with the gun.</p>",
-        "compendiumId": "tal00000000252",
-        "modifiers": []
-      }
-    },
-    {
-      "_id": "eichaos120000007",
-      "_sourceId": "tal00000000253",
-      "name": "Takedown",
-      "type": "talent",
-      "img": "systems/deathwatch/icons/talents/generic.webp",
-      "system": {
-        "book": "DeathWatch Core Rulebook",
-        "page": "127",
-        "prerequisite": "",
-        "benefit": "Half Action to force Toughness Test or Stun, no penalty on Stun Actions",
-        "description": "<p>As a Half Action, the character may declare that he is attempting a takedown before making his Weapon Skill Test. <b>If the character hits and would have done at least 1 point of Damage, it is ignored, but the character's opponent must make a Toughness Test or be Stunned for 1 Round. In addition, when performing a Stun Action, the character does not suffer a –20 penalty to his Weapon Skill.</b></p>",
-        "compendiumId": "tal00000000253",
-        "modifiers": []
-      }
-    },
-    {
-      "_id": "eichaos120000008",
-      "_sourceId": "tal00000000259",
-      "name": "Thunder Charge",
-      "type": "talent",
-      "img": "systems/deathwatch/icons/talents/generic.webp",
-      "system": {
-        "book": "DeathWatch Core Rulebook",
-        "page": "128",
-        "prerequisite": "Adeptus Astartes",
-        "benefit": "Unarmed attack with Knock Down on Charge before normal attack",
-        "description": "<p>The Battle-Brother charges into combat using his armoured body as an additional weapon. Driven by his armour and the Battle-Brother's enhanced muscle, the impact of such a charge is like being struck by a thunderbolt. <b>When the Battle-Brother makes a Charge Action, first make an unarmed attack (see page 245 for more details) against every opponent he is charging. This represents slamming into the enemy with the character's armoured bulk. This attack automatically also has the potential to knock the opponent down in the same way as if the Battle-Brother had used the Knock Down Action (see page 241 for more details). Once this attack has been resolved, the Battle-Brother may make his normal Charge Attack as normal. If the Battle-Brother charges a Horde, he may make d5+1 unarmed attacks against the Horde.</b></p>",
-        "compendiumId": "tal00000000259",
-        "modifiers": []
-      }
-    },
-    {
-      "_id": "eichaos120000009",
-      "_sourceId": "tal00000000264",
-      "name": "Unarmed Master",
-      "type": "talent",
-      "img": "systems/deathwatch/icons/talents/generic.webp",
-      "system": {
-        "book": "DeathWatch Core Rulebook",
-        "page": "128",
-        "prerequisite": "Weapon Skill 45, Agility 40, Unarmed Warrior",
-        "benefit": "Unarmed attacks deal 1d10+SB Impact, no Primitive quality",
-        "description": "<p>The character has developed unequalled mastery of unarmed combat techniques. <b>The character's unarmed combat attacks do 1d10 + Strength Bonus in Impact Damage, and these attacks no longer have the Primitive quality.</b></p>",
-        "compendiumId": "tal00000000264",
-        "modifiers": []
+        "prerequisite": "WIL 40",
+        "benefit": "Roll twice to avoid death from blood loss",
+        "description": "<p>Through either willpower or sheer stubbornness, the character refuses to cross into shadow. <b>When the character suffers from blood loss, he may roll twice to avoid death.</b></p>",
+        "compendiumId": "tal00000000049",
+        "modifiers": [],
+        "rankRequired": 1
       }
     },
     {
       "_id": "eichaos120000010",
       "_sourceId": "trt000000000010",
-      "name": "Daemonic (5)",
+      "name": "Daemonic (TB 14)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
       "system": {
         "book": "Core Rulebook",
         "page": "130",
         "description": "<p>Daemonic creatures are creatures of the Warp, but can manifest in realspace either through sheer strength of will, hunger, or occult rituals. Creatures with this trait multiply their Toughness Bonus against all damage by the number indicated in parentheses after the trait in the same manner as an Unnatural Characteristic (see page 136). The effects of this trait stack with the effects of the Unnatural Characteristic trait. The effects of this trait are ignored for damage inflicted by force weapons, psychic powers, holy attacks, or other creatures with this trait. Daemonic creatures are also immune to poison and disease.</p>",
-        "modifiers": []
-      }
-    },
-    {
-      "_id": "eichaos120000011",
-      "_sourceId": "trt000000000011",
-      "name": "Dark Sight",
-      "type": "trait",
-      "img": "systems/deathwatch/icons/generic/traits.webp",
-      "system": {
-        "book": "Core Rulebook",
-        "page": "130",
-        "description": "<p>A creature with this trait sees normally even in areas of total darkness, and never takes a penalty for fighting in areas of dim or no lighting.</p>",
         "modifiers": []
       }
     },
@@ -241,6 +170,45 @@
         "book": "Core Rulebook",
         "page": "132",
         "description": "<p>The mind of a creature with this trait is beyond the petty frailties and precarious sanity of a mortal mind. It is immune to Fear, Pinning, Insanity Points, and psychic powers used to cloud, control, or delude its mind.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos120000074",
+      "_sourceId": "trt000000000054",
+      "name": "Warp Instability",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>Most warp-entities have a tenuous hold on our reality, often maintained only by horror and bloodshed, and may be disrupted if sufficient harm can be done to their manifested forms. If a creature with this trait takes damage and does not deal damage or Insanity Points on other creatures by the end of its next turn, it must make a Willpower Test. The creature takes 1 damage for failure, plus 1 damage for each degree of failure. If this would deal damage equal to or in excess of the creature's Wounds, it is cast back into the warp.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos120000075",
+      "_sourceId": "trt000000000009",
+      "name": "Crawler",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>Worms, serpents, and similar creatures crawl and slither rather than walk. The base move for a creature with this trait is half its Agility Bonus, but it does not take penalties for moving over difficult terrain.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos120000011",
+      "_sourceId": "trt000000000011",
+      "name": "Dark Sight",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>A creature with this trait sees normally even in areas of total darkness, and never takes a penalty for fighting in areas of dim or no lighting.</p>",
         "modifiers": []
       }
     },
@@ -290,22 +258,32 @@
       }
     },
     {
-      "_id": "eichaos120000016",
-      "_sourceId": "trt000000000038",
-      "name": "Sturdy",
+      "_id": "eichaos120000017",
+      "_sourceId": "trt000000000051",
+      "name": "Unnatural Characteristic (Strength)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
       "system": {
         "book": "Core Rulebook",
-        "page": "135",
-        "description": "<p>Sturdy creatures are hard to move and thus gain a +20 bonus to tests made to resist grappling and uses of the Takedown Talent.</p>",
-        "modifiers": []
+        "page": "136",
+        "description": "<p>The creature's Strength Characteristic is unnatural. Each time this trait is gained, double its Strength Bonus. For example, a creature with Strength 41 normally has a 4 Strength Bonus. With this trait, its Strength Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Strength, the Bonus multiplier increases by 1. For example, one selection multiplies the Strength Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics (i.e., if a Space Marine with Unnatural Strength (x2) uses a Powerfist, which doubles the user's Strength Bonus), simply improves the existing multiplier by 1. For a Space Marine using a Powerfist, he would triple his Strength Bonus rather than doubling it and then doubling it again.</p><p>When taking a Skill Test based upon Strength with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "e2a1c8bc5e470bd0",
+            "name": "Unnatural Strength",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "str",
+            "enabled": true
+          }
+        ]
       }
     },
     {
-      "_id": "eichaos120000017",
+      "_id": "eichaos120000076",
       "_sourceId": "trt000000000051",
-      "name": "Unnatural Strength (x2)",
+      "name": "Unnatural Characteristic (Strength)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
       "system": {
@@ -328,7 +306,7 @@
     {
       "_id": "eichaos120000018",
       "_sourceId": "trt000000000052",
-      "name": "Unnatural Toughness (x2)",
+      "name": "Unnatural Characteristic (Toughness)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
       "system": {
@@ -349,39 +327,79 @@
       }
     },
     {
-      "_id": "eichaos120000019",
-      "_sourceId": "trt000000000040",
-      "name": "The Stuff of Nightmares",
+      "_id": "eichaos120000077",
+      "_sourceId": "trt000000000053",
+      "name": "Unnatural Characteristic (Willpower)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
       "system": {
         "book": "Core Rulebook",
-        "page": "135",
-        "description": "<p>Some warp entities are so terribly powerful the will perpetuating their bodies in our reality is almost impossible to break or disrupt. Such entities are completely immune to the effects of poisons, diseases, the need to breathe, most environmental hazards, bleeding, stunning, and any critical result other than one that would destroy them outright, unless caused by a psychic power, force weapon, or holy attack.</p>",
+        "page": "136",
+        "description": "<p>The creature's Willpower Characteristic is unnatural. Each time this trait is gained, double its Willpower Bonus. For example, a creature with Willpower 41 normally has a 4 Willpower Bonus. With this trait, its Willpower Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Willpower, the Bonus multiplier increases by 1. For example, one selection multiplies the Willpower Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics simply improve the existing multiplier by 1.</p><p>When taking a Skill Test based upon Willpower with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "14e869745110baab",
+            "name": "Unnatural Willpower",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "wil",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eichaos120000078",
+      "_sourceId": "chaoswpn00000079",
+      "name": "Tooth and Nail",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/tooth-and-nail.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "103",
+        "class": "Melee",
+        "dmg": "1d10+1",
+        "dmgType": "Rending",
+        "penetration": "2",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": false,
+        "attachedQualities": [
+          { "id": "felling", "value": "2" },
+          { "id": "toxic" }
+        ],
+        "attachedUpgrades": [],
+        "description": "<p>Use the prepared Strength Bonus once on melee hits. Use Deathwatch Toxic after a wound penetrates defences.</p>",
         "modifiers": []
       }
     },
     {
       "_id": "eichaos120000020",
-      "name": "Giant Plaguesword",
+      "_sourceId": "chaoswpn00000080",
+      "name": "Plague Blade",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/powersword.webp",
+      "img": "systems/deathwatch/icons/weapons/plague-sword.webp",
       "system": {
+        "book": "Mark of the Xenos",
+        "page": "103",
         "class": "Melee",
-        "dmg": "2d10+2",
-        "dmgType": "Energy",
-        "penetration": "4",
+        "dmg": "2d10+1",
+        "dmgType": "Rending",
+        "penetration": "6",
         "range": "",
         "rof": "",
         "clip": "",
         "reload": "",
         "equipped": true,
         "attachedQualities": [
-          { "id": "balanced" },
-          { "id": "toxic", "value": "4" }
+          { "id": "felling", "value": "2" },
+          { "id": "toxic" }
         ],
         "attachedUpgrades": [],
-        "description": "<p>A massive, colossal rusty cleaver wielded by the Great Unclean One. The blade is infused with the vilest diseases of Nurgle and carries multiple deadly infections.</p>",
+        "description": "<p>Use the prepared Strength Bonus once on melee hits. Use Deathwatch Toxic after a wound penetrates defences.</p>",
         "modifiers": []
       }
     }
@@ -393,6 +411,9 @@
     "disposition": -1,
     "width": 3,
     "height": 3,
-    "bar1": { "attribute": "wounds" }
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/chaos/great-unclean-one.webp"
+    }
   }
 }

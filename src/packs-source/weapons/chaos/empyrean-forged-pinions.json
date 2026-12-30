@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000065",
+  "name": "Empyrean-forged Pinions",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/empyrean-forged-pinions.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "95",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "warp-weapon" }],
+    "attachedUpgrades": [],
+    "description": "<p>Resolve these living metal feathers with SB 12 and Crushing Blow once for 1d10+14. Apply Warp Weapon to armour.</p>",
+    "modifiers": [],
+    "wieldingHands": "one"
+  }
+}

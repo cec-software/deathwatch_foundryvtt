@@ -1,0 +1,23 @@
+{
+  "_id": "chaoswpn00000003",
+  "name": "Bolter (Apostate Paragon)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/bolter-paragon.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "362",
+    "class": "Basic",
+    "dmg": "1d10+5",
+    "dmgType": "Explosive",
+    "penetration": "4",
+    "range": "100",
+    "rof": "S/3/-",
+    "clip": "24",
+    "reload": "Full",
+    "equipped": false,
+    "attachedQualities": [{ "id": "tearing" }],
+    "attachedUpgrades": [],
+    "description": "<p>A compact bolter carried by an Apostate Paragon. Its magazine holds 24 bolts.</p>",
+    "modifiers": []
+  }
+}

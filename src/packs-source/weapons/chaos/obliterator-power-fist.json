@@ -1,0 +1,29 @@
+{
+  "_id": "chaoswpn00000049",
+  "name": "Obliterator Power Fist",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/obliterator-power-fist.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "120",
+    "class": "Melee",
+    "dmg": "2d10",
+    "dmgType": "Energy",
+    "penetration": "9",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [
+      { "id": "power-field" },
+      { "id": "power-fist" },
+      { "id": "unwieldy" }
+    ],
+    "attachedUpgrades": [],
+    "description": "<p>The doubled Strength Bonus and Crushing Blow are applied on the damage roll.</p>",
+    "modifiers": [],
+    "wieldingHands": "one",
+    "doublesStrengthBonus": true
+  }
+}

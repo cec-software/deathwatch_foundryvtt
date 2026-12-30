@@ -1,0 +1,511 @@
+{
+  "_id": "enmychaos0000038",
+  "name": "Tech-Assassin",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/chaos/tech-assassin.webp",
+  "system": {
+    "characteristics": {
+      "ws": { "base": 50 },
+      "bs": { "base": 50 },
+      "str": { "base": 42 },
+      "tg": { "base": 42 },
+      "ag": { "base": 41 },
+      "int": { "base": 35 },
+      "per": { "base": 43 },
+      "wil": { "base": 36 },
+      "fs": { "base": 10 }
+    },
+    "wounds": { "base": 35, "max": 35, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
+    "skills": {
+      "acrobatics": { "trained": true, "mastered": true, "expert": true },
+      "athletics": { "trained": true, "mastered": true, "expert": true },
+      "awareness": { "trained": true, "mastered": true, "expert": true },
+      "dodge": { "trained": true, "mastered": true, "expert": true },
+      "interrogation": { "trained": true },
+      "logic": { "trained": true },
+      "parry": { "trained": true },
+      "scrutiny": { "trained": true },
+      "security": { "trained": true, "mastered": true },
+      "stealth": { "trained": true, "mastered": true, "expert": true },
+      "survival": { "trained": true, "mastered": true },
+      "techUse": { "trained": true, "mastered": true, "expert": true }
+    },
+    "psyRating": { "base": 0, "value": 0 },
+    "modifiers": [
+      {
+        "_id": "bcbonus38str",
+        "name": "Black Crusade Unnatural str",
+        "modifier": "+4",
+        "type": "trait",
+        "effectType": "characteristic-bonus",
+        "valueAffected": "str",
+        "enabled": true
+      },
+      {
+        "_id": "bcbonus38tg",
+        "name": "Black Crusade Unnatural tg",
+        "modifier": "+4",
+        "type": "trait",
+        "effectType": "characteristic-bonus",
+        "valueAffected": "tg",
+        "enabled": true
+      }
+    ],
+    "conditions": {},
+    "description": "<p><b>Black Crusade conversion - Master</b> (PDF 363-364). Movement 6/12/18/36 m. Use these rates manually.</p><p>Infamy 10. SB and TB each gain 4. Hover 6. Quantum field allows Stealth under observation at +20 extra and imposes -20 on incoming ranged attacks. Apply no damage reduction. Command 1d5+2 independent Velocireapers. Carry four spare clips, three bombs, robes and multi-key. Black blood, blade-tines, embedded auspex, interface port and flesh replenishment. Trained in Common Lore (Tech, War), Forbidden Lore (Adeptus Mechanicus, Warp), Techna-lingua, surface navigation and aeronautics.</p><p>Talents and traits - Ambidextrous, Assassin Strike, Blade Dancer, Cold Hearted, Combat Master, Deadeye Shot, Disturbing Voice, Hard Target, Leap Up, Lightning Attack, Lightning Reflexes, Rapid Reaction, Step Aside, Swift Attack, Total Recall, Two-Weapon Wielder (Melee), Whirlwind of Death, Dark Sight, Fear:1, Hoverer:6, Machine:6, Mechanicus Implants.</p>",
+    "book": "Black Crusade",
+    "page": "362",
+    "classification": "chaos"
+  },
+  "items": [
+    {
+      "_id": "eichaos380000001",
+      "_sourceId": "tal00000000011",
+      "name": "Ambidextrous",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "113",
+        "prerequisite": "Ag 30",
+        "benefit": "Use either hand equally well",
+        "description": "<p>This Talent does not represent true ambidexterity so much as sufficient training with both hands to make the distinction moot. The character may use either hand equally well for any task, and does not suffer the <b>–20 penalty for actions using his off hand</b>.</p><p>Special: When combined with a Two-Weapon Wielder Talent, the penalty for making attacks with both weapons in the same turn drops to –10.</p>",
+        "cost": 0,
+        "compendiumId": "tal00000000011",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos380000002",
+      "_sourceId": "tal00000000013",
+      "name": "Assassin Strike",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "113",
+        "prerequisite": "Ag 40, Acrobatic",
+        "benefit": "On a successful Acrobatics Test after making a melee attack, character may move as a Free Action.",
+        "description": "<p>The character’s natural agility and graceful martial forms turn him into a dervish of death on the battlefield. After making a melee attack, a successful Acrobatics Test allows the character to move at half rate as a Free Action. Opponents do not receive free attacks resulting from this move. The character may only make this move once per Round.</p>",
+        "compendiumId": "tal00000000013",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos380000003",
+      "_sourceId": "tal00000000038",
+      "name": "Combat Master",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "WS 30",
+        "benefit": "Opponents gain no bonuses for outnumbering",
+        "description": "<p>The character's weapon seems to be everywhere at once, keeping many more opponents at bay in close combat than would seem possible. <b>Opponents fighting the character in hand-to-hand combat gain no bonuses for outnumbering him.</b></p>",
+        "compendiumId": "tal00000000038",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos380000004",
+      "_sourceId": "tal00000000045",
+      "name": "Deadeye Shot",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "BS 30",
+        "benefit": "Called shots at –10 instead of –20",
+        "description": "<p>The character's rock-steady hand and hawk-like eyesight make him a dreaded marksman. No target, however precise, can escape his crosshairs. <b>When making a called shot, the character suffers a –10 penalty instead of –20.</b></p>",
+        "compendiumId": "tal00000000045",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos380000005",
+      "_sourceId": "tal00000000051",
+      "name": "Disturbing Voice",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "116",
+        "prerequisite": "",
+        "benefit": "+10 Intimidate/Interrogation, –10 Fellowship",
+        "description": "<p>The character's voice has particularly baleful or menacing qualities, causing others to quail before it. <b>The character gains a +10 bonus to all Intimidate or Interrogation Tests when employing this talent, but suffers a –10 penalty to Fellowship Tests when dealing with others in a non-threatening manner</b>, such as animals, children, or the easily startled.</p>",
+        "compendiumId": "tal00000000051",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos380000006",
+      "_sourceId": "tal00000000115",
+      "name": "Hard Target",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "119",
+        "prerequisite": "Agility 40",
+        "benefit": "Enemies suffer -20 BS when shooting at you during Charge or Run",
+        "description": "<p>Light on his feet, the character dodges and weaves as he moves, skills learned from long years in the line of fire. <b>When the character performs a Charge or Run Action, opponents suffer a –20 penalty to Ballistic Skill Tests made to hit the character with a ranged weapon. This penalty continues until the start of the character's next turn.</b></p>",
+        "compendiumId": "tal00000000115",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos380000007",
+      "_sourceId": "tal00000000143",
+      "name": "Leap Up",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "121",
+        "prerequisite": "Agility 30",
+        "benefit": "Stand up as Free Action",
+        "description": "<p>A combination of athletic ability and speed allow the character to spring to his feet in virtually any circumstance. <b>The character may stand up as a Free Action.</b></p>",
+        "compendiumId": "tal00000000143",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos380000008",
+      "_sourceId": "tal00000000145",
+      "name": "Lightning Attack",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "121",
+        "prerequisite": "Swift Attack",
+        "benefit": "Make three melee attacks as Full Action",
+        "description": "<p>The character's speed with weapons is legendary, allowing him to launch flurries of attacks in melee. <b>As a Full Action, the character may make three melee attacks on his turn. The effects of this Talent replace those of Swift Attack rather than adding to them. The use of Lightning Attack may not be combined with Dual Strike.</b> If the character has the Two-Weapon Wielder Talent and is wielding two melee weapons, the character gains the advantage of Lightning Attack with only one of the weapons, and a single attack with the other. If the character has the Two-Weapon Wielder Talent and is wielding a melee weapon in one hand and a gun in the other, they gain the advantage of Lightning Attack with the melee weapon and a single attack with the gun.</p>",
+        "compendiumId": "tal00000000145",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos380000009",
+      "_sourceId": "tal00000000146",
+      "name": "Lightning Reflexes",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "121",
+        "prerequisite": "",
+        "benefit": "Add twice Agility Bonus to Initiative",
+        "description": "<p>The character always expects trouble, even in the most innocuous situations, allowing him to act quickly when needed. <b>Add twice the character's Agility Bonus when rolling for Initiative. If the character has Unnatural Agility, then add one to the multiplier before factoring the bonus into the character's Initiative roll.</b></p>",
+        "compendiumId": "tal00000000146",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos380000010",
+      "_sourceId": "tal00000000207",
+      "name": "Rapid Reaction",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "Agility 40",
+        "benefit": "Agility Test to act normally when surprised or ambushed",
+        "description": "<p>The character has honed his reactions to a razor's edge, allowing them to act while most stand dumbfounded. <b>When surprised or ambushed, a successful Agility Test allows the character to act normally.</b></p>",
+        "cost": 500,
+        "compendiumId": "tal00000000207",
+        "modifiers": [],
+        "rankRequired": 3
+      }
+    },
+    {
+      "_id": "eichaos380000011",
+      "_sourceId": "tal00000000247",
+      "name": "Step Aside",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "127",
+        "prerequisite": "Agility 40, Dodge",
+        "benefit": "Make one additional Dodge per Round",
+        "description": "<p>The character can sway his body out of the path of an attack, causing it to pass through thin air. <b>The character may make an additional Dodge once per Round. In effect, this gives the character a second Reaction that may only be used to Dodge, allowing two Dodges in a Turn. However, the character may still only attempt a single Dodge against one attack.</b></p>",
+        "compendiumId": "tal00000000247",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos380000012",
+      "_sourceId": "tal00000000252",
+      "name": "Swift Attack",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "127",
+        "prerequisite": "Weapon Skill 35",
+        "benefit": "Make two melee attacks as Full Action",
+        "description": "<p>The character's speed and martial ability allows him to land flurries of blows. <b>As a Full Action, the character may make two melee attacks.</b> If the character has the Two-Weapon Wielder Talent and is wielding two melee weapons, the character gains the advantage of Swift Attack with only one of the weapons, and a single attack with the other. If the character had the Two-Weapon Wielder Talent and is wielding a melee weapon in one hand and a gun in the other, the character gets the advantage of Swift Attack with the melee weapon and a single attack with the gun.</p>",
+        "compendiumId": "tal00000000252",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos380000013",
+      "_sourceId": "tal00000000260",
+      "name": "Total Recall",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "128",
+        "prerequisite": "Intelligence 30",
+        "benefit": "Perfect memory, automatically recall trivial facts",
+        "description": "<p>Mental conditioning or augmentation enables the character to record and recall great amounts of information, effectively granting him a perfect memory. <b>The character can automatically remember trivial facts or pieces of information he might feasibly have picked up in the past. When dealing with more detailed, complex, or obscure facts, such as the exact layout of a defence network, the GM may require a successful Intelligence Test to recall the information.</b></p>",
+        "cost": 500,
+        "compendiumId": "tal00000000260",
+        "modifiers": [],
+        "rankRequired": 2
+      }
+    },
+    {
+      "_id": "eichaos380000014",
+      "_sourceId": "tal00000000263",
+      "name": "Two-Weapon Wielder (Melee)",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "128",
+        "prerequisite": "Weapon Skill 35, Agility 35",
+        "benefit": "Attack with two melee weapons as Full Action with -20 penalty",
+        "description": "<p>Years of training allow the character to use a weapon in each hand when needed. <b>When armed with two weapons of the same type, the character may spend a Full Action to attack with both. Both tests made to attack with the weapons suffer a –20 penalty (see Chapter VIII: Combat for more details on fighting with two weapons). The character must possess Two-Weapon Wielder (Melee) and Two-Weapon Wielder (Ballistic) if he wishes to use a gun and hand weapon with this Talent.</b></p>",
+        "compendiumId": "tal00000000263",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos380000015",
+      "_sourceId": "tal00000000273",
+      "name": "Whirlwind of Death",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "129",
+        "prerequisite": "Adeptus Astartes",
+        "benefit": "Double Magnitude damage against Hordes in melee",
+        "description": "<p>When facing massed opponents in combat, the Battle-Brother becomes a whirlwind of death, moving, hacking, gutting, and beheading with ceaseless fury. <b>When attacking an enemy with the Horde trait in close combat, the Battle-Brother doubles any Damage dealt to the Horde's Magnitude. For example, if the Battle-Brother's attacks would reduce the Horde's Magnitude by 3, this amount is doubled to 6.</b></p>",
+        "compendiumId": "tal00000000273",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos380000016",
+      "_sourceId": "trt000000000011",
+      "name": "Dark Sight",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>A creature with this trait sees normally even in areas of total darkness, and never takes a penalty for fighting in areas of dim or no lighting.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos380000017",
+      "_sourceId": "trt000000000013",
+      "name": "Fear (1)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "131",
+        "description": "<p>A creature with this trait has an unnerving appearance. The fear of it always has an associated rating (1–4) to reflect just how awful the creature is to behold. See page 277 for the effects of Fear on Space Marines.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos380000018",
+      "_sourceId": "trt000000000018",
+      "name": "Hoverer (6)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>Creatures with this trait have a limited capability for flight, flying no higher than 2 metres. As with the Flyer trait, this trait always includes a number to indicate speed. For more details on flying, see Chapter VII: Playing the Game.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos380000019",
+      "_sourceId": "trt000000000022",
+      "name": "Machine (6)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>A creature with the Machine trait is fashioned from inorganic materials and is generally more rigourous than fleshy folks. Machines do not breathe, are immune to the effects of a vacuum, extremes of cold, any mind-influencing psychic effect, and their Armour Points apply toward fire damage. Machines are also resilient to injury, having 1 to 5 Armour Points for each location. This number is indicated next to the trait.</p>",
+        "modifiers": [
+          {
+            "_id": "machine-armour-mod",
+            "name": "Machine",
+            "modifier": "6",
+            "type": "trait",
+            "effectType": "armor",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eichaos380000020",
+      "_sourceId": "trt000000000023",
+      "name": "Mechanicus Implants",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>The character is a servant of the Machine-God, an initiate into the mysteries of the Priesthood of Mars and as such is a vessel for implants from the Cult of the Mechanicus.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos380000021",
+      "_sourceId": "chaoswpn00000075",
+      "name": "Implanted Power-blade",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/implanted-power-blade.webp",
+      "system": {
+        "book": "Black Crusade",
+        "page": "363",
+        "class": "Melee",
+        "dmg": "1d10",
+        "dmgType": "Energy",
+        "penetration": "8",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "attachedQualities": [{ "id": "balanced" }, { "id": "power-field" }],
+        "attachedUpgrades": [],
+        "description": "<p>Integrated forearm blade.</p>",
+        "modifiers": [],
+        "wieldingHands": "one"
+      }
+    },
+    {
+      "_id": "eichaos380000022",
+      "_sourceId": "chaoswpn00000075",
+      "name": "Implanted Power-blade",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/implanted-power-blade.webp",
+      "system": {
+        "book": "Black Crusade",
+        "page": "363",
+        "class": "Melee",
+        "dmg": "1d10",
+        "dmgType": "Energy",
+        "penetration": "8",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "attachedQualities": [{ "id": "balanced" }, { "id": "power-field" }],
+        "attachedUpgrades": [],
+        "description": "<p>Integrated forearm blade.</p>",
+        "modifiers": [],
+        "wieldingHands": "one"
+      }
+    },
+    {
+      "_id": "eichaos380000023",
+      "_sourceId": "chaoswpn00000076",
+      "name": "MIU Shoulder Hellgun",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/shoulder-hellgun.webp",
+      "system": {
+        "book": "Black Crusade",
+        "page": "363",
+        "class": "Basic",
+        "dmg": "1d10+4",
+        "dmgType": "Energy",
+        "penetration": "7",
+        "range": "50",
+        "rof": "S/2/-",
+        "clip": "40",
+        "reload": "Full",
+        "equipped": true,
+        "attachedQualities": [{ "id": "reliable" }, { "id": "tearing" }],
+        "attachedUpgrades": [],
+        "description": "<p>Shoulder mount linked to the MIU.</p>",
+        "modifiers": [],
+        "wieldingHands": "one"
+      }
+    },
+    {
+      "_id": "eichaos380000024",
+      "_sourceId": "chaoswpn00000077",
+      "name": "Tesseract Bomb",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/tesseract-bomb.webp",
+      "system": {
+        "book": "Black Crusade",
+        "page": "363",
+        "class": "Thrown",
+        "dmg": "4d10+6",
+        "dmgType": "Energy",
+        "penetration": "6",
+        "range": "24",
+        "rof": "S/-/-",
+        "clip": "1",
+        "reload": "",
+        "equipped": true,
+        "attachedQualities": [
+          { "id": "blast", "value": "5" },
+          { "id": "concussive", "value": "2" },
+          { "id": "crippling", "value": "1d5" }
+        ],
+        "attachedUpgrades": [],
+        "description": "<p>Track three bombs manually. Roll 1d5 for Crippling.</p>",
+        "modifiers": [],
+        "wieldingHands": "one"
+      }
+    }
+  ],
+  "prototypeToken": {
+    "name": "Tech-Assassin",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 1,
+    "height": 1,
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/chaos/tech-assassin.webp"
+    }
+  }
+}

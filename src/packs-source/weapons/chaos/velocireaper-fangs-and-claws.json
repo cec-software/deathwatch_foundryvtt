@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000078",
+  "name": "Velocireaper Fangs and Claws",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/velocireaper-fangs-and-claws.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "363",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Rending",
+    "penetration": "4",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "razor-sharp" }],
+    "attachedUpgrades": [],
+    "description": "<p>Resolve a bite or rake as one attack.</p>",
+    "modifiers": [],
+    "wieldingHands": "one"
+  }
+}

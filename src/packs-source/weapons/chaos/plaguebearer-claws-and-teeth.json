@@ -1,0 +1,27 @@
+{
+  "_id": "chaoswpn00000032",
+  "name": "Plaguebearer Claws and Teeth",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/claws-and-teeth.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "356",
+    "class": "Melee",
+    "dmg": "1d10+3",
+    "dmgType": "Rending",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [
+      { "id": "primitive", "value": "6" },
+      { "id": "tearing" },
+      { "id": "toxic" }
+    ],
+    "attachedUpgrades": [],
+    "description": "<p>The Plaguebearer's claws and teeth are coated with virulent infections. Natural weapons count as Primitive.</p>",
+    "modifiers": []
+  }
+}

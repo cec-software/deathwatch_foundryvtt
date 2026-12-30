@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000055",
+  "name": "Obliterator Twin-Linked Meltagun",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/obliterator-meltagun.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "120",
+    "class": "Basic",
+    "dmg": "2d10+8",
+    "dmgType": "Energy",
+    "penetration": "13",
+    "range": "20",
+    "rof": "S/-/-",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "twin-linked" }],
+    "attachedUpgrades": [],
+    "description": "<p>Form this weapon as a Half Action. It draws on the host and needs no reload. Mighty Shot adds 2 damage on the damage roll.</p>",
+    "modifiers": [],
+    "wieldingHands": "one"
+  }
+}

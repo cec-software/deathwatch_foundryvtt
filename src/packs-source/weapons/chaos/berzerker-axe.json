@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000036",
+  "name": "Berzerker Axe",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/berzerker-axe.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "116",
+    "class": "Melee",
+    "dmg": "1d10+6",
+    "dmgType": "Rending",
+    "penetration": "4",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "tearing" }],
+    "attachedUpgrades": [],
+    "description": "<p>A two-edged chain weapon for a charging Berzerker.</p>",
+    "modifiers": [],
+    "wieldingHands": "one"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "_id": "chaoswpn00000016",
+  "name": "Makeshift Sword",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/makeshift-sword.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "360",
+    "class": "Melee",
+    "dmg": "1d10+0",
+    "dmgType": "Rending",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "unbalanced" }],
+    "attachedUpgrades": [],
+    "description": "<p>A crude, poorly balanced blade fashioned from scrap metal and desperation. Deadly in the hands of a zealot, but awkward to wield.</p>",
+    "modifiers": []
+  }
+}

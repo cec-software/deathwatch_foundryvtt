@@ -23,7 +23,7 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>These sky-sharks, or Screamers, sail through the warp in immense schools, seeking out warp-translated starships, on which they feed. Screamers look like nothing so much as long-bodied manta rays with viciously barbed tails, fanged maws, and comet tails of scintillating light. The jaws of these daemonic creatures are strong enough to cut through even the thickest areas of a starship's hull, though it is their instinctual cunning that makes them truly dangerous.</p><p>Occasionally, these beasts will be brought into real space by devotees of their master and creator, Tzeentch, to serve on the battlefield or to act as twisted and dangerous hunting beasts. In combat, Screamers earn their moniker by projecting powerful screeches, stunning their foes and sewing panic amongst enemy forces. They capitalise on these moments of disruption to swoop down into enemy ranks en masse, free from retaliation.</p><p>Some devotees of Tzeentch bind these swift beasts to serve them as infernal mounts. Warping their graceful form, the magician stretches the creature's warp-spawned flesh onto a frame of wicked blades and burning steel. These daemonic constructs are known as Discs of Tzeentch and provide their riders with incredible speed and manoeuvrability.</p><p><strong>Daemonic Presence:</strong> All enemies within 10 metres of a Screamer suffer –10 penalty to Willpower Tests.</p><p><strong>Stunning Screech:</strong> Screamers can project powerful screeches that stun foes and cause panic amongst enemy forces, allowing them to swoop down into enemy ranks without retaliation.</p><p><strong>Skills:</strong> Awareness (Per) +20.</p><p><strong>Traits:</strong> Daemonic (4), Fear (2), Flyer (8), From Beyond, Deadly Natural Weapons (Warp Maw), Warp Instability.</p><p><strong>Source:</strong> Black Crusade, p. 356</p>",
+    "description": "<p>These sky-sharks, or Screamers, sail through the warp in immense schools, seeking out warp-translated starships, on which they feed. Screamers look like nothing so much as long-bodied manta rays with viciously barbed tails, fanged maws, and comet tails of scintillating light. The jaws of these daemonic creatures are strong enough to cut through even the thickest areas of a starship's hull, though it is their instinctual cunning that makes them truly dangerous.</p><p>Occasionally, these beasts will be brought into real space by devotees of their master and creator, Tzeentch, to serve on the battlefield or to act as twisted and dangerous hunting beasts. In combat, Screamers earn their moniker by projecting powerful screeches, stunning their foes and sewing panic amongst enemy forces. They capitalise on these moments of disruption to swoop down into enemy ranks en masse, free from retaliation.</p><p>Some devotees of Tzeentch bind these swift beasts to serve them as infernal mounts. Warping their graceful form, the magician stretches the creature's warp-spawned flesh onto a frame of wicked blades and burning steel. These daemonic constructs are known as Discs of Tzeentch and provide their riders with incredible speed and manoeuvrability.</p><p><strong>Daemonic Presence:</strong> All enemies within 10 metres of a Screamer suffer –10 penalty to Willpower Tests.</p><p><strong>Stunning Screech:</strong> Screamers can project powerful screeches that stun foes and cause panic amongst enemy forces, allowing them to swoop down into enemy ranks without retaliation.</p><p><strong>Skills:</strong> Awareness (Per) +20.</p><p><strong>Traits:</strong> Daemonic (4), Fear (2), Flyer (8), From Beyond, Deadly Natural Weapons (Warp Maw), Warp Instability.</p><p><strong>Source:</strong> Black Crusade, p. 356</p><p>Black Crusade conversion (PDF 357). Warp Maw uses Felling (3). The Deathwatch damage roll reduces the Unnatural Toughness multiplier by three steps, minimum x1.</p>",
     "book": "Black Crusade",
     "page": "356",
     "classification": "chaos"
@@ -109,10 +109,13 @@
     },
     {
       "_id": "eichaos110000007",
+      "_sourceId": "chaoswpn00000035",
       "name": "Warp Maw",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/tyranid-claws.webp",
+      "img": "systems/deathwatch/icons/weapons/warp-maw.webp",
       "system": {
+        "book": "Black Crusade",
+        "page": "356",
         "class": "Melee",
         "dmg": "1d10+1",
         "dmgType": "Energy",
@@ -123,7 +126,7 @@
         "reload": "",
         "equipped": true,
         "attachedQualities": [
-          { "id": "felling", "rating": 3 },
+          { "id": "felling", "value": "3" },
           { "id": "razor-sharp" },
           { "id": "tearing" }
         ],
@@ -140,6 +143,9 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": { "attribute": "wounds" }
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/chaos/screamer.webp"
+    }
   }
 }

@@ -1,0 +1,23 @@
+{
+  "_id": "chaoswpn00000020",
+  "name": "Chaos-forged Sword",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/chaos-forged-sword.webp",
+  "system": {
+    "book": "Deathwatch Core Rulebook",
+    "page": "362",
+    "class": "Melee",
+    "dmg": "2d10+5",
+    "dmgType": "Rending",
+    "penetration": "6",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "felling" }, { "id": "unwieldy" }],
+    "attachedUpgrades": [],
+    "description": "<p>Choose Rending, Energy or Impact for each strike. The Daemon Prince adds 18 from Strength and 2 from Crushing Blow.</p>",
+    "modifiers": []
+  }
+}

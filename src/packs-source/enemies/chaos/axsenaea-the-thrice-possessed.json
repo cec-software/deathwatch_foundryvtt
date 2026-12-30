@@ -1,0 +1,432 @@
+{
+  "_id": "enmychaos0000037",
+  "name": "Ax’senaea the Thrice-Possessed",
+  "type": "enemy",
+  "img": "systems/deathwatch/icons/enemies/chaos/axsenaea-the-thrice-possessed.webp",
+  "system": {
+    "characteristics": {
+      "ws": { "base": 74 },
+      "bs": { "base": 67 },
+      "str": { "base": 59 },
+      "tg": { "base": 62 },
+      "ag": { "base": 81 },
+      "int": { "base": 57 },
+      "per": { "base": 64 },
+      "wil": { "base": 69 },
+      "fs": { "base": 76 }
+    },
+    "wounds": { "base": 105, "max": 105, "value": 0 },
+    "fatigue": { "value": 0, "max": 0 },
+    "skills": {
+      "athletics": { "trained": true },
+      "dodge": { "trained": true, "mastered": true },
+      "intimidate": { "trained": true, "mastered": true },
+      "parry": { "trained": true },
+      "survival": { "trained": true }
+    },
+    "psyRating": { "base": 6, "value": 6 },
+    "modifiers": [
+      {
+        "_id": "bcbonus37str",
+        "name": "Black Crusade Unnatural str",
+        "modifier": "+6",
+        "type": "trait",
+        "effectType": "characteristic-bonus",
+        "valueAffected": "str",
+        "enabled": true
+      },
+      {
+        "_id": "bcbonus37tg",
+        "name": "Black Crusade Unnatural tg",
+        "modifier": "+5",
+        "type": "trait",
+        "effectType": "characteristic-bonus",
+        "valueAffected": "tg",
+        "enabled": true
+      },
+      {
+        "_id": "bcbonus37ag",
+        "name": "Black Crusade Unnatural ag",
+        "modifier": "+4",
+        "type": "trait",
+        "effectType": "characteristic-bonus",
+        "valueAffected": "ag",
+        "enabled": true
+      }
+    ],
+    "conditions": {},
+    "description": "<p><b>Black Crusade conversion - Master</b> (PDF 359-360). Movement 14/28/56/112 m. Use these rates manually.</p><p>Infamy 95. SB 11, TB 11 and AB 12 include +6/+5/+4. Add 3 TB unless bypassed. Use any Slaanesh power manually as a Daemonic psyker at PR 6. Anyone looking at her tests Willpower +20. Failure freezes the observer, or compels immediate defence of her at three or more failed degrees. Closing eyes avoids the gaze. Whip reach 3 m. Set only whip Lightning Attack to +10. Clear the modifier before claws. Both attacks finish at +8.</p><p>Talents and traits - Ambidextrous, Combat Master, Die Hard, Disturbing Voice, Hard Target, Iron Jaw, Leap Up, Lightning Attack, Lightning Reflexes, Preternatural Speed, Swift Attack, Daemonic:3, Dark Sight, Improved Natural Weapons, Fear:3, Size (Enormous), Warp Instability.</p>",
+    "book": "Black Crusade",
+    "page": "359",
+    "classification": "chaos"
+  },
+  "items": [
+    {
+      "_id": "eichaos370000001",
+      "_sourceId": "tal00000000011",
+      "name": "Ambidextrous",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "113",
+        "prerequisite": "Ag 30",
+        "benefit": "Use either hand equally well",
+        "description": "<p>This Talent does not represent true ambidexterity so much as sufficient training with both hands to make the distinction moot. The character may use either hand equally well for any task, and does not suffer the <b>–20 penalty for actions using his off hand</b>.</p><p>Special: When combined with a Two-Weapon Wielder Talent, the penalty for making attacks with both weapons in the same turn drops to –10.</p>",
+        "cost": 0,
+        "compendiumId": "tal00000000011",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos370000002",
+      "_sourceId": "tal00000000038",
+      "name": "Combat Master",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "115",
+        "prerequisite": "WS 30",
+        "benefit": "Opponents gain no bonuses for outnumbering",
+        "description": "<p>The character's weapon seems to be everywhere at once, keeping many more opponents at bay in close combat than would seem possible. <b>Opponents fighting the character in hand-to-hand combat gain no bonuses for outnumbering him.</b></p>",
+        "compendiumId": "tal00000000038",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos370000003",
+      "_sourceId": "tal00000000049",
+      "name": "Die Hard",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "116",
+        "prerequisite": "WIL 40",
+        "benefit": "Roll twice to avoid death from blood loss",
+        "description": "<p>Through either willpower or sheer stubbornness, the character refuses to cross into shadow. <b>When the character suffers from blood loss, he may roll twice to avoid death.</b></p>",
+        "compendiumId": "tal00000000049",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos370000004",
+      "_sourceId": "tal00000000051",
+      "name": "Disturbing Voice",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "116",
+        "prerequisite": "",
+        "benefit": "+10 Intimidate/Interrogation, –10 Fellowship",
+        "description": "<p>The character's voice has particularly baleful or menacing qualities, causing others to quail before it. <b>The character gains a +10 bonus to all Intimidate or Interrogation Tests when employing this talent, but suffers a –10 penalty to Fellowship Tests when dealing with others in a non-threatening manner</b>, such as animals, children, or the easily startled.</p>",
+        "compendiumId": "tal00000000051",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos370000005",
+      "_sourceId": "tal00000000115",
+      "name": "Hard Target",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "119",
+        "prerequisite": "Agility 40",
+        "benefit": "Enemies suffer -20 BS when shooting at you during Charge or Run",
+        "description": "<p>Light on his feet, the character dodges and weaves as he moves, skills learned from long years in the line of fire. <b>When the character performs a Charge or Run Action, opponents suffer a –20 penalty to Ballistic Skill Tests made to hit the character with a ranged weapon. This penalty continues until the start of the character's next turn.</b></p>",
+        "compendiumId": "tal00000000115",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos370000006",
+      "_sourceId": "tal00000000139",
+      "name": "Iron Jaw",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "121",
+        "prerequisite": "Toughness 40",
+        "benefit": "Toughness Test to ignore Stunned effects",
+        "description": "<p>The character has taken blows from Orks and given back as good as he got. The character can bounce back from most strikes without ill effects. <b>If ever Stunned, a successful Toughness Test allows the character to ignore the effects.</b></p>",
+        "cost": 500,
+        "compendiumId": "tal00000000139",
+        "modifiers": [],
+        "rankRequired": 4
+      }
+    },
+    {
+      "_id": "eichaos370000007",
+      "_sourceId": "tal00000000143",
+      "name": "Leap Up",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "121",
+        "prerequisite": "Agility 30",
+        "benefit": "Stand up as Free Action",
+        "description": "<p>A combination of athletic ability and speed allow the character to spring to his feet in virtually any circumstance. <b>The character may stand up as a Free Action.</b></p>",
+        "compendiumId": "tal00000000143",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos370000008",
+      "_sourceId": "tal00000000145",
+      "name": "Lightning Attack",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "121",
+        "prerequisite": "Swift Attack",
+        "benefit": "Make three melee attacks as Full Action",
+        "description": "<p>The character's speed with weapons is legendary, allowing him to launch flurries of attacks in melee. <b>As a Full Action, the character may make three melee attacks on his turn. The effects of this Talent replace those of Swift Attack rather than adding to them. The use of Lightning Attack may not be combined with Dual Strike.</b> If the character has the Two-Weapon Wielder Talent and is wielding two melee weapons, the character gains the advantage of Lightning Attack with only one of the weapons, and a single attack with the other. If the character has the Two-Weapon Wielder Talent and is wielding a melee weapon in one hand and a gun in the other, they gain the advantage of Lightning Attack with the melee weapon and a single attack with the gun.</p>",
+        "compendiumId": "tal00000000145",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos370000009",
+      "_sourceId": "tal00000000146",
+      "name": "Lightning Reflexes",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "121",
+        "prerequisite": "",
+        "benefit": "Add twice Agility Bonus to Initiative",
+        "description": "<p>The character always expects trouble, even in the most innocuous situations, allowing him to act quickly when needed. <b>Add twice the character's Agility Bonus when rolling for Initiative. If the character has Unnatural Agility, then add one to the multiplier before factoring the bonus into the character's Initiative roll.</b></p>",
+        "compendiumId": "tal00000000146",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos370000010",
+      "_sourceId": "tal00000000202",
+      "name": "Preternatural Speed",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "124",
+        "prerequisite": "Weapon Skill 40, Agility 50",
+        "benefit": "Swift Attack and Lightning Attack as Half Action, can use during Charge",
+        "description": "<p>The character is a swift moving bringer of death, a living, bloody scythe before whom foes die like corn before the reaper. <b>The character may use Swift Attack and Lighting Attack as a Half Action rather than a Full Action. In addition, the character may use the Swift Attack and Lightning Attack Talents during a Charge.</b></p>",
+        "compendiumId": "tal00000000202",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos370000011",
+      "_sourceId": "tal00000000252",
+      "name": "Swift Attack",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "127",
+        "prerequisite": "Weapon Skill 35",
+        "benefit": "Make two melee attacks as Full Action",
+        "description": "<p>The character's speed and martial ability allows him to land flurries of blows. <b>As a Full Action, the character may make two melee attacks.</b> If the character has the Two-Weapon Wielder Talent and is wielding two melee weapons, the character gains the advantage of Swift Attack with only one of the weapons, and a single attack with the other. If the character had the Two-Weapon Wielder Talent and is wielding a melee weapon in one hand and a gun in the other, the character gets the advantage of Swift Attack with the melee weapon and a single attack with the gun.</p>",
+        "compendiumId": "tal00000000252",
+        "modifiers": [],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos370000012",
+      "_sourceId": "trt000000000010",
+      "name": "Daemonic (3)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>Daemonic creatures are creatures of the Warp, but can manifest in realspace either through sheer strength of will, hunger, or occult rituals. Creatures with this trait multiply their Toughness Bonus against all damage by the number indicated in parentheses after the trait in the same manner as an Unnatural Characteristic (see page 136). The effects of this trait stack with the effects of the Unnatural Characteristic trait. The effects of this trait are ignored for damage inflicted by force weapons, psychic powers, holy attacks, or other creatures with this trait. Daemonic creatures are also immune to poison and disease.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos370000013",
+      "_sourceId": "trt000000000011",
+      "name": "Dark Sight",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "130",
+        "description": "<p>A creature with this trait sees normally even in areas of total darkness, and never takes a penalty for fighting in areas of dim or no lighting.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos370000014",
+      "_sourceId": "trt000000000019",
+      "name": "Improved Natural Weapons",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>This creature's attacks are powerful enough to crush plasteel or punch through armour. The creature gains all the benefits of the Natural Weapons Trait, except that its attacks do not count as Primitive.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos370000015",
+      "_sourceId": "trt000000000013",
+      "name": "Fear (3)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "131",
+        "description": "<p>A creature with this trait has an unnerving appearance. The fear of it always has an associated rating (1–4) to reflect just how awful the creature is to behold. See page 277 for the effects of Fear on Space Marines.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos370000016",
+      "_sourceId": "trt000000000033",
+      "name": "Size (Enormous)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>This creature is Enormous. Enemies gain +20 to hit it, and it suffers –20 to Concealment. Its base movement is Agility Bonus +2.</p>",
+        "modifiers": [
+          {
+            "_id": "f944ed87cd28be1d",
+            "name": "Size (Enormous)",
+            "modifier": 2,
+            "type": "trait",
+            "effectType": "movement",
+            "enabled": true
+          },
+          {
+            "_id": "f71f6a2270313730",
+            "name": "Size (Enormous)",
+            "modifier": -20,
+            "type": "trait",
+            "effectType": "skill",
+            "valueAffected": "concealment",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eichaos370000017",
+      "_sourceId": "trt000000000054",
+      "name": "Warp Instability",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>Most warp-entities have a tenuous hold on our reality, often maintained only by horror and bloodshed, and may be disrupted if sufficient harm can be done to their manifested forms. If a creature with this trait takes damage and does not deal damage or Insanity Points on other creatures by the end of its next turn, it must make a Willpower Test. The creature takes 1 damage for failure, plus 1 damage for each degree of failure. If this would deal damage equal to or in excess of the creature's Wounds, it is cast back into the warp.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos370000018",
+      "_sourceId": "chaoswpn00000073",
+      "name": "Ax’senaea’s Claws",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/axsenaea-claws.webp",
+      "system": {
+        "book": "Black Crusade",
+        "page": "359",
+        "class": "Melee",
+        "dmg": "2d10-3",
+        "dmgType": "Rending",
+        "penetration": "0",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "attachedQualities": [{ "id": "tearing" }],
+        "attachedUpgrades": [],
+        "description": "<p>Use the printed +8 after Strength.</p>",
+        "modifiers": [],
+        "wieldingHands": "one"
+      }
+    },
+    {
+      "_id": "eichaos370000019",
+      "_sourceId": "chaoswpn00000074",
+      "name": "Whip of Perverse Agony",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/whip-of-perverse-agony.webp",
+      "system": {
+        "book": "Black Crusade",
+        "page": "359",
+        "class": "Melee",
+        "dmg": "1d10-3",
+        "dmgType": "Rending",
+        "penetration": "3",
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": true,
+        "attachedQualities": [{ "id": "flexible" }, { "id": "razor-sharp" }],
+        "attachedUpgrades": [],
+        "description": "<p>Reach 3 m. Only Lightning Attack with this whip uses a final +10 attack modifier.</p>",
+        "modifiers": [],
+        "wieldingHands": "one"
+      }
+    },
+    {
+      "_id": "eichaos370000020",
+      "_sourceId": "chaosarm00000024",
+      "name": "Flesh-fused Power Armour",
+      "type": "armor",
+      "img": "systems/deathwatch/icons/armor/flesh-fused-power-armour.webp",
+      "system": {
+        "book": "Black Crusade",
+        "page": "359",
+        "head": 0,
+        "body": 8,
+        "left_arm": 8,
+        "right_arm": 8,
+        "left_leg": 8,
+        "right_leg": 8,
+        "description": "<p>Living plate leaves the head exposed. The conversion includes no extra Strength.</p>",
+        "modifiers": [],
+        "equipped": true
+      }
+    }
+  ],
+  "prototypeToken": {
+    "name": "Ax’senaea the Thrice-Possessed",
+    "displayName": 30,
+    "actorLink": false,
+    "disposition": -1,
+    "width": 2,
+    "height": 2,
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/chaos/axsenaea-the-thrice-possessed.webp"
+    }
+  }
+}

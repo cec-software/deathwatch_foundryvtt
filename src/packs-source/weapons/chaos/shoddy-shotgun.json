@@ -1,0 +1,27 @@
+{
+  "_id": "chaoswpn00000029",
+  "name": "Shoddy Shotgun",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/shoddy-shotgun.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "360",
+    "class": "Basic",
+    "dmg": "1d10+4",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "20",
+    "rof": "S/-/-",
+    "clip": "6",
+    "reload": "Full",
+    "equipped": false,
+    "attachedQualities": [
+      { "id": "inaccurate" },
+      { "id": "scatter" },
+      { "id": "unreliable" }
+    ],
+    "attachedUpgrades": [],
+    "description": "<p>A crude shotgun prone to jamming. The Deathwatch profile uses Scatter and Unreliable.</p>",
+    "modifiers": []
+  }
+}

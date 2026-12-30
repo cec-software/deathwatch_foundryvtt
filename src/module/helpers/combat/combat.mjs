@@ -1179,6 +1179,8 @@ export class CombatHelper {
             const forceWeaponData = (isForce && psyRating > 0) ? { attackerId: actor.id, attackerUuid: actor.uuid, psyRating } : null;
             const criticalDamageBonus = this.getCriticalDamageBonus(actor, isMelee, weapon.name);
             
+            const felling = damageProfile?.felling ?? weapon.system.effectiveFelling
+              ?? WeaponQualityHelper.getFellingValue(weapon.system.attachedQualities);
             const hits = [];
 
             for (let i = 0; i < numHits; i++) {
@@ -1222,6 +1224,7 @@ export class CombatHelper {
                 ...(devastatingRating > 0 && { devastatingRating }),
                 criticalDamageBonus, coverArmorPoints: coverByLocation.get(hitLocations[i]) ?? 0,
                 weaponQualities: weapon.system.attachedQualities || [],
+                ...(felling > 0 && { felling }),
                 ...(weapon.unarmedTier && { isUnarmed: true })
               }, roll, fury));
             }

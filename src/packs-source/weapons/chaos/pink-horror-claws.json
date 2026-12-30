@@ -1,0 +1,23 @@
+{
+  "_id": "chaoswpn00000031",
+  "name": "Pink Horror Claws",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/pink-horror-claws.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "354",
+    "class": "Melee",
+    "dmg": "1d10+2",
+    "dmgType": "Rending",
+    "penetration": "2",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [],
+    "attachedUpgrades": [],
+    "description": "<p>Black Crusade conversion. The same mechanics apply in Mark of the Xenos, PDF 112. Use Rending for the unspecified type. Add the current Strength Bonus once.</p>",
+    "modifiers": []
+  }
+}

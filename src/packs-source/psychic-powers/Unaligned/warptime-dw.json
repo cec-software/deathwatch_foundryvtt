@@ -1,0 +1,21 @@
+{
+  "_id": "psy00000000116",
+  "name": "Warptime",
+  "type": "psychic-power",
+  "img": "systems/deathwatch/icons/psychic-powers/unaligned.webp",
+  "system": {
+    "book": "First Founding",
+    "page": "89",
+    "key": "dw-warptime",
+    "range": "Self",
+    "sustained": "Yes",
+    "action": "Half Action",
+    "opposed": "No",
+    "class": "Unaligned",
+    "description": "<p>While sustained, increase WS, BS and Agility by 10 plus PR. Reroll one damage die each round.</p>",
+    "damageFormula": "",
+    "penetrationFormula": "",
+    "damageType": "",
+    "attachedQualities": []
+  }
+}

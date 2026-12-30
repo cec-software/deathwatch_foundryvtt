@@ -1,0 +1,22 @@
+{
+  "_id": "psy00000000119",
+  "name": "Nurgle's Rot",
+  "type": "psychic-power",
+  "img": "systems/deathwatch/icons/psychic-powers/nurgle.webp",
+  "system": {
+    "book": "First Founding",
+    "page": "85",
+    "key": "dw-nurgles-rot",
+    "range": "5 metres + PR radius",
+    "sustained": "Yes",
+    "action": "Half Action",
+    "opposed": "No",
+    "cost": 0,
+    "class": "Nurgle",
+    "description": "<p>While sustained, affect creatures within 5 + PR metres. Roll 1d10 + PR damage with Toxic (1d10). Only sealed armour protects. Those outside the service of Nurgle also take -5 to Intelligence, Perception and Fellowship tests inside the fog. Resolve Psychic Phenomena separately.</p>",
+    "damageFormula": "1d10+PR",
+    "penetrationFormula": "0",
+    "damageType": "Energy",
+    "attachedQualities": [{ "id": "toxic", "formula": "1d10" }]
+  }
+}

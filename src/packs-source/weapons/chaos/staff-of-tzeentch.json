@@ -1,0 +1,23 @@
+{
+  "_id": "chaoswpn00000082",
+  "name": "Staff of Tzeentch",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/staff-of-tzeentch.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "107",
+    "class": "Melee",
+    "dmg": "2d10-4",
+    "dmgType": "Impact",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "tearing" }, { "id": "warp-weapon" }],
+    "attachedUpgrades": [],
+    "description": "<p>The negative offset reconciles SB 18 with the printed attack. Check the final damage of 2d10+14. Resolve Warp Weapon armour bypass manually.</p>",
+    "modifiers": []
+  }
+}

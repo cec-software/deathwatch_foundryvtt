@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000060",
+  "name": "Daemonic Claws (Keeper of Secrets)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/keeper-daemonic-claws.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "105",
+    "class": "Melee",
+    "dmg": "1d10+2",
+    "dmgType": "Rending",
+    "penetration": "4",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "warp-weapon" }],
+    "attachedUpgrades": [],
+    "description": "<p>The Keeper can strike with its pincers while carrying the Etherblade.</p>",
+    "modifiers": [],
+    "wieldingHands": "one"
+  }
+}

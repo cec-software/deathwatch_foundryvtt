@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000038",
+  "name": "Astartes Chain Axe",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/chain-axe.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "118",
+    "class": "Melee",
+    "dmg": "1d10+6",
+    "dmgType": "Rending",
+    "penetration": "4",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [],
+    "attachedUpgrades": [],
+    "description": "<p>Noise Marine melee alternative.</p>",
+    "modifiers": [],
+    "wieldingHands": "one"
+  }
+}

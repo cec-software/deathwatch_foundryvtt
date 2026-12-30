@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000052",
+  "name": "Obliterator Multi-Melta",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/obliterator-multi-melta.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "120",
+    "class": "Heavy",
+    "dmg": "4d10+6",
+    "dmgType": "Energy",
+    "penetration": "13",
+    "range": "60",
+    "rof": "S/-/-",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "blast", "value": 1 }],
+    "attachedUpgrades": [],
+    "description": "<p>Form this weapon as a Half Action. It draws on the host and needs no reload. Mighty Shot adds 2 damage on the damage roll.</p>",
+    "modifiers": [],
+    "wieldingHands": "one"
+  }
+}

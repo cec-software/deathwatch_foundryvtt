@@ -26,8 +26,8 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>Despite their best efforts, the powers of the Imperium are unable to curb the forces of Chaos from acting on the masses of humanity. Throughout the whole of humankind, twisted creatures exist, the result of Chaos' manipulations. Primarily found in the lower levels of Imperial society, these mutants scrape by in an existence both reviled and tenuous. Many such \"twists,\" as they are often called by their betters, embrace their warped form, believing themselves true children of Chaos and devoting themselves to the will of the dark gods out of desperation and despair. Many cults and traitor militia include mutants such as these, filling out the rank and file, as well as being utilised as shock troopers thanks to their hearty and resilient forms.</p><p>The majority of these mutants are little more than men with twisted and malformed limbs and visages, though some are truly horrific beings, blessed with the worst mutations the nightmare intelligence of the warp can offer. These creatures might possess snapping claws, thickened, chitinous hides, vestigial limbs and eyes, lashing, venomous tails and tongues, or worse. Rhyme and reason play no part in the shaping of these wretched creatures and the possible forms are limitless. Many bear arms in the service of their masters, though without exception these are makeshift and shoddy.</p><p><strong>Skills:</strong> Forbidden Lore (Daemonology) (Int), Forbidden Lore (Heresy) (Int), Intimidate (S), Parry (WS).</p><p><strong>Talents:</strong> Frenzy, Lightning Attack.</p><p><strong>Traits:</strong> Horde, Natural Weapons, Natural Armour (2 All), Unnatural Toughness (x2).</p><p><strong>Source:</strong> Black Crusade, p. 360</p>",
-    "gearArmor": 2,
+    "description": "<p>Despite their best efforts, the powers of the Imperium are unable to curb the forces of Chaos from acting on the masses of humanity. Throughout the whole of humankind, twisted creatures exist, the result of Chaos' manipulations. Primarily found in the lower levels of Imperial society, these mutants scrape by in an existence both reviled and tenuous. Many such \"twists,\" as they are often called by their betters, embrace their warped form, believing themselves true children of Chaos and devoting themselves to the will of the dark gods out of desperation and despair. Many cults and traitor militia include mutants such as these, filling out the rank and file, as well as being utilised as shock troopers thanks to their hearty and resilient forms.</p><p>The majority of these mutants are little more than men with twisted and malformed limbs and visages, though some are truly horrific beings, blessed with the worst mutations the nightmare intelligence of the warp can offer. These creatures might possess snapping claws, thickened, chitinous hides, vestigial limbs and eyes, lashing, venomous tails and tongues, or worse. Rhyme and reason play no part in the shaping of these wretched creatures and the possible forms are limitless. Many bear arms in the service of their masters, though without exception these are makeshift and shoddy.</p><p><strong>Skills:</strong> Forbidden Lore (Daemonology) (Int), Forbidden Lore (Heresy) (Int), Intimidate (S), Parry (WS).</p><p><strong>Talents:</strong> Frenzy, Lightning Attack.</p><p><strong>Traits:</strong> Horde, Natural Weapons, Natural Armour (2 All), Unnatural Toughness (x2).</p><p><strong>Source:</strong> Black Crusade, p. 360</p><p>Choose one melee mutation per imported copy. Unequip the Chitinous Appendage to use the Venomous Barb. Resolve Toxic only after the barb causes a wound. Use the Black Crusade Primitive ranks as damage caps manually.</p>",
+    "gearArmor": 0,
     "classification": "chaos",
     "book": "Black Crusade",
     "page": "360"
@@ -156,9 +156,10 @@
     },
     {
       "_id": "hichaos050000007",
+      "_sourceId": "chaoswpn00000027",
       "name": "Chitinous Appendage",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/combat_knife.webp",
+      "img": "systems/deathwatch/icons/weapons/chitinous-appendage.webp",
       "system": {
         "book": "Black Crusade",
         "page": "360",
@@ -171,40 +172,45 @@
         "clip": "",
         "reload": "",
         "equipped": true,
-        "attachedQualities": [{ "id": "primitive" }, { "id": "tearing" }],
+        "attachedQualities": [{ "id": "primitive", "value": "9" }],
         "attachedUpgrades": [],
-        "description": "<p>A mutated chitinous limb used as a weapon. Primitive (9), Tearing.</p>",
+        "description": "<p>A hardened limb used to bludgeon an opponent. Choose this or the Venomous Barb when preparing the devotee. Primitive (9).</p>",
         "modifiers": []
       }
     },
     {
       "_id": "hichaos050000008",
+      "_sourceId": "chaoswpn00000028",
       "name": "Venomous Barb",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/generic/generic-melee.webp",
+      "img": "systems/deathwatch/icons/weapons/venomous-barb.webp",
       "system": {
         "book": "Black Crusade",
         "page": "360",
-        "class": "Basic",
-        "dmg": "1d10+4",
+        "class": "Melee",
+        "dmg": "1d10",
         "dmgType": "Rending",
         "penetration": "3",
-        "range": "10",
-        "rof": "S/-/-",
-        "clip": "1",
-        "reload": "Full",
-        "equipped": true,
-        "attachedQualities": [{ "id": "primitive" }, { "id": "toxic" }],
+        "range": "",
+        "rof": "",
+        "clip": "",
+        "reload": "",
+        "equipped": false,
+        "attachedQualities": [
+          { "id": "primitive", "value": "8" },
+          { "id": "toxic" }
+        ],
         "attachedUpgrades": [],
-        "description": "<p>A venomous projectile fired from a mutated limb. Primitive (8), Toxic.</p>",
+        "description": "<p>A mutant strikes with a venomous spine. Choose this or the Chitinous Appendage when preparing the devotee. Foundry adds Strength Bonus to melee damage. Primitive (8), Toxic.</p>",
         "modifiers": []
       }
     },
     {
       "_id": "hichaos050000009",
+      "_sourceId": "chaoswpn00000029",
       "name": "Shoddy Shotgun",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/shotgun.webp",
+      "img": "systems/deathwatch/icons/weapons/shoddy-shotgun.webp",
       "system": {
         "book": "Black Crusade",
         "page": "360",
@@ -223,7 +229,7 @@
           { "id": "unreliable" }
         ],
         "attachedUpgrades": [],
-        "description": "<p>A makeshift shotgun of crude construction. Inaccurate, Scatter, Unreliable.</p>",
+        "description": "<p>A crude shotgun prone to jamming. The Deathwatch profile uses Scatter and Unreliable.</p>",
         "modifiers": []
       }
     }
@@ -235,6 +241,9 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": { "attribute": "wounds" }
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/chaos/mutant-devotee-horde.webp"
+    }
   }
 }

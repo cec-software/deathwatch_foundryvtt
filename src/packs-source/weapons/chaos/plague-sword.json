@@ -1,0 +1,26 @@
+{
+  "_id": "chaoswpn00000033",
+  "name": "Plague Sword",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/plague-sword.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "356",
+    "class": "Melee",
+    "dmg": "1d10+4",
+    "dmgType": "Rending",
+    "penetration": "4",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [
+      { "id": "balanced" },
+      { "id": "toxic", "value": "2" }
+    ],
+    "attachedUpgrades": [],
+    "description": "<p>A thick, rusty cleaver imbued with the pestilent power of Nurgle. The blade carries multiple strains of disease and infection.</p>",
+    "modifiers": []
+  }
+}

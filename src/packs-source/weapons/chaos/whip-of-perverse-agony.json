@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000074",
+  "name": "Whip of Perverse Agony",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/whip-of-perverse-agony.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "359",
+    "class": "Melee",
+    "dmg": "1d10-3",
+    "dmgType": "Rending",
+    "penetration": "3",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "flexible" }, { "id": "razor-sharp" }],
+    "attachedUpgrades": [],
+    "description": "<p>Reach 3 m. Only Lightning Attack with this whip uses a final +10 attack modifier.</p>",
+    "modifiers": [],
+    "wieldingHands": "one"
+  }
+}

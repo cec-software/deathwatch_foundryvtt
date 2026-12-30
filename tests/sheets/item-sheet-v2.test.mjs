@@ -36,6 +36,20 @@ describe('DeathwatchItemSheetV2', () => {
     sheet.document = mockItem;
   });
 
+  it('displays converted weapon ranks without replacing them with compendium defaults', () => {
+    const ranks = { concussive: '2', felling: '3', primitive: '6', toxic: '4' };
+    const index = new Map(Object.keys(ranks).map(key => [key, { name: key, system: { key, value: '' } }]));
+    game.packs.set('deathwatch.weapon-qualities', { index });
+    try {
+      mockItem.system.attachedQualities = Object.entries(ranks).map(([id, value]) => ({ id, value }));
+      const context = {};
+      sheet._prepareWeaponData(context, null);
+      expect(context.attachedQualities.map(q => q.system.value)).toEqual(Object.values(ranks));
+    } finally {
+      game.packs.delete('deathwatch.weapon-qualities');
+    }
+  });
+
   it('creates a shared family from the weapon sheet and reuses it on the ammo sheet', async () => {
     let customFamilies = {};
     const activeGM = game.user.isActiveGM;

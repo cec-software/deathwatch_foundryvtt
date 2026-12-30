@@ -1,0 +1,23 @@
+{
+  "_id": "chaoswpn00000040",
+  "name": "Doom Siren",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/doom-siren.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "118",
+    "class": "Basic",
+    "dmg": "1d10+12",
+    "dmgType": "Energy",
+    "penetration": "9",
+    "range": "30",
+    "rof": "S/-/-",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "flame" }],
+    "attachedUpgrades": [],
+    "description": "<p>Use the Flame template and evasion rules. Ignore ignition.</p>",
+    "modifiers": []
+  }
+}

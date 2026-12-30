@@ -31,7 +31,7 @@
     "psyRating": { "value": 0, "base": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>Daemon Princes are incredibly powerful entities of the warp, vast and nightmarish beings whose essence is the immortal hell-stuff of the Warp embodied, concentrated, and given form. No two are truly alike, although many maintain a roughly humanoid shape when incarnate in the material realm, their exact forms fashioned from congealed horror and marked with the signs and stigmata of whichever great power they themselves serve.</p><p>Perhaps the most terrible thing about these walking blasphemies is, if the malefic texts of forbidden Daemonology are to be believed, that once they were mortals. Daemon Princes arose from mortal beings (humans, Traitorous Space Marines, and sometimes even alien creatures) who gave themselves over to the worship of Chaos in life and became its dread champions. These champions of Chaos prospered, slaughtered, and found favour with the fickle Chaos Gods who then transfigured them, refashioning their tainted souls into daemonhood. The prize granted for their service and innumerable black deeds—an eternity of darkness in the Warp.</p><p><strong>Aura of Despair and Death:</strong> The Daemon Prince is surrounded by an unholy aura which saps the will from their enemies. The aura has a range of 75 metres. All opponents of the Daemon Prince within this area suffer a –10 penalty to their Willpower. In addition, the first time any member of a Kill-team finds himself within the Aura of Despair and Death, he must take a Challenging (+0) Willpower Test, taking the –10 penalty imposed by the aura into account. If he fails, the squad takes 1 point of cohesion damage. This means that the potential cohesion damage from the Aura of Despair and Death is equal to the number of Battle-Brothers making up the squad. The Aura of Despair and Death is a mind-affecting fear-based effect, so any Talents, Traits, Equipment or other rules which offer resistance to Warp-based attacks or psychic powers will apply.</p><p><strong>Slaves to Darkness:</strong> Those lesser beings who serve a Daemon Prince in war are enslaved by fear and bound by terrible oaths to do the Prince's bidding. They would slay themselves at his command and fear him more than the weapons of the enemy. Any Horde that accompanies the Daemon Prince regains 1d5 Magnitude at the start of their turn as the places of the dead are taken by fresh fanatics.</p><p><strong>Skills:</strong> Awareness (Per) +10, Climb (S), Command (Fel) +20, Dodge (Ag) +10, Forbidden Lore (Daemons, Psykers, Warp) (Int) +20, Intimidate (S) +20, Literacy (Int), Scrutiny (Per) +20, Speak Language (Low Gothic, Unholy Tongue) (Int).</p><p><strong>Talents:</strong> Ambidextrous, Astartes Weapon Training, Combat Master, Crippling Strike, Crushing Blow, Hammer Blow, Hatred (Loyalist Space Marines), Heightened Senses (All), Killing Strike, Preternatural Speed, Swift Attack, Thunder Charge, Two Weapon Wielder (Melee).</p><p><strong>Traits:</strong> Brutal Charge, Daemonic, Fear 4 (Terrifying), Dark Sight, From Beyond, Size (Enormous), Unnatural Strength (x3), Unnatural Toughness (x2), The Stuff of Nightmares, Touched by the Fates (3).</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 362</p>",
+    "description": "<p>Daemon Princes are incredibly powerful entities of the warp, vast and nightmarish beings whose essence is the immortal hell-stuff of the Warp embodied, concentrated, and given form. No two are truly alike, although many maintain a roughly humanoid shape when incarnate in the material realm, their exact forms fashioned from congealed horror and marked with the signs and stigmata of whichever great power they themselves serve.</p><p>Perhaps the most terrible thing about these walking blasphemies is, if the malefic texts of forbidden Daemonology are to be believed, that once they were mortals. Daemon Princes arose from mortal beings (humans, Traitorous Space Marines, and sometimes even alien creatures) who gave themselves over to the worship of Chaos in life and became its dread champions. These champions of Chaos prospered, slaughtered, and found favour with the fickle Chaos Gods who then transfigured them, refashioning their tainted souls into daemonhood. The prize granted for their service and innumerable black deeds—an eternity of darkness in the Warp.</p><p><strong>Aura of Despair and Death:</strong> The Daemon Prince is surrounded by an unholy aura which saps the will from their enemies. The aura has a range of 75 metres. All opponents of the Daemon Prince within this area suffer a –10 penalty to their Willpower. In addition, the first time any member of a Kill-team finds himself within the Aura of Despair and Death, he must take a Challenging (+0) Willpower Test, taking the –10 penalty imposed by the aura into account. If he fails, the squad takes 1 point of cohesion damage. This means that the potential cohesion damage from the Aura of Despair and Death is equal to the number of Battle-Brothers making up the squad. The Aura of Despair and Death is a mind-affecting fear-based effect, so any Talents, Traits, Equipment or other rules which offer resistance to Warp-based attacks or psychic powers will apply.</p><p><strong>Slaves to Darkness:</strong> Those lesser beings who serve a Daemon Prince in war are enslaved by fear and bound by terrible oaths to do the Prince's bidding. They would slay themselves at his command and fear him more than the weapons of the enemy. Any Horde that accompanies the Daemon Prince regains 1d5 Magnitude at the start of their turn as the places of the dead are taken by fresh fanatics.</p><p><strong>Skills:</strong> Awareness (Per) +10, Climb (S), Command (Fel) +20, Dodge (Ag) +10, Forbidden Lore (Daemons, Psykers, Warp) (Int) +20, Intimidate (S) +20, Literacy (Int), Scrutiny (Per) +20, Speak Language (Low Gothic, Unholy Tongue) (Int).</p><p><strong>Talents:</strong> Ambidextrous, Astartes Weapon Training, Combat Master, Crippling Strike, Crushing Blow, Hammer Blow, Hatred (Loyalist Space Marines), Heightened Senses (All), Killing Strike, Preternatural Speed, Swift Attack, Thunder Charge, Two Weapon Wielder (Melee).</p><p><strong>Traits:</strong> Brutal Charge, Daemonic (TB 8), Fear 4 (Terrifying), Dark Sight, From Beyond, Size (Enormous), Unnatural Strength (x3), Unnatural Toughness (x2), The Stuff of Nightmares, Touched by the Fates (3).</p><p><strong>Source:</strong> Deathwatch Core Rulebook, p. 362</p><p>Deathwatch Living Errata v1.1, PDF 6. At first entry into the 75 m aura, each Marine tests Willpower at -10. Each failure costs one Cohesion. Resolve Fear 4 independently. TB 8 already includes the protection on the sheet. Use TB 4 manually against force weapons, psychic powers, holy attacks or daemonic foes. Choose Rending, Energy or Impact before rolling the sword.</p>",
     "book": "Deathwatch Core Rulebook",
     "page": "362",
     "classification": "chaos"
@@ -113,18 +113,29 @@
     },
     {
       "_id": "eichaos010000005",
-      "_sourceId": "tal00000000055",
+      "_sourceId": "tal00000000044",
       "name": "Crushing Blow",
       "type": "talent",
       "img": "systems/deathwatch/icons/talents/generic.webp",
       "system": {
         "book": "DeathWatch Core Rulebook",
-        "page": "116",
-        "prerequisite": "Strength 40",
+        "page": "115",
+        "prerequisite": "STR 40",
         "benefit": "+2 melee damage",
-        "description": "<p>The character's will or faith can sustain him when his flesh fails. <b>He ignores the effects of injury, Fatigue, and Stunning during combat.</b> This Talent does not prevent the Damage, but allows the character to temporarily ignore its effects for the duration of the combat. Death still affects him normally.</p>",
-        "compendiumId": "tal00000000055",
-        "modifiers": []
+        "description": "<p>The character has the ability to focus his entire body into close combat attacks. <b>The character adds +2 to damage inflicted in melee.</b></p>",
+        "compendiumId": "tal00000000044",
+        "modifiers": [
+          {
+            "_id": "crushingblow0001",
+            "name": "Crushing Blow - Melee Damage",
+            "modifier": 2,
+            "type": "talent",
+            "effectType": "weapon-damage",
+            "valueAffected": "melee",
+            "enabled": true
+          }
+        ],
+        "rankRequired": 1
       }
     },
     {
@@ -334,7 +345,7 @@
     {
       "_id": "eichaos010000019",
       "_sourceId": "trt000000000010",
-      "name": "Daemonic",
+      "name": "Daemonic (TB 8)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
       "system": {
@@ -512,10 +523,13 @@
     },
     {
       "_id": "eichaos010000029",
+      "_sourceId": "chaosarm00000019",
       "name": "Armour of Chaos",
       "type": "armor",
-      "img": "systems/deathwatch/icons/generic/armor.webp",
+      "img": "systems/deathwatch/icons/armor/armour-of-chaos.webp",
       "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "362",
         "head": 12,
         "body": 12,
         "left_arm": 12,
@@ -529,12 +543,15 @@
     },
     {
       "_id": "eichaos010000030",
+      "_sourceId": "chaoswpn00000020",
       "name": "Chaos-forged Sword",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/powersword.webp",
+      "img": "systems/deathwatch/icons/weapons/chaos-forged-sword.webp",
       "system": {
+        "book": "Deathwatch Core Rulebook",
+        "page": "362",
         "class": "Melee",
-        "dmg": "2d10+7",
+        "dmg": "2d10+5",
         "dmgType": "Rending",
         "penetration": "6",
         "range": "",
@@ -544,7 +561,7 @@
         "equipped": true,
         "attachedQualities": [{ "id": "felling" }, { "id": "unwieldy" }],
         "attachedUpgrades": [],
-        "description": "<p>A massive blade forged in the fires of the Warp, this weapon can cleave through the finest armor. The Daemon Prince can choose to deal Rending, Energy, or Impact damage with each attack (change the damage type as needed).</p>",
+        "description": "<p>Choose Rending, Energy or Impact for each strike. The Daemon Prince adds 18 from Strength and 2 from Crushing Blow.</p>",
         "modifiers": []
       }
     }
@@ -556,6 +573,9 @@
     "disposition": -1,
     "width": 2,
     "height": 2,
-    "bar1": { "attribute": "wounds" }
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/chaos/daemon-prince.webp"
+    }
   }
 }

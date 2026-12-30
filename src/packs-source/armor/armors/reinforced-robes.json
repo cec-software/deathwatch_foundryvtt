@@ -1,0 +1,19 @@
+{
+  "_id": "chaosarm00000017",
+  "name": "Reinforced Robes",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/armor/reinforced-robes.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "361",
+    "head": 0,
+    "body": 3,
+    "left_arm": 3,
+    "right_arm": 3,
+    "left_leg": 3,
+    "right_leg": 3,
+    "description": "<p>Heavy robes reinforced with concealed armor plates, providing protection to all body locations except the head.</p>",
+    "modifiers": [],
+    "equipped": false
+  }
+}

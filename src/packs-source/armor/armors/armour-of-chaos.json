@@ -1,0 +1,19 @@
+{
+  "_id": "chaosarm00000019",
+  "name": "Armour of Chaos",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/armor/armour-of-chaos.webp",
+  "system": {
+    "book": "Deathwatch Core Rulebook",
+    "page": "362",
+    "head": 12,
+    "body": 12,
+    "left_arm": 12,
+    "right_arm": 12,
+    "left_leg": 12,
+    "right_leg": 12,
+    "description": "<p>The Daemon Prince's flesh has been twisted and warped by Chaos into a form that provides unnatural protection. This armor covers all locations equally.</p>",
+    "modifiers": [],
+    "equipped": false
+  }
+}

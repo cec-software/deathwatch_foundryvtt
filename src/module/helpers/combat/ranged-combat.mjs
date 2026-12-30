@@ -35,6 +35,7 @@ async function captureRangedAttack(actor, weapon, autoFire) {
     damage: {
       ...damage,
       ...qualityProfile,
+      felling: weapon.system.effectiveFelling ?? qualityProfile.felling,
       devastatingRating: Math.max(devastatingModifierRating, qualityProfile.devastatingRating)
     }
   };

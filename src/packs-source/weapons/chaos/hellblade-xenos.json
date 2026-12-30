@@ -1,0 +1,23 @@
+{
+  "_id": "chaoswpn00000083",
+  "name": "Hellblade (Mark of the Xenos)",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/hellblade-xenos.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "109",
+    "class": "Melee",
+    "dmg": "1d10+2",
+    "dmgType": "Rending",
+    "penetration": "0",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "balanced" }, { "id": "warp-weapon" }],
+    "attachedUpgrades": [],
+    "description": "<p>Use the prepared Strength Bonus once on melee hits. Resolve Warp Weapon armour bypass manually.</p>",
+    "modifiers": []
+  }
+}

@@ -1,6 +1,4 @@
 System:
-    Tabbing does not seem to work on the character sheets
-
     
 Mental State:
     TODO: still need to test the form out in combat.
@@ -10,7 +8,7 @@ Damage and Criticals
 
 Skills:
 
-Traits
+Traits:
 
 Talents:
     TODO: Apply Machinator Array's characteristic adjustments after Unnatural Characteristics. Verify that +10 Strength and Toughness add one bonus point each after multiplication and test the negative Agility and Fellowship adjustments, including threshold crossings and Unnatural variants. See Living Errata v1.1 PDF p. 3.
@@ -60,17 +58,11 @@ Specialties and mode abilities:
     TODO: Track the lifetime of Squad Mode activations, including non-sustained abilities that last the encounter. Spend Cohesion once per activation, allow eligible squad members to use the active ability, and expire it at combat end or as the individual ability specifies. Allow repeat activation and charge Cohesion again for short-duration exceptions as specified. Verify sustained abilities through mission end or voluntary deactivation, and cover Tactical Expertise's Command Test and sharing duration. See Living Errata v1.1 PDF pp. 2 and 5.
 
         Pending | Weapon qualities | Update the Deadly Snare and Drain Life citations, Proven errata citation, and Arm Weapon Mounting and Overheats descriptions. Update Charron-pattern Battle Servitor copies so the Plasma Cannon's attached quality ID is overheats instead of overheat. Preserve the weapon's embedded ID, other qualities, upgrades, and ammunition state.
-
         Pending | Weapon upgrades | Update Arm Weapon Mounting, both Astartes Melee Attachments, and Deathwatch Suspensor from p. 157 to p. 156. Add the Fire Selector FAQ on standard clip size, Storm Bolter compatibility, and equal clip Requisition. Match older sources by stable ID where available or an explicit mapping using system.key for entries with generated IDs. Preserve embedded upgrade IDs, attached weapons, and each loaded magazine's remaining rounds.
-
         Pending | Weapons | Migrate the corrected Tyranid quality lists, Tau Arm Weapon Mounting links and citations, Kroot Bolt Thrower profile, Rites of Battle title fixes, and Appendix I bolt weapon profiles. Match standalone weapons by stable pack ID and identify affected NPC weapons by actor and embedded weapon identity. Preserve variant profiles, equipped state, installed upgrades, loaded magazines, and ammunition already spent. Review loaded weapons when clip capacity changes. Keep the Tyranid Warrior's specific Devourer errata profile distinct from the standalone Appendix I Devourer.
 
 Modifier-System:
 
-Orks:
-
-Gameplay:
-    TODO: Apply mechanical consequences when a critical injury is added, including Stun, Fatigue, and Blood Loss. Use the duration, dice rolls, and resistance tests specified by each critical effect.
 
 Campaign Systems
     Mission structure — primary/secondary/tertiary objectives
@@ -81,6 +73,7 @@ Campaign Systems
 WOW:
     Tie flame attacks to cone template.
     Tie Flame attacks so cone size matches range
+
 Powers:
     We need to add Exalted Psychic Powers.   They are located in @src/rules/powers-Exalted.md  
 
@@ -93,4 +86,32 @@ Need to build an adventure for use with cohesion
 
 Combat pacing is still a little slow
 
+Lets form a standard prompt template for iamge generation in this game.   It should state the basics.  
+    For enemies it needs to be a token format with border 
+    for weapons it needs to be stylized correctly based on faction
+    For armor 
+    for gear
+    for talent
+    for Traits
+    for psychic powers
 
+System:
+    Tabbing does not seem to work on the character sheets
+
+Damage and Criticals
+    TODO: Change the Damage card roll detals do not break down modifiers.  Contemplate how we can
+
+Armor:
+    TODO: Armor History for Death Is Joy should allow for critical damage modifer.
+
+Gameplay:
+    TODO: Apply mechanical consequences when a critical injury is added, including Stun, Fatigue, and Blood Loss. Use the duration, dice rolls, and resistance tests specified by each critical effect.
+
+lets examine the html to make sure we are effecient
+Lets examine combat to determine ifthere is a more effecient way to pass data (as some sort of data structure)
+Lets clean up the repo with stuff not used (docs, src\rules)
+lets make sure documentation is udpated
+
+Contemplate release 1.0
+
+--------------------------------------------------------------------------------------------------

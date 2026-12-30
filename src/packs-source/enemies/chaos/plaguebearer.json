@@ -5,17 +5,17 @@
   "img": "systems/deathwatch/icons/enemies/chaos/plaguebearer.webp",
   "system": {
     "characteristics": {
-      "ws": { "base": 35 },
-      "bs": { "base": 21 },
+      "ws": { "base": 45 },
+      "bs": { "base": 30 },
       "str": { "base": 43 },
-      "tg": { "base": 56 },
+      "tg": { "base": 55 },
       "ag": { "base": 30 },
-      "int": { "base": 28 },
-      "per": { "base": 31 },
-      "wil": { "base": 35 },
-      "fs": { "base": 11 }
+      "int": { "base": 30 },
+      "per": { "base": 30 },
+      "wil": { "base": 30 },
+      "fs": { "base": 10 }
     },
-    "wounds": { "base": 20, "max": 20, "value": 0 },
+    "wounds": { "base": 30, "max": 30, "value": 0 },
     "fatigue": { "value": 0, "max": 0 },
     "skills": {
       "awareness": { "trained": true },
@@ -23,13 +23,14 @@
       "scholastic_lore": { "trained": true },
       "speak_language": { "trained": true }
     },
-    "psyRating": { "value": 0, "base": 0 },
+    "psyRating": { "base": 0, "value": 0 },
     "modifiers": [],
     "conditions": {},
-    "description": "<p>For some, the greatest terror is the failure of the mortal shell. Decay, pestilence, and rot are constants in a galaxy populated with an uncountable number of living souls. When Nurgle's ubiquitous Rot consumes the body of a human victim, the soul is likewise consumed. This process brings into being the wretched Plaguebearers.</p><p>These one-eyed daemons appear as frail, wasted human bodies with bloated stomachs, long gangling arms, and broad mouths full of broken fangs and dripping with infectious spittle. Their foreheads are peaked with a single ivory horn, crusted with dried blood, mucus and pus. In their gnarled hands, they carry thick, rusty cleavers and broad slashing blades which they use on the battlefield to spread their virulent infections.</p><p>Surrounded by a thick cloud of enormous black flies, they are a horrific foe. The body of a Plaguebearer appears weak and fragile, but their constant exposure to the vilest concoctions of Nurgle's cauldron has made them unnaturally resilient. Inured to pain, ignorant of the idea of injury, they fight on, even laughing at the sight of their own dismemberment.</p><p>The attitude of a Plaguebearer is often more frightening to mortals than their appearance. They solemnly drudge along, steady in the suffering and despair they cause. This is not some sadistic pleasure, but rather a determined appreciation of Nurgle's genius. Their wish to spread disease is driven by their wish to share their Father's gifts with the galaxy. As they march, they chant out the list of poxes, plagues, and pestilence their Father has created, ever certain in their growing number and increasing virulence.</p><p><strong>Infected Wounds:</strong> Whenever a target fails the Toxic Test from a Plaguebearer's attacks they also suffer 1d5 Toughness Damage. This takes into account the Plague Sword's rules.</p><p><strong>Vomit:</strong> As a Half Action, a Plaguebearer can vomit on one victim within five metres. It must succeed on a Ballistic Skill Test to hit its foe. The target may Dodge the spew but may not Parry it. On a successful hit, the vomit deals 1d10+5 Damage. If the attack would deal Critical Damage, the vomit deals 2d10 points of Toughness Damage.</p><p><strong>Daemonic Presence:</strong> All enemies within 10 metres of a Plaguebearer suffer –10 penalty to Willpower Tests.</p><p><strong>Skills:</strong> Awareness (Per), Psyniscience (Per), Scholastic Lore (Numerology) (Int), Speak Language (Low Gothic) (Int).</p><p><strong>Talents:</strong> Crippling Strike.</p><p><strong>Traits:</strong> Daemonic (+5), Dark Sight, Fear (3), From Beyond, Natural Weapons, Warp Instability.</p><p><strong>Source:</strong> Black Crusade, p. 355</p>",
-    "book": "Black Crusade",
-    "page": "356",
-    "classification": "chaos"
+    "description": "<p><strong>Mark of the Xenos (PDF 113, printed 112)</strong> - Elite. Enemies within 10 m take -10 on Willpower tests.</p><p>Prepared TB 10 already includes Unnatural Toughness. Use the printed total for damage. Keep Unnatural Toughness even against attacks that bypass Daemonic. Immune to poison and disease.</p><p>Flies impose -10 WS and BS on everyone within 5 m. Test for Regeneration 1 each round. Resolve Toxic using the Deathwatch damage rule. The infection and vomit rules belong to the earlier Black Crusade profile.</p><p>Movement 3/6/9/18. Test against Fear 2.</p><p>Scholastic Lore covers Numerology.</p><p>The listed damage has no type. Use Rending for both attacks.</p>",
+    "book": "Mark of the Xenos",
+    "page": "112",
+    "classification": "chaos",
+    "useBaseAgilityBonusForMovement": false
   },
   "items": [
     {
@@ -55,13 +56,32 @@
             "valueAffected": "melee",
             "enabled": true
           }
-        ]
+        ],
+        "rankRequired": 1
+      }
+    },
+    {
+      "_id": "eichaos100000070",
+      "_sourceId": "tal00000000002",
+      "name": "Fearless",
+      "type": "talent",
+      "img": "systems/deathwatch/icons/talents/generic.webp",
+      "system": {
+        "book": "DeathWatch Core Rulebook",
+        "page": "118",
+        "prerequisite": "",
+        "benefit": "Immune to Fear and Pinning",
+        "description": "<p>Through hard experience with horrifying situations, fear no longer commands the character's actions. <b>The character is immune to the effects of Fear and Pinning</b>, but disengaging from combat or backing down from a fight requires a successful Willpower Test.</p>",
+        "cost": 1000,
+        "compendiumId": "tal00000000002",
+        "modifiers": [],
+        "rankRequired": 7
       }
     },
     {
       "_id": "eichaos100000002",
       "_sourceId": "trt000000000010",
-      "name": "Daemonic (5)",
+      "name": "Daemonic (TB 10)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
       "system": {
@@ -72,22 +92,9 @@
       }
     },
     {
-      "_id": "eichaos100000003",
-      "_sourceId": "trt000000000011",
-      "name": "Dark Sight",
-      "type": "trait",
-      "img": "systems/deathwatch/icons/generic/traits.webp",
-      "system": {
-        "book": "Core Rulebook",
-        "page": "130",
-        "description": "<p>A creature with this trait sees normally even in areas of total darkness, and never takes a penalty for fighting in areas of dim or no lighting.</p>",
-        "modifiers": []
-      }
-    },
-    {
       "_id": "eichaos100000004",
       "_sourceId": "trt000000000013",
-      "name": "Fear (3)",
+      "name": "Fear (2)",
       "type": "trait",
       "img": "systems/deathwatch/icons/generic/traits.webp",
       "system": {
@@ -111,19 +118,6 @@
       }
     },
     {
-      "_id": "eichaos100000006",
-      "_sourceId": "trt000000000026",
-      "name": "Natural Weapons",
-      "type": "trait",
-      "img": "systems/deathwatch/icons/generic/traits.webp",
-      "system": {
-        "book": "Core Rulebook",
-        "page": "133",
-        "description": "<p>This creature has sharp claws, teeth, spines or some other natural weapon with which it can slice and dice its foes. It counts as being armed even when not wielding weapons. Its attacks deal 1d10 points of damage plus its Strength Bonus. The creature may make attacks with its Natural Weapons using its Weapon Skill, though it cannot parry with its natural weapons, nor can it be disarmed—unless, of course, you hack off its limbs! Natural weapons always count as Primitive.</p>",
-        "modifiers": []
-      }
-    },
-    {
       "_id": "eichaos100000007",
       "_sourceId": "trt000000000054",
       "name": "Warp Instability",
@@ -137,51 +131,152 @@
       }
     },
     {
-      "_id": "eichaos100000008",
-      "name": "Claws and Teeth",
-      "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/tyranid-claws.webp",
+      "_id": "eichaos100000071",
+      "_sourceId": "trt000000000019",
+      "name": "Improved Natural Weapons",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
       "system": {
+        "book": "Core Rulebook",
+        "page": "132",
+        "description": "<p>This creature's attacks are powerful enough to crush plasteel or punch through armour. The creature gains all the benefits of the Natural Weapons Trait, except that its attacks do not count as Primitive.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos100000006",
+      "_sourceId": "trt000000000026",
+      "name": "Natural Weapons",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "133",
+        "description": "<p>This creature has sharp claws, teeth, spines or some other natural weapon with which it can slice and dice its foes. It counts as being armed even when not wielding weapons. Its attacks deal 1d10 points of damage plus its Strength Bonus. The creature may make attacks with its Natural Weapons using its Weapon Skill, though it cannot parry with its natural weapons, nor can it be disarmed—unless, of course, you hack off its limbs! Natural weapons always count as Primitive.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos100000072",
+      "_sourceId": "trt000000000037",
+      "name": "Strange Physiology",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "135",
+        "description": "<p>A creature with this trait has an unusual, alien, or altogether bizarre anatomy. All hits count as Body hits and death results when damage equals or exceeds the creature's Wounds.</p>",
+        "modifiers": []
+      }
+    },
+    {
+      "_id": "eichaos100000073",
+      "_sourceId": "trt000000000031",
+      "name": "Regeneration (1)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "134",
+        "description": "<p>Creatures with this trait heal very quickly. Each round, at the start of its turn, the creature tests Toughness to remove an amount of damage indicated in the parenthesis after the trait. It loses this trait when slain.</p>",
+        "modifiers": [],
+        "key": "regeneration"
+      }
+    },
+    {
+      "_id": "eichaos100000074",
+      "_sourceId": "trt000000000051",
+      "name": "Unnatural Characteristic (Strength)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Strength Characteristic is unnatural. Each time this trait is gained, double its Strength Bonus. For example, a creature with Strength 41 normally has a 4 Strength Bonus. With this trait, its Strength Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Strength, the Bonus multiplier increases by 1. For example, one selection multiplies the Strength Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics (i.e., if a Space Marine with Unnatural Strength (x2) uses a Powerfist, which doubles the user's Strength Bonus), simply improves the existing multiplier by 1. For a Space Marine using a Powerfist, he would triple his Strength Bonus rather than doubling it and then doubling it again.</p><p>When taking a Skill Test based upon Strength with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "e2a1c8bc5e470bd0",
+            "name": "Unnatural Strength",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "str",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eichaos100000075",
+      "_sourceId": "trt000000000052",
+      "name": "Unnatural Characteristic (Toughness)",
+      "type": "trait",
+      "img": "systems/deathwatch/icons/generic/traits.webp",
+      "system": {
+        "book": "Core Rulebook",
+        "page": "136",
+        "description": "<p>The creature's Toughness Characteristic is unnatural. Each time this trait is gained, double its Toughness Bonus. For example, a creature with Toughness 41 normally has a 4 Toughness Bonus. With this trait, its Toughness Bonus increases to 8.</p><p>The trait may be gained multiple times. Each time you apply this trait to Toughness, the Bonus multiplier increases by 1. For example, one selection multiplies the Toughness Bonus by ×2, two selections by ×3, and three selections ×4. Note this trait does not modify the creature's movement.</p><p>During Opposed Characteristic Tests, on a success, the bonus multiplier is added to the degree of success. Any additional multipliers for Unnatural Characteristics simply improve the existing multiplier by 1.</p><p>When taking a Skill Test based upon Toughness with the Unnatural trait, the base Difficulty of the Test is staged downwards one level for degree of multiplier past normal (to a maximum of +30).</p><p>During Opposed Characteristic Tests, where success is achieved, the Unnatural multiplier is added to the degrees of success. In the case of a tie, the participant without the Unnatural Characteristic trait loses the Opposed Test.</p>",
+        "modifiers": [
+          {
+            "_id": "265336d1e56cc6ce",
+            "name": "Unnatural Toughness",
+            "modifier": "x2",
+            "type": "trait",
+            "effectType": "characteristic-bonus",
+            "valueAffected": "tg",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    {
+      "_id": "eichaos100000008",
+      "_sourceId": "chaoswpn00000090",
+      "name": "Plaguebearer Claws",
+      "type": "weapon",
+      "img": "systems/deathwatch/icons/weapons/plaguebearer-claws.webp",
+      "system": {
+        "book": "Mark of the Xenos",
+        "page": "112",
         "class": "Melee",
-        "dmg": "1d10+3",
+        "dmg": "1d10",
         "dmgType": "Rending",
-        "penetration": "0",
+        "penetration": "2",
         "range": "",
         "rof": "",
         "clip": "",
         "reload": "",
         "equipped": true,
-        "attachedQualities": [
-          { "id": "primitive", "rating": 6 },
-          { "id": "tearing" },
-          { "id": "toxic" }
-        ],
+        "attachedQualities": [{ "id": "toxic" }],
         "attachedUpgrades": [],
-        "description": "<p>The Plaguebearer's claws and teeth are coated with virulent infections. Natural weapons count as Primitive.</p>",
+        "description": "<p>Use the prepared Strength Bonus once on melee hits. Use Deathwatch Toxic after a wound penetrates defences. The profile omits a type. Use Rending for the cutting edge.</p>",
         "modifiers": []
       }
     },
     {
       "_id": "eichaos100000009",
-      "name": "Plague Sword",
+      "_sourceId": "chaoswpn00000089",
+      "name": "Plaguesword (Mark of the Xenos)",
       "type": "weapon",
-      "img": "systems/deathwatch/icons/weapons/powersword.webp",
+      "img": "systems/deathwatch/icons/weapons/plague-sword.webp",
       "system": {
+        "book": "Mark of the Xenos",
+        "page": "112",
         "class": "Melee",
-        "dmg": "1d10+4",
+        "dmg": "1d10+5",
         "dmgType": "Rending",
-        "penetration": "4",
+        "penetration": "1",
         "range": "",
         "rof": "",
         "clip": "",
         "reload": "",
         "equipped": true,
         "attachedQualities": [
-          { "id": "balanced" },
-          { "id": "toxic", "value": "2" }
+          { "id": "felling", "value": "1" },
+          { "id": "toxic" }
         ],
         "attachedUpgrades": [],
-        "description": "<p>A thick, rusty cleaver imbued with the pestilent power of Nurgle. The blade carries multiple strains of disease and infection.</p>",
+        "description": "<p>Use the prepared Strength Bonus once on melee hits. Use Deathwatch Toxic after a wound penetrates defences. The profile omits a type. Use Rending for the cutting edge.</p>",
         "modifiers": []
       }
     }
@@ -193,6 +288,9 @@
     "disposition": -1,
     "width": 1,
     "height": 1,
-    "bar1": { "attribute": "wounds" }
+    "bar1": { "attribute": "wounds" },
+    "texture": {
+      "src": "systems/deathwatch/icons/enemies/chaos/plaguebearer.webp"
+    }
   }
 }

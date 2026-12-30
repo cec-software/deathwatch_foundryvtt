@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000047",
+  "name": "Hateblazer",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/hateblazer.webp",
+  "system": {
+    "book": "Mark of the Xenos",
+    "page": "108",
+    "class": "Pistol",
+    "dmg": "2d10+8",
+    "dmgType": "Energy",
+    "penetration": "8",
+    "range": "30",
+    "rof": "S/-/-",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "overheats" }],
+    "attachedUpgrades": [],
+    "description": "<p>Kyrus carries this relic plasma pistol. Check for overheating after firing.</p>",
+    "modifiers": [],
+    "wieldingHands": "one"
+  }
+}

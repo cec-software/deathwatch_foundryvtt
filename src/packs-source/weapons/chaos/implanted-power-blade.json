@@ -1,0 +1,24 @@
+{
+  "_id": "chaoswpn00000075",
+  "name": "Implanted Power-blade",
+  "type": "weapon",
+  "img": "systems/deathwatch/icons/weapons/implanted-power-blade.webp",
+  "system": {
+    "book": "Black Crusade",
+    "page": "363",
+    "class": "Melee",
+    "dmg": "1d10",
+    "dmgType": "Energy",
+    "penetration": "8",
+    "range": "",
+    "rof": "",
+    "clip": "",
+    "reload": "",
+    "equipped": false,
+    "attachedQualities": [{ "id": "balanced" }, { "id": "power-field" }],
+    "attachedUpgrades": [],
+    "description": "<p>Integrated forearm blade.</p>",
+    "modifiers": [],
+    "wieldingHands": "one"
+  }
+}
