@@ -29,12 +29,14 @@ async function captureRangedAttack(actor, weapon, autoFire) {
   const modifiers = collectRangedAttackModifiers(actor, weapon, autoFire);
   const { devastatingModifierRating, ...damage } = CombatHelper.captureDamageProfile(actor, weapon, modifiers);
   const qualityProfile = await WeaponQualityHelper.captureDamageQualities(weapon);
+  const burst = autoFire === RATE_OF_FIRE_MODIFIERS.SEMI_AUTO || autoFire === RATE_OF_FIRE_MODIFIERS.FULL_AUTO;
   return {
     modifiers,
     detonationThreshold: modifiers.prematureDetonation.threshold,
     damage: {
       ...damage,
       ...qualityProfile,
+      ...(burst && CombatHelper.hasStormOfIron(actor) && { stormOfIron: true }),
       felling: weapon.system.effectiveFelling ?? qualityProfile.felling,
       devastatingRating: Math.max(devastatingModifierRating, qualityProfile.devastatingRating)
     }

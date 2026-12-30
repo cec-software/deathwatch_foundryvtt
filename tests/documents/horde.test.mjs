@@ -361,6 +361,30 @@ describe('CombatHelper.applyDamage with horde', () => {
     );
   });
 
+  it('doubles only eligible Magnitude contributions after mitigation', async () => {
+    const horde = new DeathwatchHorde();
+    horde.gearArmor = 3;
+    horde.wounds = { value: 0, max: 30 };
+    horde.characteristics = { tg: { baseMod: 3, unnaturalMultiplier: 1 } };
+    const actor = { name: 'Test Horde', system: horde };
+    horde.parent = actor;
+
+    await horde.receiveBatchDamage([
+      { damage: 7, penetration: 0, stormOfIron: true },
+      { damage: 6, penetration: 0, stormOfIron: true },
+      { damage: 8, penetration: 0, stormOfIron: true, magnitudeBonusDamage: 1 },
+      { damage: 5, penetration: 0, stormOfIron: true, devastatingRating: 2 },
+      { damage: 7, penetration: 0 }
+    ]);
+
+    expect(FoundryAdapter.updateDocument).toHaveBeenCalledWith(actor, {
+      'system.wounds.value': 2 + 0 + 4 + 4 + 1
+    });
+    expect(FoundryAdapter.createChatMessage).toHaveBeenCalledWith(expect.objectContaining({
+      content: expect.stringContaining('Storm of Iron \u00d72 on qualifying hits')
+    }));
+  });
+
   it('batch includes magnitudeBonusDamage per penetrating hit', async () => {
     const horde = new DeathwatchHorde();
     horde.gearArmor = 3;

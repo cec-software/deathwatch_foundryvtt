@@ -128,7 +128,8 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
         { isPrimitive, isRazorSharp, degreesOfSuccess, isMeltaRange }
       );
       const penetrated = baseLost > 0;
-      const lost = devastatingRating + (penetrated ? baseLost + magnitudeBonusDamage : 0);
+      const baseLoss = devastatingRating + (penetrated ? baseLost + magnitudeBonusDamage : 0);
+      const lost = hit.stormOfIron ? baseLoss * 2 : baseLoss;
       totalMagnitudeLost += lost;
       hitResults.push({ damage, penetration, location, lost, penetrated, devastatingRating, effectiveTB });
     }
@@ -149,11 +150,12 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
         speaker: FoundryAdapter.getChatSpeaker(actor),
         content: DamageCard.render(chat.title, breakdowns, {
           intro: `${chat.intro}<p>${summary} · Armour ${baseArmorValue} · TB ${effectiveTB}</p>`,
-          outcomes: hitResults.map(hit => {
+          outcomes: hitResults.map((hit, index) => {
             const mitigation = hit.penetrated ? 'Penetrated' : 'Absorbed';
-            return hit.devastatingRating > 0
+            const result = hit.devastatingRating > 0
               ? `${mitigation} · Devastating +${hit.devastatingRating} Magnitude damage`
               : mitigation;
+            return hits[index].stormOfIron && hit.lost > 0 ? result + ' \u00b7 Storm of Iron \u00d72' : result;
           })
         }),
         rolls: [...chat.rolls, ...breakdowns.flatMap(hit => hit.rolls)],
@@ -180,6 +182,7 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
       }
       if (devastatingDamage > 0) message += `<br><em>Devastating: +${devastatingDamage} Magnitude damage</em>`;
 
+      if (hits.some(hit => hit.stormOfIron)) message += '<br><em>Storm of Iron \u00d72 on qualifying hits</em>';
       if (hits.length > 1) {
         const penetrating = hitResults.filter(r => r.penetrated).length;
         const absorbed = hitResults.length - penetrating;

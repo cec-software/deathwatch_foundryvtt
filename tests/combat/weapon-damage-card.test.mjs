@@ -223,6 +223,24 @@ describe('weapon damage cards', () => {
     expect(content).not.toContain('Apply Damage');
   });
 
+  test('labels Storm of Iron only on hits that cause Magnitude loss', async () => {
+    const horde = new DeathwatchHorde();
+    const actor = { id: 'horde', name: 'Cult Mob', type: 'horde', system: horde, update: jest.fn() };
+    horde.parent = actor;
+    horde.wounds = { value: 0, max: 10 };
+    horde.characteristics = { tg: { baseMod: 3 } };
+    const hits = [3, 4].map(total => DamageCard.hit({
+      penetration: 0, damageType: 'Impact', location: 'Body', stormOfIron: true
+    }, { total }));
+    ChatMessage.create.mockClear();
+
+    await DamageCard.publish({}, 'Burst', { actor }, null, hits, { whisper: [] });
+
+    const [{ content }] = ChatMessage.create.mock.calls[0];
+    expect(content).toContain('Absorbed</li>');
+    expect(content).toContain('Penetrated · Storm of Iron ×2');
+  });
+
   test('applies Devastating to absorbed Horde hits and gates other bonuses on damage', async () => {
     const horde = new DeathwatchHorde();
     const actor = { id: 'horde', name: 'Cult Mob', type: 'horde', system: horde, update: jest.fn() };

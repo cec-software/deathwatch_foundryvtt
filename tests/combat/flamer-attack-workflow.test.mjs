@@ -189,6 +189,15 @@ describe('CombatRouter - Flamer Attack Workflow', () => {
       delete global.foundry;
     });
 
+    it('recognizes the talent by source and excludes unrelated Flame weapons', async () => {
+      const { CombatHelper } = await import('../../src/module/helpers/combat/combat.mjs');
+      const actor = { items: [{ type: 'talent', system: { compendiumId: 'tal00000000248' } }] };
+      const flamer = { name: 'Renamed', system: { compendiumId: 'flam00000000001' } };
+      expect(CombatHelper.flamerStormOfIron(actor, flamer)).toBe(true);
+      expect(CombatHelper.flamerStormOfIron(actor, { name: 'Strangleweb', system: {} })).toBe(false);
+      expect(CombatHelper.flamerStormOfIron({ items: [] }, flamer)).toBe(false);
+    });
+
     it('should create chat message with flamer attack data when isFlamerAttack is true', async () => {
       const CombatHelper = (await import('../../src/module/helpers/combat/combat.mjs')).CombatHelper;
 

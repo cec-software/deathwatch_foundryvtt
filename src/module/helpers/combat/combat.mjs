@@ -24,6 +24,11 @@ import { recordedContentIdentity } from '../../migrations/content-sources.mjs';
 const UNJAM_RECOVERY_DEGREES = 2;
 const UNJAM_BURST_LOSS_DEGREES = 3;
 const STRANGLEWEB_ID = 'tyranid000000014';
+// Includes the servo-harness torch, which functions as an Astartes flamer.
+const FLAMER_IDS = new Set([
+  'flam00000000001', 'flam00000000002', 'flam00000000003', 'flam00000000010',
+  'humanwpn00000003', 'chaoswpn00000056'
+]);
 const STRANGLEWEB_SOURCES = new Set([
   `Compendium.deathwatch.weapons.Item.${STRANGLEWEB_ID}`,
   'Compendium.deathwatch.enemies.Actor.enmytyranid00002.Item.eityranid0200010',
@@ -233,7 +238,7 @@ export class CombatHelper {
    */
   static async createFlamerDamageMessage(actor, weaponName, damageRoll, flameData) {
     const { damage, penetration, damageType, range, title = 'Flamer', toxicTest, devastatingRating = 0,
-      canIgnite, deadlySnare, formula } = flameData;
+      canIgnite, deadlySnare, formula, stormOfIron } = flameData;
     const safeWeaponName = Sanitizer.escape(weaponName);
     const timestamp = Date.now();
 
@@ -266,11 +271,32 @@ export class CombatHelper {
           penetration, damageType, range, toxicTest: toxicTest ?? null, devastatingRating,
           ...(canIgnite === false && { canIgnite }),
           ...(deadlySnare && { deadlySnare }),
+          ...(stormOfIron && { stormOfIron }),
           ...(formula && { formula })
         }
       } } },
       rollMode: game.settings.get('core', 'rollMode')
     });
+  }
+
+  static hasStormOfIron(actor) {
+    const items = actor?.items;
+    const talents = items?.values?.() ?? items;
+    if (!talents?.[Symbol.iterator]) return false;
+    for (const item of talents) {
+      if (item.type !== 'talent') continue;
+      if (item.system?.compendiumId === 'tal00000000248' ||
+          recordedContentIdentity(item) === 'Compendium.deathwatch.talents.Item.tal00000000248' ||
+          item.name === 'Storm of Iron') return true;
+    }
+    return false;
+  }
+
+  static flamerStormOfIron(actor, weapon) {
+    if (!this.hasStormOfIron(actor)) return false;
+    const source = recordedContentIdentity(weapon) ?? weapon.uuid;
+    const id = weapon.system.compendiumId ?? source?.split('.').at(-1);
+    return FLAMER_IDS.has(id) || /\bflamer\b/i.test(weapon.name);
   }
 
   static getFlameHitEffects(weapon) {
@@ -528,7 +554,19 @@ export class CombatHelper {
     const flavor = `<strong style="font-size: 1.1em;">\uD83D\uDD25 ${safeWeaponName}</strong><br><strong>Range:</strong> ${range}m | <strong>Damage:</strong> ${roll.total} | <strong>Pen:</strong> ${penetration} | <strong>Type:</strong> ${dmgType}<br><em>No attack roll — all targets in 30° cone must test Agility to dodge. Use \uD83D\uDD25 Flame Attack macro to apply damage per target.</em>`;
 
     const speaker = FoundryAdapter.getChatSpeaker(actor);
-    await FoundryAdapter.sendRollToChat(roll, { speaker, flavor });
+    const stormOfIron = this.flamerStormOfIron(actor, weapon);
+    await FoundryAdapter.sendRollToChat(roll, {
+      speaker, flavor,
+      ...(stormOfIron && { flags: { deathwatch: { flameAttack: {
+        actorId: actor.id,
+        damage: roll.total,
+        damageProfile: {
+          formula: damageFormula, penetration, damageType: dmgType, range, stormOfIron,
+          toxicTest: await WeaponQualityHelper.getToxicTest(weapon),
+          devastatingRating: await this.getDevastatingRating(weapon, actor)
+        }
+      } } } })
+    });
 
     // Deduct ammunition (flamers consume 1 round per shot)
     const clip = weapon.system.clip;
@@ -997,6 +1035,7 @@ export class CombatHelper {
         penetration,
         damageType,
         range,
+        stormOfIron: this.flamerStormOfIron(actor, weapon),
         title: effects.canIgnite ? 'Flamer' : 'Web Attack',
         ...effects,
         ...((!effects.canIgnite || effects.deadlySnare) && { formula: damageFormula }),
@@ -1221,6 +1260,7 @@ export class CombatHelper {
                 degreesOfSuccess, isScatter, isLongOrExtremeRange, isShocking, isMeltaRange,
                 ...(toxicTest && { toxicTest }),
                 charDamageEffect, forceWeaponData, tokenInfo, magnitudeBonusDamage, ignoresNaturalArmour,
+                ...(damageProfile?.stormOfIron && { stormOfIron: true }),
                 ...(devastatingRating > 0 && { devastatingRating }),
                 criticalDamageBonus, coverArmorPoints: coverByLocation.get(hitLocations[i]) ?? 0,
                 weaponQualities: weapon.system.attachedQualities || [],
