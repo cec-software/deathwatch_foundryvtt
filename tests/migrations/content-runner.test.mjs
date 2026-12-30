@@ -2,6 +2,18 @@ import { jest } from '@jest/globals';
 import { applyContentReview, previewContentReview, relinkContentTarget, shouldReviewContent } from '../../src/module/migrations/content-runner.mjs';
 
 const uuid = 'Compendium.deathwatch.weapons.Item.bolter';
+// A synthetic token can inherit the same embedded ID while retaining local field overrides.
+function addUnlinkedCopy(game, item, override) {
+  const baseActor = game.actors.get('marine');
+  const copy = { ...item, system: { ...item.system, ...override?.system }, update: jest.fn(async () => copy) };
+  const token = {
+    id: 't', name: 'Scout', actorLink: false, baseActor, actor: { items: new Map([[item.id, copy]]) },
+    delta: { toObject: () => ({ items: override ? [{ _id: item.id, ...override }] : [] }) }
+  };
+  game.scenes.set('s', { id: 's', name: 'Ruins', tokens: new Map([['t', token]]) });
+  return { token, copy };
+}
+
 function world() {
   const item = { id: 'copy', name: 'Shoot Nice', type: 'weapon', system: { dmg: '1d10+12' }, _stats: { compendiumSource: uuid } };
   item.update = jest.fn(async patch => {
@@ -154,4 +166,115 @@ test('archives a pending selection if the installed system version changed', asy
   expect((await store.read()).interrupted.version).toBe('1.2.1');
   expect(item.update).toHaveBeenCalledTimes(1);
   expect(game.settings.set).not.toHaveBeenCalled();
+});
+
+describe('Recheck submitted changes against live documents', () => {
+  it.each(['deleted', 'missing source', 'relinked', 'changed source', 'item already updated'])(
+    'preserves intervening changes when the target is %s', async change => {
+      const { game, item, source, store } = world();
+      const review = await previewContentReview(game);
+      const selected = review.rows.find(row => row.path === 'system.dmg');
+      if (change === 'deleted') game.actors.get('marine').items.clear();
+      if (change === 'missing source') game.packs.clear();
+      if (change === 'relinked') item._stats.compendiumSource = uuid + '2';
+      if (change === 'changed source') source.system.dmg = 'edited';
+      if (change === 'item already updated') item.system.dmg = source.system.dmg;
+      const before = structuredClone(item.system);
+      const result = await applyContentReview(game, { review, selectedIds: [selected.id] }, store);
+      const row = result.outcomes.find(entry => entry.id === selected.id);
+      expect(row.status).toBe(change === 'item already updated' ? 'already-current' : 'stale');
+      expect(item.update).not.toHaveBeenCalled();
+      expect(item.system).toEqual(before);
+    }
+  );
+
+  it('aborts an out-of-date preview before saving any approvals', async () => {
+    const { game, store, item } = world();
+    const review = await previewContentReview(game);
+    game.system.version = '2.0';
+    await expect(applyContentReview(game, { review, selectedIds: [review.rows[0].id] }, store))
+      .rejects.toThrow(/version changed/);
+    expect(store.save).not.toHaveBeenCalled();
+    expect(item.update).not.toHaveBeenCalled();
+    expect(game.settings.set).not.toHaveBeenCalled();
+  });
+
+  it('does not replace a pending approval when a second form tries to finish', async () => {
+    const { game, store, item } = world();
+    const review = await previewContentReview(game);
+    store.read.mockResolvedValueOnce({ pending: { version: game.system.version, rows: review.rows, outcomes: {} } });
+    await expect(applyContentReview(game, { review, selectedIds: [] }, store)).rejects.toThrow(/Resume/);
+    expect(store.save).not.toHaveBeenCalled();
+    expect(item.update).not.toHaveBeenCalled();
+  });
+
+  it('checks writer authority again before the document update and safely resumes after a GM change', async () => {
+    const { game, store, item, source } = world();
+    const review = await previewContentReview(game);
+    let active = true;
+    store.withWriter = run => run(() => { if (!active) throw new Error('GM changed'); });
+    game.packs.get('deathwatch.weapons').getDocument.mockImplementationOnce(async () => {
+      active = false;
+      return source;
+    });
+    await expect(applyContentReview(game, { review, selectedIds: [review.rows[0].id] }, store)).rejects.toThrow('GM changed');
+    expect(item.update).not.toHaveBeenCalled();
+    expect(game.settings.set).not.toHaveBeenCalled();
+    active = true;
+    await applyContentReview(game, { resume: true }, store);
+    expect(item.update).toHaveBeenCalledTimes(1);
+    expect(item.update).toHaveBeenCalledWith({ name: source.name });
+  });
+
+  it.each(['deleted token', 'relinked token', 'removed override', 'original'])(
+    'limits an approved synthetic item change to its original override: %s', async scenario => {
+      const { game, store, item } = world();
+      const { token, copy } = addUnlinkedCopy(game, item, { system: { dmg: 'local' } });
+      const review = await previewContentReview(game);
+      const row = review.rows.find(entry => entry.locator.tokenId === 't' && entry.path === 'system.dmg');
+      if (scenario === 'deleted token') game.scenes.clear();
+      if (scenario === 'relinked token') token.actorLink = true;
+      if (scenario === 'removed override') token.delta = { toObject: () => ({ items: [] }) };
+      const report = await applyContentReview(game, { review, selectedIds: [row.id] }, store);
+      expect(item.update).not.toHaveBeenCalled();
+      expect(report.outcomes.find(entry => entry.id === row.id).status).toBe(scenario === 'original' ? 'applied' : 'stale');
+      if (scenario === 'original') expect(copy.update).toHaveBeenCalledWith({ 'system.dmg': '1d10+15' });
+      else expect(copy.update).not.toHaveBeenCalled();
+    }
+  );
+
+  it.each([true, false])('protects remaining rounds on an unlinked token with local maximum=%s', async localMax => {
+    const { game, store, item, source } = world();
+    item.type = source.type = 'ammunition';
+    item.system = { capacity: { max: 12, value: 3 } };
+    source.system = { capacity: { max: 6, value: 0 } };
+    const review = await previewContentReview(game);
+    const row = review.rows.find(entry => entry.path === 'system.capacity.max');
+    const { copy } = addUnlinkedCopy(game, item, { system: { capacity: { value: 9, ...(localMax && { max: 15 }) } } });
+    const report = await applyContentReview(game, { review, selectedIds: [row.id] }, store);
+    const outcome = report.outcomes.find(entry => entry.id === row.id);
+    if (localMax) {
+      expect(outcome.status).toBe('applied');
+      expect(item.update).toHaveBeenCalledWith({ 'system.capacity.max': 6 });
+    } else {
+      expect(outcome.status).toBe('unsafe');
+      expect(outcome.reason).toContain('Ruins / Scout');
+      expect(item.update).not.toHaveBeenCalled();
+    }
+    expect(copy.system.capacity.value).toBe(9);
+    expect(copy.update).not.toHaveBeenCalled();
+  });
+
+  it('reports incomplete tokens and unavailable source copies without touching unrelated inventory', async () => {
+    const { game, store, item } = world();
+    const { token } = addUnlinkedCopy(game, item);
+    token.baseActor = null;
+    game.packs.clear();
+    const review = await previewContentReview(game);
+    const result = await applyContentReview(game, { review, selectedIds: [] }, store);
+    expect(result.issues).toEqual(expect.arrayContaining([
+      expect.stringContaining('Ruins / Scout'), expect.stringContaining(uuid)
+    ]));
+    expect(item.update).not.toHaveBeenCalled();
+  });
 });
