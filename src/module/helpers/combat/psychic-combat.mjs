@@ -849,6 +849,7 @@ export class PsychicCombatHelper {
     const hasTearing = power.system.attachedQualities?.some(q => (typeof q === 'string' ? q : q.id) === 'tearing');
     const hasTainted = power.system.attachedQualities?.some(q => (typeof q === 'string' ? q : q.id) === 'tainted');
     const toxicTest = await WeaponQualityHelper.getToxicTest(power);
+    const felling = WeaponQualityHelper.getFellingValue(power.system.attachedQualities);
 
     // Flame quality: create flamer-style chat message for Flame Attack macro consumption
     if (hasFlame) {
@@ -910,6 +911,7 @@ export class PsychicCombatHelper {
       });
       hits.push(DamageCard.hit({
         penetration, damageType, location: 'Body', degreesOfSuccess: dos, tokenInfo,
+        ...(felling && { felling }),
         ...(toxicTest && { toxicTest })
       }, damageRoll, fury, damageRoll.total + damageBonus, discardedRoll ? [discardedRoll] : []));
     }

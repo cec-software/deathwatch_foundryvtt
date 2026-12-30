@@ -5,6 +5,9 @@ import { describeAmmoMismatch, getAmmoCompatibility } from './ammo-compatibility
 import { DEFAULT_TOXIC_DAMAGE_FORMULA, TOXIC_PENALTY_PER_WOUND } from '../constants/combat-constants.mjs';
 
 export class CombatDialogHelper {
+  static effectiveToughnessBonus(baseBonus, multiplier, felling = 0) {
+    return baseBonus * Math.max(1, multiplier - felling);
+  }
 
   /**
    * Extract the size hit modifier from a target actor by scanning its traits.
@@ -314,8 +317,9 @@ export class CombatDialogHelper {
       isMeltaRange = false
     } = options;
 
-    const effectiveMultiplier = Math.max(1, unnaturalToughnessMultiplier - felling);
-    const effectiveTB = toughnessBonus * effectiveMultiplier + locationToughnessBonus;
+    const effectiveTB = CombatDialogHelper.effectiveToughnessBonus(
+      toughnessBonus, unnaturalToughnessMultiplier, felling
+    ) + locationToughnessBonus;
     let effectivePenetration = penetration;
     if (isRazorSharp && degreesOfSuccess >= 2) {
       effectivePenetration = penetration * 2;

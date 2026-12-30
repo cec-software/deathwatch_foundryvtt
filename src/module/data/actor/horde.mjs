@@ -1,4 +1,5 @@
 import DeathwatchEnemy from './enemy.mjs';
+import { CombatDialogHelper } from '../../helpers/combat/combat-dialog.mjs';
 import { HordeCombatHelper } from '../../helpers/combat/horde-combat.mjs';
 import { HordeBreakingHelper } from '../../helpers/combat/horde-breaking.mjs';
 import { FoundryAdapter } from '../../helpers/foundry-adapter.mjs';
@@ -109,7 +110,6 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
     const baseArmorValue = (this.gearArmor || 0) + (this.naturalArmorValue || 0);
     const toughnessBonus = this.characteristics?.tg?.baseMod || 0;
     const unnaturalMultiplier = this.characteristics?.tg?.unnaturalMultiplier || 1;
-    const effectiveTB = toughnessBonus * unnaturalMultiplier;
 
     let totalMagnitudeLost = 0;
     const hitResults = [];
@@ -122,6 +122,7 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
       const naturalArmor = ignoresNaturalArmour ? this.naturalArmorValue || 0 : 0;
       const armorValue = hit.ignoreArmor === true ? 0 : Math.max(0, baseArmorValue - naturalArmor);
 
+      const effectiveTB = CombatDialogHelper.effectiveToughnessBonus(toughnessBonus, unnaturalMultiplier, hit.felling);
       const baseLost = HordeCombatHelper.calculateMagnitudeReduction(
         damage, armorValue, penetration, effectiveTB,
         { isPrimitive, isRazorSharp, degreesOfSuccess, isMeltaRange }
@@ -129,9 +130,11 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
       const penetrated = baseLost > 0;
       const lost = devastatingRating + (penetrated ? baseLost + magnitudeBonusDamage : 0);
       totalMagnitudeLost += lost;
-      hitResults.push({ damage, penetration, location, lost, penetrated, devastatingRating });
+      hitResults.push({ damage, penetration, location, lost, penetrated, devastatingRating, effectiveTB });
     }
 
+    const bonuses = hitResults.map(hit => hit.effectiveTB);
+    const effectiveTB = new Set(bonuses).size === 1 ? bonuses[0] : bonuses.join(', ');
     let outcome = null;
     if (totalMagnitudeLost > 0) {
       for (const hit of hits) hit.beforeDamageEffects?.();

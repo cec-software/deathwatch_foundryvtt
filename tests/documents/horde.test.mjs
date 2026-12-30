@@ -259,6 +259,25 @@ describe('CombatHelper.applyDamage with horde', () => {
     expect(setCondition).toHaveBeenCalledWith('dead', true);
   });
 
+  it('applies Felling only to the rated hits in a mixed batch', async () => {
+    const horde = new DeathwatchHorde();
+    horde.gearArmor = 3;
+    horde.wounds = { value: 0, max: 30 };
+    horde.characteristics = { tg: { baseMod: 5, unnaturalMultiplier: 3 } };
+    horde.parent = { name: 'Test Horde', system: horde };
+
+    const hit = { damage: 12, penetration: 2 };
+    await horde.receiveBatchDamage([hit, { ...hit, felling: 1 }, { ...hit, felling: 2 }, hit]);
+
+    expect(FoundryAdapter.updateDocument).toHaveBeenCalledWith(horde.parent, {
+      'system.wounds.value': 2
+    });
+    expect(horde.characteristics.tg.unnaturalMultiplier).toBe(3);
+    expect(FoundryAdapter.createChatMessage).toHaveBeenCalledWith(
+      expect.objectContaining({ content: expect.stringContaining('TB: 15, 10, 5, 15') })
+    );
+  });
+
   it('batch applies multiple hits with single update', async () => {
     const horde = new DeathwatchHorde();
     horde.gearArmor = 3;
