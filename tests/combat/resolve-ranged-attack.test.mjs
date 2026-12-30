@@ -479,8 +479,8 @@ describe('resolveRangedAttack', () => {
 
   describe('resolveRangedAttack hitsParts for horde targets', () => {
     it.each([
-      ['Impact', 'Explosive', 4, true],
-      ['Explosive', 'Impact', 3, false]
+      ['Impact', 'Explosive', 3, true],
+      ['Explosive', 'Impact', 2, false]
     ])('uses the selected magazine damage type (%s weapon, %s magazine) in the Horde breakdown', async (weaponType, magazineType, hitsTotal, explosive) => {
       const weapon = makeWeapon({ dmgType: weaponType, attachedQualities: [{ id: 'blast', value: 2 }] });
       const blast = jest.spyOn(WeaponQualityHelper, 'getBlastValue');
@@ -495,7 +495,7 @@ describe('resolveRangedAttack', () => {
 
         expect(result.hitsTotal).toBe(hitsTotal);
         expect(result.hitsParts.includes('Explosive Damage: +1')).toBe(explosive);
-        expect(result.hitsParts).toContain('Blast [2]: +2');
+        expect(result.hitsParts).toContain('Blast [2]: 1 x 2 = 2');
         expect(blast).toHaveBeenCalledTimes(1);
       } finally {
         blast.mockRestore();
@@ -511,15 +511,7 @@ describe('resolveRangedAttack', () => {
         dmgType: 'Explosive',
         attachedQualities: [{ id: 'blast' }]
       });
-      const horde = {
-        type: 'horde',
-        system: {
-          calculateHitsReceived: jest.fn((options) => {
-            // Simulate horde receiving 3 base hits + 2 blast + 1 explosive = 6 total
-            return 6;
-          })
-        }
-      };
+      const horde = { type: 'horde', system: new DeathwatchHorde()      };
 
       // Mock WeaponQualityHelper
       WeaponQualityHelper.getBlastValue = jest.fn().mockResolvedValue(2);
@@ -538,7 +530,9 @@ describe('resolveRangedAttack', () => {
       expect(result.hitsParts.some(p => p.includes('Base Hits'))).toBe(true);
       expect(result.hitsParts.some(p => p.includes('Blast [2]'))).toBe(true);
       expect(result.hitsParts.some(p => p.includes('Explosive'))).toBe(true);
-      expect(result.hitsParts[result.hitsParts.length - 1]).toContain('Total: 6');
+      expect(result.hitsParts).toContain('Blast [2]: 8 x 2 = 16');
+      expect(result.hitsTotal).toBe(17);
+      expect(result.ammoExpended).toBe(10);
       expect(WeaponQualityHelper.getBlastValue).toHaveBeenCalledTimes(1);
     });
 
@@ -627,15 +621,7 @@ describe('resolveRangedAttack', () => {
     it('shows explosive bonus for Explosive weapons with Blast against hordes', async () => {
       const actor = makeActor(60);
       const weapon = makeWeapon({ name: 'Frag Grenade', dmgType: 'Explosive', rof: 'S/-/-' });
-      const horde = {
-        type: 'horde',
-        system: {
-          calculateHitsReceived: jest.fn((options) => {
-            // Horde calculation: baseHits + blast + explosive bonus
-            return options.baseHits + options.blastValue + 1;
-          })
-        }
-      };
+      const horde = { type: 'horde', system: new DeathwatchHorde()      };
 
       WeaponQualityHelper.getBlastValue = jest.fn().mockResolvedValue(5);
       WeaponQualityHelper.hasQuality = jest.fn().mockResolvedValue(false);
@@ -648,7 +634,8 @@ describe('resolveRangedAttack', () => {
       }));
 
       // Verify both blast and explosive bonuses appear
-      expect(result.hitsParts.some(p => p.includes('Blast [5]: +5'))).toBe(true);
+      expect(result.hitsTotal).toBe(6);
+      expect(result.hitsParts).toContain('Blast [5]: 1 x 5 = 5');
       expect(result.hitsParts.some(p => p.includes('Explosive Damage: +1'))).toBe(true);
     });
 

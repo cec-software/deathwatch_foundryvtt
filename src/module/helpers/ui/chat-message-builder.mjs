@@ -92,7 +92,7 @@ export class ChatMessageBuilder {
       isPrimitive = false, isRazorSharp = false, degreesOfSuccess = 0,
       isScatter = false, isLongOrExtremeRange = false, isShocking = false,
       isToxic = false, isMeltaRange = false, charDamageEffect = null,
-      forceWeaponData = null, tokenInfo = null, magnitudeBonusDamage = 0,
+      forceWeaponData = null, tokenInfo = null, magnitudeBonusDamage = 0, stormOfIron = false,
       ignoresNaturalArmour = false, criticalDamageBonus = 0, coverArmorPoints = 0, weaponQualities = [] } = options;
     // Sanitize string values that go into data attributes
     const safeLocation = Sanitizer.escape(location);
@@ -100,12 +100,13 @@ export class ChatMessageBuilder {
     const charDamageData = charDamageEffect ? ` data-char-damage-formula="${Sanitizer.escape(charDamageEffect.formula)}" data-char-damage-char="${Sanitizer.escape(charDamageEffect.characteristic)}" data-char-damage-name="${Sanitizer.escape(charDamageEffect.name)}"` : '';
     const forceData = forceWeaponData ? ` data-is-force="true" data-force-attacker-id="${Sanitizer.escape(forceWeaponData.attackerId)}" data-force-attacker-uuid="${Sanitizer.escape(forceWeaponData.attackerUuid ?? '')}" data-force-psy-rating="${forceWeaponData.psyRating}"` : '';
     const tokenData = tokenInfo ? ` data-scene-id="${Sanitizer.escape(tokenInfo.sceneId)}" data-token-id="${Sanitizer.escape(tokenInfo.tokenId)}"` : '';
+    const stormData = stormOfIron ? ' data-storm-of-iron="true"' : '';
     const magnitudeData = magnitudeBonusDamage > 0 ? ` data-magnitude-bonus-damage="${magnitudeBonusDamage}"` : '';
     const naturalArmourData = ignoresNaturalArmour ? ` data-ignores-natural-armour="true"` : '';
     const critBonusData = criticalDamageBonus > 0 ? ` data-critical-damage-bonus="${criticalDamageBonus}"` : '';
     const coverData = coverArmorPoints > 0 ? ` data-cover-armor-points="${coverArmorPoints}"` : '';
     const qualitiesData = weaponQualities.length > 0 ? ` data-weapon-qualities='${JSON.stringify(weaponQualities)}'` : '';
-    return `<button class="apply-damage-btn" data-damage="${damage}" data-penetration="${penetration}" data-location="${safeLocation}" data-target-id="${targetId}" data-damage-type="${safeDamageType}" data-is-primitive="${isPrimitive}" data-is-razor-sharp="${isRazorSharp}" data-degrees-of-success="${degreesOfSuccess}" data-is-scatter="${isScatter}" data-is-long-or-extreme-range="${isLongOrExtremeRange}" data-is-shocking="${isShocking}" data-is-toxic="${isToxic}" data-is-melta-range="${isMeltaRange}"${charDamageData}${forceData}${tokenData}${magnitudeData}${naturalArmourData}${critBonusData}${coverData}${qualitiesData}>Apply Damage</button>`;
+    return `<button class="apply-damage-btn" data-damage="${damage}" data-penetration="${penetration}" data-location="${safeLocation}" data-target-id="${targetId}" data-damage-type="${safeDamageType}" data-is-primitive="${isPrimitive}" data-is-razor-sharp="${isRazorSharp}" data-degrees-of-success="${degreesOfSuccess}" data-is-scatter="${isScatter}" data-is-long-or-extreme-range="${isLongOrExtremeRange}" data-is-shocking="${isShocking}" data-is-toxic="${isToxic}" data-is-melta-range="${isMeltaRange}"${charDamageData}${forceData}${tokenData}${stormData}${magnitudeData}${naturalArmourData}${critBonusData}${coverData}${qualitiesData}>Apply Damage</button>`;
   }
 
   static createDamageFlavor(weapon, hitNumber, totalHits, location, degreesOfSuccess, penetration, isMelee, strBonus, applyButton = '', coverArmorPoints = 0) {

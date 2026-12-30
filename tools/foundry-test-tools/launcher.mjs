@@ -6,9 +6,10 @@ import necronReanimation from './scenarios/necron-reanimation.mjs';
 import toxicToughnessPrompts from './scenarios/toxic-toughness-prompts.mjs';
 import devastating from './scenarios/devastating.mjs';
 import strangleweb from './scenarios/strangleweb.mjs';
+import felling from './scenarios/felling.mjs';
 
 const scenarios = new Map([
-  flamerVsOrks, righteousFury, jammingAndUnjam, necronReanimation, toxicToughnessPrompts, devastating, strangleweb
+  flamerVsOrks, righteousFury, jammingAndUnjam, necronReanimation, toxicToughnessPrompts, devastating, strangleweb, felling
 ].map(scenario => [scenario.id, scenario]));
 let running = false;
 

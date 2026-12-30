@@ -347,6 +347,10 @@ Keep any documents you wish to retain outside the generated scene. Reset and Rem
 4. Move one of the Orks, apply a condition, and start a test encounter. Run **Reset** and check the original positions, clear conditions, full fuel, and empty encounter state. Run **Remove** and confirm only the generated scenario is gone.
 5. If a player role can execute script macros in the test world, confirm the macro rejects that role before offering any setup action.
 
+### Felling
+
+As the active GM, choose **Felling**, then **Load** and **Run Checks**. The scenario applies fixed 16-damage weapon hits against Toughness 50 with ordinary through ×4 Toughness Bonus. It checks the minimum bonus, an unrated control after rated hits, and a psychic power with Felling (2). Four 8-damage hits against the ×3 Horde should show TB 15, 10, 5, 15 and remove one Magnitude. Choose **Reset** before repeating.
+
 ### Strangleweb and Deadly Snare
 
 Choose **Load**, then **Run Checks** as the active GM with the scene open. The check fires the Termagant's Strangleweb and the Marine's Astartes Flamer through the normal weapon attack route and feeds their saved chat cards into **Flame Attack**. It verifies the individual Deadly Snare prompt and skipped ignition, the Horde's Devastating (1) loss for each hit, and normal flamer ignition. The outside-cone control stays untouched. Choose **Reset** before repeating.

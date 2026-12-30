@@ -7,7 +7,7 @@ describe('opposed psychic damage', () => {
     id: 'power', uuid: 'Actor.psyker.Item.power', name: 'Mind Lance',
     system: {
       damageFormula: '1d10+12', damageType: 'Energy', opposed: 'Yes',
-      attachedQualities: [{ id: 'toxic', value: '4' }]
+      attachedQualities: [{ id: 'toxic', value: '4' }, { id: 'felling', value: '2' }]
     }
   };
   let originalGame;
@@ -92,7 +92,7 @@ describe('opposed psychic damage', () => {
       expect(resolution.content).toContain(`Confirmation 22 vs 55 · Defender ${defenderFury} vs 60`);
       expect(resolution.flags.deathwatch.damageCard).toMatchObject({
         tokenInfo: { sceneId: 'scene', tokenId: 'original' },
-        hits: [{ damage, toxicTest: { damageFormula: '1d10', fixedPenalty: 40 } }]
+        hits: [{ damage, felling: 2, toxicTest: { damageFormula: '1d10', fixedPenalty: 40 } }]
       });
     }
   });

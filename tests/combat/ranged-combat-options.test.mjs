@@ -246,6 +246,21 @@ describe('Ranged Combat with Preset Options', () => {
     }
   });
 
+  it.each([[0, false], [1, true], [2, true]])('captures Storm of Iron for fire option %i', async (rof, expected) => {
+    const { actor, weapon } = setupSelectorAttack();
+    actor.items.set('talent', { type: 'talent', name: 'Storm of Iron' });
+    const chat = jest.spyOn(CombatHelper, 'createAttackChatMessage').mockResolvedValue();
+    const tokens = jest.spyOn(CombatHelper, 'getAttackTokens').mockReturnValue({});
+    const roll = jest.spyOn(global, 'Roll').mockImplementation(() => ({ evaluate: async () => ({ total: 20 }) }));
+    try {
+      await RangedCombatHelper.attackDialog(actor, weapon, { skipDialog: true, rof });
+      const profile = chat.mock.calls[0][5].attackResult.damageProfile;
+      expect(Boolean(profile.stormOfIron)).toBe(expected);
+    } finally {
+      for (const spy of [tokens, chat, roll]) spy.mockRestore();
+    }
+  });
+
   it('keeps the attack profile and deducts from Kraken after a switch during the roll', async () => {
     const { actor, weapon, standard, kraken, switchMagazine } = setupSelectorAttack();
     const chat = jest.spyOn(CombatHelper, 'createAttackChatMessage').mockResolvedValue();

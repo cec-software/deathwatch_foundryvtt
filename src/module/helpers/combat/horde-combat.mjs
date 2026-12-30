@@ -49,10 +49,10 @@ export class HordeCombatHelper {
       return Math.max(0, effectivePR);
     }
 
-    // Blast weapons add bonus hits equal to Blast value
-    // Stacks additively with baseHits (from Full Auto, etc.)
+    // Each successful impact scores its Blast rating against a Horde.
     if (blastValue > 0) {
-      let hits = baseHits + blastValue;
+      if (baseHits === 0) return 0;
+      let hits = baseHits * blastValue;
 
       // Explosive bonus applies when weapon has both Blast quality and Explosive damage type
       if (damageType.toLowerCase() === 'explosive') hits += 1;

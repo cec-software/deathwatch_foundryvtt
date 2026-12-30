@@ -1,4 +1,5 @@
 import DeathwatchEnemy from './enemy.mjs';
+import { CombatDialogHelper } from '../../helpers/combat/combat-dialog.mjs';
 import { HordeCombatHelper } from '../../helpers/combat/horde-combat.mjs';
 import { HordeBreakingHelper } from '../../helpers/combat/horde-breaking.mjs';
 import { FoundryAdapter } from '../../helpers/foundry-adapter.mjs';
@@ -19,8 +20,8 @@ const pendingMagnitudeUpdates = new WeakMap();
  *
  * **Horde combat rules** (Deathwatch Core p. 357):
  * - Melee DoS-based hits: 1 DoS = 1 hit, 3 DoS = 1d5 hits, 5 DoS = 1d10 hits
- * - Blast/Flame: Hits multiplied by 1.5×
- * - Explosive: +1d10 damage per hit
+ * - Blast: Each impact scores hits equal to its rating×
+ * - Explosive: One additional hit per successful ranged attack
  * - Power Field: +1d5 magnitude damage
  *
  * @extends {DeathwatchEnemy}
@@ -109,7 +110,6 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
     const baseArmorValue = (this.gearArmor || 0) + (this.naturalArmorValue || 0);
     const toughnessBonus = this.characteristics?.tg?.baseMod || 0;
     const unnaturalMultiplier = this.characteristics?.tg?.unnaturalMultiplier || 1;
-    const effectiveTB = toughnessBonus * unnaturalMultiplier;
 
     let totalMagnitudeLost = 0;
     const hitResults = [];
@@ -122,16 +122,20 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
       const naturalArmor = ignoresNaturalArmour ? this.naturalArmorValue || 0 : 0;
       const armorValue = hit.ignoreArmor === true ? 0 : Math.max(0, baseArmorValue - naturalArmor);
 
+      const effectiveTB = CombatDialogHelper.effectiveToughnessBonus(toughnessBonus, unnaturalMultiplier, hit.felling);
       const baseLost = HordeCombatHelper.calculateMagnitudeReduction(
         damage, armorValue, penetration, effectiveTB,
         { isPrimitive, isRazorSharp, degreesOfSuccess, isMeltaRange }
       );
       const penetrated = baseLost > 0;
-      const lost = devastatingRating + (penetrated ? baseLost + magnitudeBonusDamage : 0);
+      const baseLoss = devastatingRating + (penetrated ? baseLost + magnitudeBonusDamage : 0);
+      const lost = hit.stormOfIron ? baseLoss * 2 : baseLoss;
       totalMagnitudeLost += lost;
-      hitResults.push({ damage, penetration, location, lost, penetrated, devastatingRating });
+      hitResults.push({ damage, penetration, location, lost, penetrated, devastatingRating, effectiveTB });
     }
 
+    const bonuses = hitResults.map(hit => hit.effectiveTB);
+    const effectiveTB = new Set(bonuses).size === 1 ? bonuses[0] : bonuses.join(', ');
     let outcome = null;
     if (totalMagnitudeLost > 0) {
       for (const hit of hits) hit.beforeDamageEffects?.();
@@ -146,11 +150,12 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
         speaker: FoundryAdapter.getChatSpeaker(actor),
         content: DamageCard.render(chat.title, breakdowns, {
           intro: `${chat.intro}<p>${summary} · Armour ${baseArmorValue} · TB ${effectiveTB}</p>`,
-          outcomes: hitResults.map(hit => {
+          outcomes: hitResults.map((hit, index) => {
             const mitigation = hit.penetrated ? 'Penetrated' : 'Absorbed';
-            return hit.devastatingRating > 0
+            const result = hit.devastatingRating > 0
               ? `${mitigation} · Devastating +${hit.devastatingRating} Magnitude damage`
               : mitigation;
+            return hits[index].stormOfIron && hit.lost > 0 ? result + ' \u00b7 Storm of Iron \u00d72' : result;
           })
         }),
         rolls: [...chat.rolls, ...breakdowns.flatMap(hit => hit.rolls)],
@@ -177,6 +182,7 @@ export default class DeathwatchHorde extends DeathwatchEnemy {
       }
       if (devastatingDamage > 0) message += `<br><em>Devastating: +${devastatingDamage} Magnitude damage</em>`;
 
+      if (hits.some(hit => hit.stormOfIron)) message += '<br><em>Storm of Iron \u00d72 on qualifying hits</em>';
       if (hits.length > 1) {
         const penetrating = hitResults.filter(r => r.penetrated).length;
         const absorbed = hitResults.length - penetrating;

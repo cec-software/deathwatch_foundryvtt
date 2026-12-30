@@ -18,6 +18,7 @@ export function getRecentFlamerDamageRolls() {
         if (attack) {
             const { penetration, damageType, range, toxicTest, devastatingRating, canIgnite, deadlySnare, formula } = attack.damageProfile;
             results.push({
+                ...(attack.damageProfile.stormOfIron && { stormOfIron: true }),
                 damage: formula ?? String(attack.damage), pen: penetration, damageType, range,
                 attackerName: game.actors.get(attack.actorId)?.name || 'Unknown',
                 ...(toxicTest && { toxicTest }),
@@ -70,7 +71,7 @@ export function getRecentFlamerDamageRolls() {
  * @param {Token} targetToken - Target token
  * @param {number} devastatingRating - Magnitude damage per hit from Devastating
  */
-async function handleHordeFlameAttack(targetActor, targetName, weaponRange, damageFormula, penetration, damageType, targetToken, devastatingRating) {
+async function handleHordeFlameAttack(targetActor, targetName, weaponRange, damageFormula, penetration, damageType, targetToken, devastatingRating, stormOfIron) {
     const staticHits = Math.ceil(weaponRange / 4);
     const flameRoll = await new Roll('1d5').evaluate();
     const totalHits = staticHits + flameRoll.total;
@@ -84,6 +85,7 @@ async function handleHordeFlameAttack(targetActor, targetName, weaponRange, dama
     for (let i = 0; i < totalHits; i++) {
         const roll = await new Roll(damageFormula).evaluate();
         hordeHitResults.push({ damage: roll.total, penetration, location: 'Body', damageType,
+            ...(stormOfIron && { stormOfIron }),
             ...(devastatingRating > 0 && { devastatingRating })
         });
     }
@@ -164,6 +166,7 @@ export async function flameAttack(weapon = null) {
     let toxicTest = null;
     let devastatingRating = 0;
     let flameEffects = {};
+    let stormOfIron = false;
 
     if (weapon) {
         // Weapon takes priority
@@ -173,6 +176,7 @@ export async function flameAttack(weapon = null) {
         defaultRange = parseInt(weapon.system.effectiveRange || weapon.system.range) || 20;
         toxicTest = await WeaponQualityHelper.getToxicTest(weapon);
         devastatingRating = await CombatHelper.getDevastatingRating(weapon, weapon.actor);
+        stormOfIron = CombatHelper.flamerStormOfIron(weapon.actor, weapon);
         flameEffects = CombatHelper.getFlameHitEffects(weapon);
     } else if (recentRolls.length > 0) {
         // Use most recent roll as default
@@ -181,6 +185,7 @@ export async function flameAttack(weapon = null) {
         defaultPen = mostRecent.pen;
         defaultDmgType = mostRecent.damageType;
         defaultRange = mostRecent.range || defaultRange;
+        stormOfIron = mostRecent.stormOfIron;
         toxicTest = mostRecent.toxicTest;
         devastatingRating = mostRecent.devastatingRating;
         flameEffects = { canIgnite: mostRecent.canIgnite, deadlySnare: mostRecent.deadlySnare };
@@ -241,6 +246,7 @@ ${dropdownOptions}        </select>
                     rangeInput.value = '20';
                     toxicTest = null;
                     devastatingRating = 0;
+                    stormOfIron = false;
                     flameEffects = {};
                 } else {
                     // Populate from selected roll
@@ -249,6 +255,7 @@ ${dropdownOptions}        </select>
                     penInput.value = roll.pen;
                     dmgTypeInput.value = roll.damageType;
                     rangeInput.value = roll.range || 20;
+                    stormOfIron = roll.stormOfIron;
                     toxicTest = roll.toxicTest;
                     devastatingRating = roll.devastatingRating;
                     flameEffects = { canIgnite: roll.canIgnite, deadlySnare: roll.deadlySnare };
@@ -293,7 +300,7 @@ ${dropdownOptions}        </select>
                         const isHorde = targetActor.type === 'horde';
 
                         if (isHorde) {
-                            await handleHordeFlameAttack(targetActor, targetName, weaponRange, damageFormula, penetration, damageType, targetToken, devastatingRating);
+                            await handleHordeFlameAttack(targetActor, targetName, weaponRange, damageFormula, penetration, damageType, targetToken, devastatingRating, stormOfIron);
                         } else {
                             await handleIndividualFlameAttack(targetActor, targetName, damageFormula, penetration, damageType, sourceToken, targetToken, {
                                 ...flameEffects,

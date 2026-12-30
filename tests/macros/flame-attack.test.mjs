@@ -302,13 +302,18 @@ describe('flameAttack', () => {
         evaluate() { return Promise.resolve(this); },
         toMessage: jest.fn()
       }));
-      const weapon = { system: { attachedQualities: [{ id: 'devastating', value: '1' }] } };
+      const weapon = {
+        name: 'Heavy Flamer',
+        actor: { items: [{ type: 'talent', name: 'Storm of Iron' }] },
+        system: { attachedQualities: [{ id: 'devastating', value: '1' }] }
+      };
 
       await flameAttack(weapon);
       const [config] = foundry.applications.api.DialogV2.wait.mock.calls[0];
       await config.buttons.find(button => button.action === 'burn').callback({}, {}, mockDialog);
 
       const [hits] = mockTargetActor.system.receiveBatchDamage.mock.calls[0];
+      expect(hits.every(hit => hit.stormOfIron === true)).toBe(true);
       expect(hits.map(hit => hit.devastatingRating)).toEqual([1, 1, 1, 1, 1, 1]);
     });
 
@@ -624,12 +629,12 @@ describe('getRecentFlamerDamageRolls', () => {
       content: '<div>Flame damage</div>',
       getFlag: (_scope, key) => key === 'flameAttack' ? {
         actorId: 'actor-gaius', damage: 14,
-        damageProfile: { penetration: 6, damageType: 'Energy', range: 30, toxicTest, devastatingRating: 2 }
+        damageProfile: { penetration: 6, damageType: 'Energy', range: 30, toxicTest, devastatingRating: 2, stormOfIron: true }
       } : undefined
     }];
 
     expect(getRecentFlamerDamageRolls()).toEqual([
-      { damage: '14', pen: 6, damageType: 'Energy', range: 30, attackerName: 'Brother Gaius', toxicTest, devastatingRating: 2 }
+      { damage: '14', pen: 6, damageType: 'Energy', range: 30, attackerName: 'Brother Gaius', toxicTest, devastatingRating: 2, stormOfIron: true }
     ]);
   });
 
