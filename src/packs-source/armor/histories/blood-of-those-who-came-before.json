@@ -1,0 +1,16 @@
+{
+  "_id": "robhistory000004",
+  "name": "Blood of Those Who Came Before",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "153",
+    "description": "<p>Beneath the breastplate, the blood of former wearers has worked its way into the lining. Each time a new brother dons the suit he sees what it cost his predecessors to hold their ground. Under fire, he finds it easier to do the same.</p><p><strong>Effect.</strong> Add 10 to Pinning Tests.</p>",
+    "modifiers": [],
+    "historyKey": "blood-of-those-who-came-before",
+    "historyTable": "scars",
+    "resultMin": 5,
+    "resultMax": 6
+  }
+}

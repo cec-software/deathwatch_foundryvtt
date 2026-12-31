@@ -1,0 +1,16 @@
+{
+  "_id": "robhistory000007",
+  "name": "Warp Taint",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "154",
+    "description": "<p>Something of the Immaterium entered this suit and survived the rites of cleansing. The breach may have occurred in the Hadex Anomaly or during a failed Warp passage. Whatever the cause, the wearer grows familiar with terrors that ought to repel him.</p><p><strong>Effect.</strong> Apply 10 permanent Corruption Points manually once per wearer. Gain +10 to Fear Tests.</p>",
+    "modifiers": [],
+    "historyKey": "warp-taint",
+    "historyTable": "legends",
+    "resultMin": 1,
+    "resultMax": 1
+  }
+}

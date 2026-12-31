@@ -2,7 +2,7 @@
   "_id": "armorhist0000005",
   "name": "A Fury like lightning",
   "type": "armor-history",
-  "img": "systems/deathwatch/icons/armor/histories/fury.webp",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
   "system": {
     "book": "Deathwatch Core Rulebook",
     "page": "162",
@@ -26,6 +26,10 @@
         "valueAffected": "",
         "enabled": true
       }
-    ]
+    ],
+    "historyKey": "lightning",
+    "historyTable": "core",
+    "resultMin": 5,
+    "resultMax": 5
   }
 }

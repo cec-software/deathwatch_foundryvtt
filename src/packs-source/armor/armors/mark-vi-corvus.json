@@ -1,0 +1,40 @@
+{
+  "_id": "robarmor00000006",
+  "name": "Mark VI Corvus Power Armour",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/armor/mark-vi.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "150",
+    "head": 8,
+    "body": 9,
+    "left_arm": 8,
+    "right_arm": 8,
+    "left_leg": 8,
+    "right_leg": 8,
+    "attachedHistories": [],
+    "description": "<p>Adds 10 Agility while worn.</p>",
+    "modifiers": [],
+    "powerArmorMark": 6,
+    "powerArmorProfile": {
+      "massMin": 170,
+      "massMax": 170,
+      "strengthMin": 20,
+      "strengthMax": 20,
+      "senses": 15,
+      "doses": 6,
+      "weeks": 2,
+      "dexterity": -10,
+      "historiesAllowed": 2,
+      "prevention": 0,
+      "fellowship": 0,
+      "stealthExtra": 0,
+      "rearAP": null,
+      "gorget": false,
+      "lifeSupport": true,
+      "vox": true,
+      "recoilSuppression": true,
+      "boots": "switchable"
+    }
+  }
+}

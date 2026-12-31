@@ -1,0 +1,27 @@
+{
+  "_id": "robhistory000022",
+  "name": "The Iron Greaves",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "155",
+    "description": "<p>These heavy Mark III greaves once carried a warrior through the murderous fire of a frontal assault. Their thick forward plates reward a steady advance into the enemy guns. The weight becomes painfully apparent when the wearer tries to turn or spring aside.</p><p><strong>Effect.</strong> Frontal leg hits gain 1 AP. Pinning +10 and Agility −10.</p>",
+    "modifiers": [
+      {
+        "_id": "armhistmod0021",
+        "name": "The Iron Greaves",
+        "modifier": "-10",
+        "type": "equipment",
+        "effectType": "characteristic",
+        "valueAffected": "ag",
+        "enabled": true
+      }
+    ],
+    "historyKey": "the-iron-greaves",
+    "historyTable": "artificer",
+    "resultMin": 9,
+    "resultMax": 9,
+    "historyModifierVersion": 1
+  }
+}

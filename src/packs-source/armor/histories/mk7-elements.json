@@ -1,0 +1,16 @@
+{
+  "_id": "robhistory000017",
+  "name": "Mk7 Elements",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "155",
+    "description": "<p>A Mark VII Aquila component has taken the place of a damaged section. The distinctive respirator grille identifies a replacement helm at a glance. On a suit fitted with the Aquila breastplate, the heavy chest armour bears the familiar heraldry of the Imperium.</p><p><strong>Effect.</strong> Choose chest (10 AP) or helmet (8 AP).</p>",
+    "modifiers": [],
+    "historyKey": "mk7-elements",
+    "historyTable": "artificer",
+    "resultMin": 4,
+    "resultMax": 4
+  }
+}

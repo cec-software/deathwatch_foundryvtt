@@ -2,7 +2,7 @@
   "_id": "armor00000000001",
   "name": "Mark VII Aquila Power Armour",
   "type": "armor",
-  "img": "systems/deathwatch/icons/armor/markvii.webp",
+  "img": "systems/deathwatch/icons/armor/mark-vii.webp",
   "system": {
     "book": "Deathwatch Core Rulebook",
     "page": "161",
@@ -112,6 +112,27 @@
           "20 min to don/remove (min 5 min with assistance)"
         ]
       }
-    ]
+    ],
+    "powerArmorMark": 7,
+    "powerArmorProfile": {
+      "massMin": 180,
+      "massMax": 180,
+      "strengthMin": 20,
+      "strengthMax": 20,
+      "senses": 10,
+      "doses": 6,
+      "weeks": 2,
+      "dexterity": -10,
+      "historiesAllowed": 1,
+      "prevention": 0,
+      "fellowship": 0,
+      "stealthExtra": 0,
+      "rearAP": null,
+      "gorget": false,
+      "lifeSupport": true,
+      "vox": true,
+      "recoilSuppression": true,
+      "boots": "switchable"
+    }
   }
 }

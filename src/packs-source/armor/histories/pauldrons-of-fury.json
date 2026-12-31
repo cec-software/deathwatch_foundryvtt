@@ -1,0 +1,27 @@
+{
+  "_id": "robhistory000021",
+  "name": "Pauldrons of Fury",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "155",
+    "description": "<p>A matched pair of Mark IV shoulder guards has been fitted to the suit. Their plates offer less protection than later patterns. When the wearer raises his weapon in anger, however, the ancient shoulder assemblies drive the blow home with extraordinary force.</p><p><strong>Effect.</strong> Both arms have 7 AP. Add 10 Strength.</p>",
+    "modifiers": [
+      {
+        "_id": "armhistmod0020",
+        "name": "Pauldrons of Fury",
+        "modifier": "10",
+        "type": "equipment",
+        "effectType": "characteristic-post-multiplier",
+        "valueAffected": "str",
+        "enabled": true
+      }
+    ],
+    "historyKey": "pauldrons-of-fury",
+    "historyTable": "artificer",
+    "resultMin": 8,
+    "resultMax": 8,
+    "historyModifierVersion": 1
+  }
+}

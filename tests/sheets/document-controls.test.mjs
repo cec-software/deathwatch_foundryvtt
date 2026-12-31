@@ -261,8 +261,12 @@ describe('Foundry item drops', () => {
   });
 
   it('accepts a history once and removes it independently of the other links', async () => {
+    item.parent = actor;
+    item.system.powerArmorMark = 4;
     item.system.attachedHistories = ['keep'];
-    Item.implementation.fromDropData.mockResolvedValue({ type: 'armor-history', id: 'new', name: 'Relic' });
+    const history = { type: 'armor-history', id: 'new', name: 'Relic', parent: actor };
+    actor.items.set(history.id, history);
+    Item.implementation.fromDropData.mockResolvedValue(history);
     await itemSheet._onDrop(event);
     expect(item.update).toHaveBeenCalledWith({ 'system.attachedHistories': ['keep', 'new'] });
     item.system.attachedHistories.push('new');

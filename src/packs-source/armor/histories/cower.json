@@ -2,7 +2,7 @@
   "_id": "armorhist0000001",
   "name": "Cower Not Before the Enemy",
   "type": "armor-history",
-  "img": "systems/deathwatch/icons/armor/histories/cower.webp",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
   "system": {
     "book": "Deathwatch Core Rulebook",
     "page": "162",
@@ -35,6 +35,10 @@
         "valueAffected": "concealment",
         "enabled": true
       }
-    ]
+    ],
+    "historyKey": "cower",
+    "historyTable": "core",
+    "resultMin": 1,
+    "resultMax": 1
   }
 }

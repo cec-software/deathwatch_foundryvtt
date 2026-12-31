@@ -1126,6 +1126,13 @@ export class CombatHelper {
         <input type="text" id="miscDamageModifier" name="miscDamageModifier" value="" placeholder="e.g., 5 or 1d10" />
       </div>
       ${targetToken ? `<div class="form-group"><strong>Target:</strong> ${Sanitizer.escape(targetToken.actor.name)}</div>` : ''}
+      ${targetToken?.actor && !isHordeTarget ? `
+        <label>Attack facing <select data-armor-facing>
+          <option value="unspecified">Unspecified</option>
+          <option value="front">Front</option>
+          <option value="rear">Rear</option>
+          <option value="side">Side</option>
+        </select></label>` : ''}
       ${coverFields}
     `;
 
@@ -1263,6 +1270,10 @@ export class CombatHelper {
                 ...(damageProfile?.stormOfIron && { stormOfIron: true }),
                 ...(devastatingRating > 0 && { devastatingRating }),
                 criticalDamageBonus, coverArmorPoints: coverByLocation.get(hitLocations[i]) ?? 0,
+                ...(targetToken?.actor && !isHordeTarget && {
+                  facing: el.querySelector('[data-armor-facing]')?.value || 'unspecified',
+                  coverByLocation: Object.fromEntries(coverByLocation)
+                }),
                 weaponQualities: weapon.system.attachedQualities || [],
                 ...(felling > 0 && { felling }),
                 ...(weapon.unarmedTier && { isUnarmed: true })

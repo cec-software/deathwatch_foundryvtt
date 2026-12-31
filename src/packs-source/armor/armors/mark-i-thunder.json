@@ -1,0 +1,40 @@
+{
+  "_id": "robarmor00000001",
+  "name": "Mark I Thunder Power Armour",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/armor/mark-i.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "149",
+    "head": 6,
+    "body": 8,
+    "left_arm": 6,
+    "right_arm": 6,
+    "left_leg": 4,
+    "right_leg": 4,
+    "attachedHistories": [],
+    "description": "<p>Choose mass, Strength and leg plating manually. Unpowered legs. No Black Carapace size exemption.</p>",
+    "modifiers": [],
+    "powerArmorMark": 1,
+    "powerArmorProfile": {
+      "massMin": 200,
+      "massMax": 250,
+      "strengthMin": 15,
+      "strengthMax": 25,
+      "senses": 0,
+      "doses": 0,
+      "weeks": 0,
+      "dexterity": -15,
+      "historiesAllowed": null,
+      "prevention": 15,
+      "fellowship": 30,
+      "stealthExtra": -10,
+      "rearAP": null,
+      "gorget": false,
+      "lifeSupport": false,
+      "vox": false,
+      "recoilSuppression": false,
+      "boots": "none"
+    }
+  }
+}

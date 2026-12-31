@@ -1,0 +1,16 @@
+{
+  "_id": "robhistory000001",
+  "name": "Blood of the Enemy",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "153",
+    "description": "<p>An enemy died close enough to drench the ceramite in its blood. The armour still bears the pattern of that death. A foe facing the wearer can trace the spray across the plates and imagine where he must stand to leave such a mark.</p><p><strong>Effect.</strong> Increase Fear by one against enemies.</p>",
+    "modifiers": [],
+    "historyKey": "blood-of-the-enemy",
+    "historyTable": "scars",
+    "resultMin": 1,
+    "resultMax": 2
+  }
+}

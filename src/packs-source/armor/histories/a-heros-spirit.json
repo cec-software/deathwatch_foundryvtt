@@ -1,0 +1,38 @@
+{
+  "_id": "robhistory000012",
+  "name": "A Hero’s Spirit",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "154",
+    "description": "<p>A hero of the Chapter fell in this suit. In the press of combat, later wearers have felt a familiar hand guiding their aim. Some recall waking from a trance with their weapons hot and the foe dead at their feet. Few speak willingly of what they remember between those moments.</p><p><strong>Effect.</strong> In Solo Mode, activate the Spirit for one combat to gain +15 WS and +15 BS and immunity to Fear and Pinning. Remain in Solo Mode for the entire combat. Afterwards, switch off the Spirit and apply 3d10 Insanity Points manually.</p>",
+    "modifiers": [
+      {
+        "_id": "armhistmod0028",
+        "name": "A Hero’s Spirit (Spirit active in Solo Mode)",
+        "modifier": "15",
+        "type": "equipment",
+        "effectType": "characteristic",
+        "valueAffected": "ws",
+        "enabled": true,
+        "armorCondition": "solo"
+      },
+      {
+        "_id": "armhistmod0029",
+        "name": "A Hero’s Spirit (Spirit active in Solo Mode)",
+        "modifier": "15",
+        "type": "equipment",
+        "effectType": "characteristic",
+        "valueAffected": "bs",
+        "enabled": true,
+        "armorCondition": "solo"
+      }
+    ],
+    "historyKey": "a-heros-spirit",
+    "historyTable": "legends",
+    "resultMin": 8,
+    "resultMax": 9,
+    "historyModifierVersion": 1
+  }
+}

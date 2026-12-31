@@ -1,0 +1,40 @@
+{
+  "_id": "robarmor00000002",
+  "name": "Mark II Crusade Power Armour",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/armor/mark-ii.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "149",
+    "head": 7,
+    "body": 9,
+    "left_arm": 7,
+    "right_arm": 7,
+    "left_leg": 7,
+    "right_leg": 7,
+    "attachedHistories": [],
+    "description": "<p>Most examples have permanently active magnetic soles.</p>",
+    "modifiers": [],
+    "powerArmorMark": 2,
+    "powerArmorProfile": {
+      "massMin": 280,
+      "massMax": 280,
+      "strengthMin": 25,
+      "strengthMax": 25,
+      "senses": 5,
+      "doses": 6,
+      "weeks": 1,
+      "dexterity": -20,
+      "historiesAllowed": null,
+      "prevention": 10,
+      "fellowship": 20,
+      "stealthExtra": -10,
+      "rearAP": null,
+      "gorget": false,
+      "lifeSupport": true,
+      "vox": true,
+      "recoilSuppression": true,
+      "boots": "normally active"
+    }
+  }
+}

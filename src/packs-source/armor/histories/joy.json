@@ -2,7 +2,7 @@
   "_id": "armorhist0000004",
   "name": "Death is Joy",
   "type": "armor-history",
-  "img": "systems/deathwatch/icons/armor/histories/joy.webp",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
   "system": {
     "book": "Deathwatch Core Rulebook",
     "page": "162",
@@ -34,6 +34,10 @@
         "effectType": "magnitude-bonus-damage",
         "enabled": true
       }
-    ]
+    ],
+    "historyKey": "joy",
+    "historyTable": "core",
+    "resultMin": 4,
+    "resultMax": 4
   }
 }

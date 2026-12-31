@@ -1,3 +1,4 @@
+import { validateArmorState } from '../helpers/character/armor-state.mjs';
 import { FIRE_SELECTOR_KEY } from '../helpers/combat/fire-selector.mjs';
 import { detachUpgrade, pruneDeletedMagazine } from '../sheets/shared/handlers/ammunition-handlers.mjs';
 import { hasTouchedByTheFatesSource, TOUCHED_BY_THE_FATES } from '../data/item/touched-by-the-fates.mjs';
@@ -17,6 +18,22 @@ export class DeathwatchItem extends Item {
 
   async _preUpdate(changed, options, user) {
     if (await super._preUpdate(changed, options, user) === false) return false;
+    if (this.type === 'armor') {
+      const changes = foundry.utils.flattenObject(changed);
+      const state = {};
+      for (const [path, value] of Object.entries(changes)) {
+        if (!path.startsWith('system.armorState.') || path.includes('.-=')) continue;
+        state[path.slice('system.armorState.'.length)] = value;
+      }
+      if (Object.keys(state).length) {
+        const validated = validateArmorState(this, state);
+        for (const [key, value] of Object.entries(validated)) {
+          const path = 'system.armorState.' + key;
+          if (Object.hasOwn(changed, path)) changed[path] = value;
+          else foundry.utils.setProperty(changed, path, value);
+        }
+      }
+    }
     const equipped = changed.system?.equipped ?? changed['system.equipped'];
     if (this.type === 'weapon' && equipped === true && this.getFlag('deathwatch', 'droppedOnOverheat')) {
       changed.flags ??= {};

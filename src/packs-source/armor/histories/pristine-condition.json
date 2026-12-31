@@ -1,0 +1,28 @@
+{
+  "_id": "robhistory000006",
+  "name": "Pristine Condition",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "153",
+    "description": "<p>The armour shines as it did on the day it left the forge. Its Machine Spirit takes fierce pride in that immaculate finish. Even a smear of mire can set it sulking, and the wearer must coax a response from sluggish servos until he can tend to the plate.</p><p><strong>Effect.</strong> Begin pristine with +1 AP. Injury or dirt replaces it with −3 Initiative until restored.</p>",
+    "modifiers": [
+      {
+        "_id": "armhistmod0027",
+        "name": "Pristine Condition (Damaged)",
+        "modifier": "-3",
+        "type": "equipment",
+        "effectType": "initiative",
+        "valueAffected": "",
+        "enabled": true,
+        "armorCondition": "damaged"
+      }
+    ],
+    "historyKey": "pristine-condition",
+    "historyTable": "scars",
+    "resultMin": 9,
+    "resultMax": 10,
+    "historyModifierVersion": 1
+  }
+}

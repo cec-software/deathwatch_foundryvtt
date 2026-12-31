@@ -2,11 +2,11 @@
   "_id": "armorhist0000003",
   "name": "Thine arm be the scourge of the impure",
   "type": "armor-history",
-  "img": "systems/deathwatch/icons/armor/histories/arm.webp",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
   "system": {
     "book": "Deathwatch Core Rulebook",
     "page": "162",
-    "description": "<p>The spirit of this armour has been honed by its long years of service into a truly potent adversary. It has been upgraded with numerous enhancements for the sole purpose of bringing ruination to the enemies of Man in glorious close combat. Wearers claim that it knows how and when they are going to strike, and come to trust it as innately as any other brother in arms. Such a suit grants the wearer +5 WS. However, its long range targeting systems are difficult and temperamental. When wearing the suit's helmet, BS tests suffer a –5 penalty.</p><p>Apply this penalty manually when the helmet is worn.</p>",
+    "description": "<p>The spirit of this armour has been honed by its long years of service into a truly potent adversary. It has been upgraded with numerous enhancements for the sole purpose of bringing ruination to the enemies of Man in glorious close combat. Wearers claim that it knows how and when they are going to strike, and come to trust it as innately as any other brother in arms. Such a suit grants the wearer +5 WS. However, its long range targeting systems are difficult and temperamental. When wearing the suit's helmet, BS tests suffer a –5 penalty.</p><p>The equipped suit applies this penalty while the helmet is worn.</p>",
     "modifiers": [
       {
         "_id": "armhistmod0001",
@@ -26,6 +26,10 @@
         "valueAffected": "bs",
         "enabled": false
       }
-    ]
+    ],
+    "historyKey": "arm",
+    "historyTable": "core",
+    "resultMin": 3,
+    "resultMax": 3
   }
 }

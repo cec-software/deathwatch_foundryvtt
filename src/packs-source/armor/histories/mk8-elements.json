@@ -1,0 +1,16 @@
+{
+  "_id": "robhistory000016",
+  "name": "Mk8 Elements",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "155",
+    "description": "<p>A section of Mark VIII Errant armour protects the upper torso. The broad breastplate offers formidable protection, while the raised collar was designed to catch rounds deflected towards the throat. The armourer must check that the helmet clears the collar when the wearer turns his head.</p><p><strong>Effect.</strong> Choose chest (11 AP) or gorget. Record helmet fit.</p>",
+    "modifiers": [],
+    "historyKey": "mk8-elements",
+    "historyTable": "artificer",
+    "resultMin": 3,
+    "resultMax": 3
+  }
+}

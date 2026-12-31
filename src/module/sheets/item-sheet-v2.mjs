@@ -1,3 +1,7 @@
+
+import { resolvePowerArmor, wornAP } from '../helpers/character/armor-profile.mjs';
+import { armorControls } from '../helpers/character/armor-state.mjs';
+import { attachHistory, detachHistory } from '../helpers/character/armor-attachments.mjs';
 import { ModifierHelper } from "../helpers/character/modifiers.mjs";
 import { MODIFIER_TYPES } from '../helpers/constants/modifier-constants.mjs';
 import { ScrollPositionManager } from "./shared/utils/scroll-position-manager.mjs";
@@ -200,6 +204,40 @@ export class DeathwatchItemSheetV2 extends HandlebarsApplicationMixin(
   }
 
   _prepareArmorData(context, actor) {
+    context.armorControls = armorControls(this.item, actor);
+    const profile = resolvePowerArmor(this.item, actor?.items ?? []);
+    if (profile) {
+      const { systems, contexts, locations, modifiers, mark } = profile;
+      const data = this.item.system.powerArmorProfile;
+      context.armorSummary = {
+        protection: Object.keys(locations).map(key => key.replace('_', ' ') + ' ' + wornAP(profile, key)).join(' · '),
+        benefits: modifiers.map(mod => mod.name + ' ' + mod.valueAffected + ' ' + mod.modifier).join(' · '),
+        systems: [
+          'Auto-senses +' + systems.senses, systems.sealed ? 'Sealed' : 'Unsealed',
+          systems.vox ? 'Full Vox' : systems.audio ? 'Audio only' : 'No Vox',
+          'Pain suppressant doses ' + systems.doses,
+          data?.weeks ? 'Nutrition ' + data.weeks + ' weeks' : 'No nutrient recycling',
+          data?.boots ? 'Boots: ' + data.boots : '',
+          mark === 1 ? 'No Black Carapace interface or recoil suppression' : 'Recoil suppression and life support',
+          profile.gorget ? 'Gorget active' : ''
+        ].filter(Boolean).join(' · '),
+        notes: [
+          contexts.warpTaint && 'Manually grant 10 permanent Corruption once per wearer of this suit.',
+          profile.unresolved?.length && 'Unresolved histories: ' + profile.unresolved.join(', '),
+          actor?.items?.filter?.(item => item.type === 'armor' && item.system.equipped)?.length > 1
+            && 'Multiple suits equipped. Unequip the extra suits before editing.',
+          contexts.fate && 'Mission Fate: ' + contexts.fate + '. Track separately from permanent Fate.',
+          contexts.meleeFear && 'Check Fear against melee opponents only.',
+          contexts.movingFire && 'Moving burst fire: Heavy counts as Basic. Pistol and Basic ignore the movement penalty.',
+          contexts.immune && 'Fear and Pinning immunity. Apply 3d10 Insanity manually when use ends.',
+          contexts.enemyFear && 'Increase Fear by one against enemies.',
+          contexts.fear && 'Fear +' + contexts.fear,
+          contexts.pinning && 'Pinning +' + contexts.pinning,
+          !systems.helmet && 'Check additional Renown with the GM.',
+          'Track medical duration, stun recovery, donning time and restricted weapons manually.'
+        ].filter(Boolean).join(' ')
+      };
+    }
     if (actor) {
       const historyIds = Array.isArray(this.item.system.attachedHistories) ? this.item.system.attachedHistories : [];
       context.system.attachedHistories = historyIds.map(histId => {
@@ -353,8 +391,7 @@ export class DeathwatchItemSheetV2 extends HandlebarsApplicationMixin(
 
   static async _onHistoryRemove(event, target) {
     const historyId = target.dataset.historyId;
-    const attachedHistories = (this.item.system.attachedHistories || []).filter(id => id !== historyId);
-    await this.item.update({ "system.attachedHistories": attachedHistories });
+    await detachHistory(this.item, historyId);
     this.render();
   }
 
@@ -414,13 +451,7 @@ export class DeathwatchItemSheetV2 extends HandlebarsApplicationMixin(
     if (this.item.type === 'armor' && droppedItem.type === 'armor-history') {
       event.preventDefault();
       event.stopPropagation();
-      const currentHistories = this.item.system.attachedHistories || [];
-      if (!currentHistories.includes(droppedItem.id)) {
-        await this.item.update({ "system.attachedHistories": [...currentHistories, droppedItem.id] });
-        ui.notifications.info(`${droppedItem.name} attached to ${this.item.name}.`);
-      } else {
-        ui.notifications.warn(`${droppedItem.name} is already attached to ${this.item.name}.`);
-      }
+      await attachHistory(this.item, droppedItem);
       return false;
     }
 

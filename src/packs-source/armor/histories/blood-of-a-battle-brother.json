@@ -1,0 +1,16 @@
+{
+  "_id": "robhistory000003",
+  "name": "Blood of a Battle-Brother",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "153",
+    "description": "<p>Two brothers stood shoulder to shoulder when one fell. His blood still marks the armour of the other. Whether the survivor could have saved him remains a matter for the Chaplains. Every new wearer feels obliged to keep a closer watch over his brothers.</p><p><strong>Effect.</strong> Add one to base Cohesion.</p>",
+    "modifiers": [],
+    "historyKey": "blood-of-a-battle-brother",
+    "historyTable": "scars",
+    "resultMin": 4,
+    "resultMax": 4
+  }
+}

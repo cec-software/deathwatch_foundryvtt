@@ -1,3 +1,5 @@
+import { historyModifiers } from './armor-history-modifiers.mjs';
+import { armorMark } from './armor-attachments.mjs';
 import { Logger } from "../logger.mjs";
 import { ARMOR_FIELDS_BY_HIT_LOCATION, CHARACTERISTIC_CONSTANTS } from "../constants/index.mjs";
 import { isLegacyBlindedModifier, isLegacyBlindTraitModifier } from "../../data/item/blind.mjs";
@@ -110,9 +112,11 @@ export class ModifierCollector {
 
     // Handle both Map (from actor.items) and Array (from prepareDerivedData optimization)
     const itemsArray = items instanceof Map ? Array.from(items.values()) : items;
+    const selectedSuit = itemsArray.find(candidate => candidate?.type === 'armor' && candidate.system?.equipped && armorMark(candidate));
 
     for (const item of itemsArray) {
       if (!item?.system) continue;
+      if (selectedSuit && item !== selectedSuit && armorMark(item)) continue;
 
       // Chapter, trait, and talent items are always active (no equipped check)
       const isActive = item.type === 'chapter' || item.type === 'trait' || item.type === 'talent' || item.system.equipped;
@@ -120,9 +124,16 @@ export class ModifierCollector {
 
       Logger.category('CHARACTER.MODIFIERS').debug(`Checking item: ${item.name}, type: ${item.type}, equipped: ${item.system.equipped}`);
 
+      const profile = item.type === 'armor' ? resolvePowerArmor(item, itemsArray) : null;
+      if (profile) {
+        for (const modifier of profile.modifiers) {
+          modifiers.push({ ...modifier, source: item.name, sourceItemType: item.type, sourceItemId: item.id });
+        }
+      }
       if (item.system.modifiers) {
         Logger.category('CHARACTER.MODIFIERS').debug(`  Found ${item.system.modifiers.length} modifiers on ${item.name}`);
         for (const mod of item.system.modifiers) {
+          if (profile?.mark === 7 && mod._id === '9a29efe9406cc26f' && mod.modifier === '-10') continue;
           if (mod.enabled !== false && !CyberneticHelper.isObsoleteModifier(item, mod)
             && !(item.type === 'trait' && isLegacyBlindTraitModifier(mod))) {
             modifiers.push({ ...mod, source: item.name, sourceItemType: item.type, sourceItemId: item.id ?? item._id });
@@ -150,7 +161,7 @@ export class ModifierCollector {
 
     Logger.category('CHARACTER.MODIFIERS').debug(`  Armor ${armor.name} has ${armor.system.attachedHistories.length} attached histories`);
 
-    for (const historyId of armor.system.attachedHistories) {
+    for (const historyId of new Set(armor.system.attachedHistories)) {
       // Use .get() if available (Map or test mock), otherwise use .find() (Array)
       const history = typeof allItems.get === 'function'
         ? allItems.get(historyId)
@@ -161,8 +172,9 @@ export class ModifierCollector {
         Logger.category('CHARACTER.MODIFIERS').debug(`    History: ${history.name}, modifiers: ${history.system.modifiers?.length || 0}`);
       }
 
-      if (history && Array.isArray(history.system.modifiers)) {
-        for (const mod of history.system.modifiers) {
+      if (history) {
+        for (const mod of historyModifiers(history)) {
+          if (mod.armorCondition) continue;
           Logger.category('CHARACTER.MODIFIERS').debug(`      Modifier: ${mod.name}, ${mod.modifier}, ${mod.effectType}, ${mod.valueAffected}`);
           if (mod.enabled !== false) {
             modifiers.push({ ...mod, source: `${history.name} (${armor.name})`, sourceItemType: history.type });
@@ -609,3 +621,4 @@ export class ModifierCollector {
     return total;
   }
 }
+import { resolvePowerArmor } from './armor-profile.mjs';

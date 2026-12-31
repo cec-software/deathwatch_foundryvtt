@@ -2,7 +2,7 @@
   "_id": "armorhist0000006",
   "name": "Thy strength be legend",
   "type": "armor-history",
-  "img": "systems/deathwatch/icons/armor/histories/strength.webp",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
   "system": {
     "book": "Deathwatch Core Rulebook",
     "page": "162",
@@ -17,6 +17,10 @@
         "valueAffected": "str",
         "enabled": true
       }
-    ]
+    ],
+    "historyKey": "strength",
+    "historyTable": "core",
+    "resultMin": 6,
+    "resultMax": 6
   }
 }

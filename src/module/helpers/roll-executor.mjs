@@ -1,3 +1,4 @@
+import { armorDialog, armorRoll } from './character/armor-context.mjs';
 import { RollDialogBuilder } from "./ui/roll-dialog-builder.mjs";
 import { ChatMessageBuilder } from "./ui/chat-message-builder.mjs";
 import { CyberneticHelper } from "./cybernetic-helper.mjs";
@@ -82,7 +83,7 @@ export class RollExecutor {
 
     return DialogV2.wait({
       window: { title: `Roll ${label}` },
-      content: RollDialogBuilder.buildModifierDialog(prefillModifier, prefillDifficulty),
+      content: RollDialogBuilder.buildModifierDialog(prefillModifier, prefillDifficulty) + armorDialog(actor, skill?.key ?? skill?.system?.key ?? label.toLowerCase()),
       render: (event, dialog) => RollDialogBuilder.attachModifierInputHandlerV2(dialog.element),
       buttons: [
         {
@@ -91,7 +92,7 @@ export class RollExecutor {
           class: "dialog-button roll",
           callback: async (event, button, dialog) => {
             const modifiers = RollDialogBuilder.parseModifiersV2(dialog.element);
-            return this.executeSkillRoll(actor, skill, label, skillTotal, modifiers);
+            return this.executeSkillRoll(actor, skill, label, skillTotal, armorRoll(actor, skill?.key ?? skill?.system?.key ?? label.toLowerCase(), modifiers, dialog.element));
           }
         },
         {
@@ -121,7 +122,7 @@ export class RollExecutor {
     const hasReplacements = replacements.length > 0;
 
     // Build dialog content
-    let content = RollDialogBuilder.buildModifierDialog(prefillModifier, prefillDifficulty);
+    let content = RollDialogBuilder.buildModifierDialog(prefillModifier, prefillDifficulty) + armorDialog(actor, charKey);
 
     // Add source selector if cybernetics available
     if (hasReplacements) {
@@ -159,7 +160,7 @@ export class RollExecutor {
               }
             }
 
-            return this.executeCharacteristicRoll(actor, selectedValue, selectedLabel, modifiers, charKey);
+            return this.executeCharacteristicRoll(actor, selectedValue, selectedLabel, armorRoll(actor, charKey, modifiers, dialog.element), charKey);
           }
         },
         {

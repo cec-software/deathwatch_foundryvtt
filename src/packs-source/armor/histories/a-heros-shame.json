@@ -1,0 +1,45 @@
+{
+  "_id": "robhistory000008",
+  "name": "A Hero’s Shame",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "154",
+    "description": "<p>A celebrated Captain wore this plate when he failed his Company at a decisive moment. Many brothers died under his command. Each successor has sought to redeem the Captain’s honour through feats of arms, yet the memory of his failure still hangs over every order the wearer gives.</p><p><strong>Effect.</strong> WS and BS +5 each. Command −10.</p>",
+    "modifiers": [
+      {
+        "_id": "armhistmod0012",
+        "name": "A Hero’s Shame",
+        "modifier": "5",
+        "type": "equipment",
+        "effectType": "characteristic",
+        "valueAffected": "ws",
+        "enabled": true
+      },
+      {
+        "_id": "armhistmod0013",
+        "name": "A Hero’s Shame",
+        "modifier": "5",
+        "type": "equipment",
+        "effectType": "characteristic",
+        "valueAffected": "bs",
+        "enabled": true
+      },
+      {
+        "_id": "armhistmod0014",
+        "name": "A Hero’s Shame",
+        "modifier": "-10",
+        "type": "equipment",
+        "effectType": "skill",
+        "valueAffected": "command",
+        "enabled": true
+      }
+    ],
+    "historyKey": "a-heros-shame",
+    "historyTable": "legends",
+    "resultMin": 2,
+    "resultMax": 2,
+    "historyModifierVersion": 1
+  }
+}

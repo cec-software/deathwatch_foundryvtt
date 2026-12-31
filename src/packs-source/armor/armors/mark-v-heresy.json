@@ -1,0 +1,40 @@
+{
+  "_id": "robarmor00000005",
+  "name": "Mark V Heresy Power Armour",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/armor/mark-v.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "150",
+    "head": 8,
+    "body": 9,
+    "left_arm": 8,
+    "right_arm": 8,
+    "left_leg": 8,
+    "right_leg": 8,
+    "attachedHistories": [],
+    "description": "<p>Apply −10 Fellowship with Inquisitors and their agents.</p>",
+    "modifiers": [],
+    "powerArmorMark": 5,
+    "powerArmorProfile": {
+      "massMin": 200,
+      "massMax": 200,
+      "strengthMin": 20,
+      "strengthMax": 20,
+      "senses": 5,
+      "doses": 6,
+      "weeks": 2,
+      "dexterity": -10,
+      "historiesAllowed": 2,
+      "prevention": 0,
+      "fellowship": 10,
+      "stealthExtra": 0,
+      "rearAP": null,
+      "gorget": false,
+      "lifeSupport": true,
+      "vox": true,
+      "recoilSuppression": true,
+      "boots": "switchable"
+    }
+  }
+}

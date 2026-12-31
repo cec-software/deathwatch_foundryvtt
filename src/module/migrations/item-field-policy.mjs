@@ -1,6 +1,6 @@
 const PROTECTED_FIELDS = new Set([
   'equipped', 'quantity', 'loadedAmmo', 'fireSelectorAmmoIds', 'jammed', 'jammedAmmoId',
-  'attachedHistories', 'attachedUpgrades', 'implantLocation', 'implantLocations', 'cyberneticSource',
+  'attachedHistories', 'armorState', 'attachedUpgrades', 'implantLocation', 'implantLocations', 'cyberneticSource',
   'selectedAbilities', 'chosenAbilities', 'conditions', 'injuries', 'duration', 'magnitude', 'compendiumId'
 ]);
 const UPDATE_KEY = /^(?!constructor$|prototype$)[A-Za-z0-9][A-Za-z0-9_-]*$/;
