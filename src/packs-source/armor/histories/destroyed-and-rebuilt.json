@@ -6,7 +6,7 @@
   "system": {
     "book": "Rites of Battle",
     "page": "155",
-    "description": "<p>Record each location’s AP adjustment separately.</p>",
+    "description": "<p>The artificers recovered little more than wreckage from the battlefield. Rebuilding the suit left some sections thick with reinforcement while others could barely accommodate a replacement plate. The armourer must inspect each location to judge how well it will stand up to fire.</p><p><strong>Effect.</strong> Record each location’s AP adjustment separately.</p>",
     "modifiers": [],
     "historyKey": "destroyed-and-rebuilt",
     "historyTable": "artificer",

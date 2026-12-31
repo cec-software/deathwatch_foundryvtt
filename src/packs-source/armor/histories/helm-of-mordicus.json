@@ -6,7 +6,7 @@
   "system": {
     "book": "Rites of Battle",
     "page": "155",
-    "description": "<p>Head 7 AP, senses +5, BS +5, Command +10 and Fellowship +5 with Space Marines.</p>",
+    "description": "<p>This rare Mark II Crusade helm dates to the earliest campaigns of the Great Crusade. Its ancient sights still guide a steady shot. When the wearer speaks through its vox, his fellow Space Marines hear an order delivered from behind a face they know from the Chapter’s oldest battle honours.</p><p><strong>Effect.</strong> Head 7 AP, senses +5, BS +5, Command +10 and Fellowship +5 with Space Marines.</p>",
     "modifiers": [
       {
         "_id": "armhistmod0022",

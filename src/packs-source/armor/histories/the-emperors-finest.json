@@ -6,7 +6,7 @@
   "system": {
     "book": "Rites of Battle",
     "page": "154",
-    "description": "<p>Pinning, Fear and Command Tests gain +5.</p>",
+    "description": "<p>The Chapter records tell of a warrior who held a breach in this plate, another who saved his commander, and a third whose killing blow broke an enemy army. The latest wearer must live up to those deeds. His brothers look to him first when the line begins to buckle.</p><p><strong>Effect.</strong> Pinning, Fear and Command Tests gain +5.</p>",
     "modifiers": [
       {
         "_id": "armhistmod0017",

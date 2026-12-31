@@ -6,7 +6,7 @@
   "system": {
     "book": "Rites of Battle",
     "page": "155",
-    "description": "<p>Choose two locations and a donor Mark IV–VIII for each.</p>",
+    "description": "<p>When replacement parts ran short, the armourers drew on other suits to make this one fit for war. Two sections still bear the workmanship of their donors. A practiced eye can read the history of the repair in the mismatched plates and the fittings that join them.</p><p><strong>Effect.</strong> Choose two locations and a donor Mark IV–VIII for each.</p>",
     "modifiers": [],
     "historyKey": "cannibalised",
     "historyTable": "artificer",

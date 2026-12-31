@@ -6,7 +6,7 @@
   "system": {
     "book": "Rites of Battle",
     "page": "154",
-    "description": "<p>WS and BS +5 each. Command −10.</p>",
+    "description": "<p>A celebrated Captain wore this plate when he failed his Company at a decisive moment. Many brothers died under his command. Each successor has sought to redeem the Captain’s honour through feats of arms, yet the memory of his failure still hangs over every order the wearer gives.</p><p><strong>Effect.</strong> WS and BS +5 each. Command −10.</p>",
     "modifiers": [
       {
         "_id": "armhistmod0012",

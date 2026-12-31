@@ -6,7 +6,7 @@
   "system": {
     "book": "Rites of Battle",
     "page": "154",
-    "description": "<p>Select the external mission result for BS, WS, Strength, Pinning or Agility.</p>",
+    "description": "<p>The armoury holds no record of the warriors who wore this suit. Its Machine Spirit offers a different clue on each deployment. On one mission it guides the bolter with a marksman’s patience. On the next it seems impatient to close with the enemy.</p><p><strong>Effect.</strong> At the start of each mission, roll 1d5 and select the result on the suit. 1 grants +5 BS, 2 grants +5 WS, 3 grants +5 Strength, 4 grants +10 to Pinning Tests, and 5 imposes −10 Agility.</p>",
     "modifiers": [
       {
         "_id": "armhistmod0030",

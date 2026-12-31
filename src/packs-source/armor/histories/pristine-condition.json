@@ -6,7 +6,7 @@
   "system": {
     "book": "Rites of Battle",
     "page": "153",
-    "description": "<p>Begin pristine with +1 AP. Injury or dirt replaces it with −3 Initiative until restored.</p>",
+    "description": "<p>The armour shines as it did on the day it left the forge. Its Machine Spirit takes fierce pride in that immaculate finish. Even a smear of mire can set it sulking, and the wearer must coax a response from sluggish servos until he can tend to the plate.</p><p><strong>Effect.</strong> Begin pristine with +1 AP. Injury or dirt replaces it with −3 Initiative until restored.</p>",
     "modifiers": [
       {
         "_id": "armhistmod0027",

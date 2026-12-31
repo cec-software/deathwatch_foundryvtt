@@ -6,7 +6,7 @@
   "system": {
     "book": "Rites of Battle",
     "page": "154",
-    "description": "<p>Fear and Pinning start at +10. Reduce by one per retreat. Base Cohesion −1.</p>",
+    "description": "<p>Every brother entrusted with this suit has returned from battle with his record of victories intact. The certainty of triumph steadies the wearer under fire, but makes it difficult for his brothers to persuade him to withdraw. Each retreat eats away at that certainty.</p><p><strong>Effect.</strong> Begin with +10 to Fear and Pinning Tests. Each retreat permanently reduces both bonuses by 1. The Kill-team suffers −1 base Cohesion regardless of the remaining bonus.</p>",
     "modifiers": [],
     "historyKey": "undefeated",
     "historyTable": "legends",

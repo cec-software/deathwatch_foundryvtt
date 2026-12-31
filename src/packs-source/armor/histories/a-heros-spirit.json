@@ -6,7 +6,7 @@
   "system": {
     "book": "Rites of Battle",
     "page": "154",
-    "description": "<p>Solo combat only. Add 15 WS and BS and ignore Fear and Pinning. Apply 3d10 Insanity manually afterward.</p>",
+    "description": "<p>A hero of the Chapter fell in this suit. In the press of combat, later wearers have felt a familiar hand guiding their aim. Some recall waking from a trance with their weapons hot and the foe dead at their feet. Few speak willingly of what they remember between those moments.</p><p><strong>Effect.</strong> In Solo Mode, activate the Spirit for one combat to gain +15 WS and +15 BS and immunity to Fear and Pinning. Remain in Solo Mode for the entire combat. Afterwards, switch off the Spirit and apply 3d10 Insanity Points manually.</p>",
     "modifiers": [
       {
         "_id": "armhistmod0028",

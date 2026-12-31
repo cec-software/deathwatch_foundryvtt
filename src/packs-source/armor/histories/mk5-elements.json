@@ -6,7 +6,7 @@
   "system": {
     "book": "Rites of Battle",
     "page": "155",
-    "description": "<p>Choose one arm (8 AP) or helmet (8 AP and +5 senses). Gain +5 Fellowship with Space Marines.</p>",
+    "description": "<p>The studs on this Mark V Heresy component betray the expedients of a time when the Legions had to keep fighting with whatever their armourers could salvage. Other Space Marines recognise the old pattern and accord its bearer a measure of respect.</p><p><strong>Effect.</strong> Choose one arm (8 AP) or helmet (8 AP and +5 senses). Gain +5 Fellowship with Space Marines.</p>",
     "modifiers": [
       {
         "_id": "armhistmod0025",

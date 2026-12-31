@@ -6,7 +6,7 @@
   "system": {
     "book": "Rites of Battle",
     "page": "155",
-    "description": "<p>Choose one leg (8 AP and +5 Agility) or helmet (8 AP and +15 senses).</p>",
+    "description": "<p>A piece of Mark VI Corvus plate survives on this suit. The leg assembly responds readily to a sudden change of footing. The distinctive beaked helm houses an unusually sensitive array that can pick out details a later pattern might miss.</p><p><strong>Effect.</strong> Choose one leg (8 AP and +5 Agility) or helmet (8 AP and +15 senses).</p>",
     "modifiers": [
       {
         "_id": "armhistmod0026",

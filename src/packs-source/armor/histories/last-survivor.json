@@ -6,7 +6,7 @@
   "system": {
     "book": "Rites of Battle",
     "page": "154",
-    "description": "<p>Track one temporary Fate Point per mission.</p>",
+    "description": "<p>Of an entire squad committed to a disastrous engagement, only the warrior in this armour returned. He may have fought his way out or lain among the dead until the enemy passed. Whatever spared him that day seems to watch over those who wear the suit after him.</p><p><strong>Effect.</strong> Gain one temporary Fate Point at the start of each mission. Track it separately. Any unused point expires when the mission ends.</p>",
     "modifiers": [],
     "historyKey": "last-survivor",
     "historyTable": "legends",

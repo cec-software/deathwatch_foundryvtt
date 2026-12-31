@@ -6,7 +6,7 @@
   "system": {
     "book": "Rites of Battle",
     "page": "155",
-    "description": "<p>Frontal leg hits gain 1 AP. Pinning +10 and Agility −10.</p>",
+    "description": "<p>These heavy Mark III greaves once carried a warrior through the murderous fire of a frontal assault. Their thick forward plates reward a steady advance into the enemy guns. The weight becomes painfully apparent when the wearer tries to turn or spring aside.</p><p><strong>Effect.</strong> Frontal leg hits gain 1 AP. Pinning +10 and Agility −10.</p>",
     "modifiers": [
       {
         "_id": "armhistmod0021",
