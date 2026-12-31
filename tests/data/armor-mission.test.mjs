@@ -124,3 +124,17 @@ test('edited, disabled and deleted history entries override legacy values', () =
   history.system.modifiers.pop();
   expect(collected(history)).toEqual([['ws', 7]]);
 });
+
+test('legacy copies keep edited and disabled entries when all three original effects are present', () => {
+  const history = structuredClone(histories.find(item => item.system.historyKey === 'a-heros-shame'));
+  delete history.system.historyModifierVersion;
+  history.system.modifiers[0].modifier = '9';
+  history.system.modifiers[1].enabled = false;
+  expect(collected(history)).toEqual([['ws', 9], ['command', -10]]);
+});
+
+test('unknown conditions fail closed even when the entry is enabled', () => {
+  const history = structuredClone(histories.find(item => item.system.historyKey === 'a-heros-spirit'));
+  history.system.modifiers[0].armorCondition = 'unknown';
+  expect(collected(history, { spirit: 'on' })).toEqual([['bs', 15]]);
+});
