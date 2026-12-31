@@ -30,7 +30,8 @@ Gear:
 
 Rites of Battle
     TODO: GEAR - Completed up to Camo-Cloak
-    There are all sorts of additions that can be added here. Melee wepaons, Ammo, Armors
+    There are all sorts of additions that can be added here. Melee wepaons, Ammo
+    Table 3–6 entries outside this release — Deathwatch Scout Armour, the Fenris Pattern Wolf Helm, and the Skull Helm. [Rites of Battle, printed p. 147 / PDF p. 148]
 
 Ammmunition:
 

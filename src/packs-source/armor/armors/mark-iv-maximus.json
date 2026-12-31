@@ -1,0 +1,40 @@
+{
+  "_id": "robarmor00000004",
+  "name": "Mark IV Maximus Power Armour",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/armor/mark-iv.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "150",
+    "head": 7,
+    "body": 9,
+    "left_arm": 7,
+    "right_arm": 7,
+    "left_leg": 7,
+    "right_leg": 7,
+    "attachedHistories": [],
+    "description": "<p>Fellowship benefit when dealing with other Space Marines.</p>",
+    "modifiers": [],
+    "powerArmorMark": 4,
+    "powerArmorProfile": {
+      "massMin": 220,
+      "massMax": 220,
+      "strengthMin": 20,
+      "strengthMax": 20,
+      "senses": 10,
+      "doses": 6,
+      "weeks": 2,
+      "dexterity": -10,
+      "historiesAllowed": 3,
+      "prevention": 0,
+      "fellowship": 15,
+      "stealthExtra": 0,
+      "rearAP": null,
+      "gorget": false,
+      "lifeSupport": true,
+      "vox": true,
+      "recoilSuppression": true,
+      "boots": "switchable"
+    }
+  }
+}

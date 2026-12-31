@@ -1,3 +1,4 @@
+import { armorAttackBonus } from '../character/armor-context.mjs';
 import { AIM_MODIFIERS, COMBAT_PENALTIES, MELEE_MODIFIERS, HIT_LOCATIONS } from "../constants/index.mjs";
 import { CombatHelper } from "./combat.mjs";
 import { CombatDialogHelper } from "./combat-dialog.mjs";
@@ -166,7 +167,7 @@ export class MeleeCombatHelper {
           mod.valueAffected === 'ws' && mod.targetClassification === classification)
         .reduce((total, mod) => total + (Number(mod.modifier) || 0), 0)
       : 0;
-    const ws = (actor.system.characteristics.ws.value || 0) + targetWeaponSkillBonus;
+    const ws = (actor.system.characteristics.ws.value || 0) + targetWeaponSkillBonus + armorAttackBonus(actor, targetActor, true);
     const blindPenalty = getBlindTestEffect(actor, CHARACTERISTICS.WS)?.modifier ?? 0;
     const isDefensive = weapon.system?.attachedQualities?.some(
       q => (typeof q === 'string' ? q : q.id) === 'defensive'

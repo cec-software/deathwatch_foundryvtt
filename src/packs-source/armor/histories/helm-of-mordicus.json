@@ -1,0 +1,48 @@
+{
+  "_id": "robhistory000023",
+  "name": "Helm of Mordicus",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "155",
+    "description": "<p>Head 7 AP, senses +5, BS +5, Command +10 and Fellowship +5 with Space Marines.</p>",
+    "modifiers": [
+      {
+        "_id": "armhistmod0022",
+        "name": "Helm of Mordicus (Helmet worn)",
+        "modifier": "5",
+        "type": "equipment",
+        "effectType": "characteristic",
+        "valueAffected": "bs",
+        "enabled": true,
+        "armorCondition": "helmet"
+      },
+      {
+        "_id": "armhistmod0023",
+        "name": "Helm of Mordicus (Helmet worn)",
+        "modifier": "10",
+        "type": "equipment",
+        "effectType": "skill",
+        "valueAffected": "command",
+        "enabled": true,
+        "armorCondition": "helmet"
+      },
+      {
+        "_id": "armhistmod0024",
+        "name": "Helm of Mordicus (Helmet worn, Space Marines)",
+        "modifier": "5",
+        "type": "equipment",
+        "effectType": "characteristic",
+        "valueAffected": "fel",
+        "enabled": true,
+        "armorCondition": "helmet-marine"
+      }
+    ],
+    "historyKey": "helm-of-mordicus",
+    "historyTable": "artificer",
+    "resultMin": 10,
+    "resultMax": 10,
+    "historyModifierVersion": 1
+  }
+}

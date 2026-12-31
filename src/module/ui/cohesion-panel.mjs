@@ -1,3 +1,4 @@
+import { armorCohesion, equippedProfile } from '../helpers/character/armor-team.mjs';
 import { CohesionHelper } from "../helpers/cohesion.mjs";
 import { ModeHelper } from "../helpers/mode-helper.mjs";
 import { MODES, CHARACTERISTIC_CONSTANTS } from "../helpers/constants/index.mjs";
@@ -34,6 +35,7 @@ export class CohesionPanel extends HandlebarsApplicationMixin(
     actions: {
       recover: CohesionPanel._onRecover,
       lose: CohesionPanel._onLose,
+      editRoster: CohesionPanel._onEditRoster,
       recalculate: CohesionPanel._onRecalculate,
       edit: CohesionPanel._onEdit,
       setLeader: CohesionPanel._onSetLeader,
@@ -121,7 +123,9 @@ export class CohesionPanel extends HandlebarsApplicationMixin(
 
     if (newMode === MODES.SQUAD) {
       const cohesion = game.settings.get('deathwatch', 'cohesion');
-      if (!ModeHelper.canEnterSquadMode(cohesion.value)) {
+      const profile = equippedProfile(actor);
+      if (profile?.contexts.immune) return ui.notifications.warn('Deactivate the armour spirit before entering Squad Mode.');
+      if (!ModeHelper.canEnterSquadMode(cohesion.value, profile)) {
         ui.notifications.warn('Cannot enter Squad Mode — Cohesion is 0.');
         return;
       }
@@ -242,6 +246,27 @@ export class CohesionPanel extends HandlebarsApplicationMixin(
   /*  Dialogs (migrated to DialogV2)              */
   /* -------------------------------------------- */
 
+  static _armorTeam(leader) {
+    const roster = game.settings.get('deathwatch', 'armorRoster');
+    const members = Array.isArray(roster) ? roster.map(id => game.actors.get(id)) : [];
+    return armorCohesion(members, leader);
+  }
+
+  static async _onEditRoster() {
+    if (!game.user.isGM) return;
+    const current = game.settings.get('deathwatch', 'armorRoster') ?? [];
+    const rows = game.actors.filter(actor => actor.type === 'character').map(actor =>
+      `<label><input type="checkbox" name="members" value="${Sanitizer.escape(actor.id)}"
+        ${current.includes(actor.id) ? 'checked' : ''}> ${Sanitizer.escape(actor.name)}</label>`
+    );
+    const result = await DialogV2.prompt({
+      window: { title: 'Edit Kill-team' },
+      content: rows.join('<br>'),
+      ok: { label: 'Save', callback: (_, button) => new FormData(button.form).getAll('members') }
+    });
+    if (game.user.isGM && Array.isArray(result)) await game.settings.set('deathwatch', 'armorRoster', result);
+  }
+
   static async _onRecalculate(event, target) {
     const leaderId = game.settings.get('deathwatch', 'squadLeader');
     const leader = leaderId ? game.actors.get(leaderId) : null;
@@ -252,6 +277,7 @@ export class CohesionPanel extends HandlebarsApplicationMixin(
     const rankMod = CohesionHelper.getRankModifier(leader.system.rank || 1);
     const commandMod = CohesionHelper.getCommandModifier(leader.system.skills?.command || {});
 
+    const team = CohesionPanel._armorTeam(leader);
     const result = await DialogV2.prompt({
       window: { title: 'Recalculate Cohesion' },
       content: `
@@ -259,6 +285,8 @@ export class CohesionPanel extends HandlebarsApplicationMixin(
         <div class="form-group">Fellowship Bonus: <strong>${fsBonus}</strong></div>
         <div class="form-group">Rank Modifier: <strong>+${rankMod}</strong></div>
         <div class="form-group">Command Modifier: <strong>+${commandMod}</strong></div>
+        <div>Armour — base ${team.base}, total ${team.total}, prevention +${team.prevention}</div>
+        ${team.sources.map(row => `<div>${Sanitizer.escape(row.name)}: base ${row.base}, total ${row.total}, prevention +${row.prevention}</div>`).join('')}
         <hr/>
         <div class="form-group">
           <label>GM Modifier:</label>
@@ -274,7 +302,7 @@ export class CohesionPanel extends HandlebarsApplicationMixin(
 
     if (result !== null) {
       await game.settings.set('deathwatch', 'cohesionModifier', result);
-      const max = CohesionHelper.calculateCohesionMaxFromActor(leader, result);
+      const max = CohesionHelper.calculateCohesionMaxFromActor(leader, result + team.base + team.total);
       const current = game.settings.get('deathwatch', 'cohesion');
       await game.settings.set('deathwatch', 'cohesion', { value: Math.min(current.value, max), max });
     }
@@ -338,8 +366,10 @@ export class CohesionPanel extends HandlebarsApplicationMixin(
       await game.settings.set('deathwatch', 'squadLeader', result);
       const gmMod = game.settings.get('deathwatch', 'cohesionModifier');
       const leader = game.actors.get(result);
-      const max = CohesionHelper.calculateCohesionMaxFromActor(leader, gmMod);
-      await game.settings.set('deathwatch', 'cohesion', { value: max, max });
+      const team = CohesionPanel._armorTeam(leader);
+      const max = CohesionHelper.calculateCohesionMaxFromActor(leader, gmMod + team.base + team.total);
+      const current = game.settings.get('deathwatch', 'cohesion');
+      await game.settings.set('deathwatch', 'cohesion', { value: Math.min(current.value, max), max });
     }
   }
 

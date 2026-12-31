@@ -1,0 +1,28 @@
+{
+  "_id": "robhistory000018",
+  "name": "Mk6 Elements",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "155",
+    "description": "<p>Choose one leg (8 AP and +5 Agility) or helmet (8 AP and +15 senses).</p>",
+    "modifiers": [
+      {
+        "_id": "armhistmod0026",
+        "name": "Mk6 Elements (Leg fitted)",
+        "modifier": "5",
+        "type": "equipment",
+        "effectType": "characteristic",
+        "valueAffected": "ag",
+        "enabled": true,
+        "armorCondition": "leg"
+      }
+    ],
+    "historyKey": "mk6-elements",
+    "historyTable": "artificer",
+    "resultMin": 5,
+    "resultMax": 5,
+    "historyModifierVersion": 1
+  }
+}

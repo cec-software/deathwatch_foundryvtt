@@ -1,0 +1,37 @@
+{
+  "_id": "robhistory000020",
+  "name": "Guantlets of Xirion",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "155",
+    "description": "<p>Both arms have 7 AP. Gain +10 WS and +5 Fellowship with Imperial loyalists.</p>",
+    "modifiers": [
+      {
+        "_id": "armhistmod0018",
+        "name": "Guantlets of Xirion",
+        "modifier": "10",
+        "type": "equipment",
+        "effectType": "characteristic",
+        "valueAffected": "ws",
+        "enabled": true
+      },
+      {
+        "_id": "armhistmod0019",
+        "name": "Guantlets of Xirion (Imperial loyalists)",
+        "modifier": "5",
+        "type": "equipment",
+        "effectType": "characteristic",
+        "valueAffected": "fel",
+        "enabled": true,
+        "armorCondition": "loyalist"
+      }
+    ],
+    "historyKey": "gauntlets-of-xirion",
+    "historyTable": "artificer",
+    "resultMin": 7,
+    "resultMax": 7,
+    "historyModifierVersion": 1
+  }
+}

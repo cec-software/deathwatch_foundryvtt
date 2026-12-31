@@ -35,7 +35,7 @@ Modifier-bearing documents store entries in `system.modifiers`. The numeric valu
 - `skill` — +10 to Awareness, +20 to Command, etc.
 - `initiative` — Initiative bonus
 - `wounds` — Max wounds adjustment
-- `armor` — Armor bonus (all locations or specific location)
+- `armor` — The existing item modifier adds AP at all locations. For power armour, resolve location replacements and directional AP separately with `wornAP` in `src/module/helpers/character/armor-profile.mjs`. The actor adds the existing AP bonus and natural armour separately. Cover belongs to the hit.
 - `psy-rating` — Psy Rating modifier
 - `movement` — Flat adjustment to the Agility Bonus used for movement, including Size
 - `movement-multiplier` — Multiplies the adjusted movement bonus. Multipliers such as Quadruped and Unnatural Speed compound before Half, Full, Charge, and Run are calculated.
@@ -197,3 +197,22 @@ Exceptional craftsmanship is handled by creating a separate compendium entry wit
 ---
 
 _The modifier protocols are sanctified._ ⚙️
+
+## Armour history modifiers
+
+Author fixed bonuses in the history item's `system.modifiers`. For a suit-dependent entry, set `armorCondition` on the modifier and use a condition supported by `appliesToSuit` in `armor-profile.mjs`. The item collector skips these entries because the equipped profile evaluates them. Keep `historyModifierVersion: 1` on converted items so deleting an entry is respected. The compatibility snapshot in `armor-history-modifiers.mjs` supplies missing effects for earlier embedded copies only.
+
+| Histories | Where effects apply |
+| --- | --- |
+| A Hero’s Shame, Battered by War | Fixed characteristic and skill entries. |
+| Gauntlets of Xirion, Pauldrons of Fury, The Iron Greaves | Item entries for WS, loyalist Fellowship, post-multiplier Strength and Agility. The suit handles arm AP, facing and Pinning. |
+| The Emperor’s Finest | Command entry plus separate Fear and Pinning tests. |
+| Helm of Mordicus, Mk5 Elements, Mk6 Elements | Helmet, component and interaction choices gate entries. The suit resolves AP and senses. |
+| A Hero’s Spirit, Unknown Provenance, Pristine Condition | Solo activation, mission result and damage state gate entries. Pinning and pristine AP use the suit context and worn AP. |
+| A Fury Like Lightning, Cower Not Before the Enemy, Death Is Joy, None Shall Escape the Emperor’s Wrath, Thine Arm Be the Scourge of the Impure, Thy Strength Be Legend | Existing item entries. Preserve the reserved disabled melee Dodge and helmet BS entries used by the situational rules. |
+| Destroyed and Rebuilt, Cannibalised, Mk7 Elements, Mk8 Elements | Per-location AP changes, donor components and gorget selection. A global armour modifier would affect unrelated locations. |
+| Blood of a Battle-Brother, Lead from the Front, Undefeated | Team Cohesion. Undefeated also tracks a declining Fear and Pinning bonus. |
+| Blood of Those Who Came Before, Warp Taint | Pinning or Fear only. Record permanent Corruption separately for each wearer. |
+| Trophies of Battle, To Forget Is to Forgive. Forget Nothing | Match the recorded target group at attack time. |
+| Bring Death from Afar | Moving burst fire and weapon class rules. |
+| Last Survivor, Terror Be Thy Friend, Blood of the Enemy | Track temporary Fate and resolve opponent Fear using the suit reminders. |

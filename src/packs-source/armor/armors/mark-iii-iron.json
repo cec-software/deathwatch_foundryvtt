@@ -1,0 +1,40 @@
+{
+  "_id": "robarmor00000003",
+  "name": "Mark III Iron Power Armour",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/armor/mark-iii.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "149",
+    "head": 9,
+    "body": 10,
+    "left_arm": 9,
+    "right_arm": 9,
+    "left_leg": 9,
+    "right_leg": 9,
+    "attachedHistories": [],
+    "description": "<p>Rear attacks use 6 AP on all locations.</p>",
+    "modifiers": [],
+    "powerArmorMark": 3,
+    "powerArmorProfile": {
+      "massMin": 300,
+      "massMax": 300,
+      "strengthMin": 25,
+      "strengthMax": 25,
+      "senses": 5,
+      "doses": 8,
+      "weeks": 1,
+      "dexterity": -20,
+      "historiesAllowed": null,
+      "prevention": 5,
+      "fellowship": 20,
+      "stealthExtra": -20,
+      "rearAP": 6,
+      "gorget": false,
+      "lifeSupport": true,
+      "vox": true,
+      "recoilSuppression": true,
+      "boots": "switchable"
+    }
+  }
+}

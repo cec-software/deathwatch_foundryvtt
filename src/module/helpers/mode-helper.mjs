@@ -12,7 +12,8 @@ export class ModeHelper {
    * @param {number} cohesionValue - Current Cohesion pool value
    * @returns {boolean}
    */
-  static canEnterSquadMode(cohesionValue) {
+  static canEnterSquadMode(cohesionValue, profile) {
+    if (profile?.contexts?.immune) return false;
     return cohesionValue >= 1;
   }
 

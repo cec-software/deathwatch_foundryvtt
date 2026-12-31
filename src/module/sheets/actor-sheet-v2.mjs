@@ -1,3 +1,4 @@
+import { attachHistory, detachHistory, toggleEquipment } from '../helpers/character/armor-attachments.mjs';
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../helpers/effects.mjs";
 import { DWConfig } from "../helpers/config.mjs";
 import { CombatHelper } from "../helpers/combat/combat.mjs";
@@ -335,7 +336,7 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
     event.preventDefault();
     const itemId = target.dataset.itemId || target.closest('[data-item-id]')?.dataset.itemId;
     const item = this.actor.items.get(itemId);
-    if (item) await item.update({ "system.equipped": !item.system.equipped });
+    if (item) await toggleEquipment(item, this.actor);
     this.render();
   }
 
@@ -476,9 +477,7 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
     const armorId = target.dataset.armorId;
     const armor = this.actor.items.get(armorId);
     if (!armor) return;
-    const currentHistories = armor.system.attachedHistories || [];
-    const updatedHistories = currentHistories.filter(id => id !== historyId);
-    await armor.update({ "system.attachedHistories": updatedHistories });
+    await detachHistory(armor, historyId);
     ui.notifications.info('Armor history removed.');
     this.render();
   }
@@ -644,6 +643,9 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
    * @override
    */
   async _onDropItem(event, item) {
+    if (item?.type === 'armor' && item.parent?.items && item.parent !== this.actor && item.system.attachedHistories?.length) {
+      return copyOwnedSuit(item, this.actor);
+    }
     const row = event.target?.closest?.('.inventory .items-list li.item[data-item-id]');
     if (row && ['ammunition', 'weapon-upgrade', 'armor-history'].includes(item?.type)) {
       if (this.isEditable === false) return;
@@ -683,12 +685,6 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
   async _onDropItemOnItem(droppedItem, targetId) {
     // Handle armor history drops
     if (droppedItem.type === 'armor-history') {
-      let historyItem = droppedItem;
-      if (!droppedItem.parent) {
-        const imported = await Item.create(contentCopyData(droppedItem), { parent: this.actor });
-        historyItem = imported;
-      }
-
       let targetItem = this.actor.items.get(targetId);
 
       if (!targetItem || targetItem.type !== 'armor') {
@@ -700,28 +696,7 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
         }
       }
 
-      const currentHistories = targetItem.system.attachedHistories || [];
-      const existingHistory = currentHistories.find(histId => {
-        const existing = this.actor.items.get(histId);
-        if (!existing) return false;
-        const sourceId = historyItem.flags?.core?.sourceId || historyItem.name;
-        const existingSourceId = existing.flags?.core?.sourceId || existing.name;
-        return sourceId === existingSourceId;
-      });
-
-      if (existingHistory) {
-        ui.notifications.warn(`${historyItem.name} is already attached to ${targetItem.name}.`);
-        return;
-      }
-
-      let maxHistories = targetItem.name.toLowerCase().includes('artificer') ? 2 : 1;
-      if (currentHistories.length >= maxHistories) {
-        ui.notifications.warn(`${targetItem.name} can only have ${maxHistories} armor ${maxHistories === 1 ? 'history' : 'histories'}.`);
-        return;
-      }
-
-      await targetItem.update({ "system.attachedHistories": [...currentHistories, historyItem.id] });
-      ui.notifications.info(`${historyItem.name} attached to ${targetItem.name}.`);
+      await attachHistory(targetItem, droppedItem, this.actor);
     }
     // Handle ammunition drops on weapons
     else if (droppedItem.type === 'ammunition') {
@@ -1005,3 +980,4 @@ export class DeathwatchActorSheetV2 extends HandlebarsApplicationMixin(
     }
   }
 }
+import { copyOwnedSuit } from '../helpers/character/armor-transfer.mjs';

@@ -1,0 +1,16 @@
+{
+  "_id": "robhistory000011",
+  "name": "Last Survivor",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "154",
+    "description": "<p>Track one temporary Fate Point per mission.</p>",
+    "modifiers": [],
+    "historyKey": "last-survivor",
+    "historyTable": "legends",
+    "resultMin": 6,
+    "resultMax": 7
+  }
+}

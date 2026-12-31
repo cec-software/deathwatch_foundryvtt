@@ -1,0 +1,16 @@
+{
+  "_id": "robhistory000010",
+  "name": "Undefeated",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "154",
+    "description": "<p>Fear and Pinning start at +10. Reduce by one per retreat. Base Cohesion −1.</p>",
+    "modifiers": [],
+    "historyKey": "undefeated",
+    "historyTable": "legends",
+    "resultMin": 5,
+    "resultMax": 5
+  }
+}

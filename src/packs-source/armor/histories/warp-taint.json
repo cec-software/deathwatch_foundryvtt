@@ -1,0 +1,16 @@
+{
+  "_id": "robhistory000007",
+  "name": "Warp Taint",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "154",
+    "description": "<p>Apply 10 Corruption manually once per wearer. Fear Tests receive +10.</p>",
+    "modifiers": [],
+    "historyKey": "warp-taint",
+    "historyTable": "legends",
+    "resultMin": 1,
+    "resultMax": 1
+  }
+}

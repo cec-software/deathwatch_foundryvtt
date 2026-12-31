@@ -1,0 +1,27 @@
+{
+  "_id": "robhistory000021",
+  "name": "Pauldrons of Fury",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "155",
+    "description": "<p>Both arms have 7 AP. Add 10 Strength.</p>",
+    "modifiers": [
+      {
+        "_id": "armhistmod0020",
+        "name": "Pauldrons of Fury",
+        "modifier": "10",
+        "type": "equipment",
+        "effectType": "characteristic-post-multiplier",
+        "valueAffected": "str",
+        "enabled": true
+      }
+    ],
+    "historyKey": "pauldrons-of-fury",
+    "historyTable": "artificer",
+    "resultMin": 8,
+    "resultMax": 8,
+    "historyModifierVersion": 1
+  }
+}

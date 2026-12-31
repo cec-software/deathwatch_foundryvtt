@@ -1,0 +1,16 @@
+{
+  "_id": "robhistory000001",
+  "name": "Blood of the Enemy",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "153",
+    "description": "<p>Increase Fear by one against enemies.</p>",
+    "modifiers": [],
+    "historyKey": "blood-of-the-enemy",
+    "historyTable": "scars",
+    "resultMin": 1,
+    "resultMax": 2
+  }
+}

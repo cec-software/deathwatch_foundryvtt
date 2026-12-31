@@ -1,3 +1,4 @@
+import { resolveGorget } from '../../helpers/combat/gorget.mjs';
 import DeathwatchDataModel from '../base-document.mjs';
 import { CombatDialogHelper } from '../../helpers/combat/combat-dialog.mjs';
 import { FoundryAdapter } from '../../helpers/foundry-adapter.mjs';
@@ -190,7 +191,7 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
    * @param {string} location - Hit location name
    * @returns {number}
    */
-  getArmorValue(location) {
+  getArmorValue(location, facing) {
     const actor = this.parent;
     const equippedArmor = actor.items.find(i => i.type === 'armor' && i.system.equipped);
     const naturalArmor = this.naturalArmorValue || 0;
@@ -198,6 +199,13 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
     if (!equippedArmor) return naturalArmor;
 
     const armorField = ARMOR_FIELDS_BY_HIT_LOCATION[location];
+    const profile = resolvePowerArmor(equippedArmor, actor.items);
+    if (profile && armorField) {
+      const system = equippedArmor.system;
+      const bonus = system[armorField] - (system[armorField + '_base'] ?? system[armorField]);
+      if (armorField === 'head' && !profile.systems.helmet) return naturalArmor;
+      return naturalArmor + Math.max(0, wornAP(profile, armorField, facing) + bonus);
+    }
     const itemArmor = armorField ? (equippedArmor.system[armorField] || 0) : 0;
     return itemArmor + naturalArmor;
   }
@@ -207,9 +215,9 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
    * @param {string} location - Hit location name
    * @returns {{armorValue: number, naturalArmorValue: number, toughnessBonus: number, unnaturalToughnessMultiplier: number, locationToughnessBonus: number}}
    */
-  getDefenses(location) {
+  getDefenses(location, facing) {
     return {
-      armorValue: this.getArmorValue(location),
+      armorValue: this.getArmorValue(location, facing),
       naturalArmorValue: this.naturalArmorValue || 0,
       toughnessBonus: this.characteristics?.tg?.baseMod || 0,
       unnaturalToughnessMultiplier: this.characteristics?.tg?.unnaturalMultiplier || 1,
@@ -233,6 +241,7 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
    * @param {Object} options - Damage options
    */
   async receiveDamage(options) {
+    options = await resolveGorget(this.parent, options);
     const actor = this.parent;
     const { damage, penetration, location, damageType = 'Impact', felling = 0, isPrimitive = false,
       isRazorSharp = false, degreesOfSuccess = 0, isScatter = false, isLongOrExtremeRange = false,
@@ -243,7 +252,7 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
     const ignoreArmor = options.ignoreArmor === true;
     const coverArmorPoints = ignoreArmor || ignoresArmourAndToughness
       ? 0 : Validation.requireNonNegativeInt(options.coverArmorPoints ?? 0, "Cover AP");
-    const defenses = this.getDefenses(location);
+    const defenses = this.getDefenses(location, options.facing);
     let effectiveArmorValue = defenses.armorValue;
     if (ignoreArmor || ignoresArmourAndToughness) effectiveArmorValue = 0;
     else if (ignoresNaturalArmour) effectiveArmorValue = Math.max(0, effectiveArmorValue - defenses.naturalArmorValue);
@@ -333,3 +342,4 @@ export default class DeathwatchActorBase extends DeathwatchDataModel {
     }
   }
 }
+import { resolvePowerArmor, wornAP } from '../../helpers/character/armor-profile.mjs';

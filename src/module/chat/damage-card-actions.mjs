@@ -1,3 +1,4 @@
+import { resolveGorget } from '../helpers/combat/gorget.mjs';
 import { CohesionHelper } from '../helpers/cohesion.mjs';
 import { ErrorHandler } from '../helpers/error-handler.mjs';
 import { FoundryAdapter } from '../helpers/foundry-adapter.mjs';
@@ -93,7 +94,7 @@ export class DamageCardActions {
       const last = this.#targetQueues.get(targetKey);
       const pending = Promise.resolve(last).catch(() => {}).then(async () => {
         if (!this.#isAuthority(message) || this.status(message, index) !== 'pending' || this.target(card) !== target) return;
-        const options = card.hits[index];
+        let options = card.hits[index];
         const visibility = DamageCard.visibility(message);
         // A persisted claim survives interrupted sessions. Any exception after
         // invoking receiveDamage leaves the claim for GM review.
@@ -106,6 +107,23 @@ export class DamageCardActions {
         }
         let mayHaveApplied = false;
         try {
+          const recorded = message.getFlag('deathwatch', 'armorHits')?.[index];
+          if (recorded) {
+            options = { ...options, ...recorded };
+          } else {
+            const hit = await resolveGorget(target, options);
+            if (hit.gorgetRoll != null) {
+              const { originalLocation, location, gorgetRoll, coverArmorPoints, reviewBodyCover } = hit;
+              await FoundryAdapter.updateDocument(message, {
+                [`flags.deathwatch.armorHits.${index}`]: {
+                  originalLocation, location, gorgetRoll, coverArmorPoints: coverArmorPoints ?? 0,
+                  reviewBodyCover: !!reviewBodyCover
+                }
+              });
+              options = hit;
+            }
+          }
+          if (!this.#isAuthority(message) || this.target(card) !== target) return;
           await target.system.receiveDamage({
             ...options, tokenInfo: card.tokenInfo, ignoreArmor: options.ignoreArmor === true,
             ignoresArmourAndToughness: false, chatVisibility: visibility,
@@ -162,6 +180,30 @@ export class DamageCardActions {
     for (const button of html.querySelectorAll('.dw-apply-hit')) {
       const index = Number(button.dataset.hit);
       const status = this.status(message, index);
+      const result = message.getFlag('deathwatch', 'armorHits')?.[index];
+      const hit = card.hits?.[index];
+      if (button.before && hit && (result || hit.facing)) {
+        const details = document.createElement('span');
+        details.className = 'dw-armor-result';
+        details.textContent = result
+          ? ' Gorget d10 ' + Number(result.gorgetRoll) + ' → ' + result.location
+            + (result.reviewBodyCover ? ' (verify body cover)' : '')
+          : ' Facing: ' + hit.facing;
+        button.before(details);
+        if (game.user.isGM && this.#isAuthority(message) && status === 'pending') {
+          const select = document.createElement('select');
+          select.setAttribute('aria-label', 'Correct attack facing');
+          for (const facing of ['unspecified', 'front', 'rear', 'side']) {
+            select.add(new Option(facing, facing, false, facing === hit.facing));
+          }
+          select.onchange = ErrorHandler.wrap(async () => {
+            if (!this.#isAuthority(message) || this.status(message, index) !== 'pending') return;
+            const hits = card.hits.map((value, i) => i === index ? { ...value, facing: select.value } : value);
+            await FoundryAdapter.updateDocument(message, { 'flags.deathwatch.damageCard.hits': hits });
+          }, 'Correct attack facing');
+          button.before(select);
+        }
+      }
       let action;
       if (status === 'applied') button.textContent = 'Applied';
       else if (status === 'checking') {

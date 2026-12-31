@@ -1,0 +1,36 @@
+{
+  "_id": "robhistory000005",
+  "name": "Battered by War",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "153",
+    "description": "<p>Intimidate +10 and Charm −5.</p>",
+    "modifiers": [
+      {
+        "_id": "armhistmod0015",
+        "name": "Battered by War",
+        "modifier": "10",
+        "type": "equipment",
+        "effectType": "skill",
+        "valueAffected": "intimidate",
+        "enabled": true
+      },
+      {
+        "_id": "armhistmod0016",
+        "name": "Battered by War",
+        "modifier": "-5",
+        "type": "equipment",
+        "effectType": "skill",
+        "valueAffected": "charm",
+        "enabled": true
+      }
+    ],
+    "historyKey": "battered-by-war",
+    "historyTable": "scars",
+    "resultMin": 7,
+    "resultMax": 8,
+    "historyModifierVersion": 1
+  }
+}

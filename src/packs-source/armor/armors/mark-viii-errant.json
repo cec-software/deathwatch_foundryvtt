@@ -1,0 +1,40 @@
+{
+  "_id": "robarmor00000008",
+  "name": "Mark VIII Errant Power Armour",
+  "type": "armor",
+  "img": "systems/deathwatch/icons/armor/mark-viii.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "151",
+    "head": 8,
+    "body": 11,
+    "left_arm": 8,
+    "right_arm": 8,
+    "left_leg": 8,
+    "right_leg": 8,
+    "attachedHistories": [],
+    "description": "<p>Adds 5 to Command. The gorget redirects head hits to the body on 8–10.</p>",
+    "modifiers": [],
+    "powerArmorMark": 8,
+    "powerArmorProfile": {
+      "massMin": 190,
+      "massMax": 190,
+      "strengthMin": 20,
+      "strengthMax": 20,
+      "senses": 10,
+      "doses": 6,
+      "weeks": 2,
+      "dexterity": -10,
+      "historiesAllowed": 1,
+      "prevention": 0,
+      "fellowship": 0,
+      "stealthExtra": 0,
+      "rearAP": null,
+      "gorget": true,
+      "lifeSupport": true,
+      "vox": true,
+      "recoilSuppression": true,
+      "boots": "switchable"
+    }
+  }
+}

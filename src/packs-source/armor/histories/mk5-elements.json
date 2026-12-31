@@ -1,0 +1,28 @@
+{
+  "_id": "robhistory000019",
+  "name": "Mk5 Elements",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "155",
+    "description": "<p>Choose one arm (8 AP) or helmet (8 AP and +5 senses). Gain +5 Fellowship with Space Marines.</p>",
+    "modifiers": [
+      {
+        "_id": "armhistmod0025",
+        "name": "Mk5 Elements (Fitted component, Space Marines)",
+        "modifier": "5",
+        "type": "equipment",
+        "effectType": "characteristic",
+        "valueAffected": "fel",
+        "enabled": true,
+        "armorCondition": "marine-component"
+      }
+    ],
+    "historyKey": "mk5-elements",
+    "historyTable": "artificer",
+    "resultMin": 6,
+    "resultMax": 6,
+    "historyModifierVersion": 1
+  }
+}

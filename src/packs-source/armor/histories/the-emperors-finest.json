@@ -1,0 +1,27 @@
+{
+  "_id": "robhistory000009",
+  "name": "The Emperor’s Finest",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "154",
+    "description": "<p>Pinning, Fear and Command Tests gain +5.</p>",
+    "modifiers": [
+      {
+        "_id": "armhistmod0017",
+        "name": "The Emperor’s Finest",
+        "modifier": "5",
+        "type": "equipment",
+        "effectType": "skill",
+        "valueAffected": "command",
+        "enabled": true
+      }
+    ],
+    "historyKey": "the-emperors-finest",
+    "historyTable": "legends",
+    "resultMin": 3,
+    "resultMax": 4,
+    "historyModifierVersion": 1
+  }
+}

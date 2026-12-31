@@ -54,6 +54,14 @@ export class SettingsRegistrar {
       default: ''
     });
 
+    game.settings.register('deathwatch', 'armorRoster', {
+      name: 'Kill-team members',
+      scope: 'world',
+      config: false,
+      type: Array,
+      default: []
+    });
+
     game.settings.register('deathwatch', 'cohesionModifier', {
       name: 'Cohesion GM Modifier',
       scope: 'world',

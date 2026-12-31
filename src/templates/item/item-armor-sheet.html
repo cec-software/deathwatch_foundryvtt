@@ -101,6 +101,27 @@
                 <textarea name="system.effects" rows="3" style="width: 100%;">{{system.effects}}</textarea>
             </div>
             {{/if}}
+            {{#with armorSummary}}
+            <h3>Worn protection</h3>
+            <p>{{protection}}</p>
+            <p>{{benefits}}</p>
+            <p>{{systems}}</p>
+            <p>{{notes}}</p>
+            {{/with}}
+            {{#each armorControls}}
+            <label class="form-group">
+                <span>{{label}}</span>
+                {{#if text}}
+                <input name="system.armorState.{{key}}" type="text" maxlength="120" value="{{value}}">
+                {{else}}
+                <select name="system.armorState.{{key}}">
+                    {{#each options}}
+                    <option value="{{this}}" {{#if (eq this ../value)}}selected{{/if}}>{{#if (eq this null)}}Choose…{{else}}{{this}}{{/if}}</option>
+                    {{/each}}
+                </select>
+                {{/if}}
+            </label>
+            {{/each}}
             <h3>Histories</h3>
             <div class="histories-list">
                 {{#each system.attachedHistories}}

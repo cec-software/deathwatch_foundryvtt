@@ -1,3 +1,5 @@
+import { equippedProfile } from '../character/armor-team.mjs';
+import { armorAttackBonus } from '../character/armor-context.mjs';
 import {
   AIM_MODIFIERS, RATE_OF_FIRE_MODIFIERS, COMBAT_PENALTIES, HIT_LOCATIONS,
   OVERHEAT_THRESHOLD, OVERHEAT_ROUNDS_UNTIL_READY
@@ -347,11 +349,14 @@ export class RangedCombatHelper {
       telescopicRangeMod = 0;
     }
 
-    const applyMovementPenalty = isMoving && !(await hasDeathwatchSuspensor(weapon));
+    const burstMode = autoFire === RATE_OF_FIRE_MODIFIERS.SEMI_AUTO || autoFire === RATE_OF_FIRE_MODIFIERS.FULL_AUTO;
+    const mobile = burstMode && ['basic', 'pistol'].includes(weapon.system.class?.toLowerCase())
+      && equippedProfile(actor)?.contexts.movingFire;
+    const applyMovementPenalty = isMoving && !mobile && !(await hasDeathwatchSuspensor(weapon));
     const { targetNumber, accurateBonus, gyroRangeMod, twinLinkedBonus, movementPenalty, effectiveAim } = CombatDialogHelper.buildAttackModifiers({
       bs, bsAdv: 0, aim, autoFire, calledShot,
       rangeMod: telescopicRangeMod, runningTarget,
-      miscModifier: miscModifier + upgradeBSBonus,
+      miscModifier: miscModifier + upgradeBSBonus + armorAttackBonus(actor, targetActor, false),
       sizeModifier, isAccurate, isInaccurate, isGyroStabilised, isTwinLinked, isMoving: applyMovementPenalty
     });
 
@@ -584,7 +589,7 @@ export class RangedCombatHelper {
 
     const weaponClass = weapon.system.class?.toLowerCase() || '';
     const hasSuspensor = await hasDeathwatchSuspensor(weapon);
-    const canMoveWhileFiring = hasSuspensor || weaponClass === 'pistol' || weaponClass === 'basic';
+    const canMoveWhileFiring = hasSuspensor || (weaponClass === 'heavy' && equippedProfile(actor)?.contexts.movingFire) || weaponClass === 'pistol' || weaponClass === 'basic';
     const burstAction = hasSuspensor ? ' · Half Action' : '';
 
     let rofOptions = '';

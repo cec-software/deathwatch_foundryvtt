@@ -1,0 +1,16 @@
+{
+  "_id": "robhistory000015",
+  "name": "Cannibalised",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "155",
+    "description": "<p>Choose two locations and a donor Mark IV–VIII for each.</p>",
+    "modifiers": [],
+    "historyKey": "cannibalised",
+    "historyTable": "artificer",
+    "resultMin": 2,
+    "resultMax": 2
+  }
+}

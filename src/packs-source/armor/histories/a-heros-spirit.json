@@ -1,0 +1,38 @@
+{
+  "_id": "robhistory000012",
+  "name": "A Hero’s Spirit",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "154",
+    "description": "<p>Solo combat only. Add 15 WS and BS and ignore Fear and Pinning. Apply 3d10 Insanity manually afterward.</p>",
+    "modifiers": [
+      {
+        "_id": "armhistmod0028",
+        "name": "A Hero’s Spirit (Spirit active in Solo Mode)",
+        "modifier": "15",
+        "type": "equipment",
+        "effectType": "characteristic",
+        "valueAffected": "ws",
+        "enabled": true,
+        "armorCondition": "solo"
+      },
+      {
+        "_id": "armhistmod0029",
+        "name": "A Hero’s Spirit (Spirit active in Solo Mode)",
+        "modifier": "15",
+        "type": "equipment",
+        "effectType": "characteristic",
+        "valueAffected": "bs",
+        "enabled": true,
+        "armorCondition": "solo"
+      }
+    ],
+    "historyKey": "a-heros-spirit",
+    "historyTable": "legends",
+    "resultMin": 8,
+    "resultMax": 9,
+    "historyModifierVersion": 1
+  }
+}

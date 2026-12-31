@@ -1,3 +1,4 @@
+import { attachHistory } from '../../../helpers/character/armor-attachments.mjs';
 import { Sanitizer } from '../../../helpers/sanitizer.mjs';
 import { installMagazine, installUpgrade } from './ammunition-handlers.mjs';
 
@@ -122,12 +123,6 @@ export class DropHandlers {
   static async _handleArmorHistoryDrop(event, actor, droppedItem, targetId = event.currentTarget?.dataset?.itemId) {
     event.stopPropagation();
 
-    let historyItem = droppedItem;
-    if (!droppedItem.parent) {
-      const imported = await Item.create(droppedItem.toObject(), { parent: actor });
-      historyItem = imported;
-    }
-
     let targetItem = actor.items.get(targetId);
 
     if (!targetItem || targetItem.type !== 'armor') {
@@ -139,28 +134,7 @@ export class DropHandlers {
       }
     }
 
-    const currentHistories = targetItem.system.attachedHistories || [];
-    const existingHistory = currentHistories.find(histId => {
-      const existing = actor.items.get(histId);
-      if (!existing) return false;
-      const sourceId = historyItem.flags?.core?.sourceId || historyItem.name;
-      const existingSourceId = existing.flags?.core?.sourceId || existing.name;
-      return sourceId === existingSourceId;
-    });
-
-    if (existingHistory) {
-      ui.notifications.warn(`${historyItem.name} is already attached to ${targetItem.name}.`);
-      return;
-    }
-
-    let maxHistories = targetItem.name.toLowerCase().includes('artificer') ? 2 : 1;
-    if (currentHistories.length >= maxHistories) {
-      ui.notifications.warn(`${targetItem.name} can only have ${maxHistories} armor ${maxHistories === 1 ? 'history' : 'histories'}.`);
-      return;
-    }
-
-    await targetItem.update({ "system.attachedHistories": [...currentHistories, historyItem.id] });
-    ui.notifications.info(`${historyItem.name} attached to ${targetItem.name}.`);
+    await attachHistory(targetItem, droppedItem, actor);
   }
 
   /**

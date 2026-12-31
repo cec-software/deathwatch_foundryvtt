@@ -1,0 +1,58 @@
+{
+  "_id": "robhistory000013",
+  "name": "Unknown Provenance",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "154",
+    "description": "<p>Select the external mission result for BS, WS, Strength, Pinning or Agility.</p>",
+    "modifiers": [
+      {
+        "_id": "armhistmod0030",
+        "name": "Unknown Provenance (Mission result)",
+        "modifier": "5",
+        "type": "equipment",
+        "effectType": "characteristic-post-multiplier",
+        "valueAffected": "str",
+        "enabled": true,
+        "armorCondition": "mission"
+      },
+      {
+        "_id": "armhistmod0031",
+        "name": "Unknown Provenance (Mission result)",
+        "modifier": "5",
+        "type": "equipment",
+        "effectType": "characteristic",
+        "valueAffected": "ws",
+        "enabled": true,
+        "armorCondition": "mission"
+      },
+      {
+        "_id": "armhistmod0032",
+        "name": "Unknown Provenance (Mission result)",
+        "modifier": "5",
+        "type": "equipment",
+        "effectType": "characteristic",
+        "valueAffected": "bs",
+        "enabled": true,
+        "armorCondition": "mission"
+      },
+      {
+        "_id": "armhistmod0033",
+        "name": "Unknown Provenance (Mission result)",
+        "modifier": "-10",
+        "type": "equipment",
+        "effectType": "characteristic",
+        "valueAffected": "ag",
+        "enabled": true,
+        "armorCondition": "mission"
+      }
+    ],
+    "historyKey": "unknown-provenance",
+    "historyTable": "legends",
+    "resultMin": 10,
+    "resultMax": 10,
+    "historyModifierVersion": 1
+  }
+}

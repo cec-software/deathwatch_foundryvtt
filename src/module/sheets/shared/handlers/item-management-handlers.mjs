@@ -1,3 +1,4 @@
+import { detachHistory, toggleEquipment } from '../../../helpers/character/armor-attachments.mjs';
 import { ErrorHandler } from '../../../helpers/error-handler.mjs';
 import { Validation } from '../../../helpers/validation.mjs';
 import { onManageActiveEffect } from '../../../helpers/effects.mjs';
@@ -37,7 +38,7 @@ export class ItemManagementHandlers {
       const li = $(ev.currentTarget).closest(".item");
       const itemId = li.data("itemId");
       const item = Validation.requireDocument(actor.items.get(itemId), 'Item', 'Toggle Equip');
-      await item.update({ "system.equipped": !item.system.equipped });
+      await toggleEquipment(item, actor);
     }, 'Toggle Equip'));
   }
 
@@ -75,10 +76,7 @@ export class ItemManagementHandlers {
       const armorId = $(ev.currentTarget).data('armorId');
       const armor = Validation.requireDocument(actor.items.get(armorId), 'Armor', 'Remove History');
 
-      const currentHistories = armor.system.attachedHistories || [];
-      const updatedHistories = currentHistories.filter(id => id !== historyId);
-
-      await armor.update({ "system.attachedHistories": updatedHistories });
+      await detachHistory(armor, historyId);
       ui.notifications.info('Armor history removed.');
     }, 'Remove Armor History'));
 

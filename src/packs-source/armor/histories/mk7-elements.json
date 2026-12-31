@@ -1,0 +1,16 @@
+{
+  "_id": "robhistory000017",
+  "name": "Mk7 Elements",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "155",
+    "description": "<p>Choose chest (10 AP) or helmet (8 AP).</p>",
+    "modifiers": [],
+    "historyKey": "mk7-elements",
+    "historyTable": "artificer",
+    "resultMin": 4,
+    "resultMax": 4
+  }
+}

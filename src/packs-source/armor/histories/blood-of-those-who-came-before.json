@@ -1,0 +1,16 @@
+{
+  "_id": "robhistory000004",
+  "name": "Blood of Those Who Came Before",
+  "type": "armor-history",
+  "img": "systems/deathwatch/icons/armor/histories/power-armor-history.webp",
+  "system": {
+    "book": "Rites of Battle",
+    "page": "153",
+    "description": "<p>Add 10 to Pinning Tests.</p>",
+    "modifiers": [],
+    "historyKey": "blood-of-those-who-came-before",
+    "historyTable": "scars",
+    "resultMin": 5,
+    "resultMax": 6
+  }
+}
